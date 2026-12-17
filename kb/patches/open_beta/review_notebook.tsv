@@ -1,0 +1,3 @@
+﻿status	id	en	tentative_zh_cn	reason	reason_detail	likely_location	bundle_hint	clues	search_tips	notes
+open	classes.mysticName	Mystic	神秘（待确认是否改为秘术师/神秘学者）	pre_open_beta_watch	旧公测 classes.mysticName 译作“神秘”（同时 keywords.facets.focusGainIncreased2.Name 亦作“神秘”），需看 Open Beta 职业说明定名。	职业选择 / 职业特质界面	qdb_assets_all(核心数据表)	旧公测 classes.mysticName => 神秘 | 旧公测 descriptions 为 Mocked description for Mystic.	在 Open Beta 职业创建面板查看 Mystic 的具体描述与技能流派后再最终定名。	
+open	ui.common.insight	Insight	洞察（若仍在非职业详情弹窗则保留“详情”）	pre_open_beta_watch	旧公测 ui.common.insight 译作“详情”，但 Open Beta 职业系统 Insight 译为“洞察”，需确认该键实际归属界面。	通用 UI 按钮 / 弹窗标签（或被职业系统复用）	qdb_assets_all / static_scenes_all	旧公测 ui.common.insight => 详情 | Open Beta 已知职业系统 Insight => 洞察	开服后先打开职业与属性界面看是否显示“洞察”，再对照背包/物品弹窗是否仍用此键表示“详情”。	

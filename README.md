@@ -54,6 +54,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\mod\deploy_to_game.ps1 -Ta
 4. **分阶段迭代翻译与热修（Hotfix）维护**：
    - **第二版**：优先翻译 `work/batches/` 中 `P1_UI_SYSTEM`（菜单/设置/提示）与 `P2_GEAR_SKILLS`（装备/词条/技能）批次；
    - **第三版**：补齐 `P3_QUEST_DIALOG`（剧情/NPC/任务）与 `P4_LORE_OTHER`（文献/其他）；
+   - **拿不准小本本**：多义词、短词、`needsReview.*` 键、AI 标 `"uncertain": true` 条目及运行时漏词会由 `UpdateNotebook.exe` 自动汇总至 `kb/patches/open_beta/review_notebook.md`（附推断实机位置与排查建议）；
    - 所有人工定稿写入 `kb/patches/open_beta/overrides/overrides.jsonl`（合并时强制校验 `id + en` 完全一致，任何过期热修条目自动拦截至 `stale_rejected.json`，绝不误复用）；
    - 游戏内按 **`F9`** 热重载 `runtime_patch.json`，按 **`F10`** 开关漏词捕获器 `untranslated_runtime.log`。
 

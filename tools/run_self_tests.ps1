@@ -193,7 +193,61 @@ try {
     }
     Write-Host "PASS: Test 6 (checked=$($rep6.checked_entries), new_errors=$($rep6.new_translation_error_count), legacy_errors=$($rep6.legacy_baseline_error_count), exit=0)"
 
-    Write-Host "`nALL 6 REGRESSION TESTS PASSED!"
+    # ============================================================
+    # TEST 7: UpdateNotebook uncertainty harvesting + location inference + resolved preservation
+    # ============================================================
+    Write-Host "`n=== TEST 7: UpdateNotebook uncertainty harvesting ==="
+    $t7Dir = Join-Path $testRoot "t7_notebook"
+    New-Item -ItemType Directory -Force -Path $t7Dir | Out-Null
+    $t7Nb = Join-Path $t7Dir "nb.jsonl"
+    $t7ToTrans = Join-Path $t7Dir "to_translate.jsonl"
+    $t7Ai = Join-Path $t7Dir "ai_out.jsonl"
+    $t7Rt = Join-Path $t7Dir "runtime.log"
+    $t7Md = Join-Path $t7Dir "nb.md"
+    $t7Tsv = Join-Path $t7Dir "nb.tsv"
+
+    [System.IO.File]::WriteAllLines($t7ToTrans, @(
+        '{"id":"ui.test.freeSlot","category":"ui.test","asset_name":"freeSlot","tier":"NEW_ID_EXACT_EN","flag":"needs_disambiguation","en":"Free","old_en":"","old_zh_cn":"","candidates":[{"id":"a","en":"Free","zh_cn":"免费","score":1.0}],"matched_glossary":[],"sources":[{"bundle":"static_scenes_all.bundle"}]}',
+        '{"id":"needsReview.ui.classScreen.unlockTrait","category":"needsReview.ui","asset_name":"unlockTrait","tier":"BRAND_NEW","flag":"needs_translation","en":"Unlock","old_en":"","old_zh_cn":"","candidates":[],"matched_glossary":[],"sources":[{"bundle":"qdb_assets_all.bundle"}]}'
+    ), $utf8NoBom)
+    [System.IO.File]::WriteAllLines($t7Ai, @(
+        '{"id":"NPCs.quests.aSmallMercy.eleanor.line99","en":"Strike the iron.","zh_cn":"趁热打铁。","uncertain":true,"uncertain_reason":"可能是比喻或铁匠台词"}'
+    ), $utf8NoBom)
+    [System.IO.File]::WriteAllLines($t7Rt, @(
+        '{"ts":"2026-12-18T03:05:00Z","kind":"LocalizedMessage","id":"items.gear.weapons.newSword","asset_name":"newSword","en":"Silent Edge"}'
+    ), $utf8NoBom)
+
+    & (Join-Path $bin "UpdateNotebook.exe") `
+        --notebook $t7Nb `
+        --to-translate $t7ToTrans `
+        --ai-output $t7Ai `
+        --runtime-log $t7Rt `
+        --out-md $t7Md `
+        --out-tsv $t7Tsv
+    if ($LASTEXITCODE -ne 0) { throw "UpdateNotebook failed" }
+
+    $nbRows = Get-Content $t7Nb -Encoding UTF8 | ForEach-Object { $_ | ConvertFrom-Json }
+    if ($nbRows.Count -ne 4) { throw "TEST 7 FAILED: Expected 4 notebook rows, got $($nbRows.Count)" }
+    $traitRow = $nbRows | Where-Object { $_.id -eq "needsReview.ui.classScreen.unlockTrait" }
+    if ($traitRow.likely_location -ne "职业选择 / 职业特质界面") {
+        throw "TEST 7 FAILED: Unexpected likely_location for unlockTrait: $($traitRow.likely_location)"
+    }
+
+    # Mark one resolved and re-run to verify resolved preservation
+    $nbModified = $nbRows | ForEach-Object {
+        if ($_.id -eq "ui.test.freeSlot") { $_.status = "resolved"; $_.tentative_zh_cn = "空置" }
+        $_ | ConvertTo-Json -Compress
+    }
+    [System.IO.File]::WriteAllLines($t7Nb, $nbModified, $utf8NoBom)
+    & (Join-Path $bin "UpdateNotebook.exe") --notebook $t7Nb --to-translate $t7ToTrans --out-md $t7Md --out-tsv $t7Tsv
+    $nbAfter = Get-Content $t7Nb -Encoding UTF8 | ForEach-Object { $_ | ConvertFrom-Json }
+    $freeAfter = $nbAfter | Where-Object { $_.id -eq "ui.test.freeSlot" }
+    if ($freeAfter.status -ne "resolved" -or $freeAfter.tentative_zh_cn -ne "空置") {
+        throw "TEST 7 FAILED: resolved status or manual tentative_zh_cn was overwritten!"
+    }
+    Write-Host "PASS: Test 7 (harvested 4 uncertain entries across to_translate/ai/runtime, inferred locations, preserved resolved)"
+
+    Write-Host "`nALL 7 REGRESSION TESTS PASSED!"
 }
 finally {
     if (Test-Path $testRoot) {

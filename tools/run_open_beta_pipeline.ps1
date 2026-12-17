@@ -47,8 +47,9 @@ $diffExe = Join-Path $binDir "DiffAndMatch.exe"
 $batchExe = Join-Path $binDir "ExportBatches.exe"
 $mergeExe = Join-Path $binDir "MergePatch.exe"
 $validateExe = Join-Path $binDir "ValidatePatch.exe"
+$notebookExe = Join-Path $binDir "UpdateNotebook.exe"
 
-if (-not (Test-Path $extractExe) -or -not (Test-Path $diffExe) -or -not (Test-Path $batchExe) -or -not (Test-Path $mergeExe) -or -not (Test-Path $validateExe)) {
+if (-not (Test-Path $extractExe) -or -not (Test-Path $diffExe) -or -not (Test-Path $batchExe) -or -not (Test-Path $mergeExe) -or -not (Test-Path $validateExe) -or -not (Test-Path $notebookExe)) {
     Write-Host "Tools missing, running build_tools.ps1..."
     & (Join-Path $PSScriptRoot "build_tools.ps1")
 }
@@ -78,6 +79,17 @@ Write-Host "=== Step 3: Exporting staged-priority context-grouped translation ba
     --out-dir $batchesDir `
     --batch-size $BatchSize
 if ($LASTEXITCODE -ne 0) { throw "ExportBatches.exe failed ($LASTEXITCODE)" }
+
+Write-Host "=== Step 3b: Updating uncertainty review notebook (拿不准小本本) ==="
+$notebookJsonl = Join-Path $patchDir "review_notebook.jsonl"
+$notebookMd = Join-Path $patchDir "review_notebook.md"
+$notebookTsv = Join-Path $patchDir "review_notebook.tsv"
+& $notebookExe `
+    --notebook $notebookJsonl `
+    --to-translate (Join-Path $workDir "to_translate.jsonl") `
+    --out-md $notebookMd `
+    --out-tsv $notebookTsv
+if ($LASTEXITCODE -ne 0) { throw "UpdateNotebook.exe failed ($LASTEXITCODE)" }
 
 Write-Host "=== Step 4: Building Day-0 runtime patch (schema v2 with strict ID safety) ==="
 $autoFile = Join-Path $workDir "auto_matched.jsonl"
@@ -117,6 +129,7 @@ Write-Host ""
 Write-Host "=== Open Beta Pipeline Complete (QA Passed) ==="
 Write-Host "Diff summary         : $(Join-Path $workDir 'diff_summary.md')"
 Write-Host "Batches index        : $(Join-Path $batchesDir 'batch_index.md')"
+Write-Host "Review notebook (MD) : $notebookMd"
 Write-Host "To translate (TSV)   : $(Join-Path $workDir 'to_translate.tsv')"
 Write-Host "Day-0 runtime patch  : $runtimeJson"
 Write-Host "Stale rejected log   : $staleJson"

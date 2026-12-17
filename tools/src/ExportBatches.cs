@@ -298,9 +298,11 @@ namespace NrfwTools
             sb.AppendLine("2. context_neighbors：参考旧公测同一 NPC/任务的语气、人称与译法，保持对话连贯。");
             sb.AppendLine("3. items[].old_en / old_zh_cn：若存在旧译文，仅针对英文改动处做最小必要修改。");
             sb.AppendLine("4. items[].placeholders：原文中的所有占位符（{0}、<%g ... %>、<color=...>、[!s...] 等）必须 100% 保留。");
+            sb.AppendLine("5. 拿不准小本本机制：若某条因语境不足/多义词而拿不准，仍请给出最佳暂定译文，同时在该行追加 \"uncertain\":true 与 \"uncertain_reason\":\"<原因>\"，系统会自动收入小本本并推断实机位置供集中排查。");
             sb.AppendLine();
             sb.AppendLine("请仅输出合法的 JSONL（不要 Markdown 代码围栏，每行一条对应一个 item）：");
             sb.AppendLine("{\"id\":\"<原id>\",\"en\":\"<原en>\",\"zh_cn\":\"<简中译文>\"}");
+            sb.AppendLine("（若拿不准则输出：{\"id\":\"<原id>\",\"en\":\"<原en>\",\"zh_cn\":\"<暂定译文>\",\"uncertain\":true,\"uncertain_reason\":\"<原因>\"})");
             sb.AppendLine("```");
             File.WriteAllText(path, sb.ToString(), Utf8NoBom);
         }

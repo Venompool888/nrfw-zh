@@ -31,6 +31,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\run_open_beta_pipeli
 1. `ExtractLocalization.exe --min-count 1000`：Level-1 TypeTree 识别（**无需 `SimplifiedChinese` 字段存在即可提取纯英文客户端**）；若提取数低于 1000 条立即报错终止，绝不产出空补丁。
 2. `DiffAndMatch.exe`：六级分类输出 `work/auto_matched.jsonl`、`work/to_translate.jsonl`、`work/to_translate.tsv`；若旧热修 `overrides.jsonl` 英文已改，过期译文仅保留在 `prev_override_zh_cn` 作参考，绝不自动复用。
 3. `ExportBatches.exe`：按 `P1_UI_SYSTEM` → `P2_GEAR_SKILLS` → `P3_QUEST_DIALOG` → `P4_LORE_OTHER` 导出上下文批次至 `work/batches/`。
+3b. `UpdateNotebook.exe`：自动把多义词、短词、`needsReview.*` 键（以及 AI 标 `"uncertain":true` 或游戏内 `untranslated_runtime.log` 捕获项）汇入 **拿不准小本本** `review_notebook.md` / `review_notebook.tsv`，并按 ID 与 Bundle 来源自动标注**很可能出现的位置**。
 4. `MergePatch.exe`：生成 Schema v2 的 `output/runtime_patch.json`（含 `by_id`、无歧义 `by_en` 与显式 `untranslated_ids`；`LocalizedTextAsset` 仅在英文原文一字不差时才复用旧中文，否则保留新版英文）。
 5. `ValidatePatch.exe`：强制阻断任何新增/人工译文中的结构性错误（占位符多重集计数、`[action_dodge]`/`[!s...]` 宏、富文本嵌套顺序、`<%g ... | ... %>`）与严格词汇表冲突，旧公测历史遗留问题单独归档于 `legacy_issues`，不误拦首日发布。
 

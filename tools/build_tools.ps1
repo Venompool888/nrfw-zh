@@ -18,7 +18,8 @@ $targets = @(
     @{ Src = "DiffAndMatch.cs";        Out = "DiffAndMatch.exe";        Refs = @($jsonDll) },
     @{ Src = "ExportBatches.cs";       Out = "ExportBatches.exe";       Refs = @($jsonDll) },
     @{ Src = "MergePatch.cs";          Out = "MergePatch.exe";          Refs = @($jsonDll) },
-    @{ Src = "ValidatePatch.cs";       Out = "ValidatePatch.exe";       Refs = @($jsonDll) }
+    @{ Src = "ValidatePatch.cs";       Out = "ValidatePatch.exe";       Refs = @($jsonDll) },
+    @{ Src = "UpdateNotebook.cs";      Out = "UpdateNotebook.exe";      Refs = @($jsonDll) }
 )
 
 foreach ($t in $targets) {
@@ -32,4 +33,4 @@ foreach ($t in $targets) {
     }
 }
 
-Write-Host "All 7 tools built successfully in $binDir"
+Write-Host "All 8 tools built successfully in $binDir"
