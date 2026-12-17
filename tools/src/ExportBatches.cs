@@ -142,7 +142,9 @@ namespace NrfwTools
 
             var grouped = toTranslate
                 .GroupBy(t => string.IsNullOrEmpty(t.Category) ? "uncategorized" : t.Category, StringComparer.Ordinal)
-                .OrderBy(g => g.Key, StringComparer.Ordinal)
+                .Select(g => new { Priority = GetPriority(g.Key), Group = g })
+                .OrderBy(x => x.Priority, StringComparer.Ordinal)
+                .ThenBy(x => x.Group.Key, StringComparer.Ordinal)
                 .ToList();
 
             var indexMd = new StringBuilder();
@@ -150,14 +152,17 @@ namespace NrfwTools
             indexMd.AppendLine();
             indexMd.AppendLine(string.Format("- 待译总条目：**{0}**", toTranslate.Count));
             indexMd.AppendLine(string.Format("- 分类数：**{0}**，单批上限：**{1}**", grouped.Count, batchSize));
+            indexMd.AppendLine("- 分阶段优先级：`P1_UI_SYSTEM`（菜单/系统）→ `P2_GEAR_SKILLS`（装备/技能/世界）→ `P3_QUEST_DIALOG`（任务/剧情对话）→ `P4_LORE_OTHER`（文献/其他）");
             indexMd.AppendLine("- 翻译提示词模板见：`PROMPT_TEMPLATE.md`");
             indexMd.AppendLine();
-            indexMd.AppendLine("| 批次文件 | 分类 (`category`) | 条目数 | 命中词汇数 | 上下文参考句数 |");
-            indexMd.AppendLine("| --- | --- | --- | --- | --- |");
+            indexMd.AppendLine("| 批次文件 | 优先级 | 分类 (`category`) | 条目数 | 命中词汇数 | 上下文参考句数 |");
+            indexMd.AppendLine("| --- | --- | --- | --- | --- | --- |");
 
             int batchNum = 0;
-            foreach (var grp in grouped)
+            foreach (var entry in grouped)
             {
+                string priority = entry.Priority;
+                var grp = entry.Group;
                 string cat = grp.Key;
                 var sortedItems = grp.OrderBy(x => x.Id, StringComparer.Ordinal).ToList();
 
@@ -166,7 +171,7 @@ namespace NrfwTools
                     batchNum++;
                     var slice = sortedItems.Skip(offset).Take(batchSize).ToList();
                     string safeCat = SanitizeName(cat);
-                    string fileName = string.Format("batch_{0:000}_{1}.json", batchNum, safeCat);
+                    string fileName = string.Format("batch_{0:000}_{1}_{2}.json", batchNum, priority.Substring(0, 2), safeCat);
 
                     // Pick up to 5 context neighbors sharing the closest ID prefix (first 3 dot segments if possible)
                     var contextNeighbors = PickContextNeighbors(cat, slice, neighborsByCategory);
@@ -184,6 +189,7 @@ namespace NrfwTools
                     var batchObj = new
                     {
                         batch_id = batchNum,
+                        priority = priority,
                         category = cat,
                         item_count = slice.Count,
                         context_neighbors = contextNeighbors,
@@ -206,8 +212,8 @@ namespace NrfwTools
                         JsonConvert.SerializeObject(batchObj, Formatting.Indented),
                         Utf8NoBom);
 
-                    indexMd.AppendLine(string.Format("| `{0}` | `{1}` | {2} | {3} | {4} |",
-                        fileName, cat, slice.Count, glossaryMap.Count, contextNeighbors.Count));
+                    indexMd.AppendLine(string.Format("| `{0}` | `{1}` | `{2}` | {3} | {4} | {5} |",
+                        fileName, priority, cat, slice.Count, glossaryMap.Count, contextNeighbors.Count));
                 }
             }
 
@@ -217,6 +223,19 @@ namespace NrfwTools
             Console.WriteLine(string.Format("Exported {0} batch(es) covering {1} entries to {2}",
                 batchNum, toTranslate.Count, outDir));
             return 0;
+        }
+
+        static string GetPriority(string category)
+        {
+            if (string.IsNullOrEmpty(category)) return "P4_LORE_OTHER";
+            string top = category.Split('.')[0];
+            if (top == "ui" || top == "settings" || top == "classes" || top == "keywords")
+                return "P1_UI_SYSTEM";
+            if (top == "items" || top == "enchantments" || top == "boons" || top == "activities" || top == "worlds")
+                return "P2_GEAR_SKILLS";
+            if (top == "NPCs" || top == "quests" || top == "cinematics" || top == "entities")
+                return "P3_QUEST_DIALOG";
+            return "P4_LORE_OTHER";
         }
 
         static List<ContextNeighbor> PickContextNeighbors(

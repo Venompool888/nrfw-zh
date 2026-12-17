@@ -31,6 +31,7 @@ $refs = @(
     (Join-Path $net6 "System.Linq.dll"),
     (Join-Path $net6 "System.IO.FileSystem.dll"),
     (Join-Path $net6 "System.Console.dll"),
+    (Join-Path $net6 "System.Text.RegularExpressions.dll"),
     (Join-Path $net6 "System.Threading.dll"),
     (Join-Path $ml6 "MelonLoader.dll"),
     (Join-Path $ml6 "0Harmony.dll"),

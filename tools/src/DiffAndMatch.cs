@@ -113,6 +113,8 @@ namespace NrfwTools
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("old_en")] public string OldEn { get; set; }
         [JsonProperty("old_zh_cn")] public string OldZhCn { get; set; }
+        [JsonProperty("prev_override_en")] public string PrevOverrideEn { get; set; }
+        [JsonProperty("prev_override_zh_cn")] public string PrevOverrideZhCn { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
         [JsonProperty("placeholders")] public List<string> Placeholders { get; set; }
         [JsonProperty("candidates")] public List<FuzzyHit> Candidates { get; set; }
@@ -256,22 +258,30 @@ namespace NrfwTools
                 }
 
                 CanonicalEntry ovEntry;
-                if (prevOverridesById.TryGetValue(tgt.Id, out ovEntry) && ovEntry.En == tgt.En)
+                CanonicalEntry staleOv = null;
+                if (prevOverridesById.TryGetValue(tgt.Id, out ovEntry))
                 {
-                    tierCounts["PREV_OPEN_BETA_OVERRIDE"]++;
-                    autoMatched.Add(new AutoMatchedEntry
+                    if (ovEntry.En == tgt.En)
                     {
-                        Id = tgt.Id,
-                        Category = tgt.Category,
-                        AssetName = tgt.AssetName,
-                        Tier = "PREV_OPEN_BETA_OVERRIDE",
-                        En = tgt.En,
-                        ZhCn = ovEntry.ZhCn,
-                        ZhTw = ovEntry.ZhTw ?? "",
-                        MatchedFromId = ovEntry.Id,
-                        Sources = tgt.Sources
-                    });
-                    continue;
+                        tierCounts["PREV_OPEN_BETA_OVERRIDE"]++;
+                        autoMatched.Add(new AutoMatchedEntry
+                        {
+                            Id = tgt.Id,
+                            Category = tgt.Category,
+                            AssetName = tgt.AssetName,
+                            Tier = "PREV_OPEN_BETA_OVERRIDE",
+                            En = tgt.En,
+                            ZhCn = ovEntry.ZhCn,
+                            ZhTw = ovEntry.ZhTw ?? "",
+                            MatchedFromId = ovEntry.Id,
+                            Sources = tgt.Sources
+                        });
+                        continue;
+                    }
+                    else
+                    {
+                        staleOv = ovEntry;
+                    }
                 }
 
                 CanonicalEntry baseEntry;
@@ -308,6 +318,8 @@ namespace NrfwTools
                             En = tgt.En,
                             OldEn = baseEntry.En,
                             OldZhCn = baseEntry.ZhCn ?? "",
+                            PrevOverrideEn = staleOv != null ? staleOv.En : "",
+                            PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
                             ZhCn = "",
                             Placeholders = tgt.Placeholders,
                             Candidates = new List<FuzzyHit>(),
@@ -353,6 +365,8 @@ namespace NrfwTools
                             En = tgt.En,
                             OldEn = "",
                             OldZhCn = "",
+                            PrevOverrideEn = staleOv != null ? staleOv.En : "",
+                            PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
                             ZhCn = "",
                             Placeholders = tgt.Placeholders,
                             Candidates = exactHits.Select(h => new FuzzyHit
@@ -384,6 +398,8 @@ namespace NrfwTools
                         En = tgt.En,
                         OldEn = "",
                         OldZhCn = "",
+                        PrevOverrideEn = staleOv != null ? staleOv.En : "",
+                        PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
                         ZhCn = "",
                         Placeholders = tgt.Placeholders,
                         Candidates = fuzzyHits,
@@ -405,6 +421,8 @@ namespace NrfwTools
                     En = tgt.En,
                     OldEn = "",
                     OldZhCn = "",
+                    PrevOverrideEn = staleOv != null ? staleOv.En : "",
+                    PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
                     ZhCn = "",
                     Placeholders = tgt.Placeholders,
                     Candidates = new List<FuzzyHit>(),
@@ -428,7 +446,7 @@ namespace NrfwTools
 
             using (var sw = new StreamWriter(Path.Combine(outDir, "to_translate.tsv"), false, Utf8Bom))
             {
-                sw.WriteLine("id\tcategory\ttier\tflag\ten\told_en\told_zh_cn\tfuzzy_suggestions\tglossary_terms\tplaceholders\tzh_cn");
+                sw.WriteLine("id\tcategory\ttier\tflag\ten\told_en\told_zh_cn\tprev_override_en\tprev_override_zh_cn\tfuzzy_suggestions\tglossary_terms\tplaceholders\tzh_cn");
                 foreach (var t in toTranslate)
                 {
                     string fuzzyStr = string.Join(" | ", t.Candidates.Select(c => string.Format("[{0:0.00}] {1} => {2}", c.Score, c.En, c.ZhCn)));
@@ -443,6 +461,8 @@ namespace NrfwTools
                         EscapeTsv(t.En),
                         EscapeTsv(t.OldEn),
                         EscapeTsv(t.OldZhCn),
+                        EscapeTsv(t.PrevOverrideEn),
+                        EscapeTsv(t.PrevOverrideZhCn),
                         EscapeTsv(fuzzyStr),
                         EscapeTsv(glossStr),
                         EscapeTsv(phStr),

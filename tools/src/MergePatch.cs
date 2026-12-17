@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
 
@@ -15,12 +16,42 @@ namespace NrfwTools
         [JsonProperty("tier")] public string Tier { get; set; }
     }
 
+    public class RawExtractRow
+    {
+        [JsonProperty("asset_name")] public string AssetName { get; set; }
+        [JsonProperty("id")] public string Id { get; set; }
+        [JsonProperty("en")] public string En { get; set; }
+    }
+
+    public class ToTranslateRow
+    {
+        [JsonProperty("id")] public string Id { get; set; }
+        [JsonProperty("flag")] public string Flag { get; set; }
+        [JsonProperty("en")] public string En { get; set; }
+    }
+
+    public class TmByEnExactHit
+    {
+        [JsonProperty("id")] public string Id { get; set; }
+        [JsonProperty("zh_cn")] public string ZhCn { get; set; }
+    }
+
     public class MergedPatchRow
     {
         [JsonProperty("id")] public string Id { get; set; }
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
         [JsonProperty("source_tier")] public string SourceTier { get; set; }
+    }
+
+    public class StaleRejectedRow
+    {
+        [JsonProperty("id")] public string Id { get; set; }
+        [JsonProperty("layer")] public string Layer { get; set; }
+        [JsonProperty("reason")] public string Reason { get; set; }
+        [JsonProperty("stale_en")] public string StaleEn { get; set; }
+        [JsonProperty("current_en")] public string CurrentEn { get; set; }
+        [JsonProperty("stale_zh_cn")] public string StaleZhCn { get; set; }
     }
 
     public class LocalizedTextAssetInput
@@ -39,33 +70,52 @@ namespace NrfwTools
             string autoPath = null;
             string translatedPath = null;
             string overridesPath = null;
-            string textAssetsPath = null;
+            string targetRawPath = null;
+            string tmEnPath = null;
+            string toTranslatePath = null;
+            string oldTextAssetsPath = null;
+            string targetTextAssetsPath = null;
             string outJsonl = null;
             string outRuntime = null;
+            string outStale = null;
 
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--auto" && i + 1 < args.Length) autoPath = args[++i];
                 else if (args[i] == "--translated" && i + 1 < args.Length) translatedPath = args[++i];
                 else if (args[i] == "--overrides" && i + 1 < args.Length) overridesPath = args[++i];
-                else if (args[i] == "--text-assets" && i + 1 < args.Length) textAssetsPath = args[++i];
+                else if (args[i] == "--target-raw" && i + 1 < args.Length) targetRawPath = args[++i];
+                else if (args[i] == "--tm-en" && i + 1 < args.Length) tmEnPath = args[++i];
+                else if (args[i] == "--to-translate" && i + 1 < args.Length) toTranslatePath = args[++i];
+                else if ((args[i] == "--old-text-assets" || args[i] == "--text-assets") && i + 1 < args.Length) oldTextAssetsPath = args[++i];
+                else if (args[i] == "--target-text-assets" && i + 1 < args.Length) targetTextAssetsPath = args[++i];
                 else if (args[i] == "--out-jsonl" && i + 1 < args.Length) outJsonl = args[++i];
                 else if (args[i] == "--out-runtime" && i + 1 < args.Length) outRuntime = args[++i];
+                else if (args[i] == "--out-stale" && i + 1 < args.Length) outStale = args[++i];
             }
 
             if (string.IsNullOrEmpty(autoPath) || string.IsNullOrEmpty(outJsonl) || string.IsNullOrEmpty(outRuntime))
             {
-                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--text-assets <localized_text_assets.json>] --out-jsonl <merged_patch.jsonl> --out-runtime <runtime_patch.json>");
+                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--target-raw <localized_messages_raw.jsonl>] [--tm-en <tm_by_en_exact.json>] [--to-translate <to_translate.jsonl>] [--old-text-assets <json>] [--target-text-assets <json>] --out-jsonl <merged_patch.jsonl> --out-runtime <runtime_patch.json>");
                 return 1;
             }
 
-            var merged = new Dictionary<string, MergedPatchRow>(StringComparer.Ordinal);
+            // 1. Load current target truth map (id -> en) if provided
+            Dictionary<string, string> targetEnById = null;
+            if (!string.IsNullOrEmpty(targetRawPath) && File.Exists(targetRawPath))
+            {
+                targetEnById = LoadTargetTruth(targetRawPath);
+            }
 
-            LoadLayer(autoPath, "auto_matched", merged);
+            var merged = new Dictionary<string, MergedPatchRow>(StringComparer.Ordinal);
+            var staleRejected = new List<StaleRejectedRow>();
+
+            // auto_matched already comes from current target diff; still verify if targetEnById exists
+            LoadLayer(autoPath, "auto_matched", targetEnById, false, merged, staleRejected);
             if (!string.IsNullOrEmpty(translatedPath) && File.Exists(translatedPath))
-                LoadLayer(translatedPath, "translated", merged);
+                LoadLayer(translatedPath, "translated", targetEnById, true, merged, staleRejected);
             if (!string.IsNullOrEmpty(overridesPath) && File.Exists(overridesPath))
-                LoadLayer(overridesPath, "override", merged);
+                LoadLayer(overridesPath, "override", targetEnById, true, merged, staleRejected);
 
             var ordered = merged.Values
                 .OrderBy(r => r.Id, StringComparer.Ordinal)
@@ -81,7 +131,60 @@ namespace NrfwTools
                 }
             }
 
-            // Build runtime_patch.json: by_id (all entries) + by_en (only unambiguous EN -> ZH mappings)
+            // 2. Build globally safe by_en & explicit untranslated_ids
+            var ambiguousEn = new HashSet<string>(StringComparer.Ordinal);
+
+            if (!string.IsNullOrEmpty(tmEnPath) && File.Exists(tmEnPath))
+            {
+                var tmEn = JsonConvert.DeserializeObject<Dictionary<string, List<TmByEnExactHit>>>(
+                    File.ReadAllText(tmEnPath, Utf8NoBom));
+                if (tmEn != null)
+                {
+                    foreach (var kv in tmEn)
+                    {
+                        var distinctZh = kv.Value
+                            .Where(h => !string.IsNullOrWhiteSpace(h.ZhCn))
+                            .Select(h => h.ZhCn)
+                            .Distinct(StringComparer.Ordinal)
+                            .ToList();
+                        if (distinctZh.Count > 1)
+                            ambiguousEn.Add(kv.Key);
+                    }
+                }
+            }
+
+            var untranslatedIds = new HashSet<string>(StringComparer.Ordinal);
+            if (!string.IsNullOrEmpty(toTranslatePath) && File.Exists(toTranslatePath))
+            {
+                using (var sr = new StreamReader(toTranslatePath, Utf8NoBom))
+                {
+                    string line;
+                    while ((line = sr.ReadLine()) != null)
+                    {
+                        if (string.IsNullOrWhiteSpace(line)) continue;
+                        var tt = JsonConvert.DeserializeObject<ToTranslateRow>(line);
+                        if (tt == null || string.IsNullOrWhiteSpace(tt.Id)) continue;
+                        if (tt.Flag == "needs_disambiguation" && !string.IsNullOrWhiteSpace(tt.En))
+                            ambiguousEn.Add(tt.En);
+                        if (!tt.Id.StartsWith("__noid__:", StringComparison.Ordinal) && !merged.ContainsKey(tt.Id))
+                            untranslatedIds.Add(tt.Id);
+                    }
+                }
+            }
+
+            if (targetEnById != null)
+            {
+                foreach (var kv in targetEnById)
+                {
+                    if (!string.IsNullOrWhiteSpace(kv.Value) &&
+                        !kv.Key.StartsWith("__noid__:", StringComparison.Ordinal) &&
+                        !merged.ContainsKey(kv.Key))
+                    {
+                        untranslatedIds.Add(kv.Key);
+                    }
+                }
+            }
+
             var byId = new Dictionary<string, string>(StringComparer.Ordinal);
             var enCandidates = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
 
@@ -108,44 +211,34 @@ namespace NrfwTools
             int skippedAmbiguousEn = 0;
             foreach (var kv in enCandidates)
             {
+                if (ambiguousEn.Contains(kv.Key) || kv.Value.Count > 1)
+                {
+                    skippedAmbiguousEn++;
+                    continue;
+                }
                 if (kv.Value.Count == 1)
                 {
                     byEn[kv.Key] = kv.Value.First();
                 }
-                else
-                {
-                    skippedAmbiguousEn++;
-                }
             }
 
-            var textAssetsMap = new Dictionary<string, string>(StringComparer.Ordinal);
-            if (!string.IsNullOrEmpty(textAssetsPath) && File.Exists(textAssetsPath))
-            {
-                var list = JsonConvert.DeserializeObject<List<LocalizedTextAssetInput>>(
-                    File.ReadAllText(textAssetsPath, Utf8NoBom));
-                if (list != null)
-                {
-                    foreach (var item in list)
-                    {
-                        if (!string.IsNullOrWhiteSpace(item.AssetName) && !string.IsNullOrWhiteSpace(item.ZhCn))
-                        {
-                            textAssetsMap[item.AssetName] = item.ZhCn;
-                        }
-                    }
-                }
-            }
+            // 3. LocalizedTextAsset safe reuse (only if target EN matches old EN when targetTextAssetsPath is supplied)
+            var textAssetsMap = BuildSafeTextAssetsMap(oldTextAssetsPath, targetTextAssetsPath);
 
             var runtimeObj = new
             {
-                schema_version = 1,
+                schema_version = 2,
                 generated_at_utc = DateTime.UtcNow.ToString("o"),
                 entry_count = ordered.Count,
                 by_id_count = byId.Count,
                 by_en_count = byEn.Count,
+                untranslated_id_count = untranslatedIds.Count,
                 skipped_ambiguous_en_count = skippedAmbiguousEn,
+                stale_rejected_count = staleRejected.Count,
                 text_asset_count = textAssetsMap.Count,
                 by_id = byId,
                 by_en = byEn,
+                untranslated_ids = untranslatedIds.OrderBy(s => s, StringComparer.Ordinal).ToList(),
                 text_assets = textAssetsMap
             };
 
@@ -153,14 +246,53 @@ namespace NrfwTools
             if (!string.IsNullOrEmpty(runtimeDir)) Directory.CreateDirectory(runtimeDir);
             File.WriteAllText(outRuntime, JsonConvert.SerializeObject(runtimeObj, Formatting.Indented), Utf8NoBom);
 
+            if (string.IsNullOrEmpty(outStale) && !string.IsNullOrEmpty(runtimeDir))
+                outStale = Path.Combine(runtimeDir, "stale_rejected.json");
+            if (!string.IsNullOrEmpty(outStale))
+            {
+                File.WriteAllText(outStale, JsonConvert.SerializeObject(new
+                {
+                    stale_rejected_count = staleRejected.Count,
+                    items = staleRejected
+                }, Formatting.Indented), Utf8NoBom);
+            }
+
             Console.WriteLine(string.Format(
-                "Merge complete: total={0}, by_id={1}, by_en={2} (skipped ambiguous={3}), text_assets={4}",
-                ordered.Count, byId.Count, byEn.Count, skippedAmbiguousEn, textAssetsMap.Count));
+                "Merge complete: total={0}, by_id={1}, by_en={2} (skipped ambiguous={3}), untranslated_ids={4}, stale_rejected={5}, text_assets={6}",
+                ordered.Count, byId.Count, byEn.Count, skippedAmbiguousEn, untranslatedIds.Count, staleRejected.Count, textAssetsMap.Count));
 
             return 0;
         }
 
-        static void LoadLayer(string path, string defaultLayerName, Dictionary<string, MergedPatchRow> target)
+        static Dictionary<string, string> LoadTargetTruth(string targetRawPath)
+        {
+            var map = new Dictionary<string, string>(StringComparer.Ordinal);
+            using (var sr = new StreamReader(targetRawPath, Utf8NoBom))
+            {
+                string line;
+                while ((line = sr.ReadLine()) != null)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    var raw = JsonConvert.DeserializeObject<RawExtractRow>(line);
+                    if (raw == null) continue;
+                    string en = raw.En ?? "";
+                    string key = !string.IsNullOrWhiteSpace(raw.Id)
+                        ? raw.Id.Trim()
+                        : string.Format("__noid__:{0}:{1}", raw.AssetName ?? "", ShortHash8(en));
+                    if (!map.ContainsKey(key))
+                        map[key] = en;
+                }
+            }
+            return map;
+        }
+
+        static void LoadLayer(
+            string path,
+            string defaultLayerName,
+            Dictionary<string, string> targetEnById,
+            bool forceDefaultTier,
+            Dictionary<string, MergedPatchRow> target,
+            List<StaleRejectedRow> staleRejected)
         {
             if (!File.Exists(path)) return;
             using (var sr = new StreamReader(path, Utf8NoBom))
@@ -173,14 +305,120 @@ namespace NrfwTools
                     if (row == null || string.IsNullOrWhiteSpace(row.Id)) continue;
                     if (string.IsNullOrWhiteSpace(row.ZhCn)) continue;
 
+                    string rowEn = row.En ?? "";
+                    if (targetEnById != null)
+                    {
+                        string curEn;
+                        if (!targetEnById.TryGetValue(row.Id, out curEn))
+                        {
+                            staleRejected.Add(new StaleRejectedRow
+                            {
+                                Id = row.Id,
+                                Layer = defaultLayerName,
+                                Reason = "id_not_in_target",
+                                StaleEn = rowEn,
+                                CurrentEn = "",
+                                StaleZhCn = row.ZhCn
+                            });
+                            continue;
+                        }
+                        if (!string.Equals(curEn, rowEn, StringComparison.Ordinal))
+                        {
+                            staleRejected.Add(new StaleRejectedRow
+                            {
+                                Id = row.Id,
+                                Layer = defaultLayerName,
+                                Reason = "en_mismatch_stale",
+                                StaleEn = rowEn,
+                                CurrentEn = curEn,
+                                StaleZhCn = row.ZhCn
+                            });
+                            continue;
+                        }
+                    }
+
+                    string tier = forceDefaultTier
+                        ? defaultLayerName
+                        : (!string.IsNullOrWhiteSpace(row.Tier) ? row.Tier : defaultLayerName);
+
                     target[row.Id] = new MergedPatchRow
                     {
                         Id = row.Id,
-                        En = row.En ?? "",
+                        En = rowEn,
                         ZhCn = row.ZhCn,
-                        SourceTier = !string.IsNullOrWhiteSpace(row.Tier) ? row.Tier : defaultLayerName
+                        SourceTier = tier
                     };
                 }
+            }
+        }
+
+        static Dictionary<string, string> BuildSafeTextAssetsMap(string oldPath, string targetPath)
+        {
+            var map = new Dictionary<string, string>(StringComparer.Ordinal);
+            if (string.IsNullOrEmpty(oldPath) || !File.Exists(oldPath)) return map;
+
+            var oldList = JsonConvert.DeserializeObject<List<LocalizedTextAssetInput>>(File.ReadAllText(oldPath, Utf8NoBom));
+            if (oldList == null) return map;
+
+            var oldByName = new Dictionary<string, LocalizedTextAssetInput>(StringComparer.Ordinal);
+            foreach (var item in oldList)
+            {
+                if (!string.IsNullOrWhiteSpace(item.AssetName))
+                    oldByName[item.AssetName] = item;
+            }
+
+            if (!string.IsNullOrEmpty(targetPath) && File.Exists(targetPath))
+            {
+                var tgtList = JsonConvert.DeserializeObject<List<LocalizedTextAssetInput>>(File.ReadAllText(targetPath, Utf8NoBom));
+                if (tgtList != null)
+                {
+                    foreach (var tgt in tgtList)
+                    {
+                        if (string.IsNullOrWhiteSpace(tgt.AssetName)) continue;
+                        if (!string.IsNullOrWhiteSpace(tgt.ZhCn))
+                        {
+                            map[tgt.AssetName] = tgt.ZhCn;
+                            continue;
+                        }
+                        LocalizedTextAssetInput oldItem;
+                        if (oldByName.TryGetValue(tgt.AssetName, out oldItem) &&
+                            !string.IsNullOrWhiteSpace(oldItem.ZhCn) &&
+                            NormalizeBom(tgt.En) == NormalizeBom(oldItem.En))
+                        {
+                            map[tgt.AssetName] = oldItem.ZhCn;
+                        }
+                        else
+                        {
+                            Console.WriteLine("LocalizedTextAsset changed or missing in target, keeping EN: " + tgt.AssetName);
+                        }
+                    }
+                }
+                return map;
+            }
+
+            foreach (var item in oldList)
+            {
+                if (!string.IsNullOrWhiteSpace(item.AssetName) && !string.IsNullOrWhiteSpace(item.ZhCn))
+                    map[item.AssetName] = item.ZhCn;
+            }
+            return map;
+        }
+
+        static string NormalizeBom(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            if (s[0] == '\uFEFF') s = s.Substring(1);
+            return s.Replace("\r\n", "\n");
+        }
+
+        static string ShortHash8(string s)
+        {
+            using (var sha = SHA256.Create())
+            {
+                byte[] bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(s ?? ""));
+                var sb = new StringBuilder(8);
+                for (int i = 0; i < 4; i++) sb.Append(bytes[i].ToString("x2"));
+                return sb.ToString();
             }
         }
     }

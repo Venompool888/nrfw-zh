@@ -70,6 +70,7 @@ namespace NrfwTools
         [JsonProperty("extracted_at_utc")] public string ExtractedAtUtc { get; set; }
         [JsonProperty("game_dir")] public string GameDir { get; set; }
         [JsonProperty("unity_version")] public string UnityVersion { get; set; }
+        [JsonProperty("detected_mode")] public string DetectedMode { get; set; }
         [JsonProperty("raw_localized_message_count")] public int RawLocalizedMessageCount { get; set; }
         [JsonProperty("localized_text_asset_count")] public int LocalizedTextAssetCount { get; set; }
         [JsonProperty("legacy_string_resource_count")] public int LegacyStringResourceCount { get; set; }
@@ -86,17 +87,19 @@ namespace NrfwTools
             string gameDir = null;
             string outDir = null;
             string label = "build";
+            int minCount = 1;
 
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--game-dir" && i + 1 < args.Length) gameDir = args[++i];
                 else if (args[i] == "--out-dir" && i + 1 < args.Length) outDir = args[++i];
                 else if (args[i] == "--label" && i + 1 < args.Length) label = args[++i];
+                else if (args[i] == "--min-count" && i + 1 < args.Length) int.TryParse(args[++i], out minCount);
             }
 
             if (string.IsNullOrEmpty(gameDir) || string.IsNullOrEmpty(outDir))
             {
-                Console.Error.WriteLine("Usage: ExtractLocalization.exe --game-dir <dir> --out-dir <dir> [--label <name>]");
+                Console.Error.WriteLine("Usage: ExtractLocalization.exe --game-dir <dir> --out-dir <dir> [--label <name>] [--min-count <n>]");
                 return 1;
             }
 
@@ -130,6 +133,8 @@ namespace NrfwTools
             };
 
             var textAssets = new List<LocalizedTextAssetEntry>();
+            bool sawZhCn = false;
+            var diagSchemas = new HashSet<string>(StringComparer.Ordinal);
 
             using (var rawWriter = new StreamWriter(rawPath, false, Utf8NoBom))
             using (var legacyWriter = new StreamWriter(legacyPath, false, Utf8NoBom))
@@ -139,7 +144,9 @@ namespace NrfwTools
                 am.UseMonoTemplateFieldCache = true;
 
                 // Source A: globalgamemanagers.assets + resources.assets
-                var resStats = ExtractResourcesAssets(am, dataDir, rawWriter, legacyWriter, manifest);
+                bool resSawZhCn;
+                var resStats = ExtractResourcesAssets(am, dataDir, rawWriter, legacyWriter, manifest, out resSawZhCn);
+                if (resSawZhCn) sawZhCn = true;
                 manifest.Bundles.Add(resStats);
                 am.UnloadAll(true);
 
@@ -150,23 +157,42 @@ namespace NrfwTools
                     var bundleFiles = Directory.GetFiles(aaDir, "*.bundle").OrderBy(p => p, StringComparer.OrdinalIgnoreCase).ToArray();
                     foreach (var bundleFile in bundleFiles)
                     {
-                        var stats = ExtractBundle(am, bundleFile, rawWriter, textAssets, auditWriter, manifest);
+                        bool bunSawZhCn;
+                        var stats = ExtractBundle(am, bundleFile, rawWriter, textAssets, auditWriter, manifest, diagSchemas, out bunSawZhCn);
+                        if (bunSawZhCn) sawZhCn = true;
                         manifest.Bundles.Add(stats);
                         am.UnloadAll(true);
                     }
                 }
             }
 
+            manifest.DetectedMode = sawZhCn ? "multilingual" : "english_only";
+
             File.WriteAllText(textAssetPath, JsonConvert.SerializeObject(textAssets, Formatting.Indented), Utf8NoBom);
             File.WriteAllText(manifestPath, JsonConvert.SerializeObject(manifest, Formatting.Indented), Utf8NoBom);
 
             Console.WriteLine(string.Format(
-                "Extraction complete ({0}): LocalizedMessage={1}, LocalizedTextAsset={2}, LegacyStringResources={3}, ExtraAudit={4}",
+                "Extraction complete ({0}, mode={1}): LocalizedMessage={2}, LocalizedTextAsset={3}, LegacyStringResources={4}, ExtraAudit={5}",
                 label,
+                manifest.DetectedMode,
                 manifest.RawLocalizedMessageCount,
                 manifest.LocalizedTextAssetCount,
                 manifest.LegacyStringResourceCount,
                 manifest.ExtraTextAuditCount));
+
+            if (manifest.RawLocalizedMessageCount < minCount)
+            {
+                Console.Error.WriteLine(string.Format(
+                    "ERROR: Extracted only {0} LocalizedMessage entries (< min-count {1}). Aborting to prevent broken patch!",
+                    manifest.RawLocalizedMessageCount, minCount));
+                if (diagSchemas.Count > 0)
+                {
+                    Console.Error.WriteLine("Sample MonoBehaviour Level-1 schemas observed:");
+                    foreach (var s in diagSchemas.Take(15))
+                        Console.Error.WriteLine("  " + s);
+                }
+                return 3;
+            }
 
             return 0;
         }
@@ -176,8 +202,10 @@ namespace NrfwTools
             string dataDir,
             StreamWriter rawWriter,
             StreamWriter legacyWriter,
-            ExtractionManifest manifest)
+            ExtractionManifest manifest,
+            out bool sawZhCn)
         {
+            sawZhCn = false;
             string ggmPath = Path.Combine(dataDir, "globalgamemanagers.assets");
             string resPath = Path.Combine(dataDir, "resources.assets");
 
@@ -228,20 +256,23 @@ namespace NrfwTools
                 if (sti == lmScriptIdx)
                 {
                     long start = info.GetAbsoluteByteOffset(res);
+                    long endOffset = start + info.ByteSize;
                     r.Position = start;
                     r.ReadInt32(); r.ReadInt64(); // m_GameObject
                     r.ReadByte(); r.Align();      // m_Enabled
                     r.ReadInt32(); r.ReadInt64(); // m_Script
-                    string assetName = r.ReadCountStringInt32(); r.Align();
-                    string id = r.ReadCountStringInt32(); r.Align();
-                    string en = r.ReadCountStringInt32(); r.Align();
-                    r.ReadCountStringInt32(); r.Align(); // French
-                    r.ReadCountStringInt32(); r.Align(); // Italian
-                    r.ReadCountStringInt32(); r.Align(); // German
-                    r.ReadCountStringInt32(); r.Align(); // Spanish
-                    r.ReadCountStringInt32(); r.Align(); // BrazilianPortuguese
-                    string zhTw = r.ReadCountStringInt32(); r.Align();
-                    string zhCn = r.ReadCountStringInt32(); r.Align();
+                    string assetName = ReadAlignedStrSafe(r, endOffset);
+                    string id = ReadAlignedStrSafe(r, endOffset);
+                    string en = ReadAlignedStrSafe(r, endOffset);
+                    ReadAlignedStrSafe(r, endOffset); // French
+                    ReadAlignedStrSafe(r, endOffset); // Italian
+                    ReadAlignedStrSafe(r, endOffset); // German
+                    ReadAlignedStrSafe(r, endOffset); // Spanish
+                    ReadAlignedStrSafe(r, endOffset); // BrazilianPortuguese
+                    string zhTw = ReadAlignedStrSafe(r, endOffset);
+                    bool hasZhCnField = r.Position + 4 <= endOffset;
+                    string zhCn = ReadAlignedStrSafe(r, endOffset);
+                    if (hasZhCnField && !string.IsNullOrEmpty(zhCn)) sawZhCn = true;
 
                     var entry = new RawLocalizedEntry
                     {
@@ -299,8 +330,11 @@ namespace NrfwTools
             StreamWriter rawWriter,
             List<LocalizedTextAssetEntry> textAssets,
             StreamWriter auditWriter,
-            ExtractionManifest manifest)
+            ExtractionManifest manifest,
+            HashSet<string> diagSchemas,
+            out bool sawZhCn)
         {
+            sawZhCn = false;
             string bundleName = Path.GetFileName(bundlePath);
             var stats = new BundleStats
             {
@@ -336,24 +370,39 @@ namespace NrfwTools
                     var tt = af.Metadata.TypeTreeTypes[i];
                     if (tt.TypeId != 114 || tt.Nodes == null) continue;
 
-                    bool hasId = false, hasEn = false, hasFr = false, hasZhCn = false;
+                    bool hasStringId = false, hasStringEn = false, hasTextAssetEn = false, hasZhCn = false;
                     bool hasTextMsg = false, hasFallback = false;
+                    List<string> level1Fields = diagSchemas.Count < 15 ? new List<string>() : null;
 
                     foreach (var node in tt.Nodes)
                     {
+                        if (node.Level != 1) continue;
                         string n = node.GetNameString(tt.StringBufferBytes);
-                        if (n == "Id") hasId = true;
-                        else if (n == "English") hasEn = true;
-                        else if (n == "French") hasFr = true;
+                        string t = node.GetTypeString(tt.StringBufferBytes);
+                        if (level1Fields != null) level1Fields.Add(t + ":" + n);
+
+                        if (n == "Id" && t == "string") hasStringId = true;
+                        else if (n == "English" && t == "string") hasStringEn = true;
+                        else if (n == "English" && t.IndexOf("TextAsset", StringComparison.OrdinalIgnoreCase) >= 0) hasTextAssetEn = true;
                         else if (n == "SimplifiedChinese") hasZhCn = true;
                         else if (n == "TextMessage") hasTextMsg = true;
                         else if (n == "FallbackText") hasFallback = true;
                     }
 
-                    if (hasId && hasEn && hasZhCn)
+                    if (level1Fields != null && (hasStringEn || hasStringId || hasTextAssetEn))
+                    {
+                        diagSchemas.Add(string.Join(", ", level1Fields));
+                    }
+
+                    if (hasStringId && hasStringEn)
+                    {
                         lmTypeIndices.Add(i);
-                    else if (!hasId && hasEn && hasFr && hasZhCn)
+                        if (hasZhCn) sawZhCn = true;
+                    }
+                    else if (!hasStringId && hasTextAssetEn)
+                    {
                         ltaTypeIndices.Add(i);
+                    }
 
                     if (hasTextMsg && hasFallback)
                         subAnimIndices.Add(i);
@@ -439,6 +488,14 @@ namespace NrfwTools
             }
 
             return stats;
+        }
+
+        static string ReadAlignedStrSafe(AssetsFileReader r, long endOffset)
+        {
+            if (r.Position + 4 > endOffset) return "";
+            string s = r.ReadCountStringInt32();
+            r.Align();
+            return s ?? "";
         }
 
         static string SafeStr(AssetTypeValueField field)
