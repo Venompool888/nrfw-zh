@@ -70,6 +70,7 @@ namespace NrfwTools
         [JsonProperty("en_variants")] public List<string> EnVariants { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
         [JsonProperty("zh_cn_aliases")] public List<string> ZhCnAliases { get; set; }
+        [JsonProperty("lock_exact")] public bool LockExact { get; set; }
         [JsonProperty("domain")] public string Domain { get; set; }
         [JsonProperty("notes")] public string Notes { get; set; }
     }
@@ -99,6 +100,7 @@ namespace NrfwTools
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
         [JsonProperty("zh_tw")] public string ZhTw { get; set; }
+        [JsonProperty("official_zh_cn")] public string OfficialZhCn { get; set; }
         [JsonProperty("matched_from_id")] public string MatchedFromId { get; set; }
         [JsonProperty("sources")] public List<SourceLoc> Sources { get; set; }
     }
@@ -113,6 +115,7 @@ namespace NrfwTools
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("old_en")] public string OldEn { get; set; }
         [JsonProperty("old_zh_cn")] public string OldZhCn { get; set; }
+        [JsonProperty("official_zh_cn")] public string OfficialZhCn { get; set; }
         [JsonProperty("prev_override_en")] public string PrevOverrideEn { get; set; }
         [JsonProperty("prev_override_zh_cn")] public string PrevOverrideZhCn { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
@@ -120,6 +123,24 @@ namespace NrfwTools
         [JsonProperty("candidates")] public List<FuzzyHit> Candidates { get; set; }
         [JsonProperty("matched_glossary")] public List<GlossaryMatch> MatchedGlossary { get; set; }
         [JsonProperty("sources")] public List<SourceLoc> Sources { get; set; }
+    }
+
+    public class OfficialSnapshotEntry
+    {
+        [JsonProperty("id")] public string Id { get; set; }
+        [JsonProperty("en")] public string En { get; set; }
+        [JsonProperty("zh_cn")] public string ZhCn { get; set; }
+        [JsonProperty("source_tier")] public string SourceTier { get; set; }
+    }
+
+    public class OfficialOldBetaDiffRow
+    {
+        public string Id;
+        public string Category;
+        public string En;
+        public string OldZhCn;
+        public string OfficialZhCn;
+        public string MatchedGlossary;
     }
 
     class IndexedBaseline
@@ -141,6 +162,9 @@ namespace NrfwTools
         static readonly UTF8Encoding Utf8Bom = new UTF8Encoding(true);
         static readonly Regex PlaceholderRegex = new Regex(@"(\{\d+(?::[^}]*)?\}|<[^>]+>|\{[^{}|]+\|[^{}|]+\}|%[sdif])", RegexOptions.Compiled);
         static readonly Regex WhitespaceRegex = new Regex(@"\s+", RegexOptions.Compiled);
+        static readonly Regex StripMarkupForEnCheckRegex = new Regex(@"(<[^>]+>|\[[^\]]+\]|\{\d+(?::[^}]*)?\})", RegexOptions.Compiled);
+        static readonly Regex AlphaWordRegex = new Regex(@"[A-Za-z]{2,}", RegexOptions.Compiled);
+        static readonly Regex RomanNumeralRegex = new Regex(@"^[IVXLCDM]+$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         static int Main(string[] args)
         {
@@ -211,6 +235,9 @@ namespace NrfwTools
 
             // 3. Load Glossary
             var compiledGlossary = LoadGlossary(glossaryPath);
+            // Only explicitly locked, standalone labels outrank historical translations.
+            var lockedLabels = compiledGlossary.Where(g => g.Term.LockExact)
+                .ToDictionary(g => g.Term.En.Trim(), g => g.Term.ZhCn.Trim(), StringComparer.OrdinalIgnoreCase);
 
             // 3b. Load previous Open Beta overrides (hotfix continuity)
             var prevOverridesById = new Dictionary<string, CanonicalEntry>(StringComparer.Ordinal);
@@ -237,17 +264,30 @@ namespace NrfwTools
 
             var autoMatched = new List<AutoMatchedEntry>();
             var toTranslate = new List<ToTranslateEntry>();
+            var officialSnapshot = new List<OfficialSnapshotEntry>();
+            var officialDiffFromOldBeta = new List<OfficialOldBetaDiffRow>();
             var tierCounts = new Dictionary<string, int>(StringComparer.Ordinal)
             {
                 { "PREV_OPEN_BETA_OVERRIDE", 0 },
+                { "GLOSSARY_EXACT", 0 },
                 { "EXACT_ID_AND_EN", 0 },
+                { "OFFICIAL_CHANGED_FROM_OLD_BETA", 0 },
                 { "NEW_ID_EXACT_EN", 0 },
+                { "NEW_ID_OFFICIAL_DIVERGED", 0 },
                 { "NEW_ID_AMBIGUOUS_EN", 0 },
                 { "ID_MATCH_EN_CHANGED", 0 },
                 { "FUZZY_EN_MATCH", 0 },
                 { "BRAND_NEW", 0 },
                 { "EMPTY_EN", 0 }
             };
+
+            int targetHasOfficialZh = 0;
+            int targetOfficialMissing = 0;
+            int targetOfficialSameAsEn = 0;
+            int officialStaleAfterEnChange = 0;
+            int officialChangedFromOldBeta = 0;
+            int officialLockedLabelMismatch = 0;
+            int officialRegressedToEn = 0;
 
             foreach (var tgt in targetEntries)
             {
@@ -256,6 +296,27 @@ namespace NrfwTools
                     tierCounts["EMPTY_EN"]++;
                     continue;
                 }
+
+                string officialZh = tgt.ZhCn ?? "";
+                string officialStatus = ClassifyOfficialZh(tgt.En, officialZh);
+                if (officialStatus == "present") targetHasOfficialZh++;
+                else if (officialStatus == "untranslated_same_as_en") targetOfficialSameAsEn++;
+                else targetOfficialMissing++;
+
+                CanonicalEntry snapBase;
+                string snapTier = (baselineById.TryGetValue(tgt.Id, out snapBase) &&
+                                   snapBase.En == tgt.En &&
+                                   !string.IsNullOrWhiteSpace(snapBase.ZhCn) &&
+                                   snapBase.ZhCn == officialZh)
+                    ? "EXACT_ID_AND_EN"
+                    : "official_basic_cn";
+                officialSnapshot.Add(new OfficialSnapshotEntry
+                {
+                    Id = tgt.Id,
+                    En = tgt.En,
+                    ZhCn = officialZh,
+                    SourceTier = snapTier
+                });
 
                 CanonicalEntry ovEntry;
                 CanonicalEntry staleOv = null;
@@ -273,6 +334,7 @@ namespace NrfwTools
                             En = tgt.En,
                             ZhCn = ovEntry.ZhCn,
                             ZhTw = ovEntry.ZhTw ?? "",
+                            OfficialZhCn = officialZh,
                             MatchedFromId = ovEntry.Id,
                             Sources = tgt.Sources
                         });
@@ -284,11 +346,72 @@ namespace NrfwTools
                     }
                 }
 
+                string lockedZh;
+                if (lockedLabels.TryGetValue(tgt.En.Trim(), out lockedZh))
+                {
+                    if (officialStatus == "present" && officialZh.Trim() != lockedZh)
+                        officialLockedLabelMismatch++;
+                    tierCounts["GLOSSARY_EXACT"]++;
+                    autoMatched.Add(new AutoMatchedEntry
+                    {
+                        Id = tgt.Id,
+                        Category = tgt.Category,
+                        AssetName = tgt.AssetName,
+                        Tier = "GLOSSARY_EXACT",
+                        En = tgt.En,
+                        ZhCn = lockedZh,
+                        ZhTw = "",
+                        OfficialZhCn = officialZh,
+                        MatchedFromId = "",
+                        Sources = tgt.Sources
+                    });
+                    continue;
+                }
+
                 CanonicalEntry baseEntry;
                 if (baselineById.TryGetValue(tgt.Id, out baseEntry))
                 {
                     if (baseEntry.En == tgt.En && !string.IsNullOrWhiteSpace(baseEntry.ZhCn))
                     {
+                        if (officialStatus == "present" && officialZh != baseEntry.ZhCn)
+                        {
+                            tierCounts["OFFICIAL_CHANGED_FROM_OLD_BETA"]++;
+                            officialChangedFromOldBeta++;
+                            var glossMatches = MatchGlossary(tgt.En, compiledGlossary);
+                            toTranslate.Add(new ToTranslateEntry
+                            {
+                                Id = tgt.Id,
+                                Category = tgt.Category,
+                                AssetName = tgt.AssetName,
+                                Tier = "OFFICIAL_CHANGED_FROM_OLD_BETA",
+                                Flag = "official_changed_from_old_beta",
+                                En = tgt.En,
+                                OldEn = baseEntry.En,
+                                OldZhCn = baseEntry.ZhCn,
+                                OfficialZhCn = officialZh,
+                                PrevOverrideEn = staleOv != null ? staleOv.En : "",
+                                PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
+                                ZhCn = "",
+                                Placeholders = tgt.Placeholders,
+                                Candidates = new List<FuzzyHit>(),
+                                MatchedGlossary = glossMatches,
+                                Sources = tgt.Sources
+                            });
+                            officialDiffFromOldBeta.Add(new OfficialOldBetaDiffRow
+                            {
+                                Id = tgt.Id,
+                                Category = tgt.Category,
+                                En = tgt.En,
+                                OldZhCn = baseEntry.ZhCn,
+                                OfficialZhCn = officialZh,
+                                MatchedGlossary = string.Join("; ", glossMatches.Select(g => g.En + " -> " + g.ZhCn))
+                            });
+                            continue;
+                        }
+
+                        if (officialStatus == "untranslated_same_as_en" && baseEntry.ZhCn != baseEntry.En)
+                            officialRegressedToEn++;
+
                         tierCounts["EXACT_ID_AND_EN"]++;
                         autoMatched.Add(new AutoMatchedEntry
                         {
@@ -299,6 +422,7 @@ namespace NrfwTools
                             En = tgt.En,
                             ZhCn = baseEntry.ZhCn,
                             ZhTw = baseEntry.ZhTw,
+                            OfficialZhCn = officialZh,
                             MatchedFromId = baseEntry.Id,
                             Sources = tgt.Sources
                         });
@@ -307,6 +431,25 @@ namespace NrfwTools
                     else
                     {
                         // ID exists in baseline, but EN changed OR baseline had no ZH translation
+                        string updateFlag;
+                        if (!string.IsNullOrWhiteSpace(baseEntry.ZhCn) && officialStatus == "present" && officialZh == baseEntry.ZhCn)
+                        {
+                            updateFlag = "official_stale_after_en_change";
+                            officialStaleAfterEnChange++;
+                        }
+                        else if (officialStatus == "present")
+                        {
+                            updateFlag = "needs_proofread_updated";
+                        }
+                        else if (officialStatus == "untranslated_same_as_en")
+                        {
+                            updateFlag = "official_untranslated_en";
+                        }
+                        else
+                        {
+                            updateFlag = "needs_update";
+                        }
+
                         tierCounts["ID_MATCH_EN_CHANGED"]++;
                         toTranslate.Add(new ToTranslateEntry
                         {
@@ -314,10 +457,11 @@ namespace NrfwTools
                             Category = tgt.Category,
                             AssetName = tgt.AssetName,
                             Tier = "ID_MATCH_EN_CHANGED",
-                            Flag = "needs_update",
+                            Flag = updateFlag,
                             En = tgt.En,
                             OldEn = baseEntry.En,
                             OldZhCn = baseEntry.ZhCn ?? "",
+                            OfficialZhCn = officialZh,
                             PrevOverrideEn = staleOv != null ? staleOv.En : "",
                             PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
                             ZhCn = "",
@@ -337,6 +481,31 @@ namespace NrfwTools
                     var distinctZh = exactHits.Select(h => h.ZhCn).Distinct(StringComparer.Ordinal).ToList();
                     if (distinctZh.Count == 1)
                     {
+                        if (officialStatus == "present" && officialZh != exactHits[0].ZhCn)
+                        {
+                            tierCounts["NEW_ID_OFFICIAL_DIVERGED"]++;
+                            toTranslate.Add(new ToTranslateEntry
+                            {
+                                Id = tgt.Id,
+                                Category = tgt.Category,
+                                AssetName = tgt.AssetName,
+                                Tier = "NEW_ID_EXACT_EN",
+                                Flag = "needs_proofread_divergence",
+                                En = tgt.En,
+                                OldEn = tgt.En,
+                                OldZhCn = exactHits[0].ZhCn,
+                                OfficialZhCn = officialZh,
+                                PrevOverrideEn = staleOv != null ? staleOv.En : "",
+                                PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
+                                ZhCn = "",
+                                Placeholders = tgt.Placeholders,
+                                Candidates = new List<FuzzyHit>(),
+                                MatchedGlossary = MatchGlossary(tgt.En, compiledGlossary),
+                                Sources = tgt.Sources
+                            });
+                            continue;
+                        }
+
                         tierCounts["NEW_ID_EXACT_EN"]++;
                         autoMatched.Add(new AutoMatchedEntry
                         {
@@ -347,6 +516,7 @@ namespace NrfwTools
                             En = tgt.En,
                             ZhCn = exactHits[0].ZhCn,
                             ZhTw = exactHits[0].ZhTw,
+                            OfficialZhCn = officialZh,
                             MatchedFromId = exactHits[0].Id,
                             Sources = tgt.Sources
                         });
@@ -365,6 +535,7 @@ namespace NrfwTools
                             En = tgt.En,
                             OldEn = "",
                             OldZhCn = "",
+                            OfficialZhCn = officialZh,
                             PrevOverrideEn = staleOv != null ? staleOv.En : "",
                             PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
                             ZhCn = "",
@@ -387,6 +558,9 @@ namespace NrfwTools
                 var fuzzyHits = FindFuzzyHits(tgt.En, tgt.EnNorm, tmByEnNorm, fuzzyCorpus, trigramPosting);
                 if (fuzzyHits.Count > 0)
                 {
+                    string fuzzyFlag = officialStatus == "present"
+                        ? "needs_proofread_fuzzy"
+                        : (officialStatus == "untranslated_same_as_en" ? "official_untranslated_en" : "needs_translation_fuzzy");
                     tierCounts["FUZZY_EN_MATCH"]++;
                     toTranslate.Add(new ToTranslateEntry
                     {
@@ -394,10 +568,11 @@ namespace NrfwTools
                         Category = tgt.Category,
                         AssetName = tgt.AssetName,
                         Tier = "FUZZY_EN_MATCH",
-                        Flag = "needs_translation_fuzzy",
+                        Flag = fuzzyFlag,
                         En = tgt.En,
                         OldEn = "",
                         OldZhCn = "",
+                        OfficialZhCn = officialZh,
                         PrevOverrideEn = staleOv != null ? staleOv.En : "",
                         PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
                         ZhCn = "",
@@ -410,6 +585,9 @@ namespace NrfwTools
                 }
 
                 // Tier 5: BRAND_NEW
+                string brandNewFlag = officialStatus == "present"
+                    ? "needs_proofread_new"
+                    : (officialStatus == "untranslated_same_as_en" ? "official_untranslated_en" : "needs_translation");
                 tierCounts["BRAND_NEW"]++;
                 toTranslate.Add(new ToTranslateEntry
                 {
@@ -417,10 +595,11 @@ namespace NrfwTools
                     Category = tgt.Category,
                     AssetName = tgt.AssetName,
                     Tier = "BRAND_NEW",
-                    Flag = "needs_translation",
+                    Flag = brandNewFlag,
                     En = tgt.En,
                     OldEn = "",
                     OldZhCn = "",
+                    OfficialZhCn = officialZh,
                     PrevOverrideEn = staleOv != null ? staleOv.En : "",
                     PrevOverrideZhCn = staleOv != null ? staleOv.ZhCn : "",
                     ZhCn = "",
@@ -446,7 +625,7 @@ namespace NrfwTools
 
             using (var sw = new StreamWriter(Path.Combine(outDir, "to_translate.tsv"), false, Utf8Bom))
             {
-                sw.WriteLine("id\tcategory\ttier\tflag\ten\told_en\told_zh_cn\tprev_override_en\tprev_override_zh_cn\tfuzzy_suggestions\tglossary_terms\tplaceholders\tzh_cn");
+                sw.WriteLine("id\tcategory\ttier\tflag\ten\told_en\told_zh_cn\tofficial_zh_cn\tprev_override_en\tprev_override_zh_cn\tfuzzy_suggestions\tglossary_terms\tplaceholders\tzh_cn");
                 foreach (var t in toTranslate)
                 {
                     string fuzzyStr = string.Join(" | ", t.Candidates.Select(c => string.Format("[{0:0.00}] {1} => {2}", c.Score, c.En, c.ZhCn)));
@@ -461,6 +640,7 @@ namespace NrfwTools
                         EscapeTsv(t.En),
                         EscapeTsv(t.OldEn),
                         EscapeTsv(t.OldZhCn),
+                        EscapeTsv(t.OfficialZhCn),
                         EscapeTsv(t.PrevOverrideEn),
                         EscapeTsv(t.PrevOverrideZhCn),
                         EscapeTsv(fuzzyStr),
@@ -469,6 +649,44 @@ namespace NrfwTools
                         EscapeTsv(t.ZhCn)
                     }));
                 }
+            }
+
+            string snapshotPath = Path.Combine(outDir, "official_cn_snapshot.jsonl");
+            if (targetHasOfficialZh > 0)
+            {
+                using (var sw = new StreamWriter(snapshotPath, false, Utf8NoBom))
+                {
+                    foreach (var s in officialSnapshot) sw.WriteLine(JsonConvert.SerializeObject(s));
+                }
+            }
+            else if (File.Exists(snapshotPath))
+            {
+                File.Delete(snapshotPath);
+            }
+
+            string officialDiffPath = Path.Combine(outDir, "official_diff_from_old_beta.tsv");
+            if (officialDiffFromOldBeta.Count > 0)
+            {
+                using (var sw = new StreamWriter(officialDiffPath, false, Utf8Bom))
+                {
+                    sw.WriteLine("id\tcategory\ten\told_zh_cn\tofficial_zh_cn\tglossary_terms");
+                    foreach (var d in officialDiffFromOldBeta)
+                    {
+                        sw.WriteLine(string.Join("\t", new[]
+                        {
+                            EscapeTsv(d.Id),
+                            EscapeTsv(d.Category),
+                            EscapeTsv(d.En),
+                            EscapeTsv(d.OldZhCn),
+                            EscapeTsv(d.OfficialZhCn),
+                            EscapeTsv(d.MatchedGlossary)
+                        }));
+                    }
+                }
+            }
+            else if (File.Exists(officialDiffPath))
+            {
+                File.Delete(officialDiffPath);
             }
 
             var catCounts = toTranslate
@@ -484,6 +702,17 @@ namespace NrfwTools
                 to_translate_count = toTranslate.Count,
                 removed_from_baseline_count = removedIds.Count,
                 tier_counts = tierCounts,
+                official_cn_audit = new
+                {
+                    detected_official_cn_pack = targetHasOfficialZh > 0,
+                    target_has_official_zh = targetHasOfficialZh,
+                    target_official_missing = targetOfficialMissing,
+                    target_official_same_as_en = targetOfficialSameAsEn,
+                    official_stale_after_en_change = officialStaleAfterEnChange,
+                    official_changed_from_old_beta = officialChangedFromOldBeta,
+                    official_locked_label_mismatch = officialLockedLabelMismatch,
+                    official_regressed_to_en = officialRegressedToEn
+                },
                 to_translate_by_category = catCounts,
                 removed_ids_sample = removedIds.Take(100).ToList()
             };
@@ -497,10 +726,20 @@ namespace NrfwTools
             md.AppendLine("- Needs translation / review: **" + toTranslate.Count + "**");
             md.AppendLine("- Removed from baseline: **" + removedIds.Count + "**");
             md.AppendLine();
+            md.AppendLine("## Official Basic CN Audit");
+            md.AppendLine("- Detected official CN pack: **" + (targetHasOfficialZh > 0 ? "Yes" : "No (english_only)") + "**");
+            md.AppendLine("- Target has official ZH-CN: **" + targetHasOfficialZh + "**");
+            md.AppendLine("- Target official missing (empty): **" + targetOfficialMissing + "**");
+            md.AppendLine("- Target official untranslated (same as EN): **" + targetOfficialSameAsEn + "**");
+            md.AppendLine("- Official stale after EN changed: **" + officialStaleAfterEnChange + "**");
+            md.AppendLine("- Official changed from old_beta (EN unchanged): **" + officialChangedFromOldBeta + "**");
+            md.AppendLine("- Official locked-label mismatch: **" + officialLockedLabelMismatch + "**");
+            md.AppendLine("- Official regressed to EN (vs old_beta ZH): **" + officialRegressedToEn + "**");
+            md.AppendLine();
             md.AppendLine("## Breakdown by Tier");
             foreach (var kv in tierCounts) md.AppendLine("- `" + kv.Key + "`: " + kv.Value);
             md.AppendLine();
-            md.AppendLine("## Top Categories Requiring Translation");
+            md.AppendLine("## Top Categories Requiring Translation / Proofreading");
             foreach (var kv in catCounts.Take(20)) md.AppendLine("- `" + kv.Key + "`: " + kv.Value);
             File.WriteAllText(Path.Combine(outDir, "diff_summary.md"), md.ToString(), Utf8NoBom);
 
@@ -557,10 +796,28 @@ namespace NrfwTools
                     else
                     {
                         existing.Sources.Add(src);
+                        if (string.IsNullOrWhiteSpace(existing.ZhCn) && !string.IsNullOrWhiteSpace(raw.ZhCn))
+                            existing.ZhCn = raw.ZhCn;
+                        if (string.IsNullOrWhiteSpace(existing.ZhTw) && !string.IsNullOrWhiteSpace(raw.ZhTw))
+                            existing.ZhTw = raw.ZhTw;
                     }
                 }
             }
             return list;
+        }
+
+        static string ClassifyOfficialZh(string en, string zh)
+        {
+            if (string.IsNullOrWhiteSpace(zh)) return "missing";
+            string enTrim = (en ?? "").Trim();
+            string zhTrim = zh.Trim();
+            if (string.Equals(enTrim, zhTrim, StringComparison.Ordinal))
+            {
+                string strippedEn = StripMarkupForEnCheckRegex.Replace(enTrim, "").Trim();
+                if (AlphaWordRegex.IsMatch(strippedEn) && !RomanNumeralRegex.IsMatch(strippedEn))
+                    return "untranslated_same_as_en";
+            }
+            return "present";
         }
 
         static List<FuzzyHit> FindFuzzyHits(
@@ -647,7 +904,7 @@ namespace NrfwTools
         static List<CompiledGlossary> LoadGlossary(string path)
         {
             var result = new List<CompiledGlossary>();
-            if (string.IsNullOrEmpty(path) || !File.Exists(path)) return result;
+            if (string.IsNullOrEmpty(path)) return result;
             var gf = JsonConvert.DeserializeObject<GlossaryFile>(File.ReadAllText(path, Utf8NoBom));
             if (gf == null || gf.Terms == null) return result;
 

@@ -7,7 +7,7 @@
 
 | 英文 (EN) | 规范简中 (ZH-CN) | 别名/变体 | 严格校验 | 来源 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| Insight | **洞察** |  | 否 | open_beta_confirmed | Open Beta 职业系统固定译为「洞察」；注意旧公测 ui.common.insight 曾译为「详情」，职业/属性界面严禁沿用「详情」。 |
+| Insight | **洞察** |  | 是 | open_beta_confirmed | 游戏专有名词，固定译为「洞察」。独立标签优先使用词典，含旧键 ui.common.insight，禁用旧译「详情」。 |
 | Traits | **特质** | EN: Trait | 是 | open_beta_confirmed | Open Beta 职业系统特质。 |
 | Classes | **职业** | EN: Class | 否 | open_beta_confirmed | 角色职业系统；注意 Weight Class 固定译为「重量等级」。 |
 

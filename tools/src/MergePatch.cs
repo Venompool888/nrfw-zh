@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 
 namespace NrfwTools
@@ -21,6 +22,7 @@ namespace NrfwTools
         [JsonProperty("asset_name")] public string AssetName { get; set; }
         [JsonProperty("id")] public string Id { get; set; }
         [JsonProperty("en")] public string En { get; set; }
+        [JsonProperty("zh_cn")] public string ZhCn { get; set; }
     }
 
     public class ToTranslateRow
@@ -64,6 +66,9 @@ namespace NrfwTools
     class Program
     {
         static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(false);
+        static readonly Regex StripMarkupForEnCheckRegex = new Regex(@"(<[^>]+>|\[[^\]]+\]|\{\d+(?::[^}]*)?\})", RegexOptions.Compiled);
+        static readonly Regex AlphaWordRegex = new Regex(@"[A-Za-z]{2,}", RegexOptions.Compiled);
+        static readonly Regex RomanNumeralRegex = new Regex(@"^[IVXLCDM]+$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         static int Main(string[] args)
         {
@@ -78,6 +83,7 @@ namespace NrfwTools
             string outJsonl = null;
             string outRuntime = null;
             string outStale = null;
+            bool deltaOnly = false;
 
             for (int i = 0; i < args.Length; i++)
             {
@@ -92,19 +98,23 @@ namespace NrfwTools
                 else if (args[i] == "--out-jsonl" && i + 1 < args.Length) outJsonl = args[++i];
                 else if (args[i] == "--out-runtime" && i + 1 < args.Length) outRuntime = args[++i];
                 else if (args[i] == "--out-stale" && i + 1 < args.Length) outStale = args[++i];
+                else if (args[i] == "--delta-only") deltaOnly = true;
             }
 
             if (string.IsNullOrEmpty(autoPath) || string.IsNullOrEmpty(outJsonl) || string.IsNullOrEmpty(outRuntime))
             {
-                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--target-raw <localized_messages_raw.jsonl>] [--tm-en <tm_by_en_exact.json>] [--to-translate <to_translate.jsonl>] [--old-text-assets <json>] [--target-text-assets <json>] --out-jsonl <merged_patch.jsonl> --out-runtime <runtime_patch.json>");
+                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--target-raw <localized_messages_raw.jsonl>] [--tm-en <tm_by_en_exact.json>] [--to-translate <to_translate.jsonl>] [--old-text-assets <json>] [--target-text-assets <json>] [--delta-only] --out-jsonl <merged_patch.jsonl> --out-runtime <runtime_patch.json>");
                 return 1;
             }
 
-            // 1. Load current target truth map (id -> en) if provided
+            // 1. Load current target truth map (id -> en, id -> zh_cn) if provided
             Dictionary<string, string> targetEnById = null;
+            Dictionary<string, string> targetZhById = null;
             if (!string.IsNullOrEmpty(targetRawPath) && File.Exists(targetRawPath))
             {
-                targetEnById = LoadTargetTruth(targetRawPath);
+                targetEnById = new Dictionary<string, string>(StringComparer.Ordinal);
+                targetZhById = new Dictionary<string, string>(StringComparer.Ordinal);
+                LoadTargetTruth(targetRawPath, targetEnById, targetZhById);
             }
 
             var merged = new Dictionary<string, MergedPatchRow>(StringComparer.Ordinal);
@@ -167,7 +177,10 @@ namespace NrfwTools
                         if (tt.Flag == "needs_disambiguation" && !string.IsNullOrWhiteSpace(tt.En))
                             ambiguousEn.Add(tt.En);
                         if (!tt.Id.StartsWith("__noid__:", StringComparison.Ordinal) && !merged.ContainsKey(tt.Id))
-                            untranslatedIds.Add(tt.Id);
+                        {
+                            if (!deltaOnly || IsOfficialUntranslatedForDelta(tt.En, targetZhById, tt.Id))
+                                untranslatedIds.Add(tt.Id);
+                        }
                     }
                 }
             }
@@ -180,7 +193,8 @@ namespace NrfwTools
                         !kv.Key.StartsWith("__noid__:", StringComparison.Ordinal) &&
                         !merged.ContainsKey(kv.Key))
                     {
-                        untranslatedIds.Add(kv.Key);
+                        if (!deltaOnly || IsOfficialUntranslatedForDelta(kv.Value, targetZhById, kv.Key))
+                            untranslatedIds.Add(kv.Key);
                     }
                 }
             }
@@ -192,10 +206,19 @@ namespace NrfwTools
             {
                 if (!string.IsNullOrWhiteSpace(row.Id) && !row.Id.StartsWith("__noid__:", StringComparison.Ordinal))
                 {
-                    byId[row.Id] = row.ZhCn;
+                    if (deltaOnly && targetZhById != null)
+                    {
+                        string tgtZh;
+                        if (!targetZhById.TryGetValue(row.Id, out tgtZh) || !string.Equals(tgtZh, row.ZhCn, StringComparison.Ordinal))
+                            byId[row.Id] = row.ZhCn;
+                    }
+                    else
+                    {
+                        byId[row.Id] = row.ZhCn;
+                    }
                 }
 
-                if (!string.IsNullOrWhiteSpace(row.En))
+                if (!deltaOnly && !string.IsNullOrWhiteSpace(row.En))
                 {
                     HashSet<string> set;
                     if (!enCandidates.TryGetValue(row.En, out set))
@@ -209,16 +232,19 @@ namespace NrfwTools
 
             var byEn = new Dictionary<string, string>(StringComparer.Ordinal);
             int skippedAmbiguousEn = 0;
-            foreach (var kv in enCandidates)
+            if (!deltaOnly)
             {
-                if (ambiguousEn.Contains(kv.Key) || kv.Value.Count > 1)
+                foreach (var kv in enCandidates)
                 {
-                    skippedAmbiguousEn++;
-                    continue;
-                }
-                if (kv.Value.Count == 1)
-                {
-                    byEn[kv.Key] = kv.Value.First();
+                    if (ambiguousEn.Contains(kv.Key) || kv.Value.Count > 1)
+                    {
+                        skippedAmbiguousEn++;
+                        continue;
+                    }
+                    if (kv.Value.Count == 1)
+                    {
+                        byEn[kv.Key] = kv.Value.First();
+                    }
                 }
             }
 
@@ -228,6 +254,7 @@ namespace NrfwTools
             var runtimeObj = new
             {
                 schema_version = 2,
+                patch_mode = deltaOnly ? "delta_only" : "full",
                 generated_at_utc = DateTime.UtcNow.ToString("o"),
                 entry_count = ordered.Count,
                 by_id_count = byId.Count,
@@ -264,9 +291,11 @@ namespace NrfwTools
             return 0;
         }
 
-        static Dictionary<string, string> LoadTargetTruth(string targetRawPath)
+        static void LoadTargetTruth(
+            string targetRawPath,
+            Dictionary<string, string> enMap,
+            Dictionary<string, string> zhMap)
         {
-            var map = new Dictionary<string, string>(StringComparer.Ordinal);
             using (var sr = new StreamReader(targetRawPath, Utf8NoBom))
             {
                 string line;
@@ -276,14 +305,41 @@ namespace NrfwTools
                     var raw = JsonConvert.DeserializeObject<RawExtractRow>(line);
                     if (raw == null) continue;
                     string en = raw.En ?? "";
+                    string zh = raw.ZhCn ?? "";
                     string key = !string.IsNullOrWhiteSpace(raw.Id)
                         ? raw.Id.Trim()
                         : string.Format("__noid__:{0}:{1}", raw.AssetName ?? "", ShortHash8(en));
-                    if (!map.ContainsKey(key))
-                        map[key] = en;
+                    if (!enMap.ContainsKey(key))
+                    {
+                        enMap[key] = en;
+                        zhMap[key] = zh;
+                    }
+                    else
+                    {
+                        string existingZh;
+                        if (zhMap.TryGetValue(key, out existingZh) && string.IsNullOrWhiteSpace(existingZh) && !string.IsNullOrWhiteSpace(zh))
+                            zhMap[key] = zh;
+                    }
                 }
             }
-            return map;
+        }
+
+        static bool IsOfficialUntranslatedForDelta(string en, Dictionary<string, string> targetZhById, string id)
+        {
+            if (targetZhById == null) return true;
+            string zh;
+            if (!targetZhById.TryGetValue(id, out zh) || string.IsNullOrWhiteSpace(zh))
+                return true;
+
+            string enTrim = (en ?? "").Trim();
+            string zhTrim = zh.Trim();
+            if (string.Equals(enTrim, zhTrim, StringComparison.Ordinal))
+            {
+                string strippedEn = StripMarkupForEnCheckRegex.Replace(enTrim, "").Trim();
+                if (AlphaWordRegex.IsMatch(strippedEn) && !RomanNumeralRegex.IsMatch(strippedEn))
+                    return true;
+            }
+            return false;
         }
 
         static void LoadLayer(

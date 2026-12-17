@@ -28,7 +28,7 @@ if ([string]::IsNullOrWhiteSpace($OpenBetaDir)) {
     foreach ($lib in $steamLibs) {
         if (Test-Path $lib) {
             Get-ChildItem $lib -Directory -ErrorAction SilentlyContinue | Where-Object {
-                $_.Name -like "NoRestForTheWicked*" -and $_.Name -ne "NoRestForTheWicked"
+                ($_.Name -like "NoRestForTheWicked*" -or $_.Name -like "No Rest for the Wicked*") -and $_.Name -ne "NoRestForTheWicked"
             } | ForEach-Object { $candidates += $_.FullName }
         }
     }
@@ -72,6 +72,31 @@ if (Test-Path $overridesFile) {
 & $diffExe @diffArgs
 if ($LASTEXITCODE -ne 0) { throw "DiffAndMatch.exe failed ($LASTEXITCODE)" }
 
+$officialSnapshot = Join-Path $workDir "official_cn_snapshot.jsonl"
+$officialAuditReport = Join-Path $outputDir "official_cn_audit_report.json"
+$officialDiffTsv = Join-Path $workDir "official_diff_from_old_beta.tsv"
+if (Test-Path $officialSnapshot) {
+    Write-Host "=== Step 2b: Auditing official basic CN pack (官中基础包体检) ==="
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    & $validateExe `
+        --patch $officialSnapshot `
+        --glossary (Join-Path $kbDir "glossary\glossary.json") `
+        --out-report $officialAuditReport
+    $auditExit = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($auditExit -ne 0 -and $auditExit -ne 2) {
+        throw "ValidatePatch.exe (official audit) failed unexpectedly ($auditExit)"
+    }
+    if (Test-Path $officialAuditReport) {
+        $auditObj = Get-Content $officialAuditReport -Raw -Encoding UTF8 | ConvertFrom-Json
+        Write-Host ("Official CN audit: structural_errors={0}, glossary_errors={1}, warnings={2}, legacy_errors={3}" -f `
+            $auditObj.new_structural_error_count, $auditObj.new_glossary_error_count, $auditObj.new_warning_count, $auditObj.legacy_baseline_error_count)
+    }
+} elseif (Test-Path $officialAuditReport) {
+    Remove-Item -Force $officialAuditReport
+}
+
 Write-Host "=== Step 3: Exporting staged-priority context-grouped translation batches ==="
 & $batchExe `
     --to-translate (Join-Path $workDir "to_translate.jsonl") `
@@ -95,6 +120,7 @@ Write-Host "=== Step 4: Building Day-0 runtime patch (schema v2 with strict ID s
 $autoFile = Join-Path $workDir "auto_matched.jsonl"
 $mergedJsonl = Join-Path $outputDir "merged_patch.jsonl"
 $runtimeJson = Join-Path $outputDir "runtime_patch.json"
+$pendingRuntime = Join-Path $outputDir "runtime_patch.pending.json"
 $staleJson = Join-Path $outputDir "stale_rejected.json"
 $oldTextAssets = Join-Path $oldBetaDir "localized_text_assets.json"
 $tgtTextAssets = Join-Path $extractedDir "localized_text_assets.json"
@@ -105,7 +131,7 @@ $mergeArgs = @(
     "--tm-en", (Join-Path $kbDir "tm\tm_by_en_exact.json"),
     "--to-translate", (Join-Path $workDir "to_translate.jsonl"),
     "--out-jsonl", $mergedJsonl,
-    "--out-runtime", $runtimeJson,
+    "--out-runtime", $pendingRuntime,
     "--out-stale", $staleJson
 )
 if (Test-Path $overridesFile) { $mergeArgs += @("--overrides", $overridesFile) }
@@ -125,12 +151,55 @@ if ($LASTEXITCODE -ne 0) {
     throw "ValidatePatch failed with blocking errors (exit code $LASTEXITCODE). Inspect: $qaReport"
 }
 
+# Only publish the candidate after QA. Failed runs keep the last good deployment file.
+if (Test-Path -LiteralPath $runtimeJson) {
+    [System.IO.File]::Replace($pendingRuntime, $runtimeJson, (Join-Path $outputDir "runtime_patch.previous.json"))
+} else {
+    [System.IO.File]::Move($pendingRuntime, $runtimeJson)
+}
+
+$deltaRuntime = Join-Path $outputDir "runtime_patch_delta.json"
+$pendingDeltaRuntime = Join-Path $outputDir "runtime_patch_delta.pending.json"
+$mergedDeltaJsonl = Join-Path $outputDir "merged_patch_delta.jsonl"
+if (Test-Path $officialSnapshot) {
+    Write-Host "=== Step 5b: Building delta-only companion patch (最小覆盖/纠错/精校补丁) ==="
+    $deltaArgs = @(
+        "--auto", $autoFile,
+        "--target-raw", (Join-Path $extractedDir "localized_messages_raw.jsonl"),
+        "--tm-en", (Join-Path $kbDir "tm\tm_by_en_exact.json"),
+        "--to-translate", (Join-Path $workDir "to_translate.jsonl"),
+        "--delta-only",
+        "--out-jsonl", $mergedDeltaJsonl,
+        "--out-runtime", $pendingDeltaRuntime
+    )
+    if (Test-Path $overridesFile) { $deltaArgs += @("--overrides", $overridesFile) }
+    if (Test-Path $oldTextAssets) { $deltaArgs += @("--old-text-assets", $oldTextAssets) }
+    if (Test-Path $tgtTextAssets) { $deltaArgs += @("--target-text-assets", $tgtTextAssets) }
+    & $mergeExe @deltaArgs
+    if ($LASTEXITCODE -ne 0) { throw "MergePatch.exe (--delta-only) failed ($LASTEXITCODE)" }
+
+    if (Test-Path -LiteralPath $deltaRuntime) {
+        [System.IO.File]::Replace($pendingDeltaRuntime, $deltaRuntime, (Join-Path $outputDir "runtime_patch_delta.previous.json"))
+    } else {
+        [System.IO.File]::Move($pendingDeltaRuntime, $deltaRuntime)
+    }
+}
+
 Write-Host ""
 Write-Host "=== Open Beta Pipeline Complete (QA Passed) ==="
 Write-Host "Diff summary         : $(Join-Path $workDir 'diff_summary.md')"
+if (Test-Path $officialAuditReport) {
+    Write-Host "Official CN audit    : $officialAuditReport"
+}
+if (Test-Path $officialDiffTsv) {
+    Write-Host "Official vs Old Beta : $officialDiffTsv"
+}
 Write-Host "Batches index        : $(Join-Path $batchesDir 'batch_index.md')"
 Write-Host "Review notebook (MD) : $notebookMd"
 Write-Host "To translate (TSV)   : $(Join-Path $workDir 'to_translate.tsv')"
 Write-Host "Day-0 runtime patch  : $runtimeJson"
+if (Test-Path $deltaRuntime) {
+    Write-Host "Delta companion patch: $deltaRuntime"
+}
 Write-Host "Stale rejected log   : $staleJson"
 Write-Host "QA report            : $qaReport"

@@ -26,7 +26,11 @@ try {
     if ($t1Code -ne 3) {
         throw "TEST 1 FAILED: Expected exit code 3, got $t1Code"
     }
-    Write-Host "PASS: Test 1 (aborted with exit code 3 when extracted < min-count)"
+    $preflight = powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\check_open_beta_compat.ps1" -GameDir $fakeGame
+    if ($LASTEXITCODE -ne 2 -or ($preflight -match 'PASSED')) {
+        throw "TEST 1 FAILED: Missing assemblies must not pass preflight"
+    }
+    Write-Host "PASS: Test 1 (incomplete preflight, extraction aborted below min-count)"
 
     # ============================================================
     # TEST 2 & 3 & 4: Stale override rejection + Homonym Free protection + TextAsset EN-change guard
@@ -247,7 +251,194 @@ try {
     }
     Write-Host "PASS: Test 7 (harvested 4 uncertain entries across to_translate/ai/runtime, inferred locations, preserved resolved)"
 
-    Write-Host "`nALL 7 REGRESSION TESTS PASSED!"
+    # TEST 8: A locked label wins over both old ID and exact-English reuse.
+    Write-Host "`n=== TEST 8: Locked glossary labels and QA ==="
+    $t8 = Join-Path $testRoot "t8_glossary"
+    New-Item -ItemType Directory -Path $t8 | Out-Null
+    [System.IO.File]::WriteAllLines("$t8\raw.jsonl", @(
+        '{"id":"ui.common.insight","en":"Insight"}',
+        '{"id":"ui.classScreen.insight","en":"Insight"}',
+        '{"id":"ui.classScreen.upper","en":" INSIGHT "}',
+        '{"id":"ui.classScreen.gain","en":"Gain {0} Insight"}',
+        '{"id":"ui.classScreen.other","en":"Insights into {0}"}',
+        '{"id":"items.readableItems.scrolls.scrollF.Name","en":"Cerim''s Scroll of Insight"}'
+    ), $utf8NoBom)
+    & "$bin\DiffAndMatch.exe" --baseline "$oldBeta\localized_messages.jsonl" --tm-dir $tmDir `
+        --glossary $glossary --target "$t8\raw.jsonl" --out-dir $t8
+    if ($LASTEXITCODE -ne 0) { throw "DiffAndMatch T8 failed" }
+    & "$bin\MergePatch.exe" --auto "$t8\auto_matched.jsonl" --target-raw "$t8\raw.jsonl" `
+        --tm-en "$tmDir\tm_by_en_exact.json" --to-translate "$t8\to_translate.jsonl" `
+        --out-jsonl "$t8\merged.jsonl" --out-runtime "$t8\runtime.json"
+    if ($LASTEXITCODE -ne 0) { throw "MergePatch T8 failed" }
+    $rt8 = Get-Content "$t8\runtime.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($id in @('ui.common.insight', 'ui.classScreen.insight', 'ui.classScreen.upper')) {
+        if ($rt8.by_id.$id -ne '洞察') { throw "TEST 8 FAILED: $id -> $($rt8.by_id.$id)" }
+    }
+    if ($rt8.by_en.Insight -ne '洞察' -or $rt8.by_id.'items.readableItems.scrolls.scrollF.Name' -ne '塞利姆洞察卷轴') {
+        throw "TEST 8 FAILED: Incorrect fallback or scroll name"
+    }
+    $pending8 = Get-Content "$t8\to_translate.jsonl" -Encoding UTF8 | ForEach-Object { $_ | ConvertFrom-Json }
+    $gain = $pending8 | Where-Object { $_.id -eq 'ui.classScreen.gain' }
+    $other = $pending8 | Where-Object { $_.id -eq 'ui.classScreen.other' }
+    if ($gain.matched_glossary.en -notcontains 'Insight' -or $gain.placeholders -notcontains '{0}' -or
+        !$other -or $other.matched_glossary.en -contains 'Insight') { throw "TEST 8 FAILED: Incorrect phrase handling" }
+    [System.IO.File]::AppendAllLines("$t8\merged.jsonl", [string[]]@(
+        '{"id":"ui.classScreen.gain","en":"Gain {0} Insight","zh_cn":"获得{0}点洞察","source_tier":"translated"}',
+        '{"id":"ui.classScreen.other","en":"Insights into {0}","zh_cn":"对{0}的见解","source_tier":"translated"}'
+    ), $utf8NoBom)
+    & "$bin\ValidatePatch.exe" --patch "$t8\merged.jsonl" --glossary $glossary --out-report "$t8\good.json"
+    if ($LASTEXITCODE -ne 0) { throw "TEST 8 FAILED: Correct labels or phrases rejected" }
+    [System.IO.File]::WriteAllLines("$t8\bad.jsonl", @(
+        '{"id":"ui.common.insight","en":"Insight","zh_cn":"详情","source_tier":"EXACT_ID_AND_EN"}',
+        '{"id":"ui.classScreen.insight","en":"Insight","zh_cn":"详情","source_tier":"NEW_ID_EXACT_EN"}',
+        '{"id":"ui.test.override","en":"Insight","zh_cn":"洞察详情","source_tier":"override"}',
+        '{"id":"ui.test.gain","en":"Gain {0} Insight","zh_cn":"获得{0}点详情","source_tier":"translated"}'
+    ), $utf8NoBom)
+    & "$bin\ValidatePatch.exe" --patch "$t8\bad.jsonl" --glossary $glossary --out-report "$t8\bad.json"
+    if ($LASTEXITCODE -ne 2 -or (Get-Content "$t8\bad.json" -Raw -Encoding UTF8 | ConvertFrom-Json).new_glossary_error_count -ne 4) {
+        throw "TEST 8 FAILED: Locked terms must not bypass QA"
+    }
+    Write-Host "PASS: Test 8 (Insight by_id/by_en, phrase and legacy/override checks)"
+
+    # TEST 9: Batch the real class names and descriptions together, including review UI in P1.
+    Write-Host "`n=== TEST 9: Class and UI batching ==="
+    & "$bin\ExportBatches.exe" --to-translate "$t6Dir\to_translate.jsonl" --old-beta "$oldBeta\localized_messages.jsonl" `
+        --out-dir "$t6Dir\batches" --batch-size 40
+    if ($LASTEXITCODE -ne 0) { throw "ExportBatches T9 failed" }
+    $batchById = @{}
+    foreach ($f in Get-ChildItem "$t6Dir\batches" -Filter 'batch_*.json') {
+        $batch = Get-Content $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($batch.items.Count -gt 40) { throw "TEST 9 FAILED: oversized batch" }
+        foreach ($item in $batch.items) {
+            if ($batchById.ContainsKey($item.id)) { throw "TEST 9 FAILED: duplicate $($item.id)" }
+            $batchById[$item.id] = $batch
+        }
+    }
+    $classBatches = @($batchById.Keys | Where-Object { $_ -like 'classes.*' } |
+        ForEach-Object { $batchById[$_].batch_id } | Sort-Object -Unique)
+    if ($classBatches.Count -ne 2 -or $batchById.Count -ne 562) { throw "TEST 9 FAILED: Expected 2 class batches and 562 total entries" }
+    foreach ($id in $batchById.Keys | Where-Object { $_ -like 'classes.*Name' }) {
+        $desc = $id -replace 'Name$', 'Description'
+        if ($batchById.ContainsKey($desc) -and $batchById[$id].batch_id -ne $batchById[$desc].batch_id) {
+            throw "TEST 9 FAILED: split class pair $id"
+        }
+    }
+    foreach ($id in @('classes.archerName','needsReview.ui.classScreen.unlockTrait','needsReview.ui.menuSelector.classes')) {
+        if ($batchById[$id].priority -ne 'P1_UI_SYSTEM') { throw "TEST 9 FAILED: $id missing from P1" }
+    }
+    Write-Host "PASS: Test 9 (class pairs and P1 review UI)"
+
+    # ============================================================
+    # TEST 10: Official basic CN audit, proofreading workflow, and delta-only patch
+    # ============================================================
+    Write-Host "`n=== TEST 10: Official basic CN audit & delta-only patch ==="
+    $t10 = Join-Path $testRoot "t10_official_cn"
+    New-Item -ItemType Directory -Force -Path $t10 | Out-Null
+    $t10Raw = Join-Path $t10 "target_raw.jsonl"
+    [System.IO.File]::WriteAllLines($t10Raw, @(
+        '{"bundle":"pooled.bundle","serialized_file":"CAB-1","path_id":1,"asset_name":"line1","id":"NPCs.crucibleVendorSeneschal.firstInteractionLine1","en":"There was an oath I took. A pact perhaps. Yes...","zh_cn":"我许下了誓言，也可能是个契约，应当是个契约...","zh_tw":""}',
+        '{"bundle":"pooled.bundle","serialized_file":"CAB-1","path_id":2,"asset_name":"line4","id":"NPCs.crucibleVendorSeneschal.firstInteractionLine4","en":"And I will open every door.","zh_cn":"而我将打开每一扇门。","zh_tw":""}',
+        '{"bundle":"pooled.bundle","serialized_file":"CAB-1","path_id":3,"asset_name":"line5","id":"NPCs.crucibleVendorSeneschal.firstInteractionLine5","en":"And I will open three doors.","zh_cn":"而我将为<%g 你 | 妳 %>开启每一扇试炼之门。","zh_tw":""}',
+        '{"bundle":"qdb.bundle","serialized_file":"CAB-1","path_id":4,"asset_name":"insight","id":"ui.common.insight","en":"Insight","zh_cn":"详情","zh_tw":""}',
+        '{"bundle":"qdb.bundle","serialized_file":"CAB-1","path_id":5,"asset_name":"brokenDmg","id":"ui.test.brokenDmg","en":"Deal {0} Cerim damage","zh_cn":"造成赛利姆伤害","zh_tw":""}',
+        '{"bundle":"qdb.bundle","serialized_file":"CAB-1","path_id":6,"asset_name":"enCopy","id":"ui.test.enCopy","en":"Unlock Trait","zh_cn":"Unlock Trait","zh_tw":""}',
+        '{"bundle":"qdb.bundle","serialized_file":"CAB-1","path_id":7,"asset_name":"emptyGap","id":"ui.test.emptyGap","en":"Brand New Skill","zh_cn":"","zh_tw":""}'
+    ), $utf8NoBom)
+
+    & "$bin\DiffAndMatch.exe" --baseline "$oldBeta\localized_messages.jsonl" --tm-dir $tmDir `
+        --glossary $glossary --target $t10Raw --out-dir $t10
+    if ($LASTEXITCODE -ne 0) { throw "DiffAndMatch T10 failed" }
+
+    $t10ToTrans = Get-Content "$t10\to_translate.jsonl" -Encoding UTF8 | ForEach-Object { $_ | ConvertFrom-Json }
+    $t10ById = @{}
+    foreach ($r in $t10ToTrans) { $t10ById[$r.id] = $r }
+
+    if ($t10ById["NPCs.crucibleVendorSeneschal.firstInteractionLine4"].flag -ne "official_changed_from_old_beta") {
+        throw "TEST 10 FAILED: line4 should be flagged official_changed_from_old_beta"
+    }
+    if ($t10ById["NPCs.crucibleVendorSeneschal.firstInteractionLine5"].flag -ne "official_stale_after_en_change") {
+        throw "TEST 10 FAILED: line5 should be flagged official_stale_after_en_change"
+    }
+    if ($t10ById["ui.test.brokenDmg"].flag -notin @("needs_proofread_new", "needs_proofread_fuzzy")) {
+        throw "TEST 10 FAILED: brokenDmg should be flagged needs_proofread_new or needs_proofread_fuzzy, got $($t10ById['ui.test.brokenDmg'].flag)"
+    }
+    if ($t10ById["ui.test.enCopy"].flag -ne "official_untranslated_en") {
+        throw "TEST 10 FAILED: enCopy should be flagged official_untranslated_en"
+    }
+    if ($t10ById["ui.test.emptyGap"].flag -ne "needs_translation") {
+        throw "TEST 10 FAILED: emptyGap should be flagged needs_translation"
+    }
+    if (-not (Test-Path "$t10\official_diff_from_old_beta.tsv")) {
+        throw "TEST 10 FAILED: official_diff_from_old_beta.tsv missing"
+    }
+    $diffTsv = Get-Content "$t10\official_diff_from_old_beta.tsv" -Raw -Encoding UTF8
+    if ($diffTsv -notmatch "firstInteractionLine4") {
+        throw "TEST 10 FAILED: official_diff_from_old_beta.tsv missing firstInteractionLine4"
+    }
+
+    # ExportBatches preserves official_zh_cn
+    $t10Batches = Join-Path $t10 "batches"
+    & "$bin\ExportBatches.exe" --to-translate "$t10\to_translate.jsonl" --old-beta "$oldBeta\localized_messages.jsonl" `
+        --out-dir $t10Batches --batch-size 40
+    if ($LASTEXITCODE -ne 0) { throw "ExportBatches T10 failed" }
+    $t10BatchItems = @{}
+    foreach ($bf in Get-ChildItem $t10Batches -Filter "batch_*.json") {
+        $bo = Get-Content $bf.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($bi in $bo.items) { $t10BatchItems[$bi.id] = $bi }
+    }
+    if ($t10BatchItems["ui.test.brokenDmg"].official_zh_cn -ne "造成赛利姆伤害") {
+        throw "TEST 10 FAILED: ExportBatches did not preserve official_zh_cn"
+    }
+
+    # UpdateNotebook harvests official_stale_en_changed with official_zh_cn in clues
+    $t10Nb = Join-Path $t10 "nb.jsonl"
+    & "$bin\UpdateNotebook.exe" --notebook $t10Nb --to-translate "$t10\to_translate.jsonl" `
+        --out-md "$t10\nb.md" --out-tsv "$t10\nb.tsv"
+    if ($LASTEXITCODE -ne 0) { throw "UpdateNotebook T10 failed" }
+    $t10NbRows = Get-Content $t10Nb -Encoding UTF8 | ForEach-Object { $_ | ConvertFrom-Json }
+    $staleNb = $t10NbRows | Where-Object { $_.id -eq "NPCs.crucibleVendorSeneschal.firstInteractionLine5" }
+    if ($null -eq $staleNb -or $staleNb.reason -ne "official_stale_en_changed" -or ($staleNb.clues -join "|") -notmatch "官中基础包译文") {
+        throw "TEST 10 FAILED: UpdateNotebook did not harvest official_stale_en_changed properly"
+    }
+
+    # ValidatePatch audit on official_cn_snapshot.jsonl catches structural + glossary + locked + empty bugs
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    & "$bin\ValidatePatch.exe" --patch "$t10\official_cn_snapshot.jsonl" --glossary $glossary --out-report "$t10\official_audit.json"
+    $auditCode = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($auditCode -ne 2) { throw "TEST 10 FAILED: Expected ValidatePatch exit code 2 on buggy official snapshot, got $auditCode" }
+    $auditRep = Get-Content "$t10\official_audit.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($auditRep.new_structural_error_count -lt 2 -or $auditRep.new_glossary_error_count -lt 2) {
+        throw "TEST 10 FAILED: Expected >=2 structural & >=2 glossary errors in official audit, got struct=$($auditRep.new_structural_error_count), gloss=$($auditRep.new_glossary_error_count)"
+    }
+    $lockedHit = $auditRep.new_issues | Where-Object { $_.id -eq "ui.common.insight" -and $_.rule -eq "locked_label_mismatch" }
+    $emptyHit = $auditRep.new_issues | Where-Object { $_.id -eq "ui.test.emptyGap" -and $_.rule -eq "empty_translation" }
+    if (-not $lockedHit -or -not $emptyHit) {
+        throw "TEST 10 FAILED: Official audit missed locked_label_mismatch or empty_translation"
+    }
+
+    # MergePatch --delta-only builds minimal override/gap patch
+    & "$bin\MergePatch.exe" --auto "$t10\auto_matched.jsonl" --target-raw $t10Raw `
+        --tm-en "$tmDir\tm_by_en_exact.json" --to-translate "$t10\to_translate.jsonl" --delta-only `
+        --out-jsonl "$t10\merged_delta.jsonl" --out-runtime "$t10\runtime_delta.json"
+    if ($LASTEXITCODE -ne 0) { throw "MergePatch --delta-only T10 failed" }
+    $rtDelta = Get-Content "$t10\runtime_delta.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($rtDelta.patch_mode -ne "delta_only") { throw "TEST 10 FAILED: Expected patch_mode=delta_only" }
+    if (($rtDelta.by_en | Get-Member -MemberType NoteProperty).Count -ne 0) { throw "TEST 10 FAILED: delta-only by_en must be empty" }
+    if ($rtDelta.by_id."ui.common.insight" -ne "洞察") { throw "TEST 10 FAILED: delta-only missing locked override ui.common.insight=洞察" }
+    if ($null -ne $rtDelta.by_id."NPCs.crucibleVendorSeneschal.firstInteractionLine1") {
+        throw "TEST 10 FAILED: delta-only should omit unchanged line1"
+    }
+    if (-not ($rtDelta.untranslated_ids -contains "ui.test.enCopy") -or -not ($rtDelta.untranslated_ids -contains "ui.test.emptyGap")) {
+        throw "TEST 10 FAILED: delta-only untranslated_ids missing enCopy or emptyGap"
+    }
+    if ($rtDelta.untranslated_ids -contains "ui.test.brokenDmg") {
+        throw "TEST 10 FAILED: delta-only untranslated_ids must not include brokenDmg which already has official CN"
+    }
+    Write-Host "PASS: Test 10 (official CN audit, stale/diff/gap detection, notebook clues, delta-only patch)"
+
+    Write-Host "`nALL 10 REGRESSION TESTS PASSED!"
 }
 finally {
     if (Test-Path $testRoot) {

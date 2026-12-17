@@ -144,8 +144,11 @@ namespace NrfwTools
                 am.UseMonoTemplateFieldCache = true;
 
                 // Source A: globalgamemanagers.assets + resources.assets
+                bool hasIdHash = DetectLocalizedMessageHasIdHash(am, dataDir);
+                am.UnloadAll(true);
+
                 bool resSawZhCn;
-                var resStats = ExtractResourcesAssets(am, dataDir, rawWriter, legacyWriter, manifest, out resSawZhCn);
+                var resStats = ExtractResourcesAssets(am, dataDir, rawWriter, legacyWriter, manifest, hasIdHash, out resSawZhCn);
                 if (resSawZhCn) sawZhCn = true;
                 manifest.Bundles.Add(resStats);
                 am.UnloadAll(true);
@@ -197,12 +200,95 @@ namespace NrfwTools
             return 0;
         }
 
+        static bool DetectLocalizedMessageHasIdHash(AssetsManager am, string dataDir)
+        {
+            string aaDir = Path.Combine(dataDir, "StreamingAssets", "aa", "StandaloneWindows64");
+            if (!Directory.Exists(aaDir)) return false;
+
+            var bundleFiles = Directory.GetFiles(aaDir, "*.bundle")
+                .OrderBy(p =>
+                {
+                    string name = Path.GetFileName(p);
+                    if (name.StartsWith("qdb_assets_all", StringComparison.OrdinalIgnoreCase)) return 0;
+                    if (name.StartsWith("static_assets_all", StringComparison.OrdinalIgnoreCase)) return 1;
+                    return 2;
+                })
+                .ThenBy(p => new FileInfo(p).Length)
+                .ToArray();
+
+            try
+            {
+                foreach (var bundlePath in bundleFiles)
+                {
+                    using (var fs = File.OpenRead(bundlePath))
+                    {
+                        try
+                        {
+                            var bun = am.LoadBundleFile(fs, "b", false);
+                            var dirs = bun.file.BlockAndDirInfo.DirectoryInfos;
+                            for (int d = 0; d < dirs.Count; d++)
+                            {
+                                string dirName = dirs[d].Name;
+                                if (dirName.EndsWith(".resS", StringComparison.OrdinalIgnoreCase) ||
+                                    dirName.EndsWith(".resource", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    continue;
+                                }
+
+                                var afi = am.LoadAssetsFileFromBundle(bun, d, false);
+                                var af = afi.file;
+                                for (int i = 0; i < af.Metadata.TypeTreeTypes.Count; i++)
+                                {
+                                    var tt = af.Metadata.TypeTreeTypes[i];
+                                    if (tt.TypeId != 114 || tt.Nodes == null) continue;
+
+                                    bool hasStringId = false;
+                                    bool hasStringEn = false;
+                                    bool hasIdHash = false;
+                                    foreach (var node in tt.Nodes)
+                                    {
+                                        if (node.Level != 1) continue;
+                                        string n = node.GetNameString(tt.StringBufferBytes);
+                                        string t = node.GetTypeString(tt.StringBufferBytes);
+                                        if (n == "Id" && t == "string") hasStringId = true;
+                                        else if (n == "English" && t == "string") hasStringEn = true;
+                                        else if (n == "IdHash" && (t == "UInt64" || t == "SInt64")) hasIdHash = true;
+                                    }
+
+                                    if (hasStringId && hasStringEn)
+                                    {
+                                        return hasIdHash;
+                                    }
+                                }
+                                am.UnloadAssetsFile(afi);
+                            }
+                        }
+                        finally
+                        {
+                            am.UnloadAll(true);
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Fall back to legacy layout if schema probe fails.
+            }
+            finally
+            {
+                am.UnloadAll(true);
+            }
+
+            return false;
+        }
+
         static BundleStats ExtractResourcesAssets(
             AssetsManager am,
             string dataDir,
             StreamWriter rawWriter,
             StreamWriter legacyWriter,
             ExtractionManifest manifest,
+            bool hasIdHash,
             out bool sawZhCn)
         {
             sawZhCn = false;
@@ -263,6 +349,10 @@ namespace NrfwTools
                     r.ReadInt32(); r.ReadInt64(); // m_Script
                     string assetName = ReadAlignedStrSafe(r, endOffset);
                     string id = ReadAlignedStrSafe(r, endOffset);
+                    if (hasIdHash && r.Position + 8 <= endOffset)
+                    {
+                        r.ReadUInt64();
+                    }
                     string en = ReadAlignedStrSafe(r, endOffset);
                     ReadAlignedStrSafe(r, endOffset); // French
                     ReadAlignedStrSafe(r, endOffset); // Italian
@@ -343,10 +433,14 @@ namespace NrfwTools
             };
 
             Console.WriteLine("Scanning bundle: " + bundleName + " (" + Math.Round(stats.SizeBytes / (1024.0 * 1024.0), 1) + " MB)");
-            var bun = am.LoadBundleFile(bundlePath, false);
-            var dirs = bun.file.BlockAndDirInfo.DirectoryInfos;
+            using (var fs = File.OpenRead(bundlePath))
+            {
+                try
+                {
+                    var bun = am.LoadBundleFile(fs, "b", false);
+                    var dirs = bun.file.BlockAndDirInfo.DirectoryInfos;
 
-            for (int d = 0; d < dirs.Count; d++)
+                    for (int d = 0; d < dirs.Count; d++)
             {
                 string dirName = dirs[d].Name;
                 if (dirName.EndsWith(".resS", StringComparison.OrdinalIgnoreCase) ||
@@ -415,6 +509,7 @@ namespace NrfwTools
                         if (lmTypeIndices.Contains(info.TypeIdOrIndex))
                         {
                             var bf = am.GetBaseField(afi, info);
+                            if (bf == null) continue;
                             var entry = new RawLocalizedEntry
                             {
                                 Bundle = bundleName,
@@ -433,6 +528,7 @@ namespace NrfwTools
                         else if (ltaTypeIndices.Contains(info.TypeIdOrIndex))
                         {
                             var bf = am.GetBaseField(afi, info);
+                            if (bf == null) continue;
                             long enPid = SafePathId(bf["English"]);
                             long zhCnPid = SafePathId(bf["SimplifiedChinese"]);
                             long zhTwPid = SafePathId(bf["TraditionalChinese"]);
@@ -457,6 +553,7 @@ namespace NrfwTools
                         else if (subAnimIndices.Contains(info.TypeIdOrIndex))
                         {
                             var bf = am.GetBaseField(afi, info);
+                            if (bf == null) continue;
                             long tmPid = SafePathId(bf["TextMessage"]);
                             long npcOverridePid = SafePathId(bf["LocalizedNpcNameOverride"]);
                             string fallback = SafeStr(bf["FallbackText"]);
@@ -485,6 +582,12 @@ namespace NrfwTools
                 }
 
                 am.UnloadAssetsFile(afi);
+                    }
+                }
+                finally
+                {
+                    am.UnloadAll(true);
+                }
             }
 
             return stats;
@@ -493,14 +596,22 @@ namespace NrfwTools
         static string ReadAlignedStrSafe(AssetsFileReader r, long endOffset)
         {
             if (r.Position + 4 > endOffset) return "";
-            string s = r.ReadCountStringInt32();
+            int len = r.ReadInt32();
+            if (len < 0 || r.Position + len > endOffset)
+            {
+                throw new InvalidDataException(string.Format(
+                    "Invalid aligned string length {0} at pos {1} (end {2})",
+                    len, r.Position - 4, endOffset));
+            }
+            string s = len == 0 ? "" : Encoding.UTF8.GetString(r.ReadBytes(len));
             r.Align();
             return s ?? "";
         }
 
         static string SafeStr(AssetTypeValueField field)
         {
-            if (field == null || field.IsDummy) return "";
+            if (field == null || field.IsDummy || field.Value == null) return "";
+            if (field.Value.ValueType != AssetValueType.String) return "";
             return field.AsString ?? "";
         }
 
@@ -508,7 +619,7 @@ namespace NrfwTools
         {
             if (ptrField == null || ptrField.IsDummy) return 0;
             var pidField = ptrField["m_PathID"];
-            if (pidField == null || pidField.IsDummy) return 0;
+            if (pidField == null || pidField.IsDummy || pidField.Value == null) return 0;
             return pidField.AsLong;
         }
 
@@ -518,8 +629,9 @@ namespace NrfwTools
             var info = afi.file.GetAssetInfo(pathId);
             if (info == null) return "";
             var bf = am.GetBaseField(afi, info);
+            if (bf == null) return "";
             var scriptField = bf["m_Script"];
-            if (scriptField == null || scriptField.IsDummy) return "";
+            if (scriptField == null || scriptField.IsDummy || scriptField.Value == null) return "";
             byte[] bytes = scriptField.AsByteArray;
             if (bytes == null || bytes.Length == 0) return "";
             string text = Encoding.UTF8.GetString(bytes);

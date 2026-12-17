@@ -8,7 +8,8 @@
 - **Quiet One(s)** -> **无声者**；**Unspoken** -> **不言者**；**Sayer** -> **出言者**。
 - **Sacrament** -> **圣城**；**Isola Sacra** -> **圣地岛**；**Cerim Crucible** -> **塞利姆试炼**。
 - **Whisper** -> **低语**；**Realm** -> **国度**；**Masterwork** -> **匠器**。
-- **Open Beta 职业系统新词**：**Insight** -> **洞察**（注意避开旧公测 `ui.common.insight` 的“详情”）、**Traits** -> **特质**、**Classes** -> **职业**；所有职业预埋草案见 [open_beta_class_draft.md](open_beta_class_draft.md)。
+- **Insight** 固定译为 **洞察**。独立标签（包括 `ui.common.insight`）由词典直接填入。句中保留完整语义和格式，如 `Gain {0} Insight` 译为“获得{0}点洞察”。普通复数 `insights` 按语境翻译。
+- **Traits** 译为 **特质**，**Classes** 译为 **职业**。职业预埋草案见 [open_beta_class_draft.md](open_beta_class_draft.md)。
 - 其余官方词条与武器/护甲/关键词全集已录入 `glossary.json` / `glossary.tsv` / `glossary.md`，翻译前先查表，合并前由 `ValidatePatch.exe` 自动校验。
 
 ## 2. 性别代词与系统标签（必须原样保留）
@@ -30,4 +31,5 @@
 ## 4. 如何扩充词汇表
 当 Open Beta 出现新地名、新 NPC、新机制或新派系时：
 1. 将新词条追加到 `kb/glossary/glossary.json`（专有名词 `strict: true`，多义普通词 `strict: false`）。
-2. 同步更新 `glossary.tsv` 与 `glossary.md`，再运行 `ValidatePatch.exe` 验证全量补丁的一致性。
+2. 只有在独立标签跨界面同译时才加 `"lock_exact": true`。它只匹配完整的 `en` 主词，忽略大小写和首尾空白，优先于旧公测同 ID 和同英文译文。句中术语及变体仍由 `strict` 校验。
+3. 运行 `tools/sync_glossary.ps1` 同步更新 `glossary.tsv` 与 `glossary.md`。重新匹配、合并并校验后，修改才会进入补丁。

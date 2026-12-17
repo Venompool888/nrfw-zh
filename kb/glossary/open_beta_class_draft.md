@@ -2,9 +2,7 @@
 
 从 **旧公测** 的 `kb/old_beta/localized_messages.jsonl` 中，我们已经挖掘出 **36 个职业相关条目（`classes.*`）** 及职业界面键（`needsReview.ui.*`）。其中仅 4 个有旧公测官方译文，其余 31 个实质职业（剔除 `None` 占位）为开发商提前预埋但尚未汉化的英文原型。
 
-> **重要避坑提醒（`ui.common.insight`）**
-> - 旧公测 `ui.common.insight`（Id=`ui.common.insight`）的官方译文是 **“详情”**！
-> - 若 Open Beta 中把职业系统资源直接改为 `Insight`，或者沿用了旧键但显示在职业面板，**绝对不可自动沿用“详情”**，必须按 Open Beta 设定覆盖为 **“洞察”**（已写入 `glossary.json`）。
+> **Insight → 洞察** 已在 `glossary.json` 锁定。无论沿用 `ui.common.insight` 还是新增职业面板键，独立标签统一使用“洞察”。旧公测的“详情”仅保留在历史语料中。
 
 ---
 

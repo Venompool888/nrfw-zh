@@ -33,6 +33,7 @@ namespace NrfwTools
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("old_en")] public string OldEn { get; set; }
         [JsonProperty("old_zh_cn")] public string OldZhCn { get; set; }
+        [JsonProperty("official_zh_cn")] public string OfficialZhCn { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
         [JsonProperty("placeholders")] public List<string> Placeholders { get; set; }
         [JsonProperty("candidates")] public List<FuzzyHit> Candidates { get; set; }
@@ -63,6 +64,7 @@ namespace NrfwTools
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("old_en")] public string OldEn { get; set; }
         [JsonProperty("old_zh_cn")] public string OldZhCn { get; set; }
+        [JsonProperty("official_zh_cn")] public string OfficialZhCn { get; set; }
         [JsonProperty("placeholders")] public List<string> Placeholders { get; set; }
         [JsonProperty("candidates")] public List<FuzzyHit> Candidates { get; set; }
     }
@@ -128,7 +130,7 @@ namespace NrfwTools
                         if (string.IsNullOrWhiteSpace(line)) continue;
                         var e = JsonConvert.DeserializeObject<CanonicalEntry>(line);
                         if (e == null || e.Status != "translated" || string.IsNullOrWhiteSpace(e.ZhCn)) continue;
-                        string cat = e.Category ?? "uncategorized";
+                        string cat = BatchCategory(e.Category);
                         List<ContextNeighbor> list;
                         if (!neighborsByCategory.TryGetValue(cat, out list))
                         {
@@ -141,7 +143,7 @@ namespace NrfwTools
             }
 
             var grouped = toTranslate
-                .GroupBy(t => string.IsNullOrEmpty(t.Category) ? "uncategorized" : t.Category, StringComparer.Ordinal)
+                .GroupBy(t => BatchCategory(t.Category), StringComparer.Ordinal)
                 .Select(g => new { Priority = GetPriority(g.Key), Group = g })
                 .OrderBy(x => x.Priority, StringComparer.Ordinal)
                 .ThenBy(x => x.Group.Key, StringComparer.Ordinal)
@@ -155,8 +157,8 @@ namespace NrfwTools
             indexMd.AppendLine("- 分阶段优先级：`P1_UI_SYSTEM`（菜单/系统）→ `P2_GEAR_SKILLS`（装备/技能/世界）→ `P3_QUEST_DIALOG`（任务/剧情对话）→ `P4_LORE_OTHER`（文献/其他）");
             indexMd.AppendLine("- 翻译提示词模板见：`PROMPT_TEMPLATE.md`");
             indexMd.AppendLine();
-            indexMd.AppendLine("| 批次文件 | 优先级 | 分类 (`category`) | 条目数 | 命中词汇数 | 上下文参考句数 |");
-            indexMd.AppendLine("| --- | --- | --- | --- | --- | --- |");
+            indexMd.AppendLine("| 批次文件 | 优先级 | 分类 (`category`) | 条目数 | 待译/漏翻 | 官中待精校 | 高危疑似错译 | 命中词汇数 | 上下文参考句数 |");
+            indexMd.AppendLine("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
 
             int batchNum = 0;
             foreach (var entry in grouped)
@@ -164,12 +166,9 @@ namespace NrfwTools
                 string priority = entry.Priority;
                 var grp = entry.Group;
                 string cat = grp.Key;
-                var sortedItems = grp.OrderBy(x => x.Id, StringComparer.Ordinal).ToList();
-
-                for (int offset = 0; offset < sortedItems.Count; offset += batchSize)
+                foreach (var slice in SplitBatches(grp, batchSize))
                 {
                     batchNum++;
-                    var slice = sortedItems.Skip(offset).Take(batchSize).ToList();
                     string safeCat = SanitizeName(cat);
                     string fileName = string.Format("batch_{0:000}_{1}_{2}.json", batchNum, priority.Substring(0, 2), safeCat);
 
@@ -202,6 +201,7 @@ namespace NrfwTools
                             En = it.En,
                             OldEn = it.OldEn ?? "",
                             OldZhCn = it.OldZhCn ?? "",
+                            OfficialZhCn = it.OfficialZhCn ?? "",
                             Placeholders = it.Placeholders ?? new List<string>(),
                             Candidates = it.Candidates ?? new List<FuzzyHit>()
                         }).ToList()
@@ -212,8 +212,23 @@ namespace NrfwTools
                         JsonConvert.SerializeObject(batchObj, Formatting.Indented),
                         Utf8NoBom);
 
-                    indexMd.AppendLine(string.Format("| `{0}` | `{1}` | `{2}` | {3} | {4} | {5} |",
-                        fileName, priority, cat, slice.Count, glossaryMap.Count, contextNeighbors.Count));
+                    int gapCount = slice.Count(it =>
+                        it.Flag == "needs_translation" ||
+                        it.Flag == "needs_translation_fuzzy" ||
+                        it.Flag == "needs_update" ||
+                        it.Flag == "official_untranslated_en" ||
+                        (it.Flag == "needs_disambiguation" && string.IsNullOrWhiteSpace(it.OfficialZhCn)));
+                    int proofreadCount = slice.Count(it =>
+                        (it.Flag != null && it.Flag.StartsWith("needs_proofread_", StringComparison.Ordinal)) ||
+                        it.Flag == "official_changed_from_old_beta" ||
+                        (it.Flag == "needs_disambiguation" && !string.IsNullOrWhiteSpace(it.OfficialZhCn)));
+                    int highRiskCount = slice.Count(it =>
+                        it.Flag == "official_stale_after_en_change" ||
+                        it.Flag == "official_untranslated_en" ||
+                        it.Flag == "needs_proofread_divergence");
+
+                    indexMd.AppendLine(string.Format("| `{0}` | `{1}` | `{2}` | {3} | {4} | {5} | {6} | {7} | {8} |",
+                        fileName, priority, cat, slice.Count, gapCount, proofreadCount, highRiskCount, glossaryMap.Count, contextNeighbors.Count));
                 }
             }
 
@@ -225,9 +240,43 @@ namespace NrfwTools
             return 0;
         }
 
+        static string BatchCategory(string category)
+        {
+            if (string.IsNullOrEmpty(category)) return "uncategorized";
+            // classes.archerName and classes.archerDescription used to be separate categories.
+            return category.StartsWith("classes.", StringComparison.Ordinal) ? "classes" : category;
+        }
+
+        static string ClassKey(string id)
+        {
+            if (id.EndsWith("Name", StringComparison.Ordinal)) return id.Substring(0, id.Length - "Name".Length);
+            if (id.EndsWith("Description", StringComparison.Ordinal)) return id.Substring(0, id.Length - "Description".Length);
+            return id;
+        }
+
+        static IEnumerable<List<ToTranslateEntry>> SplitBatches(
+            IGrouping<string, ToTranslateEntry> group, int batchSize)
+        {
+            bool classes = group.Key == "classes";
+            var items = group.OrderBy(x => classes ? ClassKey(x.Id) : x.Id, StringComparer.Ordinal)
+                .ThenBy(x => x.Id, StringComparer.Ordinal).ToList();
+            for (int start = 0; start < items.Count; )
+            {
+                int count = Math.Min(batchSize, items.Count - start);
+                int end = start + count;
+                // Leave one slot unused if filling it would split a name/description pair.
+                if (classes && count > 1 && end < items.Count &&
+                    ClassKey(items[end - 1].Id) == ClassKey(items[end].Id))
+                    count--;
+                yield return items.GetRange(start, count);
+                start += count;
+            }
+        }
+
         static string GetPriority(string category)
         {
             if (string.IsNullOrEmpty(category)) return "P4_LORE_OTHER";
+            if (category == "needsReview.ui") return "P1_UI_SYSTEM";
             string top = category.Split('.')[0];
             if (top == "ui" || top == "settings" || top == "classes" || top == "keywords")
                 return "P1_UI_SYSTEM";
@@ -287,21 +336,24 @@ namespace NrfwTools
         static void WritePromptTemplate(string path)
         {
             var sb = new StringBuilder();
-            sb.AppendLine("# Open Beta 批次翻译提示词模板");
+            sb.AppendLine("# Open Beta 批次翻译与官中精校提示词模板");
             sb.AppendLine();
             sb.AppendLine("将单个 `batch_XXX_*.json` 与 `kb/glossary/style_guide.md` 一起作为上下文提供给译者或 AI，并要求严格输出 JSONL（每行一条）：");
             sb.AppendLine();
             sb.AppendLine("```text");
-            sb.AppendLine("你是《恶意不息》(No Rest for the Wicked) 的专业本地化译者。");
-            sb.AppendLine("请严格遵守 kb/glossary/style_guide.md 中的风格与标签规范，以及下方 batch JSON 中的：");
-            sb.AppendLine("1. glossary_in_batch：必须优先使用表中给出的官方固定简中译名（如 Cerim=塞利姆、Pestilence=灾疠）。");
+            sb.AppendLine("你是《恶意不息》(No Rest for the Wicked) 的专业本地化译者与审校专家。");
+            sb.AppendLine("请严格遵守 kb/glossary/style_guide.md 中的风格与标签规范，以及下方 batch JSON 中的字段：");
+            sb.AppendLine("1. glossary_in_batch：必须优先使用表中给出的官方固定简中译名（如 Cerim=塞利姆、Pestilence=灾疠、Insight=洞察）。");
             sb.AppendLine("2. context_neighbors：参考旧公测同一 NPC/任务的语气、人称与译法，保持对话连贯。");
-            sb.AppendLine("3. items[].old_en / old_zh_cn：若存在旧译文，仅针对英文改动处做最小必要修改。");
+            sb.AppendLine("3. items[].old_en / old_zh_cn 与 items[].official_zh_cn（Open Beta 官方基础汉化包译文）：");
+            sb.AppendLine("   - flag 为 official_stale_after_en_change：英文已变动但官中仍沿用旧译，务必对照 en 与 old_en 修正数值/机制/语义错误！");
+            sb.AppendLine("   - flag 为 official_untranslated_en / needs_translation* / needs_update：官中漏翻或残留英文，请给出准确简体中文译文。");
+            sb.AppendLine("   - flag 为 official_changed_from_old_beta / needs_proofread_*：存在官中基础译文，请重点排查机翻、误译、术语漂移与标签错误；若官中本身已准确地道，请尽量保留其核心措辞，不要为了改动而无故重写。");
             sb.AppendLine("4. items[].placeholders：原文中的所有占位符（{0}、<%g ... %>、<color=...>、[!s...] 等）必须 100% 保留。");
             sb.AppendLine("5. 拿不准小本本机制：若某条因语境不足/多义词而拿不准，仍请给出最佳暂定译文，同时在该行追加 \"uncertain\":true 与 \"uncertain_reason\":\"<原因>\"，系统会自动收入小本本并推断实机位置供集中排查。");
             sb.AppendLine();
             sb.AppendLine("请仅输出合法的 JSONL（不要 Markdown 代码围栏，每行一条对应一个 item）：");
-            sb.AppendLine("{\"id\":\"<原id>\",\"en\":\"<原en>\",\"zh_cn\":\"<简中译文>\"}");
+            sb.AppendLine("{\"id\":\"<原id>\",\"en\":\"<原en>\",\"zh_cn\":\"<定稿或精校后简中译文>\"}");
             sb.AppendLine("（若拿不准则输出：{\"id\":\"<原id>\",\"en\":\"<原en>\",\"zh_cn\":\"<暂定译文>\",\"uncertain\":true,\"uncertain_reason\":\"<原因>\"})");
             sb.AppendLine("```");
             File.WriteAllText(path, sb.ToString(), Utf8NoBom);

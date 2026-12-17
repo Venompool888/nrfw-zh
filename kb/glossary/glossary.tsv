@@ -107,7 +107,7 @@ Fire Damage	火焰伤害			stat	true	old_beta_official	注意：单独的恩赐�
 Ice Damage	寒冷伤害			stat	true	old_beta_official	
 Lightning Damage	闪电伤害			stat	true	old_beta_official	
 Plague Damage	瘟疫伤害			stat	true	old_beta_official	
-Insight	洞察			class_system	false	open_beta_confirmed	Open Beta 职业系统固定译为「洞察」；注意旧公测 ui.common.insight 曾译为「详情」，职业/属性界面严禁沿用「详情」。
+Insight	洞察			class_system	true	open_beta_confirmed	游戏专有名词，固定译为「洞察」。独立标签优先使用词典，含旧键 ui.common.insight，禁用旧译「详情」。
 Traits	特质		Trait	class_system	true	open_beta_confirmed	Open Beta 职业系统特质。
 Classes	职业		Class	class_system	false	open_beta_confirmed	角色职业系统；注意 Weight Class 固定译为「重量等级」。
 Berserker	狂战士			class	true	old_beta_official	旧公测 classes.berserkerName 官方译名。

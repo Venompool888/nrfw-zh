@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "source": "Extracted directly from 旧公测 LocalizedMessage assets + confirmed Open Beta class terms",
   "terms": [
     {
@@ -980,9 +980,10 @@
       "zh_cn": "洞察",
       "zh_cn_aliases": [],
       "domain": "class_system",
-      "strict": false,
+      "strict": true,
+      "lock_exact": true,
       "source": "open_beta_confirmed",
-      "notes": "Open Beta 职业系统固定译为「洞察」；注意旧公测 ui.common.insight 曾译为「详情」，职业/属性界面严禁沿用「详情」。"
+      "notes": "游戏专有名词，固定译为「洞察」。独立标签优先使用词典，含旧键 ui.common.insight，禁用旧译「详情」。"
     },
     {
       "en": "Traits",

@@ -28,6 +28,7 @@ namespace NrfwTools
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
         [JsonProperty("zh_cn_aliases")] public List<string> ZhCnAliases { get; set; }
         [JsonProperty("strict")] public bool? Strict { get; set; }
+        [JsonProperty("lock_exact")] public bool LockExact { get; set; }
     }
 
     public class ValidationIssue
@@ -96,6 +97,8 @@ namespace NrfwTools
             }
 
             var glossary = LoadGlossary(glossaryPath);
+            var lockedLabels = glossary.Where(g => g.Term.LockExact)
+                .ToDictionary(g => g.Term.En.Trim(), g => g.Term.ZhCn.Trim(), StringComparer.OrdinalIgnoreCase);
             var newIssues = new List<ValidationIssue>();
             var legacyIssues = new List<ValidationIssue>();
             int checkedCount = 0;
@@ -113,7 +116,10 @@ namespace NrfwTools
                     string en = e.En ?? "";
                     string zh = e.ZhCn ?? "";
                     string tier = string.IsNullOrWhiteSpace(e.SourceTier) ? "new" : e.SourceTier;
-                    string scope = LegacyTiers.Contains(tier) ? "legacy_baseline" : "new_translation";
+                    // A locked label is a current decision, even in an older cached auto-match.
+                    string lockedZh;
+                    bool locked = lockedLabels.TryGetValue(en.Trim(), out lockedZh);
+                    string scope = !locked && LegacyTiers.Contains(tier) ? "legacy_baseline" : "new_translation";
                     var targetList = scope == "legacy_baseline" ? legacyIssues : newIssues;
 
                     if (string.IsNullOrWhiteSpace(en)) continue;
@@ -140,6 +146,13 @@ namespace NrfwTools
                     CheckGenderTags(zh, e.Id, scope, tier, en, targetList);
 
                     // 6. Glossary compliance
+                    if (locked)
+                    {
+                        if (zh.Trim() != lockedZh)
+                            AddIssue(targetList, e.Id, scope, tier, warnGlossary ? "warning" : "error",
+                                "glossary", "locked_label_mismatch", "Expected exact label: " + lockedZh, en, zh);
+                        continue;
+                    }
                     foreach (var cg in glossary)
                     {
                         if (cg.EnPatterns.Any(rx => rx.IsMatch(en)))
@@ -299,6 +312,10 @@ namespace NrfwTools
                 }
             }
 
+            // If zh_cn mirrors the exact paired-tag sequence of en (e.g. upstream EN nesting quirks), allow it.
+            if (ExtractPairedTagSequence(en).SequenceEqual(ExtractPairedTagSequence(zh)))
+                return;
+
             // Stack nesting validation on paired tags in zh_cn
             var stack = new Stack<string>();
             foreach (Match m in RichTagRegex.Matches(zh))
@@ -344,18 +361,66 @@ namespace NrfwTools
 
             if (stack.Count > 0)
             {
-                AddIssue(issues, id, scope, tier, "error", "structural", "tag_nesting_error",
-                    string.Format("Unclosed rich-text tag '<{0}>' in zh_cn.", stack.Peek()), en, zh);
+                string unclosedTag = stack.Peek();
+                if (CountUnclosedTagInSource(en, unclosedTag) <= 0)
+                {
+                    AddIssue(issues, id, scope, tier, "error", "structural", "tag_nesting_error",
+                        string.Format("Unclosed rich-text tag '<{0}>' in zh_cn.", unclosedTag), en, zh);
+                }
             }
+        }
+
+        static List<string> ExtractPairedTagSequence(string s)
+        {
+            var seq = new List<string>();
+            foreach (Match m in RichTagRegex.Matches(s))
+            {
+                string raw = m.Value;
+                if (raw.StartsWith("<%g", StringComparison.Ordinal) || raw.EndsWith("/>", StringComparison.Ordinal)) continue;
+                string inner = raw.Substring(1, raw.Length - 2).Trim();
+                if (string.IsNullOrEmpty(inner)) continue;
+                bool isClose = inner.StartsWith("/", StringComparison.Ordinal);
+                string tn = isClose ? inner.Substring(1).Trim() : inner;
+                int eqIdx = tn.IndexOf('=');
+                if (eqIdx >= 0) tn = tn.Substring(0, eqIdx).Trim();
+                int spIdx = tn.IndexOf(' ');
+                if (spIdx >= 0) tn = tn.Substring(0, spIdx).Trim();
+                if (PairedRichTags.Contains(tn))
+                    seq.Add((isClose ? "-" : "+") + tn.ToLowerInvariant());
+            }
+            return seq;
+        }
+
+        static int CountUnclosedTagInSource(string s, string tagNameLower)
+        {
+            int balance = 0;
+            foreach (Match m in RichTagRegex.Matches(s))
+            {
+                string raw = m.Value;
+                if (raw.StartsWith("<%g", StringComparison.Ordinal) || raw.EndsWith("/>", StringComparison.Ordinal)) continue;
+                string inner = raw.Substring(1, raw.Length - 2).Trim();
+                if (string.IsNullOrEmpty(inner)) continue;
+                bool isClose = inner.StartsWith("/", StringComparison.Ordinal);
+                string tn = isClose ? inner.Substring(1).Trim() : inner;
+                int eqIdx = tn.IndexOf('=');
+                if (eqIdx >= 0) tn = tn.Substring(0, eqIdx).Trim();
+                int spIdx = tn.IndexOf(' ');
+                if (spIdx >= 0) tn = tn.Substring(0, spIdx).Trim();
+                if (tn.ToLowerInvariant() == tagNameLower)
+                    balance += isClose ? -1 : 1;
+            }
+            return balance;
         }
 
         static void CheckGenderTags(string zh, string id, string scope, string tier, string en, List<ValidationIssue> issues)
         {
+            // Ignore TMP attribute tags ending in '%' such as <size=180%> or <width=50%>
+            string scan = Regex.Replace(zh, @"<[a-zA-Z][a-zA-Z0-9_-]*=[^<>]*%>", "");
             int pos = 0;
-            while (pos < zh.Length)
+            while (pos < scan.Length)
             {
-                int openIdx = zh.IndexOf("<%g", pos, StringComparison.Ordinal);
-                int closeIdx = zh.IndexOf("%>", pos, StringComparison.Ordinal);
+                int openIdx = scan.IndexOf("<%g", pos, StringComparison.Ordinal);
+                int closeIdx = scan.IndexOf("%>", pos, StringComparison.Ordinal);
 
                 if (openIdx < 0 && closeIdx < 0) break;
 
@@ -373,7 +438,7 @@ namespace NrfwTools
                     return;
                 }
 
-                string segment = zh.Substring(openIdx, closeIdx - openIdx + 2);
+                string segment = scan.Substring(openIdx, closeIdx - openIdx + 2);
                 if (!GenderTagRegex.IsMatch(segment))
                 {
                     AddIssue(issues, id, scope, tier, "error", "structural", "gender_tag_syntax",
@@ -426,7 +491,7 @@ namespace NrfwTools
         static List<CompiledGlossary> LoadGlossary(string path)
         {
             var result = new List<CompiledGlossary>();
-            if (string.IsNullOrEmpty(path) || !File.Exists(path)) return result;
+            if (string.IsNullOrEmpty(path)) return result;
             var gf = JsonConvert.DeserializeObject<GlossaryFile>(File.ReadAllText(path, Utf8NoBom));
             if (gf == null || gf.Terms == null) return result;
 

@@ -49,13 +49,13 @@ if ($scFonts.Count -gt 0) {
 
 # 3. Bundle inventory + sample TypeTree localization schema check
 $aaDir = Join-Path $dataDir "StreamingAssets\aa\StandaloneWindows64"
-$bundles = Get-ChildItem $aaDir -Filter "*.bundle" -ErrorAction SilentlyContinue | Sort-Object Name
+$bundles = @(Get-ChildItem $aaDir -Filter "*.bundle" -ErrorAction SilentlyContinue | Sort-Object Name)
 Write-Host "[4] Bundle count     : $($bundles.Count)"
+$lmFound = 0
 $sampleBun = $bundles | Where-Object { $_.Name -match 'static_assets_all|qdb_assets_all' } | Select-Object -First 1
 if ($sampleBun) {
     $bun = $am.LoadBundleFile($sampleBun.FullName, $false)
     $afi = $am.LoadAssetsFileFromBundle($bun, 0, $false)
-    $lmFound = 0
     $hasZhCn = $false
     for ($i = 0; $i -lt $afi.file.Metadata.TypeTreeTypes.Count; $i++) {
         $tt = $afi.file.Metadata.TypeTreeTypes[$i]
@@ -76,7 +76,7 @@ if ($sampleBun) {
         }
     }
     $am.UnloadAll($true)
-    $modeStr = if ($hasZhCn) { "multilingual" } else { "english_only" }
+    $modeStr = if ($lmFound -eq 0) { "unknown" } elseif ($hasZhCn) { "multilingual" } else { "english_only" }
     Write-Host "[5] Sample schema    : $($sampleBun.Name) -> LocalizedMessage=$lmFound, mode=$modeStr"
 } else {
     Write-Warning "[5] No static_assets_all or qdb_assets_all bundle found for quick schema sample"
@@ -88,38 +88,47 @@ $forsakenDll = Join-Path $il2Dir "Il2Cpp__forsaken.dll"
 $tmpDll = Join-Path $il2Dir "Unity.TextMeshPro.dll"
 if ((Test-Path $forsakenDll) -and (Test-Path $tmpDll)) {
     $asm = [Mono.Cecil.AssemblyDefinition]::ReadAssembly($forsakenDll)
+    $tmpAsm = [Mono.Cecil.AssemblyDefinition]::ReadAssembly($tmpDll)
+    # Match the actual overloads used by NRFWChinesePatch, including both GetText hooks.
+    $lang = "Il2CppMoon.Forsaken.Language"
+    $lm = "Il2CppMoon.Forsaken.LocalizedMessage"
+    $asset = "Il2CppMoon.Forsaken.LocalizedTextAsset"
+    $font = "Il2CppTMPro.TMP_FontAsset"
     $checks = @(
-        @{ Type="Il2CppMoon.Forsaken.LocalizedMessage"; Method="Moon_Forsaken_ILocalizedMessage_GetLocalizedRawText" },
-        @{ Type="Il2CppMoon.Forsaken.LocalizedMessage"; Method="Moon_Forsaken_ILocalizedMessage_GetLocalizedText" },
-        @{ Type="Il2CppMoon.Forsaken.LocalizedMessageExtensions"; Method="GetRawText" },
-        @{ Type="Il2CppMoon.Forsaken.LocalizedTextAsset"; Method="GetText" },
-        @{ Type="Il2CppMoon.Forsaken.SettingsFonts"; Method="SetPreferredFallbackLanguage" },
-        @{ Type="Il2CppMoon.Forsaken.MaterialFromLanguage"; Method="Localize" }
+        @{ Type=$lm; Signature="Moon_Forsaken_ILocalizedMessage_GetLocalizedRawText($lang)"; Return="System.String" },
+        @{ Type=$lm; Signature="Moon_Forsaken_ILocalizedMessage_GetLocalizedText($lang,Il2CppQuantum.HeroGender,System.String)"; Return="System.String" },
+        @{ Type="Il2CppMoon.Forsaken.LocalizedMessageExtensions"; Signature="GetRawText($lm,$lang)"; Return="System.String" },
+        @{ Type=$asset; Signature="GetText()"; Return="System.String" },
+        @{ Type=$asset; Signature="GetText($lang,System.String)"; Return="System.String" },
+        @{ Type="Il2CppMoon.Forsaken.SettingsFonts"; Signature="SetPreferredFallbackLanguage()"; Return="System.Void" },
+        @{ Type="Il2CppMoon.Forsaken.MaterialFromLanguage"; Signature="Localize()"; Return="System.Void" },
+        @{ Type=$font; Signature="CreateFontAsset(System.String,System.Int32,System.Int32,System.Int32,UnityEngine.TextCore.LowLevel.GlyphRenderMode,System.Int32,System.Int32,Il2CppTMPro.AtlasPopulationMode,System.Boolean)"; Return=$font }
     )
     $allOk = $true
-    foreach ($c in $checks) {
-        $t = $asm.MainModule.GetType($c.Type)
-        $m = if ($t) { $t.Methods | Where-Object { $_.Name -eq $c.Method } | Select-Object -First 1 } else { $null }
-        if ($m) {
-            Write-Host "    [HOOK OK] $($c.Type).$($c.Method)"
-        } else {
-            Write-Warning "    [HOOK MISSING] $($c.Type).$($c.Method)"
-            $allOk = $false
+    try {
+        foreach ($c in $checks) {
+            $module = if ($c.Type -eq $font) { $tmpAsm.MainModule } else { $asm.MainModule }
+            $type = $module.GetType($c.Type)
+            $expected = "$($c.Return) $($c.Type)::$($c.Signature)"
+            if ($type -and $type.Methods.FullName -ccontains $expected) {
+                Write-Host "    [OK] $expected"
+            } else {
+                Write-Warning "    [MISSING] $expected"
+                $allOk = $false
+            }
         }
+    } finally {
+        $asm.Dispose()
+        $tmpAsm.Dispose()
     }
-
-    $tmpAsm = [Mono.Cecil.AssemblyDefinition]::ReadAssembly($tmpDll)
-    $tfa = $tmpAsm.MainModule.GetType("Il2CppTMPro.TMP_FontAsset")
-    $cfa = if ($tfa) { $tfa.Methods | Where-Object { $_.Name -eq "CreateFontAsset" -and $_.Parameters.Count -eq 9 } | Select-Object -First 1 } else { $null }
-    if ($cfa) {
-        Write-Host "    [FONT OK] Il2CppTMPro.TMP_FontAsset.CreateFontAsset(9 args)"
-    } else {
-        Write-Warning "    [FONT MISSING] Il2CppTMPro.TMP_FontAsset.CreateFontAsset(9 args)"
-        $allOk = $false
-    }
-    if (-not $allOk) { throw "One or more Mod hooks missing in $il2Dir" }
+    if (-not $allOk) { throw "One or more required signatures missing in $il2Dir" }
 } else {
-    Write-Warning "[6] MelonLoader\Il2CppAssemblies not found yet (install MelonLoader and run game once to verify runtime hooks)."
+    Write-Warning "INCOMPLETE: Install MelonLoader, launch the game once and recheck Il2CppAssemblies."
+    exit 2
+}
+if ($lmFound -eq 0) {
+    Write-Warning "INCOMPLETE: No LocalizedMessage in the sample. Check the full extraction manifest."
+    exit 2
 }
 
-Write-Host "=== Pre-Flight Compatibility Check PASSED ==="
+Write-Host "=== Static pre-flight PASSED. Verify text and fonts in game. ==="

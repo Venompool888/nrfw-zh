@@ -41,6 +41,7 @@ namespace NrfwTools
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("old_en")] public string OldEn { get; set; }
         [JsonProperty("old_zh_cn")] public string OldZhCn { get; set; }
+        [JsonProperty("official_zh_cn")] public string OfficialZhCn { get; set; }
         [JsonProperty("prev_override_en")] public string PrevOverrideEn { get; set; }
         [JsonProperty("prev_override_zh_cn")] public string PrevOverrideZhCn { get; set; }
         [JsonProperty("candidates")] public List<FuzzyHit> Candidates { get; set; }
@@ -148,7 +149,17 @@ namespace NrfwTools
                         string reason = null;
                         string reasonDetail = null;
 
-                        if (tt.Flag == "needs_disambiguation")
+                        if (tt.Flag == "official_stale_after_en_change")
+                        {
+                            reason = "official_stale_en_changed";
+                            reasonDetail = "Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译";
+                        }
+                        else if (tt.Flag == "needs_proofread_divergence")
+                        {
+                            reason = "official_diverged_from_tm";
+                            reasonDetail = "官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化";
+                        }
+                        else if (tt.Flag == "needs_disambiguation")
                         {
                             reason = "ambiguous_homonym";
                             reasonDetail = "同英文存在多个不同官中译法，需结合位置消歧";
@@ -174,12 +185,13 @@ namespace NrfwTools
                         string bundleHint = BuildBundleHint(tt.Sources);
                         string likelyLoc = InferLikelyLocation(tt.Id, tt.AssetName);
                         string searchTips = InferSearchTips(tt.Id, tt.En, tt.Sources);
+                        string tentativeZh = tt.Flag == "official_stale_after_en_change" ? "" : (tt.OfficialZhCn ?? "");
 
                         UpsertEntry(
                             notebook,
                             tt.Id,
                             tt.En ?? "",
-                            "",
+                            tentativeZh,
                             reason,
                             reasonDetail,
                             likelyLoc,
@@ -382,6 +394,8 @@ namespace NrfwTools
         static List<string> BuildClues(ToTranslateInput tt)
         {
             var clues = new List<string>();
+            if (!string.IsNullOrWhiteSpace(tt.OfficialZhCn))
+                clues.Add("官中基础包译文: " + tt.OfficialZhCn);
             if (!string.IsNullOrWhiteSpace(tt.OldZhCn))
                 clues.Add(string.Format("旧公测译文: {0} (旧EN: {1})", tt.OldZhCn, tt.OldEn ?? ""));
             if (!string.IsNullOrWhiteSpace(tt.PrevOverrideZhCn))
@@ -559,7 +573,7 @@ namespace NrfwTools
                         string box = e.Status == "resolved" ? "[x]" : "[ ]";
                         sb.AppendLine(string.Format("- {0} **`{1}`** — EN: `{2}`", box, e.Id, EscapeInline(e.En)));
                         if (!string.IsNullOrWhiteSpace(e.TentativeZhCn))
-                            sb.AppendLine("  - **暂定译法**：" + e.TentativeZhCn);
+                            sb.AppendLine((e.Status == "resolved" ? "  - **定稿译法**：" : "  - **暂定译法**：") + e.TentativeZhCn);
                         sb.AppendLine(string.Format("  - **拿不准原因**：`{0}` — {1}", e.Reason, e.ReasonDetail));
                         if (!string.IsNullOrWhiteSpace(e.BundleHint))
                             sb.AppendLine("  - **资源包定位**：" + e.BundleHint);

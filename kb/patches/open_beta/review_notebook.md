@@ -1,25 +1,16482 @@
 # Open Beta 拿不准小本本（待核查与语境排查清单）
 
-- 待核实 (`open`)：**2** 条 | 已敲定 (`resolved`)：**0** 条
+- 待核实 (`open`)：**2237** 条 | 已敲定 (`resolved`)：**447** 条
 - 用法：平时翻译或测试时遇到拿不准的词条统一记到这里；核实后将定稿写入 `overrides/overrides.jsonl`，并把 `review_notebook.jsonl` 中对应条目 `status` 改为 `resolved`。
 
-## 待核实条目 (2)
+## 待核实条目 (2237)
+
+### 很可能出现的位置：NPC 对话 / 字幕（sacramentGeneric）
+
+- [ ] **`NPCs.sacramentGeneric.beggars.amaranthTheCommunityChestBeggar.afterAllRoadsLead.eavesdrop1`** — EN: `Ain't life remarkable.`
+  - **暂定译法**：人生还真是奇妙。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 人生还真是奇妙。
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.beggars.amaranthTheCommunityChestBeggar.afterAllRoadsLead.eavesdrop2`** — EN: `Hello again, Cerim.`
+  - **暂定译法**：又见面了，塞利姆。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 又见面了，塞利姆。 | 参考[0.80] Hello again. => 又见面了。 (NPCs.sacramentVendors.woodcrafterWhittacker.interact1) | 命中词汇: Cerim=塞利姆
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.bellopTheLaughingGuy.default.rotatingEavesdrop3`** — EN: `Not enough hands... `
+  - **暂定译法**：人手还是不够… 
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 人手还是不够…  | 参考[0.67] Not enough money => 资金不足 (ui.repairScreen.notEnoughMoney) | 参考[0.67] Not Enough Gloamseed => 戈洛姆之种不足 (ui.worldCleanseScreen.notEnoughGloamSeeds)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.elga.learlTristanBeggarsAlley.eavesdrop`** — EN: `Oh Learl, really...`
+  - **暂定译法**：哦，莱尔，至于吗…
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 哦，莱尔，至于吗…
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.gilesAndPetraShyCouple.strolling.eavesdropLine3`** — EN: `Oh, hush...`
+  - **暂定译法**：哎呀，别说了…
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_sacramenta_f46b73dcd4d32b60ae145218a96ffd3f.bundle
+  - **线索与候选**：官中基础包译文: 哎呀，别说了…
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.gilesAndPetraShyCouple.strolling.interactLine3`** — EN: `Eh... Well, I...`
+  - **暂定译法**：呃…其实，我…
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_sacramenta_f46b73dcd4d32b60ae145218a96ffd3f.bundle
+  - **线索与候选**：官中基础包译文: 呃…其实，我…
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.gilesAndPetraShyCouple.strolling.interactLine8`** — EN: `...`
+  - **暂定译法**：…
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_sacramenta_f46b73dcd4d32b60ae145218a96ffd3f.bundle
+  - **线索与候选**：官中基础包译文: …
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.gilesAndPetraShyCouple.strolling.retalkLine3`** — EN: `Exactly!`
+  - **暂定译法**：就是！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_sacramenta_f46b73dcd4d32b60ae145218a96ffd3f.bundle
+  - **线索与候选**：官中基础包译文: 就是！
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.gilesShyMan.alone.axeRetalkLine2`** — EN: `Thank you.`
+  - **暂定译法**：谢谢。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 谢谢。 | 参考[0.80] Thank you, Cerim. => 谢谢<%g 你 | 妳 %>，塞利姆。 (NPCs.quests.rootsThatBind.marinVillagers.beneta.endingQuestInteractionLine1) | 参考[0.67] But thank you, Cerim. => 不过还是要谢谢<%g 你 | 妳 %>，塞利姆。 (NPCs.quests.holdstates.willAndFillmore.afterRootsThatBind.interactionLine6)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.ladyYsanneXavierWife.postBreach.eavesdrop1`** — EN: `Such vulgar news.`
+  - **暂定译法**：真是不堪的消息。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 真是不堪的消息。
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.lukaTheCombativeMan.caged.eavesdrop2`** — EN: `Count yourself lucky.`
+  - **暂定译法**：算你走运。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 算你走运。
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.quintonRandolphsSon.default.rotatingEavesdrop1`** — EN: `(blows raspberry)`
+  - **暂定译法**：（噗噗吐舌）
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: （噗噗吐舌）
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.quintonRandolphsSon.default.rotatingEavesdrop2`** — EN: `Sacrament stinks.`
+  - **暂定译法**：圣城臭死了。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 圣城臭死了。 | 参考[0.67] Sacrament stands! => 圣城永存！ (NPCs.sacramentGeneric.guards.caide.eavesdrop) | 参考[0.67] Sacrament stands. => 圣城永存。 (NPCs.sacramentGeneric.guards.seelon.eavesdrop3) | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.sacramentGeneric.risha.eavesdrop1`** — EN: `Not like Phalen...`
+  - **暂定译法**：跟法伦可不一样…
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 跟法伦可不一样…
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务 [rootsThatBind] · NPC [marinVillagers]（主动交谈台词）
+
+- [ ] **`NPCs.quests.rootsThatBind.marinVillagers.kisa.endingQuestInteraction`** — EN: `Was I asleep?`
+  - **暂定译法**：我刚才睡着了？
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我刚才睡着了？
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.quests.rootsThatBind.marinVillagers.tali.duringQuestInteraction`** — EN: `Pay attention...`
+  - **暂定译法**：仔细听…
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 仔细听…
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.quests.rootsThatBind.marinVillagers.tali.endingQuestInteraction`** — EN: `My head hurts.`
+  - **暂定译法**：我头疼。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我头疼。
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务 [rootsThatBind] · NPC [marinVillagers]（路过偷听台词）
+
+- [ ] **`NPCs.quests.rootsThatBind.marinVillagers.kisa.afterQuestEavesdrop1`** — EN: `Outta my way!`
+  - **暂定译法**：快让开！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 快让开！
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.quests.rootsThatBind.marinVillagers.kisa.afterQuestEavesdrop2`** — EN: `Look out!`
+  - **暂定译法**：小心！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 小心！
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.quests.rootsThatBind.marinVillagers.kisa.duringQuestEavesdrop`** — EN: `Listen...`
+  - **暂定译法**：听着…
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 听着… | 参考[1.00] Listen => 聆听 (ui.hints.inLineHints.shorthintListen)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`NPCs.quests.rootsThatBind.marinVillagers.tali.duringQuestEavesdrop`** — EN: `Shhh...`
+  - **暂定译法**：嘘...
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 嘘... | 参考[1.00] Shhh… => 嘘... (NPCs.quests.rootsThatBind.catatonicVillager.interactLine1)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务 [rootsThatBind] · NPC [questKickoff]（主动交谈台词）
+
+- [ ] **`NPCs.quests.rootsThatBind.questKickoff.will.secondInteractionLine7`** — EN: `Maybe they're right.`
+  - **暂定译法**：或许他们说得没错。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 或许他们说得没错。
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务 [spilledBlood] · NPC [genericIchorEavesdrops]（路过偷听台词）
+
+- [ ] **`NPCs.quests.spilledBlood.genericIchorEavesdrops.eavesdrop2`** — EN: `Receive the blood.`
+  - **暂定译法**：接受这份血液。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 接受这份血液。
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务 [spilledBlood] · NPC [plagueSystemKickoffNew]（再次交谈台词）
+
+- [ ] **`NPCs.quests.spilledBlood.plagueSystemKickoffNew.roan.retalkLine2`** — EN: `Please just... help.`
+  - **暂定译法**：求你了……帮帮忙吧。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 求你了……帮帮忙吧。 | 参考[0.67] Cerim... Please... Help… => 塞利姆...求<%g 你 | 妳 %>...救我... (NPCs.shipTutorial.cabinBoyWort.dying.eavesdrop) | 参考[0.67] Help me... Please... => 救救我...求<%g 你 | 妳 %>了... (NPCs.quests.ofRatsAndRaiders.sewerRaiders.dyingRaider.eavesdropLine2) | 参考[0.67] Please, help them. => 求<%g 你 | 妳 %>帮帮他们。 (NPCs.quests.theWeepingSisters.floodedPassage.hunterAdan.interact1Line3)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务日志 / 任务目标追踪（firstFooting）
+
+- [ ] **`quests.firstFooting.questTitle`** — EN: `First Footing`
+  - **暂定译法**：初露锋芒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 初露锋芒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务日志 / 任务目标追踪（foulHarvest）
+
+- [ ] **`quests.foulHarvest.foulHarvestSummary`** — EN: `Quest Summary`
+  - **暂定译法**：任务摘要
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 任务摘要
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`quests.foulHarvest.questTitle`** — EN: `Foul Harvest`
+  - **暂定译法**：恶果丰收
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶果丰收 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务日志 / 任务目标追踪（sacrament）
+
+- [ ] **`quests.sacrament.filmoreRescue.cinematics.cinematics.Some Dude`** — EN: `Some Dude`
+  - **暂定译法**：某人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_fortressa_613d5d27086f6db8583d95874d7a084a.bundle
+  - **线索与候选**：官中基础包译文: 某人
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务日志 / 任务目标追踪（spokenAndUnspoken）
+
+- [ ] **`quests.spokenAndUnspoken.SpokenAndUnspokenQuestSummary`** — EN: `Quest Summary`
+  - **暂定译法**：任务摘要
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 任务摘要
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（cores）
+
+- [ ] **`cores.abundanceCore.Name`** — EN: `Abundance Core`
+  - **暂定译法**：丰饶核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 丰饶核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.accentCore.Name`** — EN: `Accent Core`
+  - **暂定译法**：强化核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 强化核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.acuityCore.Name`** — EN: `Acuity Core`
+  - **暂定译法**：敏锐核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 敏锐核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.arrogantCore.Name`** — EN: `Arrogant Core`
+  - **暂定译法**：傲慢核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 傲慢核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.asceticCore.Name`** — EN: `Ascetic Core`
+  - **暂定译法**：苦修核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 苦修核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.attunedCore.Name`** — EN: `Attuned Core`
+  - **暂定译法**：调谐核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 调谐核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.awakenedCore.Name`** — EN: `Awakened Core`
+  - **暂定译法**：觉醒核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 觉醒核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.azureCore.Name`** — EN: `Azure Core`
+  - **暂定译法**：蔚蓝核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蔚蓝核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.balancedCore.Name`** — EN: `Balanced Core`
+  - **暂定译法**：平衡核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 平衡核心 | 参考[0.71] Balanced => 平衡 (ui.settings.audio.audioQuality.balanced)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.battleTranceCore.Name`** — EN: `Battle Trance Core`
+  - **暂定译法**：战斗狂热核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战斗狂热核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.bloodstarCore.Name`** — EN: `Bloodstar Core`
+  - **暂定译法**：血星核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血星核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.bloodthirstyCore.Name`** — EN: `Bloodthirsty Core`
+  - **暂定译法**：嗜血核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血核心 | 参考[0.75] Bloodthirst => 嗜血 (boons.plagued.damage.bloodthirst.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.brawlerCore.Name`** — EN: `Brawler Core`
+  - **暂定译法**：斗士核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 斗士核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.brigandsCore.Name`** — EN: `Brigand's Core`
+  - **暂定译法**：强盗核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 强盗核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.brilliantCore.Name`** — EN: `Brilliant Core`
+  - **暂定译法**：璀璨核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 璀璨核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.bulwarkCore.Name`** — EN: `Bulwark Core`
+  - **暂定译法**：壁垒核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 壁垒核心 | 参考[0.67] Bulwark => 壁垒 (entities.npcs.enemies.bosses.bulwarkShield.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.channelerCore.Name`** — EN: `Channeler Core`
+  - **暂定译法**：引导者核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 引导者核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.clearMindCore.Name`** — EN: `Clear Mind Core`
+  - **暂定译法**：清醒核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 清醒核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.cowardsCore.Name`** — EN: `Coward's Core`
+  - **暂定译法**：懦夫核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 懦夫核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.crimsonCore.Name`** — EN: `Crimson Core`
+  - **暂定译法**：深红核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 深红核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.crownCore.Name`** — EN: `Crown Core`
+  - **暂定译法**：王冠核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 王冠核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.deepVesselCore.Name`** — EN: `Deep Vessel Core`
+  - **暂定译法**：深蕴容器核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 深蕴容器核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.defiantCore.Name`** — EN: `Defiant Core`
+  - **暂定译法**：不屈核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不屈核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.devourersCore.Name`** — EN: `Devourer's Core`
+  - **暂定译法**：吞噬者核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 吞噬者核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.drownedgodsCore.Name`** — EN: `Drowned God's Core`
+  - **暂定译法**：溺亡之神核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 溺亡之神核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.enduringCore.Name`** — EN: `Enduring Core`
+  - **暂定译法**：坚韧核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚韧核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.enlightenedCore.Name`** — EN: `Enlightened Core`
+  - **暂定译法**：启迪核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 启迪核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.featherCore.Name`** — EN: `Feather Core`
+  - **暂定译法**：羽翼核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 羽翼核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.feralCore.Name`** — EN: `Feral Core`
+  - **暂定译法**：野性核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野性核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.ferociousCore.Name`** — EN: `Ferocious Core`
+  - **暂定译法**：凶猛核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凶猛核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.fleetingCore.Name`** — EN: `Fleeting Core`
+  - **暂定译法**：疾逝核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 疾逝核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.fortuneCore.Name`** — EN: `Fortune Core`
+  - **暂定译法**：幸运核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幸运核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.glacialCore.Name`** — EN: `Glacial Core`
+  - **暂定译法**：冰川核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.glassCore.Name`** — EN: `Glass Core`
+  - **暂定译法**：玻璃核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 玻璃核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.goldenCore.Name`** — EN: `Golden Core`
+  - **暂定译法**：黄金核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 黄金核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.hangmansCore.Name`** — EN: `Hangman's Core`
+  - **暂定译法**：绞刑吏核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 绞刑吏核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.hoarderCore.Name`** — EN: `Hoarder Core`
+  - **暂定译法**：囤积者核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 囤积者核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.hollowCore.Name`** — EN: `Hollow Core`
+  - **暂定译法**：虚空核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 虚空核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.ironCore.Name`** — EN: `Iron Core`
+  - **暂定译法**：钢铁核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钢铁核心 | 参考[0.75] Iron Corpus => 钢铁尸骸 (activities.npc.crucibleVendor.structureUpgrades.respecStatue.level1.respecStatueVendorLevel1.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.lifebloomCore.Name`** — EN: `Lifebloom Core`
+  - **暂定译法**：生命绽放核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生命绽放核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.lucentCore.Name`** — EN: `Lucent Core`
+  - **暂定译法**：光辉核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 光辉核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.martyrsCore.Name`** — EN: `Martyr's Core`
+  - **暂定译法**：殉道者核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 殉道者核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.mendersCore.Name`** — EN: `Mender's Core`
+  - **暂定译法**：愈疗者核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 愈疗者核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.mendingCore.Name`** — EN: `Mending Core`
+  - **暂定译法**：修复核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 修复核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.mindflowCore.Name`** — EN: `Mindflow Core`
+  - **暂定译法**：心流核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心流核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.moltenCore.Name`** — EN: `Molten Core`
+  - **暂定译法**：熔火核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 熔火核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.oracleCore.Name`** — EN: `Oracle Core`
+  - **暂定译法**：先知核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 先知核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.overchannelCore.Name`** — EN: `Overchannel Core`
+  - **暂定译法**：超引导核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 超引导核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.pariahsCore.Name`** — EN: `Pariah's Core`
+  - **暂定译法**：弃民核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弃民核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.perfectCore.Name`** — EN: `Perfect Core`
+  - **暂定译法**：完美核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 完美核心 | 参考[0.67] Perfect => 完美 (ui.perfectGather.rankPerfect)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.pilgrimCore.Name`** — EN: `Pilgrim Core`
+  - **暂定译法**：朝圣者核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 朝圣者核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.potentialCore.Name`** — EN: `Potential Core`
+  - **暂定译法**：潜能核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 潜能核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.primalCore.Name`** — EN: `Primal Core`
+  - **暂定译法**：原始核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 原始核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.prismCore.Name`** — EN: `Prism Core`
+  - **暂定译法**：棱镜核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 棱镜核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.radiantCore.Name`** — EN: `Radiant Core`
+  - **暂定译法**：辉光核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 辉光核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.ragingCore.Name`** — EN: `Raging Core`
+  - **暂定译法**：狂怒核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂怒核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.rallyingCore.Name`** — EN: `Rallying Core`
+  - **暂定译法**：集结核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 集结核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.rejuvenatingCore.Name`** — EN: `Rejuvenating Core`
+  - **暂定译法**：焕活核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 焕活核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.renewalCore.Name`** — EN: `Renewal Core`
+  - **暂定译法**：复苏核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 复苏核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.repentantCore.Name`** — EN: `Repentant Core`
+  - **暂定译法**：忏悔核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 忏悔核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.restorativeCore.Name`** — EN: `Restorative Core`
+  - **暂定译法**：复原核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 复原核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.rottenCore.Name`** — EN: `Rotten Core`
+  - **暂定译法**：腐烂核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐烂核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.satedCore.Name`** — EN: `Sated Core`
+  - **暂定译法**：饱足核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 饱足核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.saturatedCore.Name`** — EN: `Saturated Core`
+  - **暂定译法**：饱和核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 饱和核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.scholarCore.Name`** — EN: `Scholar Core`
+  - **暂定译法**：学者核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 学者核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.sharpCore.Name`** — EN: `Sharp Core`
+  - **暂定译法**：锋利核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锋利核心 | 参考[0.67] Sharp => 锋利 (keywords.facets.criticalDamageIncreased1.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.soldiersCore.Name`** — EN: `Soldier's Core`
+  - **暂定译法**：士兵核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 士兵核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.spiderCore.Name`** — EN: `Spider Core`
+  - **暂定译法**：蜘蛛核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蜘蛛核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.stableCore.Name`** — EN: `Stable Core`
+  - **暂定译法**：稳定核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳定核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.steadyBreathCore.Name`** — EN: `Steady Breath Core`
+  - **暂定译法**：平稳呼吸核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 平稳呼吸核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.steadyHandCore.Name`** — EN: `Steady Hand Core`
+  - **暂定译法**：稳手核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳手核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.swarmsCore.Name`** — EN: `Swarm's Core`
+  - **暂定译法**：虫群核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 虫群核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.swirlingCore.Name`** — EN: `Swirling Core`
+  - **暂定译法**：旋流核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 旋流核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.temperedCore.Name`** — EN: `Tempered Core`
+  - **暂定译法**：淬炼核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 淬炼核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.tirelessCore.Name`** — EN: `Tireless Core`
+  - **暂定译法**：不倦核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不倦核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.treacherousCore.Name`** — EN: `Treacherous Core`
+  - **暂定译法**：诡诈核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 诡诈核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.unityCore.Name`** — EN: `Unity Core`
+  - **暂定译法**：团结核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 团结核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.verdantCore.Name`** — EN: `Verdant Core`
+  - **暂定译法**：碧绿核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碧绿核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.vigorousCore.Name`** — EN: `Vigorous Core`
+  - **暂定译法**：强健核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 强健核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.vitalCore.Name`** — EN: `Vital Core`
+  - **暂定译法**：生命核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生命核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.wandererCore.Name`** — EN: `Wanderer Core`
+  - **暂定译法**：流浪者核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 流浪者核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`cores.wardCore.Name`** — EN: `Ward Core`
+  - **暂定译法**：守护核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守护核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（entities）
+
+- [ ] **`entities.animActivity.playGuitar.assetInteractionPopupRef`** — EN: `Play`
+  - **暂定译法**：播放
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **线索与候选**：官中基础包译文: 播放 | 参考[0.67] Play Offline => 离线游戏 (ui.login.playOffline) | 参考[0.67] Play Online => 在线游戏 (ui.login.playOnline)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.interactives.levelInteractives.savorBomb.pickUpHint`** — EN: `Pick up bomb`
+  - **暂定译法**：捡起爆弹
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 捡起爆弹 | 参考[0.80] Pick up => 收起 (entities.items.houseItems.short.generalBlockPickupHintRecordRef)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.enemies.bounties.warricksRemnant.Name`** — EN: `Warrick's Remnant`
+  - **暂定译法**：沃里克的残骸
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沃里克的残骸 | 命中词汇: Warrick the Torn=变异者沃里克
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.enemies.plagued.blightHeart.Name`** — EN: `Blight Heart`
+  - **暂定译法**：瘟疫之心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫之心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.enemies.plagued.tornRetcher.Name`** — EN: `Torn Retcher`
+  - **暂定译法**：变异呕吐者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 变异呕吐者 | 命中词汇: The Torn=变异怪物
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.enemies.tornFowl.Name`** — EN: `Torn Fowl`
+  - **暂定译法**：变异禽鸟
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 变异禽鸟 | 命中词汇: The Torn=变异怪物
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.enemies.types.deadtide`** — EN: `Deadtide`
+  - **暂定译法**：死潮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 死潮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.enemies.types.devout`** — EN: `The Devout`
+  - **暂定译法**：虔信者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 虔信者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.enemies.types.hollowborn`** — EN: `Hollowborn`
+  - **暂定译法**：空洞之裔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 空洞之裔
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.enemies.types.inquisition`** — EN: `The Inquisition`
+  - **暂定译法**：宗教裁判所
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 宗教裁判所 | 参考[0.80] The Inquisition Arrives => 宗教裁判所到来 (ui.compendium.replayableCinematics.theInquisitionArrives.Name) | 命中词汇: Inquisition=宗教裁判所
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.bornGod.amabel.name`** — EN: `Amabel`
+  - **暂定译法**：阿玛贝尔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 阿玛贝尔 | 参考[0.86] Mabel => 梅布尔 (entities.npcs.friendly.windowDressing.sacrament.mabelTheTavernRegular.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.bornGod.edmund.name`** — EN: `Edmund`
+  - **暂定译法**：尤里
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 尤里
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.bornGod.kurt.name`** — EN: `Kurt`
+  - **暂定译法**：库尔特
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 库尔特
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.bornGod.leyot.name`** — EN: `Acolyte Leyot`
+  - **暂定译法**：信徒雷约特
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 信徒雷约特
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.bornGod.marKillian.name`** — EN: `Mar Killian`
+  - **暂定译法**：马尔·基利安
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 马尔·基利安
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.bornGod.myrna.name`** — EN: `Steward Myrna`
+  - **暂定译法**：管家米尔娜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 管家米尔娜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.hunters.flint.name`** — EN: `Flint`
+  - **暂定译法**：弗林特
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 弗林特
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.hunters.halvar.name`** — EN: `Halvar`
+  - **暂定译法**：哈尔瓦
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 哈尔瓦
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.hunters.hew.name`** — EN: `Hew`
+  - **暂定译法**：休
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 休
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.hunters.livia.name`** — EN: `Livia`
+  - **暂定译法**：莉维亚
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 莉维亚
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.hunters.rafe.name`** — EN: `Rafe`
+  - **暂定译法**：雷夫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 雷夫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.hunters.ynes.name`** — EN: `Kennelmaster Ynes`
+  - **暂定译法**：犬舍总管伊妮丝
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 犬舍总管伊妮丝
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.rootsThatBindNPCs.marinVillagers.kisa.name`** — EN: `Kisa`
+  - **暂定译法**：琪莎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 琪莎
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.rootsThatBindNPCs.marinVillagers.tali.name`** — EN: `Tali`
+  - **暂定译法**：塔莉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 塔莉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.sacramentGuard.farro.name`** — EN: `Guard Farro`
+  - **暂定译法**：守卫法罗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 守卫法罗
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.sacramentGuard.gaffin.name`** — EN: `Sutler Gaffin`
+  - **暂定译法**：随军商贩加芬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 随军商贩加芬
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.sacramentGuard.greaves.name`** — EN: `Constable Greaves`
+  - **暂定译法**：治安官格里夫斯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 治安官格里夫斯
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.sacramentGuard.hasker.name`** — EN: `Lieutenant Hasker`
+  - **暂定译法**：哈斯克中尉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 哈斯克中尉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.sacramentGuard.janis.name`** — EN: `Guard Janis`
+  - **暂定译法**：守卫贾妮丝
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守卫贾妮丝
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.sacramentGuard.morne.name`** — EN: `Corporal Morne`
+  - **暂定译法**：莫恩下士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 莫恩下士
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.sacramentGuard.quinn.name`** — EN: `Scoutmaster Quinn`
+  - **暂定译法**：斥候长奎因
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 斥候长奎因
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.scuttlers.marBettis.name`** — EN: `Mar Bettis`
+  - **暂定译法**：马尔·贝蒂斯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 马尔·贝蒂斯
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.scuttlers.marCybil.name`** — EN: `Mar Cybil`
+  - **暂定译法**：马尔·茜比尔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 马尔·茜比尔
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.scuttlers.marGenne.name`** — EN: `Mar Genne`
+  - **暂定译法**：马尔·珍妮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 马尔·珍妮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.scuttlers.marLascar.name`** — EN: `Mar Lascar`
+  - **暂定译法**：马尔·拉斯卡尔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 马尔·拉斯卡尔
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.scuttlers.marRennic.name`** — EN: `Mar Rennic`
+  - **暂定译法**：马尔·伦尼克
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 马尔·伦尼克
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.scuttlers.marRevna.name`** — EN: `Mar Revna`
+  - **暂定译法**：马尔·蕾芙娜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 马尔·蕾芙娜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.scuttlers.marSquinn.name`** — EN: `Mar Squinn`
+  - **暂定译法**：马尔·斯奎恩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 马尔·斯奎恩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.scuttlers.marSula.name`** — EN: `Mar Sula`
+  - **暂定译法**：马尔·苏拉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 马尔·苏拉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.severedHand.bickel.name`** — EN: `Bickel`
+  - **暂定译法**：比克尔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 比克尔
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.severedHand.drek.name`** — EN: `Drek`
+  - **暂定译法**：德雷克
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 德雷克
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.severedHand.finnegan.name`** — EN: `Finnegan`
+  - **暂定译法**：芬尼根
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 芬尼根
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.severedHand.geddywick.name`** — EN: `Geddywick`
+  - **暂定译法**：格迪威克
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 格迪威克
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.severedHand.rinTheWidow.name`** — EN: `Rin the Widow`
+  - **暂定译法**：寡妇琳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 寡妇琳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.quest.severedHand.thorn.name`** — EN: `Thorn`
+  - **暂定译法**：索恩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 索恩 | 参考[0.86] Thorns => 荆棘效果 (items.runes.thorns.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.story.callun.name`** — EN: `Callun`
+  - **暂定译法**：卡伦
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 卡伦
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.story.sentinelIrii.name`** — EN: `Sentinel Irii`
+  - **暂定译法**：哨兵伊里
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：Irii 暂译“伊里”。同版本未找到独立的中文对照，待核对人物名牌或配音。
+- [ ] **`entities.npcs.friendly.story.sentinelValis.name`** — EN: `Sentinel Valis`
+  - **暂定译法**：哨兵瓦里斯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：Valis 暂译“瓦里斯”。同版本未找到独立的中文对照，待核对人物名牌或配音。
+- [ ] **`entities.npcs.friendly.story.warden.name`** — EN: `The Warden`
+  - **暂定译法**：看守者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 看守者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.fifthCrucibleStatue.name`** — EN: `5th Trial Statue`
+  - **暂定译法**：敌潮试炼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 敌潮试炼
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.fourthCrucibleStatue.name`** — EN: `4th Trial Statue`
+  - **暂定译法**：第4座试炼雕像
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 第4座试炼雕像
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.secondCrucibleStatue.name`** — EN: `Trial of the Horde`
+  - **暂定译法**：邪恶试炼
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 邪恶试炼 | 旧公测译文: 敌潮试炼 (旧EN: Trial of the Horde)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.aveline.name`** — EN: `Aveline`
+  - **暂定译法**：艾芙琳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 艾芙琳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.bellopTheLaughingGuy.name`** — EN: `Bellop`
+  - **暂定译法**：贝洛普
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 贝洛普
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.bramPestilenceResearcher.name`** — EN: `Bram`
+  - **暂定译法**：布拉姆
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 布拉姆
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.dorrickInjured.name`** — EN: `Dorrick`
+  - **暂定译法**：多里克
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 多里克
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.elga.name`** — EN: `Elga`
+  - **暂定译法**：埃尔加
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 埃尔加 | 参考[0.67] Who? Elga? => 家里人？埃尔加么？ (NPCs.quests.spilledBlood.afterGateBreach.tristanAndLearlRamparts.jointInteractionLine6)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.frella.name`** — EN: `Frella`
+  - **暂定译法**：弗雷拉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弗雷拉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.iris.name`** — EN: `Iris`
+  - **暂定译法**：艾莉丝
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 艾莉丝
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.jaska.name`** — EN: `Jaska`
+  - **暂定译法**：雅斯卡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雅斯卡
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.jonathanGrievingHusband.name`** — EN: `Jonathan`
+  - **暂定译法**：乔纳森
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 乔纳森
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.ladyYsanne.name`** — EN: `Lady Ysanne`
+  - **暂定译法**：伊珊夫人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 伊珊夫人
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.marnell.name`** — EN: `Marnell`
+  - **暂定译法**：马内尔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 马内尔
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.morrisPosingThief.name`** — EN: `Morris`
+  - **暂定译法**：莫里斯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 莫里斯
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.quintonRandolphsSon.name`** — EN: `Quinton`
+  - **暂定译法**：昆顿
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 昆顿
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.risha.name`** — EN: `Risha`
+  - **暂定译法**：莉夏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 莉夏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.sigrid.name`** — EN: `Sigrid`
+  - **暂定译法**：西格莉德
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 西格莉德
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacrament.yadiraTheNithResearcher.name`** — EN: `Yadira`
+  - **暂定译法**：雅迪拉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雅迪拉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacramentSoldiers.sacramentSoldierSpearView.GuardStein`** — EN: `Guard Stein`
+  - **暂定译法**：守卫施泰因
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守卫施泰因
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`entities.npcs.friendly.windowDressing.sacramentSoldiers.sacramentSoldierSpearView.GuardWilkie`** — EN: `Guard Wilkie`
+  - **暂定译法**：守卫维尔基
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守卫维尔基
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（statusEffects）
+
+- [ ] **`statusEffects.actions.playerRig.cerimRunes.assassin.spectre.spectre.Name`** — EN: `Spectre Modifier`
+  - **暂定译法**：幽灵术
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幽灵术 | 参考[0.67] Spectre => 幽灵术 (items.runes.spectre.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.actions.playerRig.cerimRunes.guardian.pulseOfHealth.pulseOfHealth.Name`** — EN: `Pulse Of Health`
+  - **暂定译法**：生命脉动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生命脉动 | 参考[0.99] Pulse of Health => 生命脉动 (items.runes.health.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.boons.damage.critical.unique.reapersSurge.Name`** — EN: `Reapers Surge`
+  - **暂定译法**：冥使狂潮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冥使狂潮 | 参考[0.78] Reaper's Surge => 冥使狂潮 (boons.unique.critical.reapersSurge.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.bruteNailDropRetaliation.Name`** — EN: `Nail Drop`
+  - **暂定译法**：落钉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 落钉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitComposure.Name`** — EN: `Composure`
+  - **暂定译法**：沉着
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉着
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitCoverYourRetreat.Name`** — EN: `Cover Your Retreat`
+  - **暂定译法**：掩护撤退
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 掩护撤退
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitCrosswind.Name`** — EN: `Crosswind`
+  - **暂定译法**：侧风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 侧风
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitFeatherShot.Name`** — EN: `Feather Shot`
+  - **暂定译法**：羽击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 羽击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitFleetfoot.Name`** — EN: `Fleetfoot`
+  - **暂定译法**：疾足
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 疾足
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitFletchyBursts.Name`** — EN: `Talon Strike`
+  - **暂定译法**：弗莱奇重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弗莱奇重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitFletchyEmpowers.Name`** — EN: `Apex Predator`
+  - **暂定译法**：弗莱奇强化
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弗莱奇强化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitFletchyRains.Name`** — EN: `Volley of Quills`
+  - **暂定译法**：弗莱奇之雨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弗莱奇之雨
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitFletchyRescue.Name`** — EN: `Guardian Wing`
+  - **暂定译法**：弗莱奇救援
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弗莱奇救援
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitFlinch.Name`** — EN: `Flinch`
+  - **暂定译法**：畏缩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 畏缩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitHitAndRun.Name`** — EN: `Hit and Run`
+  - **暂定译法**：打带跑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 打带跑
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitKeepDistance.Name`** — EN: `Keep Distance`
+  - **暂定译法**：保持距离
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 保持距离
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitKinship.Name`** — EN: `Kinship`
+  - **暂定译法**：羁绊
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 羁绊
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitLightStep.Name`** — EN: `Light Step`
+  - **暂定译法**：轻盈步伐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 轻盈步伐
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitQuickNock.Name`** — EN: `Quick Nock`
+  - **暂定译法**：快速搭箭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 快速搭箭 | 参考[0.67] Quick => 迅捷 (keywords.facets.attackSpeedIncreased1.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitRazorRain.Name`** — EN: `Razor Rain`
+  - **暂定译法**：锋锐之雨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锋锐之雨 | 参考[0.67] Razor => 锋锐 (keywords.facets.criticalChanceIncreased2.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitRelentlessHunt.Name`** — EN: `Relentless Hunt`
+  - **暂定译法**：不懈狩猎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈狩猎 | 参考[0.69] Relentless Zeal => 无尽热忱 (boons.rare.focus.relentlessZeal.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitRicochet.Name`** — EN: `Ricochet`
+  - **暂定译法**：弹射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弹射
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitSnapShot.Name`** — EN: `Perfect Precision`
+  - **暂定译法**：快射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 快射 | 参考[0.67] Perfect => 完美 (ui.perfectGather.rankPerfect)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitSpiritBond.Name`** — EN: `Spirit Bond`
+  - **暂定译法**：灵魂纽带
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵魂纽带
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitUnbroken.Name`** — EN: `Unbroken`
+  - **暂定译法**：完好无损
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 完好无损
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitUntouched.Name`** — EN: `Untouched`
+  - **暂定译法**：毫发无伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毫发无伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.barrage.Name`** — EN: `Barrage`
+  - **暂定译法**：连射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 连射 | 参考[0.67] Lightning Barrage => 闪电弹幕 (items.runes.lightningBarrage.Name) | 参考[0.67] Plague Barrage => 疫毒弹幕 (items.runes.plagueBarrage.Name) | 参考[0.67] Trinity Barrage => 三重刃 (items.runes.trinityBarrage.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.hunterSInstinct.Name`** — EN: `Hunter's Instinct`
+  - **暂定译法**：猎人本能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猎人本能
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.barrageAdditionalProjFlag.Name`** — EN: `Split Shot`
+  - **暂定译法**：分裂射击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 分裂射击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.barrageBase.Name`** — EN: `Barrage`
+  - **暂定译法**：连射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 连射 | 参考[0.67] Lightning Barrage => 闪电弹幕 (items.runes.lightningBarrage.Name) | 参考[0.67] Plague Barrage => 疫毒弹幕 (items.runes.plagueBarrage.Name) | 参考[0.67] Trinity Barrage => 三重刃 (items.runes.trinityBarrage.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.barrageClarityFlag.Name`** — EN: `Deadeye`
+  - **暂定译法**：神射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神射
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.huntersAndGatherers.Name`** — EN: `Hunters And Gatherers`
+  - **暂定译法**：狩猎与采集
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狩猎与采集
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.huntersInstinctBase.Name`** — EN: `Hunter's Instinct`
+  - **暂定译法**：猎人本能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猎人本能
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.huntersInstinctFocusFlag.Name`** — EN: `Hunter's Patience`
+  - **暂定译法**：猎人的忍耐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猎人的忍耐 | 参考[0.67] Patience => 忍耐 (items.gear.offHands.bows.patience.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.huntersInstinctPrecisionFlag.Name`** — EN: `Marksmanship`
+  - **暂定译法**：神射术
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神射术
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.wildernessTrainingBase.Name`** — EN: `Wilderness Training`
+  - **暂定译法**：荒野训练
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 荒野训练
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.wildernessTrainingFirstStrike.Name`** — EN: `First Strike`
+  - **暂定译法**：先发制人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 先发制人 | 参考[0.70] Frost Strike => 冰霜突击 (items.runes.frostStrike.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.wildernessTrainingPersistIntoCombatFlag.Name`** — EN: `Survivalist`
+  - **暂定译法**：生存专家
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生存专家 | 参考[0.80] Survival  => 生存  (ui.mainMenu.pathSurvival)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.windRunnerQuickFlag.Name`** — EN: `Follow The Wind`
+  - **暂定译法**：追风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 追风
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.secondVersion.windrunner.Name`** — EN: `Windrunner`
+  - **暂定译法**：御风行者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 御风行者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.archer.traits.survivalist.Name`** — EN: `Survivalist`
+  - **暂定译法**：生存专家
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生存专家 | 参考[0.80] Survival  => 生存  (ui.mainMenu.pathSurvival)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitBloodInTheWater.Name`** — EN: `Bad Omen`
+  - **暂定译法**：水中之血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 水中之血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitBreakaway.Name`** — EN: `Breakaway`
+  - **暂定译法**：脱身
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脱身
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitEcho.Name`** — EN: `Echo`
+  - **暂定译法**：回响
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回响 | 参考[0.67] Dual Echo => 双重回响 (boons.rare.luck.dualEcho.Name) | 参考[0.67] Echo Heal => 回声治疗 (entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.echoHeal.name) | 参考[0.67] Echoes => 回声 (ui.boonScreen.BoonTitle)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitFromTheDark.Name`** — EN: `Loophole`
+  - **暂定译法**：暗中袭来
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗中袭来
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitGhostStory.Name`** — EN: `Ghost Story`
+  - **暂定译法**：鬼故事
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鬼故事
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitHeldBreath.Name`** — EN: `Final Glance`
+  - **暂定译法**：屏息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 屏息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitIndictment.Name`** — EN: `Killing Intent`
+  - **暂定译法**：定罪
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 定罪
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitJudgementDay.Name`** — EN: `Phantom Limb`
+  - **暂定译法**：审判之日
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 审判之日
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitMistrial.Name`** — EN: `Mistrial`
+  - **暂定译法**：无效审判
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 无效审判
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitOpeningStatement.Name`** — EN: `Restitution`
+  - **暂定译法**：开场白
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 开场白
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitReasonableDoubt.Name`** — EN: `Apparition`
+  - **暂定译法**：幻影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻影
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitSentence.Name`** — EN: `Sentence`
+  - **暂定译法**：判决
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 判决
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitShadowStep.Name`** — EN: `Through the Veil`
+  - **暂定译法**：暗影步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗影步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitSlipPast.Name`** — EN: `Intangible`
+  - **暂定译法**：趁隙溜过
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 趁隙溜过
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitStakeout.Name`** — EN: `Stakeout`
+  - **暂定译法**：埋伏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 埋伏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitSummaryExecution.Name`** — EN: `Death Warrant`
+  - **暂定译法**：处决令
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 处决令
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitVanish.Name`** — EN: `Vanish`
+  - **暂定译法**：消失
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 消失
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitVeiledPresence.Name`** — EN: `Veiled Presence`
+  - **暂定译法**：隐匿气息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 隐匿气息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitBloodFeud.Name`** — EN: `Blood Feud`
+  - **暂定译法**：血仇
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血仇
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitBrawn.Name`** — EN: `Brawn`
+  - **暂定译法**：蛮力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蛮力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitCrushingMomentum.Name`** — EN: `Crushing Momentum`
+  - **暂定译法**：碾压势能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碾压势能 | 参考[0.67] Momentum => 势能 (boons.common.damage.momentum.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitEarthshaker.Name`** — EN: `Earthshaker`
+  - **暂定译法**：撼地者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 撼地者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitFollowThrough.Name`** — EN: `Follow Through`
+  - **暂定译法**：顺势追击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 顺势追击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitGrudge.Name`** — EN: `Grudge`
+  - **暂定译法**：积怨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 积怨
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitHeavyHands.Name`** — EN: `Heavy Hands`
+  - **暂定译法**：重手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 重手
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitPainIsFuel.Name`** — EN: `Pain is Fuel`
+  - **暂定译法**：以痛为薪
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以痛为薪
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitPileOn.Name`** — EN: `Pile On`
+  - **暂定译法**：乘胜追击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 乘胜追击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitShrugItOff.Name`** — EN: `Shrug It Off`
+  - **暂定译法**：不痛不痒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不痛不痒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitSkullsplitter.Name`** — EN: `Skullsplitter`
+  - **暂定译法**：裂颅者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裂颅者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitThickHide.Name`** — EN: `Thick Hide`
+  - **暂定译法**：厚皮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 厚皮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitTradeBlows.Name`** — EN: `Trade Blows`
+  - **暂定译法**：以伤换伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以伤换伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianTraitBloodied.Name`** — EN: `Bloodied`
+  - **暂定译法**：浴血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 浴血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianTraitDemonWithin.Name`** — EN: `Demon Within`
+  - **暂定译法**：心魔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心魔
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianTraitSavageSwing.Name`** — EN: `Savage Swing`
+  - **暂定译法**：野蛮挥击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野蛮挥击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.bloodbath.Name`** — EN: `Bloodbath`
+  - **暂定译法**：血浴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血浴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.crackThemOpen.Name`** — EN: `Crack Them Open`
+  - **暂定译法**：破其甲壳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 破其甲壳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.crushingFortressFlag.Name`** — EN: `Crushing Fortress`
+  - **暂定译法**：碾压堡垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碾压堡垒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.crushingGravity.Name`** — EN: `Crushing Gravity`
+  - **暂定译法**：碾压重力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碾压重力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.fortress.Name`** — EN: `Fortress`
+  - **暂定译法**：堡垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 堡垒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.layToRest.Name`** — EN: `Lay to Rest`
+  - **暂定译法**：送入安息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 送入安息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.primalInstinct.Name`** — EN: `Primal Instinct`
+  - **暂定译法**：原始本能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 原始本能
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.roarOfTriumph.Name`** — EN: `Roar Of Triumph`
+  - **暂定译法**：凯旋怒吼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凯旋怒吼
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.stonewallFlag.Name`** — EN: `Stonewall`
+  - **暂定译法**：石墙
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 石墙
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.barbarian.traits.unstoppableForce.Name`** — EN: `Unstoppable Force`
+  - **暂定译法**：势不可挡之力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 势不可挡之力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.berserkerTraitLeanIn.Name`** — EN: `Lean In`
+  - **暂定译法**：迎击而上
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 迎击而上
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.berserkerTraitRedThirst.Name`** — EN: `Red Thirst`
+  - **暂定译法**：赤红渴望
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 赤红渴望
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.berserkerTraitSeeRed.Name`** — EN: `See Red`
+  - **暂定译法**：怒火攻心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 怒火攻心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.berserkerTraitTheStruggler.Name`** — EN: `Struggler's Resolve`
+  - **暂定译法**：挣扎者的决意
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 挣扎者的决意
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.berserkersBargain.Name`** — EN: `Berserker's Bargain`
+  - **暂定译法**：狂战士的交易
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂战士的交易 | 命中词汇: Berserker=狂战士
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.bloodFurnace.Name`** — EN: `Blood Furnace`
+  - **暂定译法**：血之熔炉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血之熔炉 | 参考[0.67] Furnace => 熔炉 (entities.crafting.refineries.furnace.tier1VendorFurnaceData.assetRefineryNameRecordRef)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.bloodRage.Name`** — EN: `Blood Rage`
+  - **暂定译法**：血怒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血怒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.bloodRite.Name`** — EN: `Blood Rite`
+  - **暂定译法**：血之仪式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血之仪式
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.cleaveDeep.Name`** — EN: `Cleave Deep`
+  - **暂定译法**：深斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 深斩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.corneredAnimal.Name`** — EN: `Cornered Animal`
+  - **暂定译法**：困兽之斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 困兽之斗
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.coup.Name`** — EN: `Coup`
+  - **暂定译法**：神来一击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神来一击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.grit.Name`** — EN: `Grit`
+  - **暂定译法**：毅力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毅力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.monster.Name`** — EN: `Monster`
+  - **暂定译法**：怪物
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 怪物
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.scarTissue.Name`** — EN: `Scar Tissue`
+  - **暂定译法**：疤痕组织
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 疤痕组织
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.tasteOfBlood.Name`** — EN: `Taste of Blood`
+  - **暂定译法**：嗜血滋味
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血滋味
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.rallyKit.woundedBeast.Name`** — EN: `Wounded Beast`
+  - **暂定译法**：负伤野兽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 负伤野兽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.doubleEdgedSword.Name`** — EN: `Double Edged Sword`
+  - **暂定译法**：双刃剑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双刃剑
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.battleHunger.Name`** — EN: `Battle Hunger`
+  - **暂定译法**：战意饥渴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战意饥渴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.bearskinBarrier.Name`** — EN: `Bearskin`
+  - **暂定译法**：熊皮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 熊皮 | 参考[0.67] Boarskin => 野猪皮 (entities.npcs.enemies.types.boarskin) | 参考[0.67] Boarskin => 野猪皮氏族 (entities.npcs.humanoids.boarskin.humanoidBoarskinVariant.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.bearskinStamina.Name`** — EN: `Open Wounds`
+  - **暂定译法**：毫发无伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毫发无伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.breakingPoint.Name`** — EN: `Breaking Point`
+  - **暂定译法**：崩溃临界
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 崩溃临界
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.doubleEdgedAxeBasePeriodicProxy.Name`** — EN: `Double Edged Axe`
+  - **暂定译法**：双刃斧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双刃斧
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.doubleEdgedAxeDmgUpgrade.Name`** — EN: `Razor's Edge`
+  - **暂定译法**：锋锐之刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锋锐之刃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.forsaken.Name`** — EN: `Seeing Red`
+  - **暂定译法**：怒火攻心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 怒火攻心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.gritBase.Name`** — EN: `Grit`
+  - **暂定译法**：毅力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毅力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.juggernautFlag.Name`** — EN: `Juggernaut`
+  - **暂定译法**：主宰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 主宰 | 参考[0.73] Blind Juggernaut => 盲眼主宰 (boons.plagued.critical.blindJuggernaut.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.rageGuardFlag.Name`** — EN: `Rage Guard`
+  - **暂定译法**：狂怒护卫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂怒护卫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.woundedBeastBase.Name`** — EN: `Wounded Beast`
+  - **暂定译法**：负伤野兽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 负伤野兽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.berserker.traits.upgradableTraits.woundedBeastHealFlag.Name`** — EN: `Taste of Blood`
+  - **暂定译法**：嗜血滋味
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血滋味
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitBristleback.Name`** — EN: `Bristleback`
+  - **暂定译法**：刺背
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 刺背
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitBrittleShell.Name`** — EN: `Brittle Shell`
+  - **暂定译法**：脆壳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脆壳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitHardenedShell.Name`** — EN: `Hardened Shell`
+  - **暂定译法**：硬化甲壳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 硬化甲壳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitOldScores.Name`** — EN: `Old Scores`
+  - **暂定译法**：旧账
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 旧账
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitPincushion.Name`** — EN: `Pincushion`
+  - **暂定译法**：针垫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 针垫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitQuillward.Name`** — EN: `Quillward`
+  - **暂定译法**：棘刺护卫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 棘刺护卫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitShellbound.Name`** — EN: `Hard Knocks`
+  - **暂定译法**：千锤百炼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 千锤百炼
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitSkewer.Name`** — EN: `Skewer`
+  - **暂定译法**：穿刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 穿刺 | 参考[0.67] Fish Skewer => 烤鱼串 (items.consumables.cookedMeals.elegantPlatter.fishSkewer.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitSlowGrowth.Name`** — EN: `Slow Growth`
+  - **暂定译法**：缓慢生长
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 缓慢生长
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitSpite.Name`** — EN: `Spite`
+  - **暂定译法**：怨恨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 怨恨 | 参考[0.67] Death's Spite => 死亡之怨 (boons.common.damage.deathsSpite.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitStoneshell.Name`** — EN: `Stoneshell`
+  - **暂定译法**：石壳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 石壳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitThickSkin.Name`** — EN: `Thick Skin`
+  - **暂定译法**：皮糙肉厚
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 皮糙肉厚
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitThornwake.Name`** — EN: `Thornwake`
+  - **暂定译法**：荆棘之痕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 荆棘之痕
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitTurtleUp.Name`** — EN: `Turtle Up`
+  - **暂定译法**：龟缩防御
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 龟缩防御
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitVengefulHide.Name`** — EN: `Vengeful Hide`
+  - **暂定译法**：复仇之皮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 复仇之皮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitWeightedQuills.Name`** — EN: `Weighted Quills`
+  - **暂定译法**：沉重棘刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重棘刺
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.bludgeon.Name`** — EN: `Bludgeon`
+  - **暂定译法**：重锤连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 重锤连击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.boneCrusher.Name`** — EN: `Bone Crusher`
+  - **暂定译法**：碎骨者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碎骨者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.breach.Name`** — EN: `Breach`
+  - **暂定译法**：破绽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 破绽 | 参考[0.67] The Breach => 突破 (ui.compendium.replayableCinematics.theBreach.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.chargedResolve.Name`** — EN: `Charged Resolve`
+  - **暂定译法**：蓄力决心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蓄力决心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.desperation.Name`** — EN: `Desperation`
+  - **暂定译法**：绝境
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 绝境
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.digDeep.Name`** — EN: `Dig Deep`
+  - **暂定译法**：挖掘潜力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 挖掘潜力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.disarm.Name`** — EN: `Disarm`
+  - **暂定译法**：缴械
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 缴械
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.dontFlinch.Name`** — EN: `Don't Flinch`
+  - **暂定译法**：毫不畏缩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毫不畏缩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.finishThem.Name`** — EN: `Finish Them`
+  - **暂定译法**：了结他们
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 了结他们
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.force.Name`** — EN: `Force`
+  - **暂定译法**：蛮力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蛮力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.fury.Name`** — EN: `Fury`
+  - **暂定译法**：怒火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 怒火 | 参考[0.67] Fury Felled => 终结狂怒 (activities.npc.captainRandolph.bounties.generic.lumberjackFemaleBounty.name) | 参考[0.67] Storm's Fury => 风暴之怒 (boons.plagued.lightning.stormsFury.Name) | 参考[0.67] Blitzing Fury => 疾风怒意 (boons.rare.equipment.blitzingFury.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.groundAndPound.Name`** — EN: `Ground And Pound`
+  - **暂定译法**：倒地追击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 倒地追击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.ironLungs.Name`** — EN: `Iron Lungs`
+  - **暂定译法**：钢铁之肺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钢铁之肺
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.lastGasp.Name`** — EN: `Last Gasp`
+  - **暂定译法**：最后一息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最后一息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.lowBlow.Name`** — EN: `Low Blow`
+  - **暂定译法**：阴招
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 阴招
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.punish.Name`** — EN: `Punish`
+  - **暂定译法**：惩戒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 惩戒 | 参考[0.67] Punishment => 惩罚 (ui.boonScreen.Types.Punishment)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.skullCrusher.Name`** — EN: `Skull Crusher`
+  - **暂定译法**：碎颅者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碎颅者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.steadyBlows.Name`** — EN: `Steady Blows`
+  - **暂定译法**：稳健打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳健打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.brute.traits.victoryResolve.Name`** — EN: `Victory Resolve`
+  - **暂定译法**：胜利决心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 胜利决心 | 参考[0.67] Victory => 胜利 (ui.duelHud.victoryToast)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitAegisChant.Name`** — EN: `Aegis Chant`
+  - **暂定译法**：神盾颂歌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾颂歌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitAnathema.Name`** — EN: `Anathema`
+  - **暂定译法**：绝罚
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 绝罚
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitKindling.Name`** — EN: `Devotion`
+  - **暂定译法**：火绒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火绒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitLivingShrine.Name`** — EN: `Living Shrine`
+  - **暂定译法**：活体圣坛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体圣坛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitMeasuredBlows.Name`** — EN: `Measured Blows`
+  - **暂定译法**：稳健打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳健打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitOffering.Name`** — EN: `Offering`
+  - **暂定译法**：供品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 供品 | 参考[0.92] Offerings => 献祭道具 (ui.common.crucibleVendorBuildProjects)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitOpenHand.Name`** — EN: `Open Hand`
+  - **暂定译法**：敞开之手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 敞开之手
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitOverflow.Name`** — EN: `Overflow`
+  - **暂定译法**：溢流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 溢流
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitRefrain.Name`** — EN: `Refrain`
+  - **暂定译法**：副歌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 副歌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitStandFast.Name`** — EN: `Stand Fast`
+  - **暂定译法**：坚守阵地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚守阵地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitTithe.Name`** — EN: `Tithe`
+  - **暂定译法**：什一税
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 什一税
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitToll.Name`** — EN: `Toll`
+  - **暂定译法**：钟鸣
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钟鸣
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitTrialByFire.Name`** — EN: `Trial by Fire`
+  - **暂定译法**：烈火试炼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 烈火试炼
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitWarChant.Name`** — EN: `War Chant`
+  - **暂定译法**：战歌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战歌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitWardingVerse.Name`** — EN: `Warding Verse`
+  - **暂定译法**：守护诗篇
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守护诗篇
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.holyKit.clericHolyTraitWellspring.Name`** — EN: `Wellspring`
+  - **暂定译法**：源泉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 源泉 | 参考[0.67] Stamina Wellspring => 体力源泉 (items.runes.stamina.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.absolution.Name`** — EN: `Absolution`
+  - **暂定译法**：赦罪
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 赦罪 | 参考[0.75] Resolution => 决心 (boons.rare.stamina.resolution.Name) | 参考[0.75] Resolution => 分辨率 (ui.settings.display.resolution)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.benediction.Name`** — EN: `Benediction`
+  - **暂定译法**：祝祷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 祝祷
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.breachOfFervor.Name`** — EN: `Breach of Fervor`
+  - **暂定译法**：狂热破绽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂热破绽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.churchsBlessing.Name`** — EN: `Church's Blessing`
+  - **暂定译法**：教会的祝福
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 教会的祝福
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.communionOfEffort.Name`** — EN: `Communion of Effort`
+  - **暂定译法**：同心协力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 同心协力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.holyPurge.Name`** — EN: `Holy Purge`
+  - **暂定译法**：圣光净化
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 圣光净化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.livingEffigy.Name`** — EN: `Living Effigy`
+  - **暂定译法**：活体人偶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体人偶 | 参考[0.67] Effigy => 雕像 (ui.common.effigyVendorOption)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.livingEffigyBuff.Name`** — EN: `Living Effigy`
+  - **暂定译法**：活体人偶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体人偶 | 参考[0.67] Effigy => 雕像 (ui.common.effigyVendorOption)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.livingEffigyCooldown.Name`** — EN: `Living Effigy Cooldown`
+  - **暂定译法**：活体人偶冷却
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体人偶冷却
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.mercifulPrayer.Name`** — EN: `Merciful Prayer`
+  - **暂定译法**：仁慈祷言
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 仁慈祷言
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.miraculousOverflow.Name`** — EN: `Miraculous Overflow`
+  - **暂定译法**：神迹溢流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神迹溢流
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.penitentsRecoil.Name`** — EN: `Penitent’s Recoil`
+  - **暂定译法**：忏悔者的反冲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 忏悔者的反冲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.providentialGrace.Name`** — EN: `Providential Grace`
+  - **暂定译法**：天佑恩典
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 天佑恩典
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.reverberatingGrace.Name`** — EN: `Reverberating Grace`
+  - **暂定译法**：回荡恩典
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回荡恩典
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.sacredReserve.Name`** — EN: `Sacred Reserve`
+  - **暂定译法**：神圣储备
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神圣储备
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.unyieldingLitany.Name`** — EN: `Unyielding Litany`
+  - **暂定译法**：不屈连祷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不屈连祷
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cleric.traits.vesselOfGrace.Name`** — EN: `Vessel of Grace`
+  - **暂定译法**：恩典之器
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恩典之器
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitDivineConduit.Name`** — EN: `Divine Conduit`
+  - **暂定译法**：神圣导体
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神圣导体
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitJudgement.Name`** — EN: `Judgement`
+  - **暂定译法**：审判
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 审判
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitLivingLightning.Name`** — EN: `Living Lightning`
+  - **暂定译法**：活体闪电
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体闪电 | 参考[0.72] Lightning Leap => 闪电之跃 (items.runes.lightningLeap.Name) | 参考[0.67] Lightning Rod => 引雷针 (boons.unique.lightning.lightningRod.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitMartyrsAnswer.Name`** — EN: `Martyr's Answer`
+  - **暂定译法**：殉道者的回应
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 殉道者的回应
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitPenitentsBreath.Name`** — EN: `Penitent's Breath`
+  - **暂定译法**：忏悔者之息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 忏悔者之息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitPurgeTheWicked.Name`** — EN: `Purge the Wicked`
+  - **暂定译法**：净化邪恶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 净化邪恶
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitSmitingGround.Name`** — EN: `Smiting Ground`
+  - **暂定译法**：惩戒之地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 惩戒之地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitStormForgedHarness.Name`** — EN: `Storm-Forged Harness`
+  - **暂定译法**：风暴铸甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴铸甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitStormInfusion.Name`** — EN: `Storm Infusion`
+  - **暂定译法**：风暴注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴注入 | 命中词汇: Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.traits.battleHymnFlag.Name`** — EN: `Battle Hymn`
+  - **暂定译法**：战斗圣歌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战斗圣歌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.traits.breakTheirWill.Name`** — EN: `Break Their Will`
+  - **暂定译法**：摧其意志
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 摧其意志
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.traits.circuitBreaker.Name`** — EN: `Circuit Breaker`
+  - **暂定译法**：断路器
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 断路器
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.traits.consecratedGround.Name`** — EN: `Consecrated Ground`
+  - **暂定译法**：祝圣之地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 祝圣之地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.traits.divineEndurance.Name`** — EN: `Divine Endurance`
+  - **暂定译法**：神圣耐久
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神圣耐久 | 参考[0.67] Endurance => 耐久 (boons.common.stamina.endurance.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.traits.divineWrathFlag.Name`** — EN: `Divine Wrath`
+  - **暂定译法**：神圣之怒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神圣之怒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.traits.hallowedGround.Name`** — EN: `Hallowed Ground`
+  - **暂定译法**：圣洁之地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 圣洁之地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.traits.pegasusDrive.Name`** — EN: `Marching Orders`
+  - **暂定译法**：行军令
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 行军令
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.crusader.traits.purgeTheWicked.Name`** — EN: `Purge the Wicked`
+  - **暂定译法**：净化邪恶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 净化邪恶
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitBootlegBrew.Name`** — EN: `Makeshift Concoction`
+  - **暂定译法**：简陋药剂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 简陋药剂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitButterfingers.Name`** — EN: `Parting Gift`
+  - **暂定译法**：临别赠礼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 临别赠礼
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitChainReaction.Name`** — EN: `Unstable Reaction`
+  - **暂定译法**：不稳定反应
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不稳定反应
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitDeadMansDrop.Name`** — EN: `Dead Man's Drop`
+  - **暂定译法**：死者遗落
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 死者遗落
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitDevilsBrew.Name`** — EN: `Devil's Brew`
+  - **暂定译法**：恶魔佳酿
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶魔佳酿
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitFireInTheHole.Name`** — EN: `Double or Nothing`
+  - **暂定译法**：黑市赌注
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 黑市赌注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitHotPotato.Name`** — EN: `Light the Fuse`
+  - **暂定译法**：诡计餐盘
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 诡计餐盘
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitIronStomach.Name`** — EN: `Iron Stomach`
+  - **暂定译法**：钢铁之胃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钢铁之胃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitJackpot.Name`** — EN: `Fool's Fortune`
+  - **暂定译法**：头奖
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 头奖
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitOnTheHouse.Name`** — EN: `On the House`
+  - **暂定译法**：本店请客
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 本店请客
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitOverdose.Name`** — EN: `Addict`
+  - **暂定译法**：猛药
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猛药
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitPickpocket.Name`** — EN: `Bootlegger`
+  - **暂定译法**：私酒贩子
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 私酒贩子
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitPowderKeg.Name`** — EN: `Powder Keg`
+  - **暂定译法**：火药桶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火药桶
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitRumRunner.Name`** — EN: `Breaking Bread`
+  - **暂定译法**：分食面包
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 分食面包
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitSleightOfHand.Name`** — EN: `Sleight of Hand`
+  - **暂定译法**：妙手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 妙手
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitWetWhistle.Name`** — EN: `Liquid Courage`
+  - **暂定译法**：借酒壮胆
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 借酒壮胆
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatTraitCherryOnTop.Name`** — EN: `Cherry on Top`
+  - **暂定译法**：锦上添花
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锦上添花
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.savorKit.cutthroatTraitDirtyBombs.Name`** — EN: `Tainted Powder`
+  - **暂定译法**：污秽火药
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 污秽火药
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.cheapShot.Name`** — EN: `Cheap Shot`
+  - **暂定译法**：阴招
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 阴招
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.crowdPleaser.Name`** — EN: `Crowd Pleaser`
+  - **暂定译法**：满堂喝彩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 满堂喝彩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.cutAndRun.Name`** — EN: `Cut And Run`
+  - **暂定译法**：砍了就跑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 砍了就跑
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.deadlyReputation.Name`** — EN: `Deadly Reputation`
+  - **暂定译法**：致命名声
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致命名声
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.dirtyRiposte.Name`** — EN: `Dirty Riposte`
+  - **暂定译法**：卑劣还击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 卑劣还击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.encore.Name`** — EN: `Encore`
+  - **暂定译法**：返场
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 返场
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.flourish.Name`** — EN: `Flourish`
+  - **暂定译法**：炫技
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 炫技
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.flourishB.Name`** — EN: `Grand Flourish`
+  - **暂定译法**：华丽炫技
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 华丽炫技
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.infamousDisplay.Name`** — EN: `Infamous Display`
+  - **暂定译法**：恶名展示
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶名展示 | 参考[0.67] Display => 显示 (ui.settings.display.display)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.infamy.Name`** — EN: `Infamy`
+  - **暂定译法**：恶名
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶名
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.infamyB.Name`** — EN: `Infamous`
+  - **暂定译法**：恶名昭彰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶名昭彰
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.legendaryCutthroat.Name`** — EN: `Legendary Cutthroat`
+  - **暂定译法**：传奇割喉者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 传奇割喉者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.legendaryCutthroatA.Name`** — EN: `Showstopper`
+  - **暂定译法**：压轴好戏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 压轴好戏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.noLooseEnds.Name`** — EN: `No Loose Ends`
+  - **暂定译法**：不留后患
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不留后患
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.rearAdvantage.Name`** — EN: `Rear Advantage`
+  - **暂定译法**：背后优势
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 背后优势
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.redHanded.Name`** — EN: `Red-Handed`
+  - **暂定译法**：人赃俱获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 人赃俱获
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.secondVersion.devilsBrew.Name`** — EN: `Devil's Brew`
+  - **暂定译法**：恶魔佳酿
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶魔佳酿
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.secondVersion.dirtyFightingWeak.Name`** — EN: `Dirty Fighting`
+  - **暂定译法**：下三滥打法
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 下三滥打法
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.secondVersion.drunkenResilienceFlag.Name`** — EN: `Drunken Resilience`
+  - **暂定译法**：醉酒韧劲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 醉酒韧劲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.secondVersion.rumRunnerSavor.Name`** — EN: `Rum Runner`
+  - **暂定译法**：朗姆私贩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 朗姆私贩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.showmansEscape.Name`** — EN: `Showman's Escape`
+  - **暂定译法**：艺人脱身术
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 艺人脱身术
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.cutthroat.traits.showmansEscapeA.Name`** — EN: `Showman's Step`
+  - **暂定译法**：艺人步法
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 艺人步法
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitAerialMark.Name`** — EN: `Wind Shear`
+  - **暂定译法**：风切
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风切
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitAimingDiscipline.Name`** — EN: `Aiming Discipline`
+  - **暂定译法**：瞄准纪律
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瞄准纪律
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitDeathFromAbove.Name`** — EN: `Feint and Counter`
+  - **暂定译法**：佯攻反击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 佯攻反击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitDistanceDiscipline.Name`** — EN: `Distance Discipline`
+  - **暂定译法**：距离纪律
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 距离纪律
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitFailsafeLanding.Name`** — EN: `Failsafe Landing`
+  - **暂定译法**：安全着陆
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 安全着陆
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitFocusedTrajectory.Name`** — EN: `Stormborne`
+  - **暂定译法**：生于风暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生于风暴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitKeenTrajectory.Name`** — EN: `Thunder Veil`
+  - **暂定译法**：雷霆之幕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雷霆之幕
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitMarkedDescent.Name`** — EN: `Death From Above`
+  - **暂定译法**：天降死神
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 天降死神
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitMeasuredThrust.Name`** — EN: `Measured Thrust`
+  - **暂定译法**：稳健突刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳健突刺 | 参考[0.67] Thrust => 突刺 (items.runes.thrust.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitSlipstreamRecovery.Name`** — EN: `Slipstream Recovery`
+  - **暂定译法**：气流恢复
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气流恢复
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitSlipstreamReversal.Name`** — EN: `Slipstream Reversal`
+  - **暂定译法**：气流逆转
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气流逆转
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitSpearsReach.Name`** — EN: `Spear's Reach`
+  - **暂定译法**：长矛攻距
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 长矛攻距 | 命中词汇: Spear=长矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitStudiedKill.Name`** — EN: `Studied Kill`
+  - **暂定译法**：精算击杀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精算击杀
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitTailwind.Name`** — EN: `Tailwind`
+  - **暂定译法**：顺风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 顺风
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.stormKit.dragoonStormTraitWindstep.Name`** — EN: `Windstep`
+  - **暂定译法**：风步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.aerialMark.Name`** — EN: `Aerial Mark`
+  - **暂定译法**：空袭印记
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 空袭印记
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.deathFromAbove.Name`** — EN: `Death from Above`
+  - **暂定译法**：天降死神
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 天降死神
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.distanceDiscipline.Name`** — EN: `Distance Discipline`
+  - **暂定译法**：距离纪律
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 距离纪律
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.failsafeLanding.Name`** — EN: `Failsafe Landing`
+  - **暂定译法**：安全着陆
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 安全着陆
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.focusedTrajectory.Name`** — EN: `Focused Trajectory`
+  - **暂定译法**：专注弹道
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 专注弹道
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.keenTrajectory.Name`** — EN: `Keen Trajectory`
+  - **暂定译法**：锐利弹道
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锐利弹道
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.markedDescent.Name`** — EN: `Marked Descent`
+  - **暂定译法**：印记俯冲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 印记俯冲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.measuredThrust.Name`** — EN: `Measured Thrust`
+  - **暂定译法**：稳健突刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳健突刺 | 参考[0.67] Thrust => 突刺 (items.runes.thrust.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.precision.Name`** — EN: `Aiming Discipline`
+  - **暂定译法**：瞄准纪律
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瞄准纪律
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.precisionB.Name`** — EN: `Perfect Aim`
+  - **暂定译法**：完美瞄准
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 完美瞄准 | 参考[0.71] Perfect => 完美 (ui.perfectGather.rankPerfect)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.slipstreamRecovery.Name`** — EN: `Slipstream Recovery`
+  - **暂定译法**：气流恢复
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气流恢复
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.slipstreamReversal.Name`** — EN: `Slipstream Reversal`
+  - **暂定译法**：气流逆转
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气流逆转
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.spearsReach.Name`** — EN: `Spear's Reach`
+  - **暂定译法**：长矛攻距
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 长矛攻距 | 命中词汇: Spear=长矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.studiedKill.Name`** — EN: `Studied Kill`
+  - **暂定译法**：精算击杀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精算击杀
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.terminalVelocity.Name`** — EN: `Tailwind`
+  - **暂定译法**：顺风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 顺风
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.windstep.Name`** — EN: `Windstep`
+  - **暂定译法**：风步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.dragoon.traits.windstepB.Name`** — EN: `Slipstream Surge`
+  - **暂定译法**：气流涌动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气流涌动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitAnsweringSteel.Name`** — EN: `Answering Steel`
+  - **暂定译法**：钢刃回应
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钢刃回应
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitCaughtSteel.Name`** — EN: `Light Footwork`
+  - **暂定译法**：轻盈步法
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 轻盈步法
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitIronStance.Name`** — EN: `Razor's Edge`
+  - **暂定译法**：锋锐之刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锋锐之刃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitMeasuredReply.Name`** — EN: `Measured Reply`
+  - **暂定译法**：从容应对
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 从容应对
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitMortalPoint.Name`** — EN: `Mortal Point`
+  - **暂定译法**：致命一点
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致命一点
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitProbingThrust.Name`** — EN: `Probing Thrust`
+  - **暂定译法**：试探突刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 试探突刺 | 参考[0.67] Thrust => 突刺 (items.runes.thrust.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitRacingPulse.Name`** — EN: `Cutting Reply`
+  - **暂定译法**：犀利回击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 犀利回击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitRunicCounter.Name`** — EN: `Runic Counter`
+  - **暂定译法**：符文反制
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 符文反制
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitSlipTheBlade.Name`** — EN: `Slip the Blade`
+  - **暂定译法**：避刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 避刃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitSteadyHand.Name`** — EN: `Keen Eye`
+  - **暂定译法**：锐眼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锐眼 | 参考[0.67] Keen => 锐利 (keywords.facets.criticalChanceIncreased1.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitStillMind.Name`** — EN: `Still Mind`
+  - **暂定译法**：心如止水
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心如止水
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitStopHit.Name`** — EN: `Stop Hit`
+  - **暂定译法**：截击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 截击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitThroughTheGuard.Name`** — EN: `Through the Guard`
+  - **暂定译法**：破防直入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 破防直入
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitTimeThrust.Name`** — EN: `Time Thrust`
+  - **暂定译法**：抢攻突刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 抢攻突刺 | 参考[0.67] Thrust => 突刺 (items.runes.thrust.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitUnbrokenAdvance.Name`** — EN: `Unbroken Advance`
+  - **暂定译法**：攻势不断
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 攻势不断
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitUnbrokenFlow.Name`** — EN: `Unbroken Flow`
+  - **暂定译法**：行云流水
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 行云流水
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.oldTraits.riposte.Name`** — EN: `Riposte`
+  - **暂定译法**：还击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 还击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.oldTraits.riposteA.Name`** — EN: `Riposte`
+  - **暂定译法**：还击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 还击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.backlinePunish.Name`** — EN: `Backline Punish`
+  - **暂定译法**：后排惩戒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 后排惩戒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.chargedReversal.Name`** — EN: `Charged Reversal`
+  - **暂定译法**：蓄力逆转
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蓄力逆转
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.countercut.Name`** — EN: `Countercut`
+  - **暂定译法**：反斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 反斩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.coupDeGrace.Name`** — EN: `Coup de Grace`
+  - **暂定译法**：致命一击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致命一击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.disarmingParry.Name`** — EN: `Disarming Parry`
+  - **暂定译法**：缴械招架
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 缴械招架 | 参考[0.67] [parry] Parry => [parry]招架 (ui.hints.sideNotifications.combat.parry.popout) | 参考[0.67] Parry => 招架 (ui.control.configs.parry) | 参考[0.67] [parry] => [parry] (ui.hints.tutorial.shipTutorial.tutorialAdvancedCombat.controls1.binding) | 命中词汇: Parry=招架
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.duelistsMark.Name`** — EN: `Duelist's Tell`
+  - **暂定译法**：决斗者印记
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 决斗者印记
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.empowered.Name`** — EN: `Empowered`
+  - **暂定译法**：强化
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 强化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.fatalOpening.Name`** — EN: `Fatal Opening`
+  - **暂定译法**：致命破绽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致命破绽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.flawless.Name`** — EN: `Flawless`
+  - **暂定译法**：完美无瑕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 完美无瑕
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.fleetingFootwork.Name`** — EN: `Fleeting Footwork`
+  - **暂定译法**：飘忽步法
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 飘忽步法
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.freeQuickstep.Name`** — EN: `Free Quickstep`
+  - **暂定译法**：免费快速撤步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 免费快速撤步 | 命中词汇: Quickstep=快速撤步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.measuredGuard.Name`** — EN: `Measured Guard`
+  - **暂定译法**：稳健防守
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳健防守
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.needleGuard.Name`** — EN: `Needle Guard`
+  - **暂定译法**：针之守势
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 针之守势
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.parryMastery.Name`** — EN: `Parry Mastery`
+  - **暂定译法**：招架精通
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 招架精通 | 命中词汇: Parry=招架
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.passataSotto.Name`** — EN: `Passata Sotto`
+  - **暂定译法**：低身闪刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 低身闪刺
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.pressTheAdvantage.Name`** — EN: `Press the Advantage`
+  - **暂定译法**：乘胜追击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 乘胜追击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.quickstep.Name`** — EN: `Quickstep`
+  - **暂定译法**：快速撤步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 快速撤步 | 命中词汇: Quickstep=快速撤步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.riposte.Name`** — EN: `Riposte`
+  - **暂定译法**：还击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 还击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.riposteAegis.Name`** — EN: `Riposte Aegis`
+  - **暂定译法**：反击神盾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 反击神盾
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.runeConduit.Name`** — EN: `Rune Conduit`
+  - **暂定译法**：符文导体
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 符文导体 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.fencer.traits.threadTheNeedle.Name`** — EN: `Thread the Needle`
+  - **暂定译法**：穿针引线
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 穿针引线
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitColdDiscipline.Name`** — EN: `Cold Discipline`
+  - **暂定译法**：冷峻戒律
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冷峻戒律
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitColdDistance.Name`** — EN: `Veil of Rime`
+  - **暂定译法**：白霜帷幕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 白霜帷幕
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitCreepingFrost.Name`** — EN: `Creeping Frost`
+  - **暂定译法**：冰封印记
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰封印记
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitCrystallize.Name`** — EN: `Crystallize`
+  - **暂定译法**：结晶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 结晶
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitEternalWinter.Name`** — EN: `Eternal Winter`
+  - **暂定译法**：永恒寒冬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 永恒寒冬
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitFrostTrail.Name`** — EN: `Frost Trail`
+  - **暂定译法**：寒霜轨迹
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒霜轨迹
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitFrostburst.Name`** — EN: `Frostburst`
+  - **暂定译法**：冰霜爆裂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰霜爆裂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitGlacialEcho.Name`** — EN: `Glacial Echo`
+  - **暂定译法**：冰川回响
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川回响
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitGlacialWard.Name`** — EN: `Glacial Ward`
+  - **暂定译法**：冰川守护
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川守护
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitGlacierHoard.Name`** — EN: `Glacier Hoard`
+  - **暂定译法**：冰川蓄藏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川蓄藏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitHeartOfWinter.Name`** — EN: `Heart of Winter`
+  - **暂定译法**：凛冬之心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凛冬之心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitRimeHarvest.Name`** — EN: `Rime Harvest`
+  - **暂定译法**：白霜收获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 白霜收获 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitShardstorm.Name`** — EN: `Shardstorm`
+  - **暂定译法**：冰棱风暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰棱风暴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitShatterIntoPieces.Name`** — EN: `Shatter Into Pieces`
+  - **暂定译法**：粉碎四散
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 粉碎四散
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitStillness.Name`** — EN: `Stillness`
+  - **暂定译法**：静止
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 静止
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitWalkingOnThinIce.Name`** — EN: `Thin Ice`
+  - **暂定译法**：薄冰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 薄冰
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitWintersCalm.Name`** — EN: `Winter's Calm`
+  - **暂定译法**：凛冬之宁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凛冬之宁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.absoluteZero.Name`** — EN: `Absolute Zero`
+  - **暂定译法**：绝对零度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 绝对零度
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.brittleMind.Name`** — EN: `Brittle Mind`
+  - **暂定译法**：脆弱心智
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脆弱心智
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.crystalFocus.Name`** — EN: `Crystal Focus`
+  - **暂定译法**：晶化专注
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 晶化专注 | 参考[0.67] Crystal Fist => 水晶重拳 (items.gear.weapons.2Handed.gauntlets.crystalFist.Name) | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.deepRime.Name`** — EN: `Deep Rime`
+  - **暂定译法**：深寒白霜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 深寒白霜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.frozenBastion.Name`** — EN: `Frozen Bastion`
+  - **暂定译法**：冰封堡垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰封堡垒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.frozenMark.Name`** — EN: `Creeping Frost`
+  - **暂定译法**：冰封印记
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰封印记
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.glacialBastion.Name`** — EN: `Glacial Bastion`
+  - **暂定译法**：冰川堡垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川堡垒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.glacialEcho.Name`** — EN: `Glacial Echo`
+  - **暂定译法**：冰川回响
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川回响
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.glacialFooting.Name`** — EN: `Glacial Footing`
+  - **暂定译法**：冰川立足
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川立足
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.hoarfrost.Name`** — EN: `Frostplate`
+  - **暂定译法**：白霜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 白霜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.iceShard.Name`** — EN: `Shatter Into Pieces`
+  - **暂定译法**：粉碎四散
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 粉碎四散
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.iceTomb.Name`** — EN: `Iced Tomb`
+  - **暂定译法**：寒冰之墓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冰之墓
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.noRestInWinterIceGroundBuff.Name`** — EN: `Frozen Ground`
+  - **暂定译法**：冰封之地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰封之地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.permafrost.Name`** — EN: `Rimebound`
+  - **暂定译法**：永冻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 永冻
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.slowAndSteadyA.Name`** — EN: `Slow and Steady`
+  - **暂定译法**：稳扎稳打
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳扎稳打
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.unbrokenFrost.Name`** — EN: `Unbroken Frost`
+  - **暂定译法**：不破之霜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不破之霜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.wintersFocus.Name`** — EN: `Winter's Focus`
+  - **暂定译法**：凛冬专注
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凛冬专注 | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.frostMage.traits.wintertide.Name`** — EN: `Wintertide`
+  - **暂定译法**：冬潮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冬潮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitAegisCharge.Name`** — EN: `Aegis Charge`
+  - **暂定译法**：神盾充能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾充能
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitAnsweringBlow.Name`** — EN: `Answering Blow`
+  - **暂定译法**：回敬一击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回敬一击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitBlessedSteel.Name`** — EN: `Hallowed Guard`
+  - **暂定译法**：神圣守御
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神圣守御
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitConsecratedMail.Name`** — EN: `Consecrated Mail`
+  - **暂定译法**：祝圣锁甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 祝圣锁甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitDivineRetribution.Name`** — EN: `Divine Retribution`
+  - **暂定译法**：神圣惩戒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神圣惩戒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitFontOfGrace.Name`** — EN: `Divine Repulse`
+  - **暂定译法**：神圣斥退
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神圣斥退
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitGuardianAngel.Name`** — EN: `Guardian Angel`
+  - **暂定译法**：守护天使
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守护天使
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitHallowedBulwark.Name`** — EN: `Hallowed Bulwark`
+  - **暂定译法**：神圣壁垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神圣壁垒 | 参考[0.67] Bulwark => 壁垒 (entities.npcs.enemies.bosses.bulwarkShield.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitHolyStep.Name`** — EN: `Holy Step`
+  - **暂定译法**：圣光之步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 圣光之步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitMagnificentSword.Name`** — EN: `Magnificent Sword`
+  - **暂定译法**：辉煌之剑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 辉煌之剑
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitRebuke.Name`** — EN: `Suppress`
+  - **暂定译法**：压制
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 压制
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitShieldDoctrine.Name`** — EN: `Shield Doctrine`
+  - **暂定译法**：盾牌信条
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 盾牌信条
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitSmiteTheFallen.Name`** — EN: `Smite the Fallen`
+  - **暂定译法**：惩击堕落者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 惩击堕落者 | 参考[0.67] The Fallen City => 陷落之城 (ui.compendium.replayableCinematics.theFallenCity.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitSteadyCadence.Name`** — EN: `Steady Cadence`
+  - **暂定译法**：稳健节奏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳健节奏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitSwornShield.Name`** — EN: `Sworn Shield`
+  - **暂定译法**：誓约之盾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 誓约之盾
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitTakeTheWeight.Name`** — EN: `Take the Weight`
+  - **暂定译法**：承受重担
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 承受重担
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.aegisBlast.Name`** — EN: `Aegis Blast`
+  - **暂定译法**：神盾爆破
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾爆破
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.aegisCharge.Name`** — EN: `Aegis Charge`
+  - **暂定译法**：神盾冲锋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾冲锋
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.aegisCounter.Name`** — EN: `Aegis Counter`
+  - **暂定译法**：神盾反制
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾反制
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.aegisInsight.Name`** — EN: `Aegis Insight`
+  - **暂定译法**：神盾洞察
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾洞察 | 参考[0.67] Insight => 详情 (ui.common.insight) | 命中词汇: Insight=洞察
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.aegisReprisal.Name`** — EN: `Aegis Reprisal`
+  - **暂定译法**：神盾报复
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾报复
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.aegisStronghold.Name`** — EN: `Aegis Stronghold`
+  - **暂定译法**：神盾城塞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾城塞
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.aegisStrongholdA.Name`** — EN: `Stronghold`
+  - **暂定译法**：坚垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚垒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.barrierRenewal.Name`** — EN: `Steadfast Will`
+  - **暂定译法**：护盾再生
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 护盾再生
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.focusedGuard.Name`** — EN: `Focused Guard`
+  - **暂定译法**：专注防御
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 专注防御
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.focusedStrikes.Name`** — EN: `Focused Strikes`
+  - **暂定译法**：专注打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 专注打击 | 参考[0.96] Focused Strike => 集中突击 (boons.common.focus.focusedStrike.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.guardiansOath.Name`** — EN: `Guardian's Oath`
+  - **暂定译法**：守护者誓言
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守护者誓言
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.lastStand.Name`** — EN: `Last Stand`
+  - **暂定译法**：背水一战
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 背水一战
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.projectileRicochet.Name`** — EN: `Projectile Ricochet`
+  - **暂定译法**：投射物弹射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 投射物弹射
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.shieldDoctrine.Name`** — EN: `Shield Doctrine`
+  - **暂定译法**：盾牌信条
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 盾牌信条
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.steadyForce.Name`** — EN: `Steady Force`
+  - **暂定译法**：沉稳之力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉稳之力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.vengefulGuard.Name`** — EN: `Vengeful Guard`
+  - **暂定译法**：复仇防御
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 复仇防御
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.guardian.traits.weightOfConviction.Name`** — EN: `Weight of Conviction`
+  - **暂定译法**：信念之重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 信念之重 | 参考[0.67] Weight of Echoes => 回声减负 (boons.unique.utility.weightOfEchoes.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.rotKit.harbingerRotTraitDeathKnell.Name`** — EN: `Death Knell`
+  - **暂定译法**：丧钟
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 丧钟
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.rotKit.harbingerRotTraitHarvestMoon.Name`** — EN: `Harvest Moon`
+  - **暂定译法**：收获之月
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 收获之月 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitCarrionAir.Name`** — EN: `Carrion Air`
+  - **暂定译法**：腐尸之息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐尸之息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitDeathKnell.Name`** — EN: `Death Knell`
+  - **暂定译法**：丧钟
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 丧钟
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitDeathwatch.Name`** — EN: `Deathwatch`
+  - **暂定译法**：死亡守望
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 死亡守望
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitGraveDebt.Name`** — EN: `Grave Debt`
+  - **暂定译法**：墓债
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 墓债
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitGraveHunger.Name`** — EN: `Grave Hunger`
+  - **暂定译法**：墓穴之饥
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 墓穴之饥
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitHarrowing.Name`** — EN: `Harrowing`
+  - **暂定译法**：苦痛折磨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 苦痛折磨
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitHarvestMoon.Name`** — EN: `Harvest Moon`
+  - **暂定译法**：收获之月
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 收获之月 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitLastRites.Name`** — EN: `Last Rites`
+  - **暂定译法**：临终圣礼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 临终圣礼
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitMortification.Name`** — EN: `Mortification`
+  - **暂定译法**：苦修
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 苦修
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitPlagueWind.Name`** — EN: `Plague Wind`
+  - **暂定译法**：瘟疫之风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫之风 | 参考[0.67] Plague Whip => 瘟疫之鞭 (items.gear.offHands.whips.plagueWhip.Name) | 参考[0.67] Plague Wave => 疫毒激波 (items.runes.plagueWave.Name) | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitPutrescence.Name`** — EN: `Putrescence`
+  - **暂定译法**：腐败
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐败
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitRipen.Name`** — EN: `Ripen`
+  - **暂定译法**：催熟
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 催熟
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitUnclean.Name`** — EN: `Unclean`
+  - **暂定译法**：不洁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不洁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerSoulTraitVigorMortis.Name`** — EN: `Vigor Mortis`
+  - **暂定译法**：亡者活力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 亡者活力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerTraitGraveThirst.Name`** — EN: `Grave Thirst`
+  - **暂定译法**：墓穴之渴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 墓穴之渴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.soulKit.harbingerTraitWastingPlague.Name`** — EN: `Wasting Plague`
+  - **暂定译法**：消耗瘟疫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 消耗瘟疫 | 参考[0.67] Roaming Plague => 流动疫毒 (boons.rare.plague.roamingPlague.Name) | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.carrionWake.Name`** — EN: `Carrion Wake`
+  - **暂定译法**：腐尸之迹
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐尸之迹
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.deathKnell.Name`** — EN: `Death Knell`
+  - **暂定译法**：丧钟
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 丧钟
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.deathsBargain.Name`** — EN: `Death's Bargain`
+  - **暂定译法**：死亡交易
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 死亡交易
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.doomed.Name`** — EN: `Doomed`
+  - **暂定译法**：注定毁灭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 注定毁灭
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.dreadHarvest.Name`** — EN: `Dread Harvest`
+  - **暂定译法**：恐惧收获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恐惧收获 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.finalHour.Name`** — EN: `Final Hour`
+  - **暂定译法**：最后时刻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最后时刻
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.grimToll.Name`** — EN: `Grim Toll`
+  - **暂定译法**：冷酷代价
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冷酷代价
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.hollowHarvest.Name`** — EN: `Hollow Harvest`
+  - **暂定译法**：空洞收获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 空洞收获 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.mementoMori.Name`** — EN: `Memento Mori`
+  - **暂定译法**：勿忘死亡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 勿忘死亡
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.mortalWeight.Name`** — EN: `Mortal Weight`
+  - **暂定译法**：凡躯之重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凡躯之重
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.patientReaper.Name`** — EN: `Patient Reaper`
+  - **暂定译法**：静候的冥使
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 静候的冥使
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.reapFromBehind.Name`** — EN: `Reap From Behind`
+  - **暂定译法**：背后收割
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 背后收割
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.reapersClaim.Name`** — EN: `Reaper's Claim`
+  - **暂定译法**：冥使的索取
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冥使的索取 | 参考[0.72] Reaper's Clutch => 冥使的夺魂手 (items.gear.armor.tier6.grimReaper.heroGrimReaperGloves.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.reapersDue.Name`** — EN: `Reaper's Due`
+  - **暂定译法**：冥使之偿
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冥使之偿
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.reaping.Name`** — EN: `Reaping`
+  - **暂定译法**：收割
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 收割
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.reapingA.Name`** — EN: `Reaping`
+  - **暂定译法**：收割
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 收割
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.sickleMoon.Name`** — EN: `Sickle Moon`
+  - **暂定译法**：镰月
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 镰月
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.harbinger.traits.theLastHarvest.Name`** — EN: `The Last Harvest`
+  - **暂定译法**：最后的收获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最后的收获 | 参考[0.67] The Last Word => 最后遗嘱 (items.gear.weapons.1Handed.maces.theLastWord.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitAnsweringCut.Name`** — EN: `Answering Cut`
+  - **暂定译法**：回敬斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回敬斩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitColossus.Name`** — EN: `Colossus`
+  - **暂定译法**：巨像
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 巨像 | 参考[0.71] Torn Colossus => 变异巨人 (entities.npcs.enemies.plaguedRaiders.tornColossus.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitCompleteHarness.Name`** — EN: `Complete Harness`
+  - **暂定译法**：全身铠甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 全身铠甲 | 参考[0.67] Complete => 完成 (ui.common.complete)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitCrossguard.Name`** — EN: `Crossguard`
+  - **暂定译法**：十字护手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 十字护手
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitDigIn.Name`** — EN: `Dig In`
+  - **暂定译法**：固守阵地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 固守阵地 | 参考[0.67] Dig => 挖掘 (ui.hints.inLineHints.DigSpotToolHint)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitEarthshatter.Name`** — EN: `Groundbreaker`
+  - **暂定译法**：裂地者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裂地者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitHeavyPlate.Name`** — EN: `Heavy Plate`
+  - **暂定译法**：重型板甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 重型板甲 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy) | 命中词汇: Plate=板甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitHoldTheLine.Name`** — EN: `Full Swing`
+  - **暂定译法**：坚守阵线
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚守阵线
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitIronWill.Name`** — EN: `Iron Will`
+  - **暂定译法**：钢铁意志
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钢铁意志
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitJuggernaut.Name`** — EN: `Juggernaut`
+  - **暂定译法**：主宰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 主宰 | 参考[0.73] Blind Juggernaut => 盲眼主宰 (boons.plagued.critical.blindJuggernaut.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitMeasuredBlows.Name`** — EN: `Long Edge`
+  - **暂定译法**：稳健打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳健打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitPikeBreaker.Name`** — EN: `Pike Breaker`
+  - **暂定译法**：破枪者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 破枪者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitRebuke.Name`** — EN: `Rebuke`
+  - **暂定译法**：斥退
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 斥退
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitSwornSteel.Name`** — EN: `Sworn Steel`
+  - **暂定译法**：誓约之钢
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 誓约之钢
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitUnbreakable.Name`** — EN: `Unbreakable`
+  - **暂定译法**：坚不可摧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚不可摧 | 参考[0.75] Unbreakable Poise => 不屈韧性 (boons.unique.equipment.unbreakablePoise.Name) | 参考[0.69] The Unbreakable Egg => 不破之卵 (entities.npcs.enemies.balakTaw.bruiser.theUnbreakableEgg.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitWeightBehindIt.Name`** — EN: `Murder Stroke`
+  - **暂定译法**：重量加持
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 重量加持
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.oathKitV2.knightOathV2TraitWeightOfCommitment.Name`** — EN: `Weight of Commitment`
+  - **暂定译法**：承诺之重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 承诺之重 | 参考[0.67] Weight of Echoes => 回声减负 (boons.unique.utility.weightOfEchoes.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.completeHarness.Name`** — EN: `Complete Harness`
+  - **暂定译法**：全身铠甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 全身铠甲 | 参考[0.67] Complete => 完成 (ui.common.complete)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.corneredBeast.Name`** — EN: `Cornered Beast`
+  - **暂定译法**：困兽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 困兽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.faceTheStorm.Name`** — EN: `Face the Storm`
+  - **暂定译法**：直面风暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 直面风暴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.fullHarness.Name`** — EN: `Full Harness`
+  - **暂定译法**：全副铠甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 全副铠甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.immovable.Name`** — EN: `Immovable`
+  - **暂定译法**：不动如山
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不动如山
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.ironHeavy.Name`** — EN: `Iron Heavy`
+  - **暂定译法**：铁腕重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁腕重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.ironResolve.Name`** — EN: `Iron Resolve`
+  - **暂定译法**：钢铁决心
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钢铁决心 | 旧公测译文: 钢铁意志 (旧EN: Iron Resolve)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.knightsbane.Name`** — EN: `Knightsbane`
+  - **暂定译法**：骑士克星
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 骑士克星
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.relentlessAssault.Name`** — EN: `Relentless Assault`
+  - **暂定译法**：不懈猛攻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈猛攻
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.relentlessAssaultA.Name`** — EN: `Relentless Assault`
+  - **暂定译法**：不懈猛攻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈猛攻
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.relentlessAttunement.Name`** — EN: `Relentless Attunement`
+  - **暂定译法**：不懈调谐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈调谐
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.relentlessSwing.Name`** — EN: `Relentless Swing`
+  - **暂定译法**：不懈挥砍
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈挥砍 | 参考[0.67] Relentless Zeal => 无尽热忱 (boons.rare.focus.relentlessZeal.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.unbreakable.Name`** — EN: `Unbreakable`
+  - **暂定译法**：坚不可摧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚不可摧 | 参考[0.75] Unbreakable Poise => 不屈韧性 (boons.unique.equipment.unbreakablePoise.Name) | 参考[0.69] The Unbreakable Egg => 不破之卵 (entities.npcs.enemies.balakTaw.bruiser.theUnbreakableEgg.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.unyieldingSpirit.Name`** — EN: `Unyielding Spirit`
+  - **暂定译法**：不屈之魂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不屈之魂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.weightOfCommitment.Name`** — EN: `Weight of Commitment`
+  - **暂定译法**：承诺之重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 承诺之重 | 参考[0.67] Weight of Echoes => 回声减负 (boons.unique.utility.weightOfEchoes.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.knight.traits.wellTrained.Name`** — EN: `Well Trained`
+  - **暂定译法**：训练有素
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 训练有素
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitAvalanche.Name`** — EN: `Avalanche`
+  - **暂定译法**：雪崩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雪崩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitColdBlood.Name`** — EN: `Cold Blood`
+  - **暂定译法**：冷血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冷血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitFrostRites.Name`** — EN: `Frost Rites`
+  - **暂定译法**：寒霜仪式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒霜仪式
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitFrostforged.Name`** — EN: `Frostforged`
+  - **暂定译法**：霜铸
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 霜铸
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitFrozenBulwark.Name`** — EN: `Frozen Bulwark`
+  - **暂定译法**：冰封壁垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰封壁垒 | 参考[0.70] Risen Bulwark => 反抗军壁垒 (entities.npcs.humanoids.risen.risenBulwark.Name) | 参考[0.67] Bulwark => 壁垒 (entities.npcs.enemies.bosses.bulwarkShield.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitGlacialCharge.Name`** — EN: `Glacial Charge`
+  - **暂定译法**：冰川冲锋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川冲锋
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitGlacialHeart.Name`** — EN: `Glacial Heart`
+  - **暂定译法**：冰川之心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川之心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitKing.Name`** — EN: `King`
+  - **暂定译法**：王者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 王者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitRimeCrown.Name`** — EN: `Rime Crown`
+  - **暂定译法**：霜冕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 霜冕
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitRimeShell.Name`** — EN: `Rime Shell`
+  - **暂定译法**：白霜之壳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 白霜之壳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitRimeskin.Name`** — EN: `Rimeskin`
+  - **暂定译法**：霜肤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 霜肤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitShedWinter.Name`** — EN: `Shed Winter`
+  - **暂定译法**：褪去寒冬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 褪去寒冬
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitWinterKing.Name`** — EN: `Winter King`
+  - **暂定译法**：凛冬之王
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凛冬之王
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitWintersMantle.Name`** — EN: `Winter's Mantle`
+  - **暂定译法**：凛冬披风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凛冬披风 | 参考[0.67] Kindler's Mantle => 纵火兵坎肩 (items.gear.armor.tier2.firebombBandit.heroFirebombBanditBodyArmor.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.reworkKit.marauderReworkTraitWolfOfWinter.Name`** — EN: `Wolf of Winter`
+  - **暂定译法**：凛冬之狼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凛冬之狼
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.frostboundCrown.Name`** — EN: `Frostbound Crown`
+  - **暂定译法**：霜缚之冠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 霜缚之冠
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.iceShardKeyword.Name`** — EN: `Ice Shard`
+  - **暂定译法**：冰棱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰棱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.iceSpikeKeyword.Name`** — EN: `Ice Spike`
+  - **暂定译法**：冰刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰刺
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.iceboundAdvanceFlag.Name`** — EN: `Savage Winter`
+  - **暂定译法**：冰缚进击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰缚进击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.king.Name`** — EN: `King`
+  - **暂定译法**：王者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 王者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.northernWinds.Name`** — EN: `Northern Winds`
+  - **暂定译法**：北风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 北风
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.oathOfTheNorthFlag.Name`** — EN: `Shatterfall`
+  - **暂定译法**：北境誓约
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 北境誓约 | 参考[0.71] Shatter => 粉碎 (boons.common.ice.shatter.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.vengeful.Name`** — EN: `Rimeskin`
+  - **暂定译法**：复仇
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 复仇
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.vengefulBarrier.Name`** — EN: `Winter's Mantle`
+  - **暂定译法**：复仇护盾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 复仇护盾 | 参考[0.67] Kindler's Mantle => 纵火兵坎肩 (items.gear.armor.tier2.firebombBandit.heroFirebombBanditBodyArmor.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.marauder.traits.secondVersion.vengefulShield.Name`** — EN: `Shield Wall`
+  - **暂定译法**：盾墙
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 盾墙
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitAfterglow.Name`** — EN: `Rushing Water`
+  - **暂定译法**：奔流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 奔流
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitCadence.Name`** — EN: `Cadence`
+  - **暂定译法**：节奏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 节奏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitCounterflow.Name`** — EN: `Counterflow`
+  - **暂定译法**：逆流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 逆流
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitFeatherweight.Name`** — EN: `Wind Walker`
+  - **暂定译法**：御风者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 御风者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitHandOfFury.Name`** — EN: `Hand of Fury`
+  - **暂定译法**：怒火之手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 怒火之手
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitHandOfThunder.Name`** — EN: `Hand of Thunder`
+  - **暂定译法**：雷霆之手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雷霆之手
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitMasterOfForms.Name`** — EN: `Master of Forms`
+  - **暂定译法**：万式宗师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 万式宗师 | 参考[0.67] Master of Trades => 贸易大师 (items.gear.armor.tier6.baurus.masterOfTrades.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitOneTwo.Name`** — EN: `One-Two`
+  - **暂定译法**：组合拳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 组合拳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitOpenPalm.Name`** — EN: `Open Palm`
+  - **暂定译法**：开掌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 开掌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitSecondBreath.Name`** — EN: `Second Breath`
+  - **暂定译法**：回气
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回气
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitStillWater.Name`** — EN: `Still Water`
+  - **暂定译法**：止水
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 止水
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitUnbrokenChain.Name`** — EN: `Unbroken Chain`
+  - **暂定译法**：连绵不绝
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 连绵不绝
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.comboKit.monkComboTraitUnbrokenForm.Name`** — EN: `Unbroken Form`
+  - **暂定译法**：宁静
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 宁静 | 参考[0.76] Broken Forge => 炉砖 (items.gear.weapons.1Handed.hammers.brokenForge.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.fracturingStrikes.Name`** — EN: `Fracturing Strikes`
+  - **暂定译法**：裂骨打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裂骨打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.groveguard.Name`** — EN: `Groveguard`
+  - **暂定译法**：林地守卫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 林地守卫 | 参考[0.76] Groveguard Helm => 丛林守卫头盔 (items.gear.armor.tier3.dummy.groveguardHelm.Name) | 参考[0.73] Groveguard Armor => 丛林守卫铠甲 (items.gear.armor.tier3.dummy.groveguardArmor.Name) | 参考[0.67] Groveguard Gauntlets => 丛林守卫护手 (items.gear.armor.tier3.dummy.groveguardGauntlets.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.hammerFists.Name`** — EN: `Hammer Fists`
+  - **暂定译法**：锤拳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锤拳 | 参考[0.67] Hammer => 锤 (items.categories.hammer)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.earthShaker.Name`** — EN: `Earth Shaker`
+  - **暂定译法**：撼地者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 撼地者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.flowState.Name`** — EN: `Flow State`
+  - **暂定译法**：心流状态
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心流状态
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.peak.Name`** — EN: `Peak`
+  - **暂定译法**：巅峰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 巅峰 | 参考[0.67] Peak Performance => 巅峰表现 (achievementAllSlotsMaxedName)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.testCombatMastery.Name`** — EN: `Combat Mastery`
+  - **暂定译法**：战斗精通
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战斗精通 | 参考[0.73] Heat Mastery => 高温掌控 (boons.rare.fire.heatMastery.Name) | 参考[0.67] Combat => 战斗 (ui.settings.controls.combat)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.testFracturingStrikes.Name`** — EN: `Fracturing Strikes`
+  - **暂定译法**：裂骨打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裂骨打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.testGroveguard.Name`** — EN: `Groveguard`
+  - **暂定译法**：林地守卫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 林地守卫 | 参考[0.76] Groveguard Helm => 丛林守卫头盔 (items.gear.armor.tier3.dummy.groveguardHelm.Name) | 参考[0.73] Groveguard Armor => 丛林守卫铠甲 (items.gear.armor.tier3.dummy.groveguardArmor.Name) | 参考[0.67] Groveguard Gauntlets => 丛林守卫护手 (items.gear.armor.tier3.dummy.groveguardGauntlets.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.testHammerFists.Name`** — EN: `Hammer Fists`
+  - **暂定译法**：锤拳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锤拳 | 参考[0.67] Hammer => 锤 (items.categories.hammer)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.testPathOfConviction.Name`** — EN: `Path Of Conviction`
+  - **暂定译法**：信念之道
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 信念之道
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.testPathOfWarding.Name`** — EN: `Path Of Warding`
+  - **暂定译法**：守护之道
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守护之道
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.monkButWithBasicAttackCountInstead.testZen.Name`** — EN: `Zen`
+  - **暂定译法**：禅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 禅
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.pathOfConviction.Name`** — EN: `Path Of Conviction`
+  - **暂定译法**：信念之道
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 信念之道
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.pathOfWarding.Name`** — EN: `Path Of Warding`
+  - **暂定译法**：守护之道
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守护之道
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.peak.Name`** — EN: `Peak`
+  - **暂定译法**：巅峰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 巅峰 | 参考[0.67] Peak Performance => 巅峰表现 (achievementAllSlotsMaxedName)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.relentlessCadence.Name`** — EN: `Relentless Cadence`
+  - **暂定译法**：不懈节奏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈节奏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.weaving.Name`** — EN: `Weaving`
+  - **暂定译法**：交织
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 交织
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.traits.zenith.Name`** — EN: `Zenith`
+  - **暂定译法**：顶点
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 顶点 | 参考[0.67] Nith => 尼斯 (entities.npcs.enemies.types.nith)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.breathControl.Name`** — EN: `Breath Control`
+  - **暂定译法**：调息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 调息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.cadence.Name`** — EN: `Cadence`
+  - **暂定译法**：节奏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 节奏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.counterflow.Name`** — EN: `Counterflow`
+  - **暂定译法**：逆流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 逆流
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.crushingPalm.Name`** — EN: `Crushing Palm`
+  - **暂定译法**：碾压掌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碾压掌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.flowReading.Name`** — EN: `Flow Reading`
+  - **暂定译法**：洞察流势
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 洞察流势
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.focusedStrikes.Name`** — EN: `Focused Strikes`
+  - **暂定译法**：专注打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 专注打击 | 参考[0.96] Focused Strike => 集中突击 (boons.common.focus.focusedStrike.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.handOfResolve.Name`** — EN: `Hand of Resolve`
+  - **暂定译法**：决心之手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 决心之手
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.handOfWrath.Name`** — EN: `Hand of Wrath`
+  - **暂定译法**：愤怒之手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 愤怒之手 | 参考[0.67] Wrath of God => 神之怒 (boons.plagued.punishment.wrathOfGod.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.innerRhythm.Name`** — EN: `Inner Rhythm`
+  - **暂定译法**：内在节奏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 内在节奏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.lightFeet.Name`** — EN: `Light Feet`
+  - **暂定译法**：轻足
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 轻足
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.pressurePoints.Name`** — EN: `Pressure Points`
+  - **暂定译法**：点穴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 点穴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.relentlessAdvance.Name`** — EN: `Relentless Advance`
+  - **暂定译法**：不懈进击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈进击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.stillWater.Name`** — EN: `Still Water`
+  - **暂定译法**：止水
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 止水
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.monk.withCategoriesTraits.tranquility.Name`** — EN: `Unbroken Form`
+  - **暂定译法**：宁静
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 宁静 | 参考[0.76] Broken Forge => 炉砖 (items.gear.weapons.1Handed.hammers.brokenForge.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.afterglow.Name`** — EN: `Afterglow`
+  - **暂定译法**：余晖
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余晖
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.ascendToGrace.Name`** — EN: `Ascend to Grace`
+  - **暂定译法**：升华恩典
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 升华恩典
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.counterweight.Name`** — EN: `Counterweight`
+  - **暂定译法**：配重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 配重 | 参考[0.76] Hollow Counterweight => 空心秤錘 (items.upgradeMaterials.gearComponents.weaponComponent.hollowCounterweight.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.everglow.Name`** — EN: `Everglow`
+  - **暂定译法**：永恒辉光
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 永恒辉光
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.forgebrand.Name`** — EN: `Final Ember`
+  - **暂定译法**：锻火烙印
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锻火烙印
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.forgingBlows.Name`** — EN: `Forging Blows`
+  - **暂定译法**：锻造之击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锻造之击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.hammerfall.Name`** — EN: `Hammerfall`
+  - **暂定译法**：落锤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 落锤 | 参考[0.67] Hammer => 锤 (items.categories.hammer)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.incandescence.Name`** — EN: `Incandescence`
+  - **暂定译法**：炽热光辉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 炽热光辉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.mercyOfEmbers.Name`** — EN: `Mercy of Embers`
+  - **暂定译法**：余烬之慈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬之慈 | 参考[0.67] Stag of Embers => 余烬神鹿 (items.gear.weapons.2Handed.staves.stagOfEmbers.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.oathOfEmbers.Name`** — EN: `Oath of Embers`
+  - **暂定译法**：余烬誓约
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬誓约 | 参考[0.67] Stag of Embers => 余烬神鹿 (items.gear.weapons.2Handed.staves.stagOfEmbers.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.riteOfEmbers.Name`** — EN: `Rite of Embers`
+  - **暂定译法**：余烬仪式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬仪式 | 参考[0.67] Stag of Embers => 余烬神鹿 (items.gear.weapons.2Handed.staves.stagOfEmbers.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.stokeTheFlames.Name`** — EN: `Stoke the Flames`
+  - **暂定译法**：煽风助焰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 煽风助焰
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.temperingBlows.Name`** — EN: `Tempering Blows`
+  - **暂定译法**：淬炼打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 淬炼打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.wardOfEmbers.Name`** — EN: `Ward of Embers`
+  - **暂定译法**：余烬守护
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬守护 | 参考[0.67] Stag of Embers => 余烬神鹿 (items.gear.weapons.2Handed.staves.stagOfEmbers.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.zealousCadence.Name`** — EN: `Zealous Cadence`
+  - **暂定译法**：狂热韵律
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂热韵律
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.zealousGrace.Name`** — EN: `Zealous Grace`
+  - **暂定译法**：狂热恩典
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂热恩典
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.zealousRadiance.Name`** — EN: `Zealous Radiance`
+  - **暂定译法**：狂热光辉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂热光辉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.paladin.traits.zealousStrike.Name`** — EN: `Zealous Strike`
+  - **暂定译法**：狂热打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂热打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitBadBlood.Name`** — EN: `Bad Blood`
+  - **暂定译法**：恶血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitCarrier.Name`** — EN: `Carrier`
+  - **暂定译法**：带菌者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 带菌者 | 参考[0.67] Plague Carrier => 疫毒载体 (boons.plagued.plague.plagueCarrier.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitCarrionHunger.Name`** — EN: `Carrion Hunger`
+  - **暂定译法**：腐肉之饥
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐肉之饥
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitDevour.Name`** — EN: `Devour`
+  - **暂定译法**：吞噬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 吞噬
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitEpidemic.Name`** — EN: `Epidemic`
+  - **暂定译法**：疫潮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 疫潮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitFever.Name`** — EN: `Fever`
+  - **暂定译法**：热病
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 热病
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitIncubation.Name`** — EN: `Incubation`
+  - **暂定译法**：潜伏期
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 潜伏期
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitLeechTonic.Name`** — EN: `Open Vein`
+  - **暂定译法**：割脉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 割脉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitLeprosy.Name`** — EN: `Leprosy`
+  - **暂定译法**：麻风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 麻风
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitOutbreak.Name`** — EN: `Outbreak`
+  - **暂定译法**：爆发
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 爆发 | 参考[0.71] Torn Outbreak => 变异爆发 (boons.common.plague.tornOutbreak.Name) | 参考[0.67] Pestilence Outbreak => 灾疠爆发 (ui.map.plagueSpreading) | 参考[0.67] Plague Outbreak => 瘟疫已爆发 (ui.notifications.plagueOutbreak)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitPandemic.Name`** — EN: `Pandemic`
+  - **暂定译法**：大流行
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 大流行
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitPlagueKiss.Name`** — EN: `Plague Kiss`
+  - **暂定译法**：瘟疫之吻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫之吻 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitPlagueMask.Name`** — EN: `Plague Mask`
+  - **暂定译法**：瘟疫面具
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫面具 | 参考[0.76] Plague Mastery => 疫毒掌握 (boons.rare.plague.plagueMastery.Name) | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitRabies.Name`** — EN: `Rabies`
+  - **暂定译法**：狂犬病
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂犬病
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitRatKing.Name`** — EN: `Rat King`
+  - **暂定译法**：鼠王
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鼠王
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerMaladyTraitSepsis.Name`** — EN: `Sepsis`
+  - **暂定译法**：败血症
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 败血症
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerTraitBloodletting.Name`** — EN: `Bloodletting`
+  - **暂定译法**：放血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 放血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerTraitFeedingTime.Name`** — EN: `Feeding Time`
+  - **暂定译法**：喂食时间
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 喂食时间
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerTraitItFesters.Name`** — EN: `It Festers`
+  - **暂定译法**：溃烂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 溃烂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerTraitPatientZero.Name`** — EN: `Patient Zero`
+  - **暂定译法**：零号病人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 零号病人
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerTraitQuarantine.Name`** — EN: `Quarantine`
+  - **暂定译法**：隔离
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 隔离
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.rotKit.miasma.Name`** — EN: `Miasma`
+  - **暂定译法**：瘴气
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘴气
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.rotKit.necrosis.Name`** — EN: `Necrosis`
+  - **暂定译法**：坏死
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坏死
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.rotKit.rotKing.Name`** — EN: `Rot King`
+  - **暂定译法**：腐败之王
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐败之王
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.rotKit.virulentHarvest.Name`** — EN: `Virulent Harvest`
+  - **暂定译法**：猛疫收获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猛疫收获 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.blackBargain.Name`** — EN: `Black Bargain`
+  - **暂定译法**：黑暗交易
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 黑暗交易
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.bloodBlobs.Name`** — EN: `Blood Blobs`
+  - **暂定译法**：血块
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血块
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.decay.Name`** — EN: `Decay`
+  - **暂定译法**：衰败
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 衰败
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.miasma.Name`** — EN: `Miasma`
+  - **暂定译法**：瘴气
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘴气
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.necrosis.Name`** — EN: `Necrosis`
+  - **暂定译法**：坏死
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坏死
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.openTheirVeins.Name`** — EN: `Open Their Veins`
+  - **暂定译法**：割开血脉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 割开血脉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.plagueBarrier.Name`** — EN: `Plague Barrier`
+  - **暂定译法**：瘟疫护盾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫护盾 | 参考[0.75] Plague Carrier => 疫毒载体 (boons.plagued.plague.plagueCarrier.Name) | 参考[0.75] Plague Barrage => 疫毒弹幕 (items.runes.plagueBarrage.Name) | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.realmOfDeath.Name`** — EN: `Realm Of Death`
+  - **暂定译法**：死亡领域
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 死亡领域 | 参考[0.67] Wind of Death => 丧殁之翼 (items.gear.weapons.1Handed.wakizashis.windOfDeath.Name) | 命中词汇: Realm=国度
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.rotKing.Name`** — EN: `Rot King`
+  - **暂定译法**：腐败之王
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐败之王
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.rotPrince.Name`** — EN: `Rot Prince`
+  - **暂定译法**：腐败王子
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐败王子
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.rottenCore.Name`** — EN: `Rotten Core`
+  - **暂定译法**：腐烂核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐烂核心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.suffering.Name`** — EN: `Suffering Pulse`
+  - **暂定译法**：苦难脉冲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 苦难脉冲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.theRot.Name`** — EN: `The Rot`
+  - **暂定译法**：腐败
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐败
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.undyingGrasp.Name`** — EN: `Undying Grasp`
+  - **暂定译法**：不死之握
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不死之握
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.plaguebearer.traits.virulentHarvest.Name`** — EN: `Virulent Harvest`
+  - **暂定译法**：猛疫收获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猛疫收获 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitAzurefire.Name`** — EN: `Azurefire`
+  - **暂定译法**：蔚蓝之火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蔚蓝之火
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitBackdraft.Name`** — EN: `Backdraft`
+  - **暂定译法**：回燃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回燃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitBellows.Name`** — EN: `Bellows`
+  - **暂定译法**：风箱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风箱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitCombustion.Name`** — EN: `Combustion`
+  - **暂定译法**：燃烧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 燃烧
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitEmberWard.Name`** — EN: `Ember Ward`
+  - **暂定译法**：余烬结界
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬结界 | 参考[0.67] Ember => 余烬 (items.categories.ember)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitEternalFurnace.Name`** — EN: `Eternal Furnace`
+  - **暂定译法**：永恒熔炉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 永恒熔炉 | 参考[0.67] Furnace => 熔炉 (entities.crafting.refineries.furnace.tier1VendorFurnaceData.assetRefineryNameRecordRef)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitEverburn.Name`** — EN: `Everburn`
+  - **暂定译法**：永燃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 永燃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitHeatHaze.Name`** — EN: `Heat Haze`
+  - **暂定译法**：热霾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 热霾
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitHellfireRite.Name`** — EN: `Hellfire Rite`
+  - **暂定译法**：地狱火仪式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 地狱火仪式 | 参考[0.71] Hellfire => 地狱火 (items.runes.hellfire.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitKindling.Name`** — EN: `Kindling`
+  - **暂定译法**：引火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 引火
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitPhoenixFlame.Name`** — EN: `Phoenix Flame`
+  - **暂定译法**：凤凰之焰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凤凰之焰
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitSlowBurn.Name`** — EN: `Cinder Trail`
+  - **暂定译法**：余烬轨迹
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬轨迹
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitStoke.Name`** — EN: `Stoke`
+  - **暂定译法**：添柴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 添柴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitWatchfire.Name`** — EN: `Watchfire`
+  - **暂定译法**：守望之火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守望之火
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.reworkKit.pyromancerReworkTraitWildfire.Name`** — EN: `Wildfire`
+  - **暂定译法**：野火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野火
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.traits.brand.Name`** — EN: `Brand`
+  - **暂定译法**：烙印
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 烙印
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.traits.burningWorld.Name`** — EN: `Burning World`
+  - **暂定译法**：焚世
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 焚世
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.traits.invigoratingFire.Name`** — EN: `Invigorating Fire`
+  - **暂定译法**：振奋之火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 振奋之火
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.traits.unrelentingBlazeFlag.Name`** — EN: `Unrelenting Blaze`
+  - **暂定译法**：不灭烈焰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不灭烈焰
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.pyromancer.traits.volcanicEruption.Name`** — EN: `Volcanic Eruption`
+  - **暂定译法**：火山喷发
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火山喷发 | 参考[0.67] Eruption => 喷发 (items.runes.eruption.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.adrenalineSpike.Name`** — EN: `Adrenaline Spike`
+  - **暂定译法**：肾上腺素飙升
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 肾上腺素飙升 | 参考[0.67] Adrenaline Rush => 肾上腺素激增 (boons.unique.rush.adrenalineRush.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.bleedOut.Name`** — EN: `Bleed Out`
+  - **暂定译法**：失血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 失血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.blindside.Name`** — EN: `Blindside`
+  - **暂定译法**：攻其不备
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 攻其不备
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.bloodRush.Name`** — EN: `Blood Rush`
+  - **暂定译法**：血涌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血涌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.cruelVerdict.Name`** — EN: `Cruel Verdict`
+  - **暂定译法**：残酷裁决
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 残酷裁决
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.deepCuts.Name`** — EN: `Deep Cuts`
+  - **暂定译法**：深创
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 深创
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.endlessDance.Name`** — EN: `Endless Dance`
+  - **暂定译法**：无尽之舞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 无尽之舞
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.fancyFootwork.Name`** — EN: `Fancy Footwork`
+  - **暂定译法**：灵巧步法
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵巧步法
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.killingRhythm.Name`** — EN: `Killing Rhythm`
+  - **暂定译法**：杀戮韵律
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 杀戮韵律
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.lightfooted.Name`** — EN: `Lightfooted`
+  - **暂定译法**：身轻如燕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 身轻如燕
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.maliciousIntent.Name`** — EN: `Malicious Intent`
+  - **暂定译法**：恶意图谋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶意图谋
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.opportunist.Name`** — EN: `Opportunist`
+  - **暂定译法**：投机者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 投机者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.overTheEdge.Name`** — EN: `Over the Edge`
+  - **暂定译法**：超越极限
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 超越极限
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.premeditation.Name`** — EN: `Premeditation`
+  - **暂定译法**：预谋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 预谋
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.raggedCuts.Name`** — EN: `Ragged Cuts`
+  - **暂定译法**：参差伤口
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 参差伤口
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.reflexiveFlurry.Name`** — EN: `Reflexive Flurry`
+  - **暂定译法**：反射连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 反射连击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.relentless.Name`** — EN: `Relentless`
+  - **暂定译法**：不懈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈 | 参考[0.76] Relentless Zeal => 无尽热忱 (boons.rare.focus.relentlessZeal.Name) | 参考[0.70] Relentless Cleave => 无情劈裂 (items.runes.relentlessCleave.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.runicReprise.Name`** — EN: `Runic Reprise`
+  - **暂定译法**：符文复奏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 符文复奏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.sharpenedEvasion.Name`** — EN: `Sharpened Evasion`
+  - **暂定译法**：锐利闪避
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锐利闪避
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.treacherousBlade.Name`** — EN: `Treacherous Blade`
+  - **暂定译法**：奸诈之刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 奸诈之刃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.rogue.traits.twistTheKnife.Name`** — EN: `Twist the Knife`
+  - **暂定译法**：扭转刀刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 扭转刀刃 | 命中词汇: Knife=匕首
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.traits.deathBloomFlag.Name`** — EN: `Death Bloom`
+  - **暂定译法**：死亡绽放
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 死亡绽放
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.traits.profaneGraceFlag.Name`** — EN: `Profane Grace`
+  - **暂定译法**：亵渎恩典
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 亵渎恩典
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.traits.profaneGround.Name`** — EN: `Profane Ground`
+  - **暂定译法**：亵渎之地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 亵渎之地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.traits.rotbringer.Name`** — EN: `Rotbringer`
+  - **暂定译法**：腐败使者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐败使者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.traits.undyingRot.Name`** — EN: `Undying Rot`
+  - **暂定译法**：不灭腐败
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不灭腐败
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.traits.vitalOverflow.Name`** — EN: `Vital Overflow`
+  - **暂定译法**：生命溢流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生命溢流
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitBreakingPoint.Name`** — EN: `Holdfast`
+  - **暂定译法**：坚守
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚守
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitHalberdSweep.Name`** — EN: `Halberd Sweep`
+  - **暂定译法**：长戟横扫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 长戟横扫 | 参考[0.67] Halberd => 长戟 (items.categories.halberd) | 命中词汇: Halberd=长戟
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitHeavyToll.Name`** — EN: `Heavy Toll`
+  - **暂定译法**：沉重代价
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重代价 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitHoldTheLine.Name`** — EN: `Hold the Line`
+  - **暂定译法**：坚守阵线
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚守阵线
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitIronBurden.Name`** — EN: `Iron Burden`
+  - **暂定译法**：钢铁重负
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钢铁重负
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitLivingSteel.Name`** — EN: `Living Steel`
+  - **暂定译法**：活体钢铁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体钢铁 | 参考[0.70] Singing Steel => 工欲善其事 (activities.npc.captainRandolph.challenges.tier2.daily.upgrade3Weapons.upgradeWeaponsChallenge.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitLongVigil.Name`** — EN: `Long Vigil`
+  - **暂定译法**：长夜守望
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 长夜守望
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitOathspear.Name`** — EN: `Oathspear`
+  - **暂定译法**：誓约之矛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 誓约之矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitRampart.Name`** — EN: `The Last Bastion`
+  - **暂定译法**：最后的棱堡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最后的棱堡 | 参考[0.67] The Last Word => 最后遗嘱 (items.gear.weapons.1Handed.maces.theLastWord.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitSpiritGuard.Name`** — EN: `Spirit Guard`
+  - **暂定译法**：灵魂守护
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵魂守护
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitSpiritReserve.Name`** — EN: `Spirit Reserve`
+  - **暂定译法**：灵魂储备
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵魂储备
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitSpiritWarden.Name`** — EN: `Spirit Warden`
+  - **暂定译法**：灵魂守卫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵魂守卫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitStandfast.Name`** — EN: `Standfast`
+  - **暂定译法**：坚守阵地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚守阵地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitTirelessWatch.Name`** — EN: `Tireless Watch`
+  - **暂定译法**：不倦守望
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不倦守望
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitTradeBlows.Name`** — EN: `Trade Blows`
+  - **暂定译法**：以伤换伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以伤换伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitTwinSpirit.Name`** — EN: `Twin Spirit`
+  - **暂定译法**：双生之灵
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双生之灵
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitUnbrokenWatch.Name`** — EN: `Unbroken Watch`
+  - **暂定译法**：不破守望
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不破守望
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitUnfelled.Name`** — EN: `Unfelled`
+  - **暂定译法**：屹立不倒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 屹立不倒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitWallOfIron.Name`** — EN: `Wall of Iron`
+  - **暂定译法**：铁壁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁壁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitWardensReach.Name`** — EN: `Warden's Reach`
+  - **暂定译法**：守卫攻距
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守卫攻距
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitWardingCharge.Name`** — EN: `Warding Charge`
+  - **暂定译法**：守护充能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守护充能
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitWardsoul.Name`** — EN: `Wardsoul`
+  - **暂定译法**：守护之魂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守护之魂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitArcStep.Name`** — EN: `Arc Step`
+  - **暂定译法**：电弧步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 电弧步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitCapacitor.Name`** — EN: `Capacitor`
+  - **暂定译法**：电容
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 电容
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitFlashpoint.Name`** — EN: `Flashpoint`
+  - **暂定译法**：闪燃点
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪燃点
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitGroundingRod.Name`** — EN: `Grounding Rod`
+  - **暂定译法**：接地棒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 接地棒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitLiveWire.Name`** — EN: `Live Wire`
+  - **暂定译法**：带电导线
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 带电导线
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitOvercharge.Name`** — EN: `Overcharge`
+  - **暂定译法**：过度充能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 过度充能 | 参考[0.70] Static Overcharge => 静电过载 (boons.common.lightning.staticOvercharge.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitOverclock.Name`** — EN: `Overclock`
+  - **暂定译法**：超频
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 超频
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitStormcrown.Name`** — EN: `Stormcrown`
+  - **暂定译法**：风暴之冠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴之冠
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitThunderclap.Name`** — EN: `Thunderclap`
+  - **暂定译法**：雷鸣
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雷鸣
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.reworkKit.stormbringerReworkTraitWeatheredStorm.Name`** — EN: `Weathered Storm`
+  - **暂定译法**：久历风暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 久历风暴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.stormKit.stormKitTraitConductor.Name`** — EN: `Conductor`
+  - **暂定译法**：导体
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 导体
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.stormKit.stormKitTraitGatheringStorm.Name`** — EN: `Gathering Storm`
+  - **暂定译法**：风暴将至
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴将至
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.stormKit.stormKitTraitRazorGale.Name`** — EN: `Razor Gale`
+  - **暂定译法**：锋锐狂风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锋锐狂风 | 参考[0.67] Razor => 锋锐 (keywords.facets.criticalChanceIncreased2.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.stormKit.stormKitTraitStormDancer.Name`** — EN: `Storm Dancer`
+  - **暂定译法**：风暴舞者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴舞者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.stormKit.stormKitTraitTempestConduit.Name`** — EN: `Tempest Conduit`
+  - **暂定译法**：暴风导体
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暴风导体
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.traits.stormbringerConductionFlag.Name`** — EN: `Conduction`
+  - **暂定译法**：传导
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 传导
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.traits.stormbringerLivingConduit.Name`** — EN: `Living Conduit`
+  - **暂定译法**：活体导体
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体导体
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.traits.stormbringerOverloadedOrbs.Name`** — EN: `Overloaded Orbs`
+  - **暂定译法**：过载电球
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 过载电球 | 命中词汇: Orb=宝珠
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.traits.stormbringerOvervoltage.Name`** — EN: `Overvoltage`
+  - **暂定译法**：过电压
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 过电压
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.traits.stormbringerStormstepUpgrade.Name`** — EN: `Lightning Reflexes`
+  - **暂定译法**：闪电反射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪电反射 | 参考[0.67] Lightning Rod => 引雷针 (boons.unique.lightning.lightningRod.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.traits.stormbringerSwiftness.Name`** — EN: `Swiftness`
+  - **暂定译法**：迅捷如风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 迅捷如风
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.traits.stormbringerTempest.Name`** — EN: `Tempest Spheres`
+  - **暂定译法**：暴风球
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暴风球
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.stormbringer.traits.stormbringerThundercoil.Name`** — EN: `Thundercoil`
+  - **暂定译法**：雷霆环
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雷霆环
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.battleTrance.Name`** — EN: `Battle Trance`
+  - **暂定译法**：战斗恍惚
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战斗恍惚
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.bloodHarvest.Name`** — EN: `Blood Harvest`
+  - **暂定译法**：鲜血收获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血收获 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.bloodOath.Name`** — EN: `Blood Oath`
+  - **暂定译法**：血誓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血誓
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.bloodhunt.Name`** — EN: `Bloodhunt`
+  - **暂定译法**：血猎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血猎
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.bloodiron.Name`** — EN: `Bloodiron`
+  - **暂定译法**：血铁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血铁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.bloodletter.Name`** — EN: `Bloodletter`
+  - **暂定译法**：放血者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 放血者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.bloodyBattlefield.Name`** — EN: `Bloody Battlefield`
+  - **暂定译法**：浴血战场
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 浴血战场
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.clottingWard.Name`** — EN: `Clotting Ward`
+  - **暂定译法**：凝血护佑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凝血护佑
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.crimsonBanner.Name`** — EN: `Crimson Banner`
+  - **暂定译法**：绯红旗帜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 绯红旗帜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.hemorrhage.Name`** — EN: `Hemorrhage`
+  - **暂定译法**：大出血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 大出血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.lacerate.Name`** — EN: `Lacerate`
+  - **暂定译法**：撕裂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 撕裂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.masterOfBattle.Name`** — EN: `Master of Battle`
+  - **暂定译法**：战斗大师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战斗大师 | 参考[0.67] Flush of Battle => 战斗热潮 (boons.common.stamina.flushOfBattle.Name) | 参考[0.67] Master of Trades => 贸易大师 (items.gear.armor.tier6.baurus.masterOfTrades.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.retaliationInRed.Name`** — EN: `Retaliation in Red`
+  - **暂定译法**：赤红报复
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 赤红报复
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.thickBlood.Name`** — EN: `Thick Blood`
+  - **暂定译法**：浓稠之血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 浓稠之血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.trophyTaker.Name`** — EN: `Trophy Taker`
+  - **暂定译法**：战果收集者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战果收集者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.bloodlustKit.veinStalker.Name`** — EN: `Vein Stalker`
+  - **暂定译法**：血脉潜猎者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血脉潜猎者 | 参考[0.67] Risen Stalker => 反抗军追踪者 (entities.npcs.humanoids.risen.risenStalker.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitBloodDebt.Name`** — EN: `Blood Debt`
+  - **暂定译法**：血债
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血债
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitBloodDrinker.Name`** — EN: `Blood Drinker`
+  - **暂定译法**：饮血者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 饮血者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitBloodOffering.Name`** — EN: `Blood Offering`
+  - **暂定译法**：鲜血献祭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血献祭
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitBloodRain.Name`** — EN: `Blood Rain`
+  - **暂定译法**：血雨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血雨
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitBloodiron.Name`** — EN: `Bloodiron`
+  - **暂定译法**：血铁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血铁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitChoiceCuts.Name`** — EN: `Choice Cuts`
+  - **暂定译法**：精选肉块
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精选肉块
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitCoagulate.Name`** — EN: `Coagulate`
+  - **暂定译法**：凝血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凝血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitFirstCut.Name`** — EN: `First Cut`
+  - **暂定译法**：第一刀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 第一刀
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitGutRip.Name`** — EN: `Gut Rip`
+  - **暂定译法**：开膛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 开膛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitGuttingStep.Name`** — EN: `Gutting Step`
+  - **暂定译法**：剖腹步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 剖腹步 | 参考[0.67] Floating Step => 飘逸步伐 (boons.rare.stamina.floatingStep.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitHack.Name`** — EN: `Hack`
+  - **暂定译法**：劈砍
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 劈砍
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitHeavySwing.Name`** — EN: `Tear Them Apart`
+  - **暂定译法**：撕成碎片
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 撕成碎片
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitMasterOfBattle.Name`** — EN: `Master of Battle`
+  - **暂定译法**：战斗大师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战斗大师 | 参考[0.67] Flush of Battle => 战斗热潮 (boons.common.stamina.flushOfBattle.Name) | 参考[0.67] Master of Trades => 贸易大师 (items.gear.armor.tier6.baurus.masterOfTrades.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitProperCuts.Name`** — EN: `Butcher's Verdict`
+  - **暂定译法**：屠夫的裁决
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 屠夫的裁决
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitRecklessButcher.Name`** — EN: `Reckless Butcher`
+  - **暂定译法**：鲁莽屠夫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲁莽屠夫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.butcherKit.warlordButcherTraitRedRupture.Name`** — EN: `Red Rupture`
+  - **暂定译法**：猩红迸裂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猩红迸裂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.traits.bloodHunt.Name`** — EN: `Blood Hunt`
+  - **暂定译法**：鲜血狩猎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血狩猎
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.traits.bloodHuntA.Name`** — EN: `Blood Hunt`
+  - **暂定译法**：鲜血狩猎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血狩猎
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.traits.bloodlust.Name`** — EN: `Bloodlust`
+  - **暂定译法**：嗜血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.traits.bloodlustB.Name`** — EN: `Bloodlust`
+  - **暂定译法**：嗜血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.traits.momentumCut.Name`** — EN: `Momentum Cut`
+  - **暂定译法**：势能斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 势能斩 | 参考[0.75] Momentum => 势能 (boons.common.damage.momentum.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.traits.momentumCutA.Name`** — EN: `Momentum Cut`
+  - **暂定译法**：势能斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 势能斩 | 参考[0.75] Momentum => 势能 (boons.common.damage.momentum.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.traits.spinToWin.Name`** — EN: `Spin to Win`
+  - **暂定译法**：旋转制胜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 旋转制胜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.warlord.traits.spinToWinA.Name`** — EN: `Spin to Win`
+  - **暂定译法**：旋转制胜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 旋转制胜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitBlinkReflex.Name`** — EN: `Blink Reflex`
+  - **暂定译法**：闪现反射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪现反射 | 参考[0.67] Blink => 闪现术 (items.runes.blink.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitDreadStep.Name`** — EN: `Dread Step`
+  - **暂定译法**：恐惧步伐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恐惧步伐
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitEchoingSteps.Name`** — EN: `Echoing Steps`
+  - **暂定译法**：回响步伐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回响步伐
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitEmberWake.Name`** — EN: `Ember Wake`
+  - **暂定译法**：余烬尾迹
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬尾迹 | 参考[0.67] Ember => 余烬 (items.categories.ember)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitFlicker.Name`** — EN: `Flicker`
+  - **暂定译法**：闪烁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪烁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitGhostDance.Name`** — EN: `Ghost Dance`
+  - **暂定译法**：鬼魅之舞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鬼魅之舞
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitGhostTempo.Name`** — EN: `Ghost Tempo`
+  - **暂定译法**：幽魂节奏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幽魂节奏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitLightTouch.Name`** — EN: `Light Touch`
+  - **暂定译法**：轻触
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 轻触
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitPerfectPlay.Name`** — EN: `Perfect Play`
+  - **暂定译法**：完美演出
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 完美演出 | 参考[0.67] Perfect => 完美 (ui.perfectGather.rankPerfect)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitPhantomGuard.Name`** — EN: `Phantom Guard`
+  - **暂定译法**：幻影守卫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻影守卫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitRestlessImage.Name`** — EN: `Smoke Image`
+  - **暂定译法**：烟雾幻影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 烟雾幻影
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitRiposteShade.Name`** — EN: `Riposte Shade`
+  - **暂定译法**：反击幽影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 反击幽影
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitShadeRite.Name`** — EN: `Shade Rite`
+  - **暂定译法**：暗影仪式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗影仪式
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitShadowStep.Name`** — EN: `Shadow Step`
+  - **暂定译法**：暗影步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗影步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitSpectralEdge.Name`** — EN: `Spectral Edge`
+  - **暂定译法**：幻影之刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻影之刃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitSpectralRhythm.Name`** — EN: `Spectral Rhythm`
+  - **暂定译法**：幻影律动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻影律动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitSpiritTithe.Name`** — EN: `Spirit Tithe`
+  - **暂定译法**：灵魂什一税
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵魂什一税
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitSpiritVeil.Name`** — EN: `Spirit Veil`
+  - **暂定译法**：灵魂帷幕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵魂帷幕
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitUnburdened.Name`** — EN: `Unburdened`
+  - **暂定译法**：无拘无束
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 无拘无束
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitVanishingRiposte.Name`** — EN: `Vanishing Riposte`
+  - **暂定译法**：消逝反击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 消逝反击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.advancingDeath.Name`** — EN: `Advancing Death`
+  - **暂定译法**：死亡逼近
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 死亡逼近
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.bloodScent.Name`** — EN: `Blood Scent`
+  - **暂定译法**：血腥气息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血腥气息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.closingShadow.Name`** — EN: `Closing Shadow`
+  - **暂定译法**：逼近之影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 逼近之影
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.doubleCut.Name`** — EN: `Double Cut`
+  - **暂定译法**：二连斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 二连斩 | 参考[0.67] Double Crush => 双重崩碎 (items.runes.doubleCrush.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.doubleCutA.Name`** — EN: `Double Cut`
+  - **暂定译法**：二连斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 二连斩 | 参考[0.67] Double Crush => 双重崩碎 (items.runes.doubleCrush.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.exsanguinate.Name`** — EN: `Exsanguinate`
+  - **暂定译法**：放血殆尽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 放血殆尽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.finalCut.Name`** — EN: `Final Cut`
+  - **暂定译法**：终末之斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 终末之斩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.finalCutA.Name`** — EN: `Final Cut`
+  - **暂定译法**：终末之斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 终末之斩
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.firstBlood.Name`** — EN: `First Blood`
+  - **暂定译法**：第一滴血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 第一滴血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.fleetFooted.Name`** — EN: `Fleet Footed`
+  - **暂定译法**：健步如飞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 健步如飞
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.fleetFootedA.Name`** — EN: `Fleet Footed`
+  - **暂定译法**：健步如飞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 健步如飞
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.gravebind.Name`** — EN: `Gravebind`
+  - **暂定译法**：墓缚
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 墓缚
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.mirage.Name`** — EN: `Mirage`
+  - **暂定译法**：幻象
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻象
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.mistwalker.Name`** — EN: `Mistwalker`
+  - **暂定译法**：踏雾者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 踏雾者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.phantomDaggers.Name`** — EN: `Phantom Daggers`
+  - **暂定译法**：幻影匕首
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻影匕首 | 命中词汇: Knife=匕首
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.severedArteries.Name`** — EN: `Severed Arteries`
+  - **暂定译法**：断脉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 断脉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.shadowStep.Name`** — EN: `Shadow Step`
+  - **暂定译法**：暗影步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗影步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.shadowStepA.Name`** — EN: `Shadow Step`
+  - **暂定译法**：暗影步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗影步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.thousandCuts.Name`** — EN: `Thousand Cuts`
+  - **暂定译法**：千刀万剐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 千刀万剐
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.classes.wraith.traits.wraithform.Name`** — EN: `Wraithform`
+  - **暂定译法**：幽魂形态
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幽魂形态
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.damageBuildups.bleedAccumulating.Name`** — EN: `Bleed Accumulating A`
+  - **暂定译法**：流血累积A
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 流血累积A
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.damageBuildups.bleedActive.Name`** — EN: `Bleed Active A`
+  - **暂定译法**：流血生效A
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 流血生效A
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.damageBuildups.burnAccumulating.Name`** — EN: `Burn Accumulating A`
+  - **暂定译法**：燃烧累积A
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 燃烧累积A
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.damageBuildups.burnActive.Name`** — EN: `Burn Active A`
+  - **暂定译法**：燃烧生效A
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 燃烧生效A
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.damageBuildups.creepMain.Name`** — EN: `Creep Main A`
+  - **暂定译法**：蔓延主效果A
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蔓延主效果A
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.damageBuildups.frostAccumulating.Name`** — EN: `Frost Accumulating A`
+  - **暂定译法**：冰霜累积A
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰霜累积A
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.damageBuildups.frostActive.Name`** — EN: `Frost Active A`
+  - **暂定译法**：冰霜生效A
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰霜生效A
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.damageBuildups.shockAccumulating.Name`** — EN: `Shock Accumulating A`
+  - **暂定译法**：感电累积A
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 感电累积A
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.enchantments.infusions.bleedInfusion.Name`** — EN: `Bleed Infusion`
+  - **暂定译法**：流血注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 流血注入 | 命中词汇: Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.enchantments.infusions.fireInfusion.Name`** — EN: `Fire Infusion`
+  - **暂定译法**：火焰注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火焰注入 | 命中词汇: Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.enchantments.infusions.forstInfusion.Name`** — EN: `Forst Infusion`
+  - **暂定译法**：冰霜注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰霜注入 | 命中词汇: Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.enchantments.infusions.lightningInfusion.Name`** — EN: `Lightning Infusion`
+  - **暂定译法**：闪电注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪电注入 | 命中词汇: Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.enchantments.infusions.plagueInfusion.Name`** — EN: `Plague Infusion`
+  - **暂定译法**：瘟疫注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫注入 | 命中词汇: Plague=瘟疫; Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.enchantments.new.gems.fusions.undecided.strength.strengthBuff.Name`** — EN: `Strength Buff`
+  - **暂定译法**：力量增益
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 力量增益 | 参考[0.71] Strength => 力量 (ui.stats.strengh) | 命中词汇: Strength=力量
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.housing.comfortSystem.tier1RestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.housing.comfortSystem.tier2RestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.housing.comfortSystem.tier3RestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.housing.comfortSystem.tier4RestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.housing.comfortSystem.tier5RestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.housing.comfortSystem.tier6RestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.inn.restedBonuses.tier1InnRestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.inn.restedBonuses.tier2InnRestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.inn.restedBonuses.tier3InnRestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.inn.restedBonuses.tier4InnRestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.inn.restedBonuses.tier5InnRestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.interactives.inn.restedBonuses.tier6InnRestedBonus.Name`** — EN: `Well Rested`
+  - **暂定译法**：精力充沛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精力充沛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.items.consumables.beverages.winesAndCiders.emberDraught.Name`** — EN: `Ember Draught`
+  - **暂定译法**：余烬酒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬酒 | 参考[0.67] Ember => 余烬 (items.categories.ember)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.items.consumables.cookedMeals.elegantPlatter.herdersHearthStew.Name`** — EN: `Herders Hearth Stew`
+  - **暂定译法**：牧民炖菜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 牧民炖菜 | 参考[0.86] Herder's Hearth Stew => 牧民炖菜 (items.consumables.cookedMeals.elegantPlatter.herdersHearthStew.Name) | 参考[0.71] Herder's Hearth Stew Recipe => 牧民炖菜食谱 (items.scrolls.foodRecipes.elegantPlatter.potatoSoupFoodRecipe.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.items.consumables.cookedMeals.succulentFeast.shepherdsPie.Name`** — EN: `Shepherds Pie`
+  - **暂定译法**：牧羊人派
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 牧羊人派 | 参考[0.78] Shepherd's Pie => 牧羊人派 (items.consumables.cookedMeals.elegantPlatter.shepherdsPie.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.items.consumables.potions.defense.vialOfDefenseStatusEffect.Name`** — EN: `Vial of Defense`
+  - **暂定译法**：防御药瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 防御药瓶 | 参考[0.86] Giant Vial of Defense => 超大防御药剂 (items.consumables.potions.giantVialOfDefense.Name) | 参考[0.86] Grand Vial of Defense => 巨大防御药剂 (items.consumables.potions.grandVialOfDefense.Name) | 参考[0.86] Greater Vial of Defense => 特大防御药剂 (items.consumables.potions.greaterVialOfDefense.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.items.consumables.potions.experience.experiencePotionStatusEffect.Name`** — EN: `Experience Potion`
+  - **暂定译法**：经验药剂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 经验药剂 | 参考[0.83] Giant Experience Potion => 超大经验药剂 (items.consumables.potions.giantExperiencePotion.Name) | 参考[0.83] Grand Experience Potion => 巨大经验药剂 (items.consumables.potions.grandExperiencePotion.Name) | 参考[0.83] Large Experience Potion => 大瓶经验药剂 (items.consumables.potions.largeExperiencePotion.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.items.consumables.potions.focus.vialOfFocusStatusEffect.Name`** — EN: `Vial of Focus`
+  - **暂定译法**：专注药瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 专注药瓶 | 参考[0.86] Giant Vial of Focus => 超大专注药剂 (items.consumables.potions.giantVialOfFocus.Name) | 参考[0.86] Grand Vial of Focus => 巨大专注药剂 (items.consumables.potions.grandVialOfFocus.Name) | 参考[0.86] Greater Vial of Focus => 特大专注药剂 (items.consumables.potions.greaterVialOfFocus.Name) | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.items.consumables.potions.rejuvenation.vialOfRejuvenationStatusEffect.Name`** — EN: `Vial of Rejuvenation`
+  - **暂定译法**：回春药瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回春药瓶 | 参考[0.86] Giant Vial of Rejuvenation => 超大复生药剂 (items.consumables.potions.giantVialOfRejuvenation.Name) | 参考[0.86] Grand Vial of Rejuvenation => 巨大复生药剂 (items.consumables.potions.grandVialOfRejuvenation.Name) | 参考[0.86] Greater Vial of Rejuvenation => 特大复生药剂 (items.consumables.potions.greaterVialOfRejuvenation.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.items.consumables.potions.stamina.vialOfStaminaStatusEffect.Name`** — EN: `Vial of Stamina`
+  - **暂定译法**：体力药瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 体力药瓶 | 参考[0.86] Giant Vial of Stamina => 超大体力药剂 (items.consumables.potions.giantVialOfStamina.Name) | 参考[0.86] Grand Vial of Stamina => 巨大体力药剂 (items.consumables.potions.grandVialOfStamina.Name) | 参考[0.86] Greater Vial of Stamina => 特大体力药剂 (items.consumables.potions.greaterVialOfStamina.Name) | 命中词汇: Stamina=体力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.boss.cascades.lifestealCascade.Name`** — EN: `Lifesteal Cascade`
+  - **暂定译法**：生命值吸取连锁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生命值吸取连锁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.boss.cascades.regenHealthCascade.Name`** — EN: `Regen Health Cascade`
+  - **暂定译法**：生命值恢复连锁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生命值恢复连锁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.boss.cascades.slowdownCascade.Name`** — EN: `Slowdown Cascade`
+  - **暂定译法**：减速连锁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 减速连锁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixAdaptiveHidesUnique.Name`** — EN: `Adaptive Hides`
+  - **暂定译法**：适应性表皮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 适应性表皮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixAfterimagePlagued.Name`** — EN: `Afterimage`
+  - **暂定译法**：残影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 残影
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixAfterimageRare.Name`** — EN: `Afterimage`
+  - **暂定译法**：残影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 残影
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixArmorPenetrationCommon.Name`** — EN: `Piercing Blows`
+  - **暂定译法**：穿甲重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 穿甲重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixArmorPenetrationPlagued.Name`** — EN: `Piercing Blows`
+  - **暂定译法**：穿甲重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 穿甲重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixArmorPenetrationRare.Name`** — EN: `Piercing Blows`
+  - **暂定译法**：穿甲重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 穿甲重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixAttackSpeedIncreasedCommon.Name`** — EN: `Frenzied Foes`
+  - **暂定译法**：狂乱之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂乱之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixAttackSpeedIncreasedPlague.Name`** — EN: `Frenzied Foes`
+  - **暂定译法**：狂乱之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂乱之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixAttackSpeedIncreasedPlagued.Name`** — EN: `Frenzied Foes`
+  - **暂定译法**：狂乱之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂乱之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBastionCommon.Name`** — EN: `Bastion`
+  - **暂定译法**：棱堡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 棱堡
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBastionPlagued.Name`** — EN: `Bastion`
+  - **暂定译法**：棱堡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 棱堡
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBastionRare.Name`** — EN: `Bastion`
+  - **暂定译法**：棱堡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 棱堡
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBloodlustPlagued.Name`** — EN: `Bloodlust`
+  - **暂定译法**：嗜血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBloodlustRare.Name`** — EN: `Bloodlust`
+  - **暂定译法**：嗜血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBuildupResistanceCommon.Name`** — EN: `Unafflicted`
+  - **暂定译法**：百害不侵
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 百害不侵
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBuildupResistancePlagued.Name`** — EN: `Unafflicted`
+  - **暂定译法**：百害不侵
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 百害不侵
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBuildupResistanceRare.Name`** — EN: `Unafflicted`
+  - **暂定译法**：百害不侵
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 百害不侵
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBulwarkGroundPlagued.Name`** — EN: `Fortress`
+  - **暂定译法**：堡垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 堡垒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBulwarkGroundRare.Name`** — EN: `Fortress`
+  - **暂定译法**：堡垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 堡垒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBurstingBoilsPlagued.Name`** — EN: `Bursting Boils`
+  - **暂定译法**：脓疮爆裂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脓疮爆裂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixBurstingBoilsRare.Name`** — EN: `Bursting Boils`
+  - **暂定译法**：脓疮爆裂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脓疮爆裂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixCarapacePlagued.Name`** — EN: `Carapace`
+  - **暂定译法**：甲壳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 甲壳 | 参考[0.71] Torn Carapace => 变异外壳 (entities.npcs.enemies.tornCarapace.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixCarapaceRare.Name`** — EN: `Carapace`
+  - **暂定译法**：甲壳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 甲壳 | 参考[0.71] Torn Carapace => 变异外壳 (entities.npcs.enemies.tornCarapace.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixChampionsPlagued.Name`** — EN: `Champions`
+  - **暂定译法**：勇士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 勇士
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixChampionsRare.Name`** — EN: `Champions`
+  - **暂定译法**：勇士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 勇士
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixCriticalChanceCommon.Name`** — EN: `Keen Foes`
+  - **暂定译法**：锐利之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锐利之敌 | 参考[0.67] Keen => 锐利 (keywords.facets.criticalChanceIncreased1.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixCriticalChancePlagued.Name`** — EN: `Keen Foes`
+  - **暂定译法**：锐利之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锐利之敌 | 参考[0.67] Keen => 锐利 (keywords.facets.criticalChanceIncreased1.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixCriticalChanceRare.Name`** — EN: `Keen Foes`
+  - **暂定译法**：锐利之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锐利之敌 | 参考[0.67] Keen => 锐利 (keywords.facets.criticalChanceIncreased1.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedAtFullHealthCommon.Name`** — EN: `Unbloodied`
+  - **暂定译法**：毫发无伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毫发无伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedAtFullHealthPlagued.Name`** — EN: `Unbloodied`
+  - **暂定译法**：毫发无伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毫发无伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedAtFullHealthRare.Name`** — EN: `Unbloodied`
+  - **暂定译法**：毫发无伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毫发无伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedAtLowHealthCommon.Name`** — EN: `Cornered`
+  - **暂定译法**：困兽犹斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 困兽犹斗
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedAtLowHealthPlague.Name`** — EN: `Cornered`
+  - **暂定译法**：困兽犹斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 困兽犹斗
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedAtLowHealthPlagued.Name`** — EN: `Cornered`
+  - **暂定译法**：困兽犹斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 困兽犹斗
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedCommon.Name`** — EN: `Brutal Foes`
+  - **暂定译法**：凶残之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凶残之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedPlague.Name`** — EN: `Brutal Foes`
+  - **暂定译法**：凶残之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凶残之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedPlagued.Name`** — EN: `Brutal Foes`
+  - **暂定译法**：凶残之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凶残之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageIncreasedRare.Name`** — EN: `Brutal Foes`
+  - **暂定译法**：凶残之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凶残之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageTakenDecreasedAtHighHealthPlague.Name`** — EN: `Toughened`
+  - **暂定译法**：坚韧强化
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚韧强化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageTakenDecreasedCommon.Name`** — EN: `Toughened`
+  - **暂定译法**：坚韧强化
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚韧强化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDamageTakenDecreasedRare.Name`** — EN: `Toughened`
+  - **暂定译法**：坚韧强化
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚韧强化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDoubleStrikePlagued.Name`** — EN: `Twin Blows`
+  - **暂定译法**：双重打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双重打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixDoubleStrikeRare.Name`** — EN: `Twin Blows`
+  - **暂定译法**：双重打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双重打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixElementalResistanceCommon.Name`** — EN: `Elemental Ward`
+  - **暂定译法**：元素护佑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 元素护佑 | 参考[0.74] Elemental => 元素 (ui.boonScreen.Types.Elemental)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixElementalResistancePlagued.Name`** — EN: `Elemental Ward`
+  - **暂定译法**：元素护佑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 元素护佑 | 参考[0.74] Elemental => 元素 (ui.boonScreen.Types.Elemental)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixElementalResistanceRare.Name`** — EN: `Elemental Ward`
+  - **暂定译法**：元素护佑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 元素护佑 | 参考[0.74] Elemental => 元素 (ui.boonScreen.Types.Elemental)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixEnemiesDrinkPlagued.Name`** — EN: `Battle Draught`
+  - **暂定译法**：战斗药剂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战斗药剂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixEnemiesDrinkRare.Name`** — EN: `Battle Draught`
+  - **暂定译法**：战斗药剂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战斗药剂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixExecutionersUnique.Name`** — EN: `Executioners`
+  - **暂定译法**：行刑者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 行刑者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixExploitWeaknessPlagued.Name`** — EN: `Exploit Weakness`
+  - **暂定译法**：乘虚而入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 乘虚而入
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixExploitWeaknessRare.Name`** — EN: `Exploit Weakness`
+  - **暂定译法**：乘虚而入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 乘虚而入
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixFireInfusionCommon.Name`** — EN: `Scorching Blows`
+  - **暂定译法**：灼热重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灼热重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixFireInfusionPlagued.Name`** — EN: `Scorching Blows`
+  - **暂定译法**：灼热重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灼热重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixFireInfusionRare.Name`** — EN: `Scorching Blows`
+  - **暂定译法**：灼热重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灼热重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixFocusDrainAuraUnique.Name`** — EN: `Mind Leech`
+  - **暂定译法**：心智水蛭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心智水蛭
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixGritCommon.Name`** — EN: `Grit`
+  - **暂定译法**：毅力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毅力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixGritPlagued.Name`** — EN: `Grit`
+  - **暂定译法**：毅力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毅力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixGritRare.Name`** — EN: `Grit`
+  - **暂定译法**：毅力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 毅力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixHealOnStaggerCommon.Name`** — EN: `Feeding on Weakness`
+  - **暂定译法**：趁虚而食
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 趁虚而食
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixHealOnStaggerPlagued.Name`** — EN: `Feeding on Weakness`
+  - **暂定译法**：趁虚而食
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 趁虚而食
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixHealOnStaggerRare.Name`** — EN: `Feeding on Weakness`
+  - **暂定译法**：趁虚而食
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 趁虚而食
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixHealingDenialAuraPlagued.Name`** — EN: `Withering Presence`
+  - **暂定译法**：凋零气场
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凋零气场
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixHealingDenialAuraRare.Name`** — EN: `Withering Presence`
+  - **暂定译法**：凋零气场
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凋零气场
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixHulkingCommon.Name`** — EN: `Hulking`
+  - **暂定译法**：魁梧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 魁梧
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixHulkingPlagued.Name`** — EN: `Hulking`
+  - **暂定译法**：魁梧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 魁梧
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixHulkingRare.Name`** — EN: `Hulking`
+  - **暂定译法**：魁梧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 魁梧
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixIceInfusionPlagued.Name`** — EN: `Chilling Blows`
+  - **暂定译法**：寒冷重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冷重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixIceInfusionRare.Name`** — EN: `Chilling Blows`
+  - **暂定译法**：寒冷重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冷重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixLifestealIncreasedPlague.Name`** — EN: `Leeching Blows`
+  - **暂定译法**：吸血重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 吸血重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixLifestealIncreasedRare.Name`** — EN: `Leeching Blows`
+  - **暂定译法**：吸血重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 吸血重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixLightningInfusionCommon.Name`** — EN: `Shocking Blows`
+  - **暂定译法**：感电重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 感电重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixLightningInfusionPlagued.Name`** — EN: `Shocking Blows`
+  - **暂定译法**：感电重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 感电重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixLightningInfusionRare.Name`** — EN: `Shocking Blows`
+  - **暂定译法**：感电重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 感电重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixManiacPlagued.Name`** — EN: `Maniac`
+  - **暂定译法**：狂人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂人
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixMaxHealthIncreasedCommon.Name`** — EN: `Hardy Foes`
+  - **暂定译法**：顽强之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 顽强之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixMaxHealthIncreasedPlague.Name`** — EN: `Hardy Foes`
+  - **暂定译法**：顽强之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 顽强之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixMaxHealthIncreasedPlagued.Name`** — EN: `Hardy Foes`
+  - **暂定译法**：顽强之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 顽强之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixMaxHealthIncreasedRare.Name`** — EN: `Hardy Foes`
+  - **暂定译法**：顽强之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 顽强之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixMendingAuraPlagued.Name`** — EN: `Mending Presence`
+  - **暂定译法**：愈合气场
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 愈合气场
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixMendingAuraRare.Name`** — EN: `Mending Presence`
+  - **暂定译法**：愈合气场
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 愈合气场
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPaybackCommon.Name`** — EN: `Payback`
+  - **暂定译法**：以牙还牙
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以牙还牙
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPaybackPlagued.Name`** — EN: `Payback`
+  - **暂定译法**：以牙还牙
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以牙还牙
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPaybackRare.Name`** — EN: `Payback`
+  - **暂定译法**：以牙还牙
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以牙还牙
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPhysicalResistanceCommon.Name`** — EN: `Hardened Hide`
+  - **暂定译法**：硬化皮肤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 硬化皮肤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPhysicalResistancePlagued.Name`** — EN: `Hardened Hide`
+  - **暂定译法**：硬化皮肤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 硬化皮肤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPhysicalResistanceRare.Name`** — EN: `Hardened Hide`
+  - **暂定译法**：硬化皮肤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 硬化皮肤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPlagueInfusionCommon.Name`** — EN: `Festering Blows`
+  - **暂定译法**：腐化重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐化重击 | 参考[0.70] Festering => 腐化 (keywords.facets.plagueDamageOverride.Name) | 参考[0.69] Shattering Blow => 粉碎打击 (boons.rare.critical.shatteringBlow.Name) | 命中词汇: Festering=腐化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPlagueInfusionPlagued.Name`** — EN: `Festering Blows`
+  - **暂定译法**：腐化重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐化重击 | 参考[0.70] Festering => 腐化 (keywords.facets.plagueDamageOverride.Name) | 参考[0.69] Shattering Blow => 粉碎打击 (boons.rare.critical.shatteringBlow.Name) | 命中词汇: Festering=腐化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPlagueInfusionRare.Name`** — EN: `Festering Blows`
+  - **暂定译法**：腐化重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐化重击 | 参考[0.70] Festering => 腐化 (keywords.facets.plagueDamageOverride.Name) | 参考[0.69] Shattering Blow => 粉碎打击 (boons.rare.critical.shatteringBlow.Name) | 命中词汇: Festering=腐化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPlagueMoonPlagued.Name`** — EN: `Plague Moon`
+  - **暂定译法**：瘟疫之月
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫之月 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPlagueRatsPlagued.Name`** — EN: `Plague Rats`
+  - **暂定译法**：瘟疫鼠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫鼠 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPlagueRatsRare.Name`** — EN: `Plague Rats`
+  - **暂定译法**：瘟疫鼠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫鼠 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPrimalSmashPlagued.Name`** — EN: `Primal Smash`
+  - **暂定译法**：原始重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 原始重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixPrimalSmashRare.Name`** — EN: `Primal Smash`
+  - **暂定译法**：原始重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 原始重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixQuickStrikePlagued.Name`** — EN: `Swift Reprisal`
+  - **暂定译法**：迅疾还击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 迅疾还击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixQuickStrikeRare.Name`** — EN: `Swift Reprisal`
+  - **暂定译法**：迅疾还击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 迅疾还击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRagePlagued.Name`** — EN: `Rage`
+  - **暂定译法**：狂怒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂怒 | 参考[0.67] Volcanic Rage => 火山之怒 (boons.plagued.fire.volcanicRage.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRageRare.Name`** — EN: `Rage`
+  - **暂定译法**：狂怒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂怒 | 参考[0.67] Volcanic Rage => 火山之怒 (boons.plagued.fire.volcanicRage.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRegainableHealthPlagued.Name`** — EN: `Recovering Foes`
+  - **暂定译法**：自愈之敌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 自愈之敌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRegenHealthPlague.Name`** — EN: `Knitting Flesh`
+  - **暂定译法**：血肉愈合
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血肉愈合
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRegenHealthPlagued.Name`** — EN: `Knitting Flesh`
+  - **暂定译法**：血肉愈合
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血肉愈合
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRegenHealthRare.Name`** — EN: `Knitting Flesh`
+  - **暂定译法**：血肉愈合
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血肉愈合
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRegrowthUnique.Name`** — EN: `Regrowth`
+  - **暂定译法**：再生
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 再生
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRelentlessCommon.Name`** — EN: `Relentless`
+  - **暂定译法**：不懈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈 | 参考[0.76] Relentless Zeal => 无尽热忱 (boons.rare.focus.relentlessZeal.Name) | 参考[0.70] Relentless Cleave => 无情劈裂 (items.runes.relentlessCleave.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRelentlessPlagued.Name`** — EN: `Relentless`
+  - **暂定译法**：不懈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈 | 参考[0.76] Relentless Zeal => 无尽热忱 (boons.rare.focus.relentlessZeal.Name) | 参考[0.70] Relentless Cleave => 无情劈裂 (items.runes.relentlessCleave.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRelentlessRare.Name`** — EN: `Relentless`
+  - **暂定译法**：不懈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不懈 | 参考[0.76] Relentless Zeal => 无尽热忱 (boons.rare.focus.relentlessZeal.Name) | 参考[0.70] Relentless Cleave => 无情劈裂 (items.runes.relentlessCleave.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRighteousFirePlagued.Name`** — EN: `Radiant Fire`
+  - **暂定译法**：正义之火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 正义之火
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRighteousFireRare.Name`** — EN: `Radiant Fire`
+  - **暂定译法**：正义之火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 正义之火
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixRootingHitsPlagued.Name`** — EN: `Crippling Blows`
+  - **暂定译法**：致残重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致残重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixSavageryCommon.Name`** — EN: `Savagery`
+  - **暂定译法**：野蛮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野蛮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixSavageryPlagued.Name`** — EN: `Savagery`
+  - **暂定译法**：野蛮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野蛮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixSavageryRare.Name`** — EN: `Savagery`
+  - **暂定译法**：野蛮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野蛮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixSharpshootersPlagued.Name`** — EN: `Sharpshooters`
+  - **暂定译法**：神射手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神射手
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixSharpshootersRare.Name`** — EN: `Sharpshooters`
+  - **暂定译法**：神射手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神射手
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixSlowingAuraPlagued.Name`** — EN: `Heavy Air`
+  - **暂定译法**：凝滞之气
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凝滞之气 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixSlowingAuraRare.Name`** — EN: `Heavy Air`
+  - **暂定译法**：凝滞之气
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凝滞之气 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixStaggerDamageIncreasedCommon.Name`** — EN: `Crushing Blows`
+  - **暂定译法**：粉碎重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 粉碎重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixStaggerDamageIncreasedPlagued.Name`** — EN: `Crushing Blows`
+  - **暂定译法**：粉碎重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 粉碎重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixStaggerDamageIncreasedRare.Name`** — EN: `Crushing Blows`
+  - **暂定译法**：粉碎重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 粉碎重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixStaggerResistanceIncreasedPlague.Name`** — EN: `Unshaken`
+  - **暂定译法**：不可撼动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不可撼动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixStaggerResistanceIncreasedPlagued.Name`** — EN: `Unshaken`
+  - **暂定译法**：不可撼动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不可撼动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixStaggerResistanceIncreasedRare.Name`** — EN: `Unshaken`
+  - **暂定译法**：不可撼动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不可撼动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixSurgePlagued.Name`** — EN: `Surge`
+  - **暂定译法**：电涌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 电涌 | 参考[0.67] Elemental Surge => 元素激涌 (boons.common.elemental.elementalSurge.Name) | 参考[0.67] Healing Surge => 治疗激涌 (boons.rare.rush.healingSurge.Name) | 参考[0.67] Reaper's Surge => 冥使狂潮 (boons.unique.critical.reapersSurge.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixSurgeRare.Name`** — EN: `Surge`
+  - **暂定译法**：电涌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 电涌 | 参考[0.67] Elemental Surge => 元素激涌 (boons.common.elemental.elementalSurge.Name) | 参考[0.67] Healing Surge => 治疗激涌 (boons.rare.rush.healingSurge.Name) | 参考[0.67] Reaper's Surge => 冥使狂潮 (boons.unique.critical.reapersSurge.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixVigilPlagued.Name`** — EN: `Vigil`
+  - **暂定译法**：守夜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守夜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixVigilRare.Name`** — EN: `Vigil`
+  - **暂定译法**：守夜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守夜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixWintersBitePlagued.Name`** — EN: `Winter's Bite`
+  - **暂定译法**：寒冷注入打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冷注入打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.corruptions.affixWintersBiteRare.Name`** — EN: `Winter's Bite`
+  - **暂定译法**：寒冷注入打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冷注入打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.allInRunesUnique.Name`** — EN: `Emptied Mind`
+  - **暂定译法**：心神耗尽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心神耗尽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.armorBreakOnHitCommon.Name`** — EN: `Armor Break`
+  - **暂定译法**：破甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 破甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.armorBreakOnHitPlagued.Name`** — EN: `Armor Break`
+  - **暂定译法**：破甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 破甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.armorBreakOnHitRare.Name`** — EN: `Armor Break`
+  - **暂定译法**：破甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 破甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.bleedingStepUnique.Name`** — EN: `Bleeding Step`
+  - **暂定译法**：流血步伐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 流血步伐
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.blockStaminaCostIncreasedCommon.Name`** — EN: `Weak Guard`
+  - **暂定译法**：防守薄弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 防守薄弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.blockStaminaCostIncreasedPlagued.Name`** — EN: `Weak Guard`
+  - **暂定译法**：防守薄弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 防守薄弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.blockStaminaCostIncreasedRare.Name`** — EN: `Weak Guard`
+  - **暂定译法**：防守薄弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 防守薄弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.blockingDisabledUnique.Name`** — EN: `Broken Guard`
+  - **暂定译法**：防御破碎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 防御破碎
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.bloodChannelUnique.Name`** — EN: `Paid in Blood`
+  - **暂定译法**：以血偿付
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以血偿付
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.bloodForBloodUnique.Name`** — EN: `Blood For Blood`
+  - **暂定译法**：以血还血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以血还血 | 参考[0.99] Blood for Blood => 以血还血 (activities.npc.captainRandolph.challenges.randomized.randomizedKillChallenge.nameB)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.bloodPricePlagued.Name`** — EN: `Blood Price`
+  - **暂定译法**：鲜血代价
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血代价
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.bloodPriceRare.Name`** — EN: `Blood Price`
+  - **暂定译法**：鲜血代价
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血代价
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.bossAtEveryLevel.Name`** — EN: `Tyrants Rising`
+  - **暂定译法**：暴君崛起
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暴君崛起
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.bossFightDecayPlagued.Name`** — EN: `Borrowed Time`
+  - **暂定译法**：苟延残喘
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 苟延残喘
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.brandOnHitPlagued.Name`** — EN: `Brand`
+  - **暂定译法**：烙印
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 烙印
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.brandOnHitRare.Name`** — EN: `Brand`
+  - **暂定译法**：烙印
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 烙印
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.breathlessUnique.Name`** — EN: `Foul Air`
+  - **暂定译法**：污浊空气
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 污浊空气
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.buildupThresholdDecreasedCommon.Name`** — EN: `Susceptible`
+  - **暂定译法**：易感
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 易感
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.buildupThresholdDecreasedPlagued.Name`** — EN: `Susceptible`
+  - **暂定译法**：易感
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 易感
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.buildupThresholdDecreasedRare.Name`** — EN: `Susceptible`
+  - **暂定译法**：易感
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 易感
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.chargeSpeedDecreasedCommon.Name`** — EN: `Heavy Arms`
+  - **暂定译法**：沉重双臂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重双臂 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.chargeSpeedDecreasedPlagued.Name`** — EN: `Heavy Arms`
+  - **暂定译法**：沉重双臂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重双臂 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.chargeSpeedDecreasedRare.Name`** — EN: `Heavy Arms`
+  - **暂定译法**：沉重双臂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重双臂 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.collapseUnique.Name`** — EN: `Collapse`
+  - **暂定译法**：虚脱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 虚脱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.consumableDurationDecreasedCommon.Name`** — EN: `Spoiled Supplies`
+  - **暂定译法**：变质补给
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 变质补给
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.consumableDurationDecreasedPlagued.Name`** — EN: `Spoiled Supplies`
+  - **暂定译法**：变质补给
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 变质补给
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.consumableDurationDecreasedRare.Name`** — EN: `Spoiled Supplies`
+  - **暂定译法**：变质补给
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 变质补给
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.criticalChanceDecreasedCommon.Name`** — EN: `Dulled Edge`
+  - **暂定译法**：钝化锋刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钝化锋刃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.criticalChanceDecreasedPlagued.Name`** — EN: `Dulled Edge`
+  - **暂定译法**：钝化锋刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钝化锋刃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.criticalChanceDecreasedRare.Name`** — EN: `Dulled Edge`
+  - **暂定译法**：钝化锋刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钝化锋刃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreased.Name`** — EN: `Damage Taken Increased`
+  - **暂定译法**：受到的伤害增加
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 受到的伤害增加 | 参考[0.85] <b>Damage Taken</b> increased by {0} => <b>受到的伤害</b>增加{0} (enchantments.plaguedTradeoff.damage.damageTakenIncreased.Description)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedAfterFoodCommon.Name`** — EN: `Slow Digestion`
+  - **暂定译法**：消化迟缓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 消化迟缓
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedAfterFoodPlague.Name`** — EN: `Slow Digestion`
+  - **暂定译法**：消化迟缓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 消化迟缓
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedAfterFoodPlagued.Name`** — EN: `Slow Digestion`
+  - **暂定译法**：消化迟缓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 消化迟缓
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedAfterFoodStatusDataAssetAPlague.Name`** — EN: `Slow Digestion`
+  - **暂定译法**：消化迟缓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 消化迟缓
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedCommon.Name`** — EN: `Frailty`
+  - **暂定译法**：脆弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脆弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedNoFocusPlagued.Name`** — EN: `Spent Mind`
+  - **暂定译法**：心神耗竭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心神耗竭
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedNoFocusRare.Name`** — EN: `Spent Mind`
+  - **暂定译法**：心神耗竭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心神耗竭
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedPlague.Name`** — EN: `Frailty`
+  - **暂定译法**：脆弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脆弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedPlagued.Name`** — EN: `Frailty`
+  - **暂定译法**：脆弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脆弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.damageTakenIncreasedRare.Name`** — EN: `Frailty`
+  - **暂定译法**：脆弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脆弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.dodgeStaminaCostIncreasedCommon.Name`** — EN: `Heavy Steps`
+  - **暂定译法**：沉重步伐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重步伐 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.dodgeStaminaCostIncreasedPlagued.Name`** — EN: `Heavy Steps`
+  - **暂定译法**：沉重步伐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重步伐 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.dodgeStaminaCostIncreasedRare.Name`** — EN: `Heavy Steps`
+  - **暂定译法**：沉重步伐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重步伐 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.elementalDamageTakenIncreasedCommon.Name`** — EN: `Elemental Weakness`
+  - **暂定译法**：元素弱点
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 元素弱点 | 参考[0.67] Elemental => 元素 (ui.boonScreen.Types.Elemental)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.elementalDamageTakenIncreasedPlagued.Name`** — EN: `Elemental Weakness`
+  - **暂定译法**：元素弱点
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 元素弱点 | 参考[0.67] Elemental => 元素 (ui.boonScreen.Types.Elemental)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.elementalDamageTakenIncreasedRare.Name`** — EN: `Elemental Weakness`
+  - **暂定译法**：元素弱点
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 元素弱点 | 参考[0.67] Elemental => 元素 (ui.boonScreen.Types.Elemental)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.equipmentDisabledUnique.Name`** — EN: `Disarmed`
+  - **暂定译法**：缴械
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 缴械
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.everBurningUnique.Name`** — EN: `Living Flame`
+  - **暂定译法**：活体烈焰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体烈焰
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.exhaustionPlagued.Name`** — EN: `Exhaustion`
+  - **暂定译法**：精疲力竭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精疲力竭
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.exhaustionRare.Name`** — EN: `Exhaustion`
+  - **暂定译法**：精疲力竭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精疲力竭
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.faminePlagued.Name`** — EN: `Famine`
+  - **暂定译法**：饥荒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 饥荒 | 参考[0.67] Examine => 检查 (ui.hints.inLineHints.shorthintExamine)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.feveredRare.Name`** — EN: `Fevered`
+  - **暂定译法**：高热
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 高热 | 参考[0.67] Fevered Attack => 狂热攻击 (boons.common.damage.feveredAttack.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.focusCostIncreasedCommon.Name`** — EN: `Runic Toll`
+  - **暂定译法**：符文代价
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 符文代价
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.focusCostIncreasedPlagued.Name`** — EN: `Runic Toll`
+  - **暂定译法**：符文代价
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 符文代价
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.focusCostIncreasedRare.Name`** — EN: `Runic Toll`
+  - **暂定译法**：符文代价
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 符文代价
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.focusDrainCommon.Name`** — EN: `Waning Mind`
+  - **暂定译法**：心神衰退
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心神衰退
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.focusDrainPlagued.Name`** — EN: `Waning Mind`
+  - **暂定译法**：心神衰退
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心神衰退
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.focusDrainRare.Name`** — EN: `Waning Mind`
+  - **暂定译法**：心神衰退
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心神衰退
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.focusGainDecreasedCommon.Name`** — EN: `Faint Resolve`
+  - **暂定译法**：意志消沉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 意志消沉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.focusGainDecreasedPlagued.Name`** — EN: `Faint Resolve`
+  - **暂定译法**：意志消沉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 意志消沉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.focusGainDecreasedRare.Name`** — EN: `Faint Resolve`
+  - **暂定译法**：意志消沉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 意志消沉
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healingDecreased.Name`** — EN: `Healing Decreased`
+  - **暂定译法**：治疗降低
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 治疗降低
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healingDecreasedCommon.Name`** — EN: `Tainted Blood`
+  - **暂定译法**：污血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 污血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healingDecreasedPlague.Name`** — EN: `Tainted Blood`
+  - **暂定译法**：污血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 污血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healingDecreasedPlagued.Name`** — EN: `Tainted Blood`
+  - **暂定译法**：污血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 污血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healingDecreasedRare.Name`** — EN: `Tainted Blood`
+  - **暂定译法**：污血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 污血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healthCapDecreasedCommon.Name`** — EN: `Lasting Scars`
+  - **暂定译法**：难愈之疤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 难愈之疤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healthCapDecreasedPlagued.Name`** — EN: `Lasting Scars`
+  - **暂定译法**：难愈之疤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 难愈之疤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healthCapDecreasedRare.Name`** — EN: `Lasting Scars`
+  - **暂定译法**：难愈之疤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 难愈之疤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healthDrainUnique.Name`** — EN: `Wasting Sickness`
+  - **暂定译法**：消耗病
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 消耗病
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healthRegenDecreasedCommon.Name`** — EN: `No Respite`
+  - **暂定译法**：不得喘息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不得喘息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healthRegenDecreasedPlagued.Name`** — EN: `No Respite`
+  - **暂定译法**：不得喘息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不得喘息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.healthRegenDecreasedRare.Name`** — EN: `No Respite`
+  - **暂定译法**：不得喘息
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不得喘息
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.hungerOfSteelUnique.Name`** — EN: `Steel Appetite`
+  - **暂定译法**：钢铁胃口
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钢铁胃口
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.ironBurdenUnique.Name`** — EN: `Iron Burden`
+  - **暂定译法**：钢铁重负
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钢铁重负
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.kindledPlagued.Name`** — EN: `Kindled`
+  - **暂定译法**：引燃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 引燃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.kindledRare.Name`** — EN: `Kindled`
+  - **暂定译法**：引燃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 引燃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.lifestealDisabledUnique.Name`** — EN: `Bloodless`
+  - **暂定译法**：无血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 无血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.lingeringWoundsPlagued.Name`** — EN: `Lingering Wounds`
+  - **暂定译法**：迁延之伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 迁延之伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.loseFocusOnDamageTakenCommon.Name`** — EN: `Shaken Focus`
+  - **暂定译法**：专注动摇
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 专注动摇 | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.loseFocusOnDamageTakenPlague.Name`** — EN: `Shaken Focus`
+  - **暂定译法**：专注动摇
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 专注动摇 | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.loseFocusOnDamageTakenPlagued.Name`** — EN: `Shaken Focus`
+  - **暂定译法**：专注动摇
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 专注动摇 | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.loseFocusOnFocusUsePlague.Name`** — EN: `Blood Runes`
+  - **暂定译法**：鲜血符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血符文 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.loseStaminaOnDamageTakenPlague.Name`** — EN: `Rattled`
+  - **暂定译法**：心神不宁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心神不宁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.loseStaminaOnDamageTakenPlagued.Name`** — EN: `Rattled`
+  - **暂定译法**：心神不宁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心神不宁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.loseStaminaOnDamageTakenRare.Name`** — EN: `Rattled`
+  - **暂定译法**：心神不宁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心神不宁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxFocusDecreasedCommon.Name`** — EN: `Clouded Mind`
+  - **暂定译法**：心智蒙蔽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心智蒙蔽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxFocusDecreasedPlagued.Name`** — EN: `Clouded Mind`
+  - **暂定译法**：心智蒙蔽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心智蒙蔽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxFocusDecreasedRare.Name`** — EN: `Clouded Mind`
+  - **暂定译法**：心智蒙蔽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 心智蒙蔽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxHealthDecreasedCommon.Name`** — EN: `Withered`
+  - **暂定译法**：枯萎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 枯萎
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxHealthDecreasedPlagued.Name`** — EN: `Withered`
+  - **暂定译法**：枯萎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 枯萎
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxHealthDecreasedRare.Name`** — EN: `Withered`
+  - **暂定译法**：枯萎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 枯萎
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxHungerDecreasedCommon.Name`** — EN: `Poor Appetite`
+  - **暂定译法**：食欲不振
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 食欲不振
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxHungerDecreasedPlagued.Name`** — EN: `Poor Appetite`
+  - **暂定译法**：食欲不振
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 食欲不振
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxHungerDecreasedRare.Name`** — EN: `Poor Appetite`
+  - **暂定译法**：食欲不振
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 食欲不振
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxStaminaDecreasedCommon.Name`** — EN: `Short of Breath`
+  - **暂定译法**：气喘吁吁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气喘吁吁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxStaminaDecreasedPlagued.Name`** — EN: `Short of Breath`
+  - **暂定译法**：气喘吁吁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气喘吁吁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.maxStaminaDecreasedRare.Name`** — EN: `Short of Breath`
+  - **暂定译法**：气喘吁吁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气喘吁吁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.movementSpeedDecreasedPerNearbyEnemyPlague.Name`** — EN: `Heavy Legs`
+  - **暂定译法**：双腿沉重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双腿沉重 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.movementSpeedDecreasedPlagued.Name`** — EN: `Heavy Legs`
+  - **暂定译法**：双腿沉重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双腿沉重 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.movementSpeedDecreasedRare.Name`** — EN: `Heavy Legs`
+  - **暂定译法**：双腿沉重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双腿沉重 | 参考[0.67] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[0.67] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.oneMealUnique.Name`** — EN: `Lone Feast`
+  - **暂定译法**：独享盛宴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 独享盛宴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.onePunch.Name`** — EN: `One Punch`
+  - **暂定译法**：一击必杀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 一击必杀
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.openGuardUnique.Name`** — EN: `Open Guard`
+  - **暂定译法**：空门大开
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 空门大开
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.openWoundsCommon.Name`** — EN: `Open Wounds`
+  - **暂定译法**：伤口绽裂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 伤口绽裂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.openWoundsPlagued.Name`** — EN: `Open Wounds`
+  - **暂定译法**：伤口绽裂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 伤口绽裂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.openWoundsRare.Name`** — EN: `Open Wounds`
+  - **暂定译法**：伤口绽裂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 伤口绽裂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.overdrawnUnique.Name`** — EN: `Overdrawn`
+  - **暂定译法**：透支
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 透支
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.overextendedPlagued.Name`** — EN: `Overextended`
+  - **暂定译法**：过度进攻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 过度进攻
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.overextendedRare.Name`** — EN: `Overextended`
+  - **暂定译法**：过度进攻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 过度进攻
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.parryFeastUnique.Name`** — EN: `Fed by Steel`
+  - **暂定译法**：以钢为食
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以钢为食
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.plagueBoundGearPlagued.Name`** — EN: `Plague-Bound Gear`
+  - **暂定译法**：疫缚装备
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 疫缚装备 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.plagueBoundGearRare.Name`** — EN: `Plague-Bound Gear`
+  - **暂定译法**：疫缚装备
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 疫缚装备 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.plagueTouchedPlagued.Name`** — EN: `Plague-Touched`
+  - **暂定译法**：瘟疫沾染
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫沾染 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.plagueTouchedRare.Name`** — EN: `Plague-Touched`
+  - **暂定译法**：瘟疫沾染
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫沾染 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.rhythmUnique.Name`** — EN: `Rhythm`
+  - **暂定译法**：韵律
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 韵律
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.runeBoundUnique.Name`** — EN: `Rune Bound`
+  - **暂定译法**：符文束缚
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 符文束缚 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.runesCostHealthPlagued.Name`** — EN: `Blood Runes`
+  - **暂定译法**：鲜血符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血符文 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.runesCostHealthRare.Name`** — EN: `Blood Runes`
+  - **暂定译法**：鲜血符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血符文 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.runicStrainPlagued.Name`** — EN: `Runic Strain`
+  - **暂定译法**：符文负荷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 符文负荷
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.runicStrainRare.Name`** — EN: `Runic Strain`
+  - **暂定译法**：符文负荷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 符文负荷
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.sharedCureUnique.Name`** — EN: `Shared Cure`
+  - **暂定译法**：共享疗愈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 共享疗愈 | 参考[0.67] Shared => 共享 (ui.realmsScreen.sharedRealm)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.silencePlagued.Name`** — EN: `Silence`
+  - **暂定译法**：沉默
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉默
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.singleLife.Name`** — EN: `Final Breath`
+  - **暂定译法**：最后一口气
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最后一口气
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.slowMealsUnique.Name`** — EN: `Slow Feast`
+  - **暂定译法**：慢食
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 慢食
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.staggerTakenIncreasedCommon.Name`** — EN: `Unsteady`
+  - **暂定译法**：立足不稳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 立足不稳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.staggerTakenIncreasedPlagued.Name`** — EN: `Unsteady`
+  - **暂定译法**：立足不稳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 立足不稳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.staggerTakenIncreasedRare.Name`** — EN: `Unsteady`
+  - **暂定译法**：立足不稳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 立足不稳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.staminaRegenDecreasedCommon.Name`** — EN: `Labored Breath`
+  - **暂定译法**：呼吸困难
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 呼吸困难
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.staminaRegenDecreasedPlagued.Name`** — EN: `Labored Breath`
+  - **暂定译法**：呼吸困难
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 呼吸困难
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.staminaRegenDecreasedRare.Name`** — EN: `Labored Breath`
+  - **暂定译法**：呼吸困难
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 呼吸困难
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.surroundedCommon.Name`** — EN: `Surrounded`
+  - **暂定译法**：身陷重围
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 身陷重围
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.surroundedPlagued.Name`** — EN: `Surrounded`
+  - **暂定译法**：身陷重围
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 身陷重围
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.surroundedRare.Name`** — EN: `Surrounded`
+  - **暂定译法**：身陷重围
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 身陷重围
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.vulnerableOnStaggerCommon.Name`** — EN: `Left Open`
+  - **暂定译法**：门户大开
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 门户大开
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.vulnerableOnStaggerPlagued.Name`** — EN: `Left Open`
+  - **暂定译法**：门户大开
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 门户大开
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.vulnerableOnStaggerRare.Name`** — EN: `Left Open`
+  - **暂定译法**：门户大开
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 门户大开
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.weakOnHitCommon.Name`** — EN: `Weakening Blows`
+  - **暂定译法**：致弱打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致弱打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.weakOnHitPlagued.Name`** — EN: `Weakening Blows`
+  - **暂定译法**：致弱打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致弱打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.weakOnHitRare.Name`** — EN: `Weakening Blows`
+  - **暂定译法**：致弱打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致弱打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.aegisStrike.Name`** — EN: `Aegis Strike`
+  - **暂定译法**：神盾打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.afterimage.wraithAfterimage.Name`** — EN: `Afterimage`
+  - **暂定译法**：残影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 残影
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.afterimage.wraithAfterimageTimed.Name`** — EN: `Afterimage`
+  - **暂定译法**：残影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 残影
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.aim.aim.Name`** — EN: `Aim`
+  - **暂定译法**：瞄准
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瞄准
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.aim.aimPrimed.Name`** — EN: `Aim Primed`
+  - **暂定译法**：瞄准就绪
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瞄准就绪
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.arcCharge.Name`** — EN: `Arc Charge`
+  - **暂定译法**：电弧充能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 电弧充能
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.barrier.Name`** — EN: `Barrier`
+  - **暂定译法**：护盾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 护盾
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.bastion.Name`** — EN: `Bastion`
+  - **暂定译法**：棱堡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 棱堡
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.berserkerRage.Name`** — EN: `Rage`
+  - **暂定译法**：狂怒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂怒 | 参考[0.67] Volcanic Rage => 火山之怒 (boons.plagued.fire.volcanicRage.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.blackIce.blackIce.Name`** — EN: `Black Ice`
+  - **暂定译法**：黑冰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 黑冰
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.bloodBlobs.Name`** — EN: `Blood Blob`
+  - **暂定译法**：血块
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血块 | 参考[0.67] Blood Bomb => 鲜血爆弹 (items.projectiles.bombs.bloodGrenade.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.bloodFrenzy.Name`** — EN: `Blood Frenzy`
+  - **暂定译法**：血之狂乱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血之狂乱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.bloodlust.Name`** — EN: `Bloodlust`
+  - **暂定译法**：嗜血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.bloodlust.warlordCarnageStrike.Name`** — EN: `Warlord Carnage Strike`
+  - **暂定译法**：督军杀戮打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 督军杀戮打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.boneCrusherEffect.Name`** — EN: `Bone Crusher`
+  - **暂定译法**：碎骨者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碎骨者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.brand.pyromancerReworkAzurefireBrand.Name`** — EN: `Brand`
+  - **暂定译法**：烙印
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 烙印
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.breach.Name`** — EN: `Breach`
+  - **暂定译法**：破绽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 破绽 | 参考[0.67] The Breach => 突破 (ui.compendium.replayableCinematics.theBreach.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.carapace.Name`** — EN: `Carapace`
+  - **暂定译法**：甲壳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 甲壳 | 参考[0.71] Torn Carapace => 变异外壳 (entities.npcs.enemies.tornCarapace.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.carapace.bruteCarapaceQuillstorm.Name`** — EN: `Carapace`
+  - **暂定译法**：甲壳：刺暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 甲壳：刺暴 | 参考[0.71] Torn Carapace => 变异外壳 (entities.npcs.enemies.tornCarapace.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.carapace.bruteCarapaceStoneshell.Name`** — EN: `Carapace`
+  - **暂定译法**：甲壳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 甲壳 | 参考[0.71] Torn Carapace => 变异外壳 (entities.npcs.enemies.tornCarapace.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.clarity.Name`** — EN: `Clarity`
+  - **暂定译法**：清明
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 清明 | 参考[0.67] Rarity => 稀有度 (ui.common.rarity)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.comboBase.Name`** — EN: `Combo`
+  - **暂定译法**：连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 连击 | 参考[0.67] Combo Attack => 连击 (ui.hints.sideNotifications.shipTutorial.sprintattack.controls1.action) | 参考[0.67] Combo Attacks => 连击 (ui.tutorials.multiplayer.comboattacks.title)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.conviction.Name`** — EN: `Conviction`
+  - **暂定译法**：信念
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 信念
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.counterstrike.counterstrike.Name`** — EN: `Counterstrike`
+  - **暂定译法**：还击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 还击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.deathExplosion.Name`** — EN: `Death Explosion`
+  - **暂定译法**：死亡爆炸
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 死亡爆炸
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.deathSentence.Name`** — EN: `Death Sentence`
+  - **暂定译法**：死刑宣判
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 死刑宣判
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.deathblow.Name`** — EN: `Deathblow`
+  - **暂定译法**：致命一击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致命一击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.desecration.Name`** — EN: `Desecration`
+  - **暂定译法**：亵渎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 亵渎
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.devotion.sanctuary.Name`** — EN: `Sanctuary`
+  - **暂定译法**：圣所
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 圣所
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.fervor.Name`** — EN: `Fervor`
+  - **暂定译法**：狂热
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂热
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.fireBloom.pyromancerFireBloomText.Name`** — EN: `Fire Bloom`
+  - **暂定译法**：火焰绽放
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火焰绽放
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.forcePalm.Name`** — EN: `Force Palm`
+  - **暂定译法**：劲掌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 劲掌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.fortress.Name`** — EN: `Fortress`
+  - **暂定译法**：堡垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 堡垒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.frenzy.Name`** — EN: `Frenzy`
+  - **暂定译法**：狂乱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂乱 | 参考[0.67] Healing Frenzy => 疯狂治疗 (boons.plagued.rush.healingFrenzy.Name) | 参考[0.67] Honed Frenzy => 百砺狂刀 (items.gear.weapons.1Handed.wakizashis.honedFrenzy.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.frostmind.Name`** — EN: `Frostmind`
+  - **暂定译法**：霜心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 霜心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.guardianAegis.guardianAegis.Name`** — EN: `Aegis`
+  - **暂定译法**：神盾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾 | 参考[0.67] Mariner's Aegis => 水手的羊皮盾 (items.gear.offHands.shields.mediumShields.marinersAegis.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.guardianAegis.guardianRetribution.Name`** — EN: `Retribution`
+  - **暂定译法**：惩戒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 惩戒 | 参考[0.67] Infernal Retribution => 地狱复仇 (boons.unique.punishment.infernalRetribution.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.harbingerSoul.harbingerSoul.Name`** — EN: `Soul`
+  - **暂定译法**：灵魂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵魂 | 参考[0.67] Soul Thresher => 灵魂剥离者 (items.gear.weapons.2Handed.scythes.soulThresher.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.heat.pyromancerHeat.Name`** — EN: `Heat`
+  - **暂定译法**：高温
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 高温 | 参考[0.67] Heat Shock => 高温冲击 (boons.common.fire.heatShock.Name) | 参考[0.67] Heat Mastery => 高温掌控 (boons.rare.fire.heatMastery.Name) | 参考[0.67] Heat Affliction => 灼热折磨 (items.runes.heatAffliction.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.heat.pyromancerReworkHeatBackdraft.Name`** — EN: `Heat`
+  - **暂定译法**：高温
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 高温 | 参考[0.67] Heat Shock => 高温冲击 (boons.common.fire.heatShock.Name) | 参考[0.67] Heat Mastery => 高温掌控 (boons.rare.fire.heatMastery.Name) | 参考[0.67] Heat Affliction => 灼热折磨 (items.runes.heatAffliction.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.holy.Name`** — EN: `Holy`
+  - **暂定译法**：圣光
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 圣光
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.holy.clericHoly.Name`** — EN: `Sanctuary`
+  - **暂定译法**：圣所
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 圣所
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.iceShard.Name`** — EN: `Ice Shard`
+  - **暂定译法**：冰棱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰棱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.infusedStrikeCold.Name`** — EN: `Winter's Bite`
+  - **暂定译法**：寒冷注入打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冷注入打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.infusedStrikePlague.Name`** — EN: `Infused Strike Plague`
+  - **暂定译法**：瘟疫注入打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫注入打击 | 参考[0.80] Plague Strike => 疫毒突击 (items.runes.plagueStrike.Name) | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.infusedStrikes.infusedStrikeFire.Name`** — EN: `Zealot's Flame`
+  - **暂定译法**：火焰注入打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火焰注入打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.infusedStrikes.infusedStrikeShock.Name`** — EN: `Stormstrike`
+  - **暂定译法**：闪电注入打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪电注入打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.invisible.invisible.Name`** — EN: `Cloaked`
+  - **暂定译法**：隐身中
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 隐身中
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.ironclad.Name`** — EN: `Ironclad`
+  - **暂定译法**：铁甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.killerInstinct.assassinKillerInstinctText.Description`** — EN: `Reveals enemy sight.`
+  - **暂定译法**：显示敌人的视野范围。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 显示敌人的视野范围。
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.killerInstinct.assassinKillerInstinctText.Name`** — EN: `Sixth Sense`
+  - **暂定译法**：杀手本能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 杀手本能
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.kinship.kinshipBase.Name`** — EN: `Kinship`
+  - **暂定译法**：羁绊
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 羁绊
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.kinship.kinshipFletchy.Name`** — EN: `Fletchy`
+  - **暂定译法**：弗莱奇
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弗莱奇
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.kinship.kinshipFletchyEmpowered.Name`** — EN: `Apex Predator`
+  - **暂定译法**：弗莱奇之礼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弗莱奇之礼
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.kinship.kinshipFletchyRains.Name`** — EN: `Fletchy`
+  - **暂定译法**：弗莱奇
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弗莱奇
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.kinship.kinshipFletchyRescue.Name`** — EN: `Guardian Wing`
+  - **暂定译法**：弗莱奇救援
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弗莱奇救援
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.litany.Name`** — EN: `Litany`
+  - **暂定译法**：连祷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 连祷
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.mend.Name`** — EN: `Mend`
+  - **暂定译法**：愈合
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 愈合
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.mirage.wraithMirageArmed.Name`** — EN: `Mirage`
+  - **暂定译法**：幻象
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻象
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.mirage.wraithMirageBase.Name`** — EN: `Mirage`
+  - **暂定译法**：幻象
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻象
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.mirage.wraithMirageWraithform.Name`** — EN: `Blink`
+  - **暂定译法**：闪现
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪现 | 旧公测译文: 闪现术 (旧EN: Blink)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.monkCombo.monkCombo.Name`** — EN: `Combo`
+  - **暂定译法**：连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 连击 | 参考[0.67] Combo Attack => 连击 (ui.hints.sideNotifications.shipTutorial.sprintattack.controls1.action) | 参考[0.67] Combo Attacks => 连击 (ui.tutorials.multiplayer.comboattacks.title)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.monkCombo.monkComboCadence.Name`** — EN: `Cadence`
+  - **暂定译法**：节奏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 节奏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.nearby.nearbyText.Name`** — EN: `Nearby`
+  - **暂定译法**：附近
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 附近 | 参考[0.67] Enemies Nearby => 附近有敌人 (ui.hints.inLineHints.WhispershortEnemiesNearby)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.overpower.Name`** — EN: `Overpower`
+  - **暂定译法**：压制
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 压制 | 参考[0.88] Overpowered => 压倒性强大 (achievementBuffMasterName)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.permafrost.Name`** — EN: `Stillwinter`
+  - **暂定译法**：永冻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 永冻
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.pipes.callousedNumbness.Name`** — EN: `Calloused Numbness`
+  - **暂定译法**：厚茧麻木
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 厚茧麻木
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.pipes.lucidFrailty.Name`** — EN: `Lucid Frailty`
+  - **暂定译法**：清醒虚弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 清醒虚弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.pipes.sanguineFog.Name`** — EN: `Sanguine Fog`
+  - **暂定译法**：猩红雾气
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猩红雾气
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.pipes.tranquilFatigue.Name`** — EN: `Tranquil Fatigue`
+  - **暂定译法**：宁静疲惫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 宁静疲惫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.plaguebearerMalady.plaguebearerMalady.Name`** — EN: `Malady`
+  - **暂定译法**：恶疾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶疾
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.plaguebearerMalady.plaguebearerPlagueRats.Name`** — EN: `Plague Rats`
+  - **暂定译法**：瘟疫鼠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫鼠 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.plaguebearerMalady.plaguebearerRabid.Name`** — EN: `Rabid`
+  - **暂定译法**：狂暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂暴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.plaguebearerMalady.plaguebearerVirulent.Name`** — EN: `Outbreak`
+  - **暂定译法**：爆发
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 爆发 | 参考[0.71] Torn Outbreak => 变异爆发 (boons.common.plague.tornOutbreak.Name) | 参考[0.67] Pestilence Outbreak => 灾疠爆发 (ui.map.plagueSpreading) | 参考[0.67] Plague Outbreak => 瘟疫已爆发 (ui.notifications.plagueOutbreak)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.pocketBomb.pocketBomb.Name`** — EN: `Pocket Bomb`
+  - **暂定译法**：口袋爆弹
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 口袋爆弹
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.precision.Name`** — EN: `Precision`
+  - **暂定译法**：精准
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精准 | 参考[0.74] Dark Precision => 精准暗影 (boons.plagued.critical.darkPrecision.Name) | 参考[0.67] Thorned Precision => 精准荆棘 (boons.common.elemental.thornedPrecision.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.primalSmash.barbarianPrimalSmashArmed.Name`** — EN: `Primal Smash`
+  - **暂定译法**：原始重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 原始重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.primalSmash.barbarianPrimalSmashBase.Name`** — EN: `Primal Smash`
+  - **暂定译法**：原始重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 原始重击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.pyromania.Name`** — EN: `Pyromania`
+  - **暂定译法**：纵火狂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 纵火狂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.rage.Name`** — EN: `Rage`
+  - **暂定译法**：狂怒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂怒 | 参考[0.67] Volcanic Rage => 火山之怒 (boons.plagued.fire.volcanicRage.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.razorTimer.Name`** — EN: `Razor Timer`
+  - **暂定译法**：锋锐计时
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锋锐计时 | 参考[0.67] Razor => 锋锐 (keywords.facets.criticalChanceIncreased2.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.retaliation.Name`** — EN: `Retaliation`
+  - **暂定译法**：报复
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 报复
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.righteousFire.righteousFireDefault.Name`** — EN: `Radiant Fire`
+  - **暂定译法**：正义之火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 正义之火
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.righteousFire.righteousFireForgebrand.Name`** — EN: `Radiant Fire`
+  - **暂定译法**：正义之火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 正义之火
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.righteousFire.righteousFireRelease.Name`** — EN: `Radiant Release`
+  - **暂定译法**：正义释放
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 正义释放
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.rotten.plaguebearerRot.Name`** — EN: `Rot`
+  - **暂定译法**：腐败
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐败
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.sated.Name`** — EN: `Sated`
+  - **暂定译法**：饱足
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 饱足
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.savagery.savageryBase.Name`** — EN: `Savagery`
+  - **暂定译法**：野蛮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野蛮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.savagery.savageryBloodFeud.Name`** — EN: `Savagery`
+  - **暂定译法**：野蛮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野蛮
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.savor.savorWithdrawal.Name`** — EN: `Withdrawal`
+  - **暂定译法**：戒断
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 戒断 | 参考[0.86] Withdraw => 取出 (ui.common.withdraw)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.scalingDecayingBarrier.Name`** — EN: `Scaling Barrier`
+  - **暂定译法**：成长屏障
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 成长屏障
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.silent.silent.Name`** — EN: `Silent`
+  - **暂定译法**：无声
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 无声 | 参考[0.67] Silent Killer => 无声杀手 (achievementBackstabMasterName) | 参考[0.67] Silent Muse => 静默灵感 (boons.rare.focus.silentMuse.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.slipstream.slipstreamModifier.Name`** — EN: `Slipstream`
+  - **暂定译法**：气流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气流
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.sneak.assassinSneakText.Name`** — EN: `Sneak`
+  - **暂定译法**：偷袭
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 偷袭 | 旧公测译文: 潜行 (旧EN: Sneak)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.spearsReach.spearsReach.Name`** — EN: `Spear's Reach`
+  - **暂定译法**：长矛攻距
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 长矛攻距 | 命中词汇: Spear=长矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.spearsReach.spearsReachSteady.Name`** — EN: `Spear's Reach`
+  - **暂定译法**：长矛攻距
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 长矛攻距 | 命中词汇: Spear=长矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.spiritBlade.Name`** — EN: `Spirit Blade`
+  - **暂定译法**：灵魂之刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵魂之刃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.steadfast.Name`** — EN: `Steadfast`
+  - **暂定译法**：坚定
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚定 | 参考[0.67] Steadfast Stance => 坚定不移 (boons.common.equipment.steadfastStance.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.storedDamage.Name`** — EN: `Stored Damage`
+  - **暂定译法**：蓄积伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蓄积伤害
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.stormSurge.Name`** — EN: `Storm Surge`
+  - **暂定译法**：风暴涌动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴涌动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.stormlance.stormlanceCap2.Name`** — EN: `Stormlance`
+  - **暂定译法**：风暴之矛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴之矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.stormlance.stormlanceCap2Aimed.Name`** — EN: `Stormlance`
+  - **暂定译法**：风暴之矛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴之矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.stormlance.stormlanceCap3.Name`** — EN: `Stormlance`
+  - **暂定译法**：风暴之矛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴之矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.stormlance.stormlanceCap3Aimed.Name`** — EN: `Stormlance`
+  - **暂定译法**：风暴之矛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴之矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.stormlance.stormlanceCap4.Name`** — EN: `Stormlance`
+  - **暂定译法**：风暴之矛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴之矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.stormlance.stormlanceCap4Aimed.Name`** — EN: `Stormlance`
+  - **暂定译法**：风暴之矛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴之矛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.struckEarth.Name`** — EN: `Struck Earth`
+  - **暂定译法**：雷击之地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雷击之地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.surge.Name`** — EN: `Surge`
+  - **暂定译法**：电涌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 电涌 | 参考[0.67] Elemental Surge => 元素激涌 (boons.common.elemental.elementalSurge.Name) | 参考[0.67] Healing Surge => 治疗激涌 (boons.rare.rush.healingSurge.Name) | 参考[0.67] Reaper's Surge => 冥使狂潮 (boons.unique.critical.reapersSurge.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.surgeWeathered.Name`** — EN: `Surge`
+  - **暂定译法**：电涌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 电涌 | 参考[0.67] Elemental Surge => 元素激涌 (boons.common.elemental.elementalSurge.Name) | 参考[0.67] Healing Surge => 治疗激涌 (boons.rare.rush.healingSurge.Name) | 参考[0.67] Reaper's Surge => 冥使狂潮 (boons.unique.critical.reapersSurge.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.tempestSphere.tempestSphere.Name`** — EN: `Tempest Sphere`
+  - **暂定译法**：暴风球
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暴风球
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.tempestSphere.tempestSphereStormcaller.Name`** — EN: `Tempest Sphere`
+  - **暂定译法**：暴风球（风暴召唤者）
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暴风球（风暴召唤者）
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.tempo.Name`** — EN: `Tempo`
+  - **暂定译法**：节奏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 节奏
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.unbroken.Name`** — EN: `Unbroken`
+  - **暂定译法**：完好无损
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 完好无损
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.undyingBuff.Name`** — EN: `Undying Buff`
+  - **暂定译法**：不死增益
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不死增益
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.undyingGraspAttack.Name`** — EN: `Undying Grasp Attack`
+  - **暂定译法**：不死之握攻击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不死之握攻击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.unstoppable.Name`** — EN: `Unstoppable`
+  - **暂定译法**：势不可挡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 势不可挡
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.unyielding.Name`** — EN: `Unyielding`
+  - **暂定译法**：不屈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不屈
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.unyielding.knightOathUnyieldingBase.Name`** — EN: `Unyielding`
+  - **暂定译法**：不屈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不屈
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.unyielding.knightOathUnyieldingColossusPeak.Name`** — EN: `Unyielding`
+  - **暂定译法**：不屈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不屈
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.unyielding.knightOathUnyieldingColossusPeakAugmented.Name`** — EN: `Unyielding`
+  - **暂定译法**：不屈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不屈
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.vampirism.vampirism.Name`** — EN: `Vampirism`
+  - **暂定译法**：吸血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 吸血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.vigil.fortress.Name`** — EN: `Fortress`
+  - **暂定译法**：堡垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 堡垒
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.vigil.sentinelVigilBase.Name`** — EN: `Vigil`
+  - **暂定译法**：守夜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守夜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.vigil.sentinelVigilBulwark.Name`** — EN: `Vigil`
+  - **暂定译法**：守夜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守夜
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.warlordButcher.warlordButcherBloodlust.Name`** — EN: `Bloodlust`
+  - **暂定译法**：嗜血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.warlordButcher.warlordButcherClots.Name`** — EN: `Serration`
+  - **暂定译法**：锯齿
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锯齿
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.warlordButcher.warlordButcherGore.Name`** — EN: `Blood Blob`
+  - **暂定译法**：血块
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血块 | 参考[0.67] Blood Bomb => 鲜血爆弹 (items.projectiles.bombs.bloodGrenade.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.adrenalineSpikeA.Name`** — EN: `Adrenaline Spike`
+  - **暂定译法**：肾上腺素飙升
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 肾上腺素飙升 | 参考[0.67] Adrenaline Rush => 肾上腺素激增 (boons.unique.rush.adrenalineRush.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.aegis.Name`** — EN: `Aegis`
+  - **暂定译法**：神盾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神盾 | 参考[0.67] Mariner's Aegis => 水手的羊皮盾 (items.gear.offHands.shields.mediumShields.marinersAegis.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.aim.Name`** — EN: `Aim`
+  - **暂定译法**：瞄准
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瞄准
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.bloodlustMomentum.Name`** — EN: `Bloodlust Momentum`
+  - **暂定译法**：嗜血势能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 嗜血势能 | 参考[0.67] Momentum => 势能 (boons.common.damage.momentum.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.flourish.Name`** — EN: `Flourish`
+  - **暂定译法**：炫技
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 炫技
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.forsakenBuff.Name`** — EN: `Wounded Beast`
+  - **暂定译法**：负伤野兽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 负伤野兽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.furyCharge.Name`** — EN: `Fury Charge`
+  - **暂定译法**：狂怒充能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂怒充能
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.holy.Name`** — EN: `Holy Modifier`
+  - **暂定译法**：圣光 修正
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 圣光 修正
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.infamyA.Name`** — EN: `Infamy A`
+  - **暂定译法**：恶名A
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶名A
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.ironHeavyStack.Name`** — EN: `Iron Heavy Stack`
+  - **暂定译法**：沉重钢铁 层数
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重钢铁 层数
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.kindle.Name`** — EN: `Kindle`
+  - **暂定译法**：引燃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 引燃
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.maniac.Name`** — EN: `Maniac`
+  - **暂定译法**：狂人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂人
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.mirage.Name`** — EN: `Mirage`
+  - **暂定译法**：幻象
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻象
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.resolve.Name`** — EN: `Charged Resolve`
+  - **暂定译法**：蓄力决心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蓄力决心
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.resolve301521.Name`** — EN: `Steady Blows`
+  - **暂定译法**：稳健打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 稳健打击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.resolve879093.Name`** — EN: `Victory Resolve`
+  - **暂定译法**：胜利意志
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 胜利意志 | 参考[0.67] Victory => 胜利 (ui.duelHud.victoryToast)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.slipstream.Name`** — EN: `Slipstream`
+  - **暂定译法**：气流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 气流
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.theRotRottenRemoveEntirely.Name`** — EN: `The Rot Rotten`
+  - **暂定译法**：腐朽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐朽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buildups.theRotRottenRotKingRemoveEntirely.Name`** — EN: `The Rot Rotten`
+  - **暂定译法**：腐朽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐朽
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.armorBreak.Name`** — EN: `Armor Break`
+  - **暂定译法**：破甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 破甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.catalyzed.Name`** — EN: `Catalyzed`
+  - **暂定译法**：催化
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 催化
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.frail.Name`** — EN: `Frail`
+  - **暂定译法**：虚弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 虚弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.lightningMarked.Name`** — EN: `Lightning Marked`
+  - **暂定译法**：闪电印记
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪电印记
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.mark.Name`** — EN: `Mark`
+  - **暂定译法**：印记
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 印记 | 参考[0.67] Markos => 马科斯 (activities.npc.markos.markos)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.needleThread.needleThread.Name`** — EN: `Needle Thread`
+  - **暂定译法**：穿针引线
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 穿针引线
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.openedVeins.Name`** — EN: `Opened Veins`
+  - **暂定译法**：血脉割开
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血脉割开
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.spellscarred.Name`** — EN: `Spellscarred`
+  - **暂定译法**：咒痕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 咒痕
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.sunder.Name`** — EN: `Vulnerability`
+  - **暂定译法**：易伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 易伤 | 参考[0.79] Enemy Vulnerability => 敌人弱点 (ui.hints.tutorial.shipTutorial.tutorialAdvancedCombat.title)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.verdict.condemnedModifier.Name`** — EN: `Condemned`
+  - **暂定译法**：已定罪
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 已定罪
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.verdict.verdictModifier.Name`** — EN: `Verdict`
+  - **暂定译法**：裁决
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裁决
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.debuffs.weak.Name`** — EN: `Weak`
+  - **暂定译法**：虚弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 虚弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.petDog.Name`** — EN: `Pet Affection`
+  - **暂定译法**：宠物的喜爱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 宠物的喜爱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.staticStatuses.delayedHealing.Name`** — EN: `Delayed Healing`
+  - **暂定译法**：延迟治疗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 延迟治疗 | 参考[0.70] Need Healing => 需要治疗 (ui.gesturesScreen.CalloutNeedHealing) | 参考[0.67] Healing => 治疗 (items.categories.healing)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：升降梯停工告示
+
+- [ ] **`readableLore.questItems.DanosRookeryElevatorText`** — EN: `<uppercase><i>NOTICE</uppercase>: Work has been halted on the elevator due to lack of resources.\n\nSeek me in the town square once proper materials are obtained to resume construction.\n\n-Danos Tivian, Makers Guild</i>`
+  - **暂定译法**：<uppercase><i>通知</uppercase>：材料不足，升降梯工程已暂停。
+
+备齐材料后，请到镇广场找我复工。
+
+——工匠公会，达诺斯·提维安</i>
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：worldscenes_scenes_sacramenta_f46b73dcd4d32b60ae145218a96ffd3f.bundle
+  - **排查建议**：原文 uppercase 与 i 标签交叉闭合。已保留原顺序，待核对标题和正文斜体显示。
+
+### 很可能出现的位置：可阅读文献 / 笔记 / 卷轴
+
+- [ ] **`readableLore.Inscriptions.cerimChamberStatue`** — EN: `<align="center"><i><nobr>Let the Gate stand as sentinel</nobr>\n \n<nobr>Open when the world is in chorus</nobr>\n\n<nobr>Vlosed when it cries out in torment</nobr>\n\nThis is the will of the Sayer</i></nobr>`
+  - **暂定译法**：<align="center"><i><nobr>愿此门永为哨卫</nobr>
+ 
+<nobr>世间和鸣之时，门扉自开</nobr>
+
+<nobr>世间哀号之时，门扉紧闭</nobr>
+
+此乃出言者之意志</i></nobr>
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：worldscenes_scenes_mountainpassa_59799c7df05af845128e32548ae5b6dd.bundle
+  - **线索与候选**：官中基础包译文: <align="center"><i><nobr>愿高墙永驻</nobr>
+ 
+<nobr>盛世之时迎天下</nobr>
+
+<nobr>乱世之时保平安</nobr>
+
+出言者如是说</i></nobr> | 旧公测译文: <align="center"><i><nobr>愿高墙永驻</nobr>
+ 
+<nobr>盛世之时迎天下</nobr>
+
+<nobr>乱世之时保平安</nobr>
+
+出言者如是说</i></nobr> (旧EN: <align="center"><i><nobr>let the Gate stand as sentinel</nobr>
+ 
+<nobr>open when the world is in chorus</nobr>
+
+<nobr>closed when it cries out in torment</nobr>
+
+this is the will of the Sayer</i></nobr>) | 命中词汇: Sayer=出言者
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+  - **人工备注**：英文含 Vlosed，依过场同句 Closed 译为紧闭。原文尾部多出 </nobr>，已照录，需查看末行排版。
+
+### 很可能出现的位置：哨兵对话
+
+- [ ] **`SentinelIriiUntoldInteract_2`** — EN: `This is the Untold.`
+  - **暂定译法**：此乃“不言者”。
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：pooled_prefabs
+  - **排查建议**：Untold 暂沿用同版本译名“不言者”。此段同时出现 Unspoken，需核实前者是否另指众人共享的心智。
+- [ ] **`SentinelIriiUntoldInteract_4`** — EN: `But now. False Ones return. Whisper must be spoken anew. Untold fortified.`
+  - **暂定译法**：但如今。伪装者归来。低语须再度响起。不言者须重获力量。
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：pooled_prefabs
+  - **排查建议**：Untold 暂沿用同版本译名“不言者”。此段同时出现 Unspoken，需核实前者是否另指众人共享的心智。
+- [ ] **`SentinelIriiUntoldRetalk_3`** — EN: `For we are all Untold.`
+  - **暂定译法**：因我们皆为不言者。
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：pooled_prefabs
+  - **排查建议**：Untold 暂沿用同版本译名“不言者”。此段同时出现 Unspoken，需核实前者是否另指众人共享的心智。
+- [ ] **`SentinelIriiUntoldReturnInteract_4`** — EN: `Whisper reborn. Untold strengthened.`
+  - **暂定译法**：低语重生。不言者愈发强大。
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：pooled_prefabs
+  - **排查建议**：Untold 暂沿用同版本译名“不言者”。此段同时出现 Unspoken，需核实前者是否另指众人共享的心智。
+- [ ] **`SentinelIriiUntoldReturnInteract_6`** — EN: `One, our purpose. One, our ruin.`
+  - **暂定译法**：其一，我等的使命。其二，我等的毁灭。
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：pooled_prefabs
+  - **排查建议**：One, our purpose. One, our ruin. 暂按上句的灾疠与伪装者分指两者，待结合语音停顿和任务情境核实。
+
+### 很可能出现的位置：圣城市场商贩对话（alchemistMarkos）
+
+- [ ] **`NPCs.sacramentVendors.alchemistMarkos.uponExiting.eavesdrops1`** — EN: `Travel well.`
+  - **暂定译法**：一路顺风。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 一路顺风。
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：圣城市场商贩对话（merchantGrinnich）
+
+- [ ] **`NPCs.sacramentVendors.merchantGrinnich.uponExiting.eavesdrops1`** — EN: `Off you go.`
+  - **暂定译法**：慢走不送。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 慢走不送。
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：圣城市场商贩对话（rareItemsMerchantFinley）
+
+- [ ] **`NPCs.sacramentVendors.rareItemsMerchantFinley.afterRootsThatBind.interactionLine2`** — EN: `...Only one?`
+  - **暂定译法**：…就一个而已吗？
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: …就一个而已吗？
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：圣城房屋与家具布置界面
+
+- [ ] **`items.houseItems.baskets.seedPouch.Name`** — EN: `Seed Pouch`
+  - **暂定译法**：种子袋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 种子袋
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.baskets.vegetableSack.Name`** — EN: `Vegetable Sack`
+  - **暂定译法**：蔬菜袋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蔬菜袋
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.baskets.woodenFoodBasket.Name`** — EN: `Wooden Food Basket`
+  - **暂定译法**：木制食物篮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 木制食物篮
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.baskets.woodenWaterBucket.Name`** — EN: `Wooden Water Bucket`
+  - **暂定译法**：木制水桶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 木制水桶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.craftingTables.runeTables.adeptRuneTable.Name`** — EN: `Adept Rune Table`
+  - **暂定译法**：行家符文台
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 行家符文台 | 参考[0.67] Adept Alchemy Table => 行家炼金台 (items.houseItems.craftingTables.alchemyTables.adeptAlchemyTable.Name) | 参考[0.67] Adept Scribe Table => 行家抄写台 (items.houseItems.craftingTables.scribeTables.adeptScribeTable.Name) | 命中词汇: Rune=符文
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.craftingTables.runeTables.apprenticeRuneTable.Name`** — EN: `Apprentice Rune Table`
+  - **暂定译法**：学徒符文台
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 学徒符文台 | 命中词汇: Rune=符文
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.carpets.patchworkFloorMat.Name`** — EN: `Patchwork Floor Mat`
+  - **暂定译法**：拼布地垫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 拼布地垫
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.lights.candlelitBenchStand.Name`** — EN: `Candlelit Bench Stand`
+  - **暂定译法**：长凳式烛台
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 长凳式烛台
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.vases.bloomingShrubPot.Name`** — EN: `Blooming Shrub Pot`
+  - **暂定译法**：开花灌木盆栽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 开花灌木盆栽
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.vases.crimsonBudVase.Name`** — EN: `Crimson Bud Vase`
+  - **暂定译法**：绯红花苞瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 绯红花苞瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.vases.paleBlossomVase.Name`** — EN: `Pale Blossom Vase`
+  - **暂定译法**：素白花瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 素白花瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.vases.scarletBloomPot.Name`** — EN: `Scarlet Bloom Pot`
+  - **暂定译法**：猩红花盆栽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猩红花盆栽
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.vases.scarletBloomVase.Name`** — EN: `Scarlet Bloom Vase`
+  - **暂定译法**：猩红花瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猩红花瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.vases.violetSprigVase.Name`** — EN: `Violet Sprig Vase`
+  - **暂定译法**：紫花枝瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 紫花枝瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.vases.violetWildflowerPot.Name`** — EN: `Violet Wildflower Pot`
+  - **暂定译法**：紫色野花盆栽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 紫色野花盆栽
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.vases.whiteWildflowerPot.Name`** — EN: `White Wildflower Pot`
+  - **暂定译法**：白色野花盆栽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 白色野花盆栽
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.vases.wildflowerWindowBox.Name`** — EN: `Wildflower Window Box`
+  - **暂定译法**：野花窗箱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野花窗箱
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.decorativeItems.weaponDisplays.ornateWeaponDisplay.Name`** — EN: `Ornate Weapon Display`
+  - **暂定译法**：华美武器展示架
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 华美武器展示架
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.benches.cushionedTimberBench.Name`** — EN: `Cushioned Timber Bench`
+  - **暂定译法**：软垫木长凳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 软垫木长凳
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.chairs.plainWoodenChair.Name`** — EN: `Plain Wooden Chair`
+  - **暂定译法**：素面木椅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 素面木椅
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.chests.largeChest.Name`** — EN: `Large Chest`
+  - **暂定译法**：大储物箱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 大储物箱
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.stands.carvedConsoleTable.Name`** — EN: `Carved Console Table`
+  - **暂定译法**：雕花边桌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雕花边桌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.stands.carvedShrinePlinth.Name`** — EN: `Carved Shrine Plinth`
+  - **暂定译法**：雕花神龛基座
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雕花神龛基座
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.stands.ornatePedestalTable.Name`** — EN: `Ornate Pedestal Table`
+  - **暂定译法**：华美独脚桌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 华美独脚桌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.storage.armorMannequin.Name`** — EN: `Armor Mannequin`
+  - **暂定译法**：盔甲假人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 盔甲假人
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.tables.clothRunnerTable.Name`** — EN: `Cloth-Runner Table`
+  - **暂定译法**：桌旗木桌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 桌旗木桌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.tables.plainBedsideTable.Name`** — EN: `Plain Bedside Table`
+  - **暂定译法**：素面床头桌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 素面床头桌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.furniture.tables.sturdyUtilityTable.Name`** — EN: `Sturdy Utility Table`
+  - **暂定译法**：结实杂用桌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 结实杂用桌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.blueGlassBottle.Name`** — EN: `Blue Glass Bottle`
+  - **暂定译法**：蓝色玻璃瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蓝色玻璃瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.broadCookingPot.Name`** — EN: `Broad Cooking Pot`
+  - **暂定译法**：宽口炊锅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 宽口炊锅
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.ceramicDrinkingMug.Name`** — EN: `Ceramic Drinking Mug`
+  - **暂定译法**：陶瓷饮水杯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 陶瓷饮水杯
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.ceramicLid.Name`** — EN: `Ceramic Lid`
+  - **暂定译法**：陶瓷盖
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 陶瓷盖
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.ceramicWaterJug.Name`** — EN: `Ceramic Water Jug`
+  - **暂定译法**：陶瓷水壶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 陶瓷水壶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.engravedDecanter.Name`** — EN: `Engraved Decanter`
+  - **暂定译法**：雕纹酒壶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雕纹酒壶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.handledCookingPot.Name`** — EN: `Handled Cooking Pot`
+  - **暂定译法**：双耳炊锅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双耳炊锅
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.handledServingPot.Name`** — EN: `Handled Serving Pot`
+  - **暂定译法**：双耳盛菜锅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双耳盛菜锅
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.kitchenCleaver.Name`** — EN: `Kitchen Cleaver`
+  - **暂定译法**：厨房菜刀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 厨房菜刀
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.largeCeramicBottle.Name`** — EN: `Large Ceramic Bottle`
+  - **暂定译法**：大陶瓷瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 大陶瓷瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.liddedCeramicJar.Name`** — EN: `Lidded Ceramic Jar`
+  - **暂定译法**：带盖陶瓷罐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 带盖陶瓷罐
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.liddedCeramicPot.Name`** — EN: `Lidded Ceramic Pot`
+  - **暂定译法**：带盖陶瓷锅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 带盖陶瓷锅
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.markedDrinkingMug.Name`** — EN: `Marked Drinking Mug`
+  - **暂定译法**：徽纹饮水杯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 徽纹饮水杯
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.medicineBottle.Name`** — EN: `Medicine Bottle`
+  - **暂定译法**：药瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 药瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.mortar.Name`** — EN: `Mortar`
+  - **暂定译法**：研钵
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 研钵
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.plainCeramicPot.Name`** — EN: `Plain Ceramic Pot`
+  - **暂定译法**：素面陶瓷锅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 素面陶瓷锅
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.plainDrinkingCup.Name`** — EN: `Plain Drinking Cup`
+  - **暂定译法**：素面饮水杯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 素面饮水杯
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.plainMetalBowl.Name`** — EN: `Plain Metal Bowl`
+  - **暂定译法**：素面金属碗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 素面金属碗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.reedPlaceMat.Name`** — EN: `Reed Place Mat`
+  - **暂定译法**：芦苇餐垫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 芦苇餐垫
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.simpleCookingPot.Name`** — EN: `Simple Cooking Pot`
+  - **暂定译法**：简易炊锅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 简易炊锅
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.simpleGoblet.Name`** — EN: `Simple Goblet`
+  - **暂定译法**：简易高脚杯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 简易高脚杯
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.smallCeramicBottle.Name`** — EN: `Small Ceramic Bottle`
+  - **暂定译法**：小陶瓷瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 小陶瓷瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.smallCeramicBowl.Name`** — EN: `Small Ceramic Bowl`
+  - **暂定译法**：小陶瓷碗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 小陶瓷碗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.smallGlassBottle.Name`** — EN: `Small Glass Bottle`
+  - **暂定译法**：小玻璃瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 小玻璃瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.smallMetalBowl.Name`** — EN: `Small Metal Bowl`
+  - **暂定译法**：小金属碗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 小金属碗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.smallMetalPlate.Name`** — EN: `Small Metal Plate`
+  - **暂定译法**：小金属餐盘
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 小金属餐盘 | 命中词汇: Plate=板甲
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.smallSpiceBowl.Name`** — EN: `Small Spice Bowl`
+  - **暂定译法**：小香料碗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 小香料碗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.stoneDrinkingMug.Name`** — EN: `Stone Drinking Mug`
+  - **暂定译法**：石制饮水杯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 石制饮水杯
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.stopperedBottle.Name`** — EN: `Stoppered Bottle`
+  - **暂定译法**：带塞瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 带塞瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.stopperedStorageJar.Name`** — EN: `Stoppered Storage Jar`
+  - **暂定译法**：带塞储物罐
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 带塞储物罐
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.wideMetalBowl.Name`** — EN: `Wide Metal Bowl`
+  - **暂定译法**：宽口金属碗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 宽口金属碗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.wineBottle.Name`** — EN: `Wine Bottle`
+  - **暂定译法**：葡萄酒瓶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 葡萄酒瓶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.woodenDrinkingCup.Name`** — EN: `Wooden Drinking Cup`
+  - **暂定译法**：木制饮水杯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 木制饮水杯
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.woodenRollingPin.Name`** — EN: `Wooden Rolling Pin`
+  - **暂定译法**：木制擀面杖
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 木制擀面杖
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.woodenWashBasin.Name`** — EN: `Wooden Wash Basin`
+  - **暂定译法**：木制水盆
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 木制水盆
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.houseItems.tableware.wovenServingTray.Name`** — EN: `Woven Serving Tray`
+  - **暂定译法**：编织托盘
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 编织托盘
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：塞利姆试炼 · 恩赐/回声选择界面
+
+- [ ] **`boons.common.damage.deathsSpiteHorde.Name`** — EN: `Death's Demise`
+  - **暂定译法**：死亡终结
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 死亡终结
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.combo.firefallStrikes.Name`** — EN: `Firefall Strikes`
+  - **暂定译法**：火瀑连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火瀑连击 | 参考[0.67] Firefall => 火瀑 (items.runes.firefall.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.combo.unlimitedPower.Name`** — EN: `Unlimited Power`
+  - **暂定译法**：无限能量
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 无限能量
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.fire.moltenGrasp.Name`** — EN: `Molten Flow`
+  - **暂定译法**：熔流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 熔流
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.frost.pathOfFrost.Name`** — EN: `Path of Frost`
+  - **暂定译法**：冰霜之路
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰霜之路
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.movement.pathOfFlame.Name`** — EN: `Path of Flame`
+  - **暂定译法**：火焰之路
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火焰之路
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.movement.pestilentStep.Name`** — EN: `Pestilent Step`
+  - **暂定译法**：灾疠之步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灾疠之步
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.parry.frostParry.Name`** — EN: `Frost Parry`
+  - **暂定译法**：冰霜招架
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰霜招架 | 参考[0.67] [parry] Parry => [parry]招架 (ui.hints.sideNotifications.combat.parry.popout) | 命中词汇: Parry=招架
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.parry.stormReprisal.Name`** — EN: `Storm Reprisal`
+  - **暂定译法**：风暴反击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴反击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.IndomitableFrost.Description`** — EN: `Indomitable Frost`
+  - **暂定译法**：不屈寒霜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不屈寒霜
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.IndomitableFrost.Name`** — EN: `Indomitable Frost`
+  - **暂定译法**：不屈寒霜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 不屈寒霜
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.doubleAttack.Description`** — EN: `Triple Strike`
+  - **暂定译法**：三重打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 三重打击 | 参考[0.67] Double Strike => 双重打击 (boons.common.damage.doubleStrike.Name) | 参考[0.67] Juggle Strike => 杂耍突击 (items.runes.juggleStrike.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.doubleAttack.Name`** — EN: `Double Attack`
+  - **暂定译法**：双重攻击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双重攻击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.epidemic.Description`** — EN: `Immolation`
+  - **暂定译法**：焚身献祭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 焚身献祭 | 参考[0.80] Immolation Rat => 自焚鼠 (entities.npcs.enemies.kamikazeRat.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.epidemic.Name`** — EN: `Epidemic`
+  - **暂定译法**：疫潮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 疫潮
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.surgeOfHealth.Description`** — EN: `Health Surge`
+  - **暂定译法**：生命值迅速增加
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生命值迅速增加
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.surgeOfHealth.Name`** — EN: `Surge of Health`
+  - **暂定译法**：生命涌动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生命涌动 | 参考[0.69] Pulse of Health => 生命脉动 (items.runes.health.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.thunderStrike.Description`** — EN: `Call Lightning`
+  - **暂定译法**：召唤闪电
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 召唤闪电 | 参考[0.92] Ball Lightning => 球状闪电 (boons.rare.lightning.ballLightning.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.thunderStrike.Name`** — EN: `Thunder Strike`
+  - **暂定译法**：雷霆一击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雷霆一击 | 参考[0.78] Thunderstrike => 雷暴 (items.runes.thunderstrike.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.tombOfFrost.Name`** — EN: `Tomb of Frost`
+  - **暂定译法**：冰霜之冢
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰霜之冢
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`boons.hordeMode.pickups.tomfOfFrost.Description`** — EN: `Frozen Tomb`
+  - **暂定译法**：冰封之墓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰封之墓
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：塞利姆试炼的回声骑士碑文
+
+- [ ] **`readableLore.Inscriptions.cerimCrucibleEchoKnightWarning`** — EN: `<align="center"><i><nobr>We remember the chosen few -</nobr>\n<nobr> Cyvion, and his fiercest Unspoken </nobr>\n<nobr>who fought these trials </nobr>\n<nobr>through wrath and silenc--</nobr>\n\n\n\n\n<nobr>--rever the tomb</nobr>\n<nobr>of the Echo Knights</nobr>`
+  - **暂定译法**：<align="center"><i><nobr>谨记那寥寥几位天选之人——</nobr>
+<nobr>塞维昂与他麾下最勇猛的不言者</nobr>
+<nobr>他们奋战于重重试炼之中</nobr>
+<nobr>历经怒火与沉……</nobr>
+
+
+
+
+<nobr>……永为</nobr>
+<nobr>回声骑士之墓</nobr>
+  - **拿不准原因**：`manual_review` — 第一波逐条复核后仍需确认
+  - **资源包定位**：worldscenes_scenes_infinitedungeonmainentrance_d96b915ecd408c0e21f15527ff39464b.bundle
+  - **排查建议**：残句 --rever 可能是 forever 的后半截。暂译为“……永为”，保留残字与空行。核查残碑上下文及斜体显示。
+
+### 很可能出现的位置：大地图 / 区域名与低语传送点
+
+- [ ] **`worlds.isolaSacra.caylen.cathedralWhisper.name`** — EN: `Great Cathedral`
+  - **暂定译法**：大教堂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 大教堂
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.caylen.cemeteryWhisper.name`** — EN: `Holy Cemetery`
+  - **暂定译法**：神圣墓地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 神圣墓地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.caylen.centralRoomWhisper.name`** — EN: `Morrow Hall`
+  - **暂定译法**：莫罗厅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 莫罗厅
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.caylen.easternChapelWhisper.name`** — EN: `Armarium`
+  - **暂定译法**：藏经室
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 藏经室
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.caylen.entranceWhisper.name`** — EN: `Blood Lake`
+  - **暂定译法**：血湖
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 血湖
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.caylen.westernLakeWhisper.name`** — EN: `Western Tenements`
+  - **暂定译法**：西侧陋屋区
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 西侧陋屋区
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.cerimReliquary.alcoveWhisper.name`** — EN: `Reliquary Alcove`
+  - **暂定译法**：圣物殿壁龛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 圣物殿壁龛
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.cerimReliquary.entranceWhisper.name`** — EN: `Lost Cistern`
+  - **暂定译法**：失落蓄水池
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 失落蓄水池
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.cerimReliquary.puzzleWhisper.name`** — EN: `Ember Garden`
+  - **暂定译法**：余烬花园
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 余烬花园 | 参考[0.67] Ember => 余烬 (items.categories.ember)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.orbanGlades.vaultWhisper.name`** — EN: `Seroth's Vault`
+  - **暂定译法**：塞罗斯宝库
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 塞罗斯宝库
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.church.name`** — EN: `Church`
+  - **暂定译法**：市场
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_sacramenta_f46b73dcd4d32b60ae145218a96ffd3f.bundle
+  - **线索与候选**：官中基础包译文: 市场
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.eastWhisper.name`** — EN: `East District`
+  - **暂定译法**：东区
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 东区
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.hogsmouthWhisper.name`** — EN: `Hogsmouth`
+  - **暂定译法**：霍格斯茅斯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 霍格斯茅斯
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.library.name`** — EN: `Library`
+  - **暂定译法**：市场
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_sacramenta_f46b73dcd4d32b60ae145218a96ffd3f.bundle
+  - **线索与候选**：官中基础包译文: 市场
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.spiritCavern.name`** — EN: `Spirit Cavern`
+  - **暂定译法**：灵魂洞窟
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 灵魂洞窟
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.theCottage.name`** — EN: `The Cottage`
+  - **暂定译法**：小屋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 小屋
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.theCroft.name`** — EN: `The Croft`
+  - **暂定译法**：小农庄
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 小农庄
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.theHaven.name`** — EN: `The Haven`
+  - **暂定译法**：避风港
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 避风港
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.theHearth.name`** — EN: `The Hearth`
+  - **暂定译法**：炉火居
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 炉火居
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.theNest.name`** — EN: `The Nest`
+  - **暂定译法**：巢穴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 巢穴
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.thePerch.name`** — EN: `The Perch`
+  - **暂定译法**：栖木
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 栖木
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.theWallow.name`** — EN: `The Wallow`
+  - **暂定译法**：泥淖
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 泥淖
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sacrament.westWhisper.name`** — EN: `Cemetery`
+  - **暂定译法**：墓地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 墓地 | 参考[0.67] Marin Cemetery => 马林墓地 (worlds.isolaSacra.marinVillage.marinCemetery.name) | 参考[0.67] Sacrament Cemetery => 圣城墓地 (worlds.isolaSacra.sacrament.sacramentCemetery.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.shipGraveyard.bossWhisper.name`** — EN: `Drowned Maw Chamber`
+  - **暂定译法**：溺亡巨口之室
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 溺亡巨口之室
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.shipGraveyard.deadtideStronghold.name`** — EN: `Deadtide Stronghold`
+  - **暂定译法**：死潮要塞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 死潮要塞
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.shipGraveyard.deadtideWhisper.name`** — EN: `Deadtide Stronghold`
+  - **暂定译法**：死潮要塞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 死潮要塞
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.shipGraveyard.drenchTownWhisper.name`** — EN: `Drench`
+  - **暂定译法**：德伦奇
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 德伦奇
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.shipGraveyard.entranceWhisper.name`** — EN: `Sodden Road`
+  - **暂定译法**：泥泞之路
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 泥泞之路
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.shipGraveyard.firstTowerBaseWhisper.name`** — EN: `Rainmark Tower`
+  - **暂定译法**：雷恩马克塔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 雷恩马克塔
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.shipGraveyard.lighthouseBaseWhisper.name`** — EN: `Ancient Lighthouse`
+  - **暂定译法**：古老灯塔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 古老灯塔
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.shipGraveyard.shipwrecksWhisper.name`** — EN: `Brinelands`
+  - **暂定译法**：咸水之地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 咸水之地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.shipGraveyard.westernDocksWhisper.name`** — EN: `Wayward Docks`
+  - **暂定译法**：漂泊码头
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 漂泊码头
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sylvanHollow.crystalCaveWhisper.name`** — EN: `Crystal Chasm`
+  - **暂定译法**：水晶裂谷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 水晶裂谷
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sylvanHollow.entranceWhisper.name`** — EN: `Silent Grove`
+  - **暂定译法**：无声树林
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 无声树林
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sylvanHollow.insideTombWhisper.name`** — EN: `Founder’s Rest`
+  - **暂定译法**：创始人长眠之地
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 创始人长眠之地
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.sylvanHollow.outsideTombWhisper.name`** — EN: `Bilsgard’s Tomb`
+  - **暂定译法**：比尔斯加德之墓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 比尔斯加德之墓
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.theReliquary.name`** — EN: `The Reliquary`
+  - **暂定译法**：圣物殿
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 圣物殿 | 参考[0.67] Ember Reliquary => 余烬圣物盒 (items.houseItems.furniture.chests.emberReliquary.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`worlds.isolaSacra.wineCellar.name`** — EN: `Wine Cellar`
+  - **暂定译法**：酒窖
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 酒窖
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：守望者研究日志「裂隙双子」
+
+- [ ] **`ui.playerMenu.plagueIchor.journal.rivenTwinsPlagueIchor.ResearchNotes`** — EN: `Weeks have passed and my crows bring only grave tidings, or none at all. If the Cerim are out there, they do not reply. \n\nThe Watcher of Harthe claims most of the afflicted simply perish. Only a wretched few are twisted into monstrosities – what we now call the Torn. Is it random, or does the plague preserve only the worst among us? \n\nWhat comfort can I take from that when my very dreams are haunted by the plague? Dreams that twist and break into my waking hours, as though Torn themselves...`
+  - **暂定译法**：数周过去了，渡鸦带回的尽是噩耗，有时更是音讯全无。纵然塞利姆尚在世间，他们也未曾回应。
+
+哈斯的守望者说，大多数染病者就此死去。唯有少数不幸之人扭曲成了怪物，也就是我们如今所说的“变异怪物”。谁会遭此厄运，难道全凭偶然？还是说，瘟疫只肯留下我们当中最恶劣的人？
+
+连我的梦境都受瘟疫纠缠，这番话又能给我多少安慰？梦境扭曲、破碎，侵入我清醒的时光，仿佛连梦也发生了变异...
+  - **拿不准原因**：`manual_review` — 第一波逐条复核后仍需确认
+  - **资源包定位**：static_scenes_all_ab63ec334f291b5769120e798d6a6712.bundle
+  - **排查建议**：Harthe 缺少其他同名文本，暂译“哈斯”。待地图或人物资料确认地名。
+
+### 很可能出现的位置：山门底部的残碑
+
+- [ ] **`readableLore.Inscriptions.mountainGateText`** — EN: `<align="center"><i><nobr>Open in --       peace an--</nobr>\n<nobr>closed -- </nobr>\n<nobr>days of sufferi --</nobr> \n\n<nobr>Whispe--    of the Sayer -- </nobr>\n<nobr>from her -- chambe -- </nobr>\n<nobr>to the west</i></nobr>`
+  - **暂定译法**：<align="center"><i><nobr>太平之世……门扉敞开……</nobr>
+<nobr>门扉紧闭……</nobr>
+<nobr>苦难之日……</nobr> 
+
+<nobr>出言者的低语……</nobr>
+<nobr>传自她的……密室……</nobr>
+<nobr>就在西方</i></nobr>
+  - **拿不准原因**：`manual_review` — 第一波逐条复核后仍需确认
+  - **资源包定位**：worldscenes_scenes_mountainpassa_59799c7df05af845128e32548ae5b6dd.bundle
+  - **排查建议**：塞琳在山门的对话说明密室位于西侧。原文以 </i></nobr> 交叉闭合，已按原序保留，需查看末行排版。
+
+### 很可能出现的位置：开发商待整理新键（likely 新系统 UI：AddressableAssets.quantumPrefabs）
+
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.beggarsDogBeggarsTrustNpcView.beggarsTrustDogInteractions.beggarsTrustDogLine.audioGroup.subtitle.CasperPetInteractionText`** — EN: ` . . . . . . . . . . . . `
+  - **暂定译法**： . . . . . . . . . . . . 
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文:  . . . . . . . . . . . . 
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.beggarsDogBeggarsTrustNpcView.beggarsTrustDogInteractions.beggarsTrustDogLine.audioGroup.subtitle.Text`** — EN: `Wuff.`
+  - **暂定译法**：汪。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 汪。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.beggarsDogBeggarsTrustNpcView.proximityActions.whine.audioGroup.subtitle.Text`** — EN: `Bah, who needs you.`
+  - **暂定译法**：哼，谁稀罕你。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 哼，谁稀罕你。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustFirstInteractionLines.beggarsTrust1FirstLine.audioGroup.subtitle.Text`** — EN: `Appreciates the attention, reveals he'll share his story.`
+  - **暂定译法**：感谢对方愿意听他说话，表示愿意讲讲自己的故事。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustFirstInteractionLines.beggarsTrust1SecondLine.audioGroup.subtitle.Text`** — EN: `Tells part one of a personal story. Story involves dog.`
+  - **暂定译法**：讲述自己往事的第一部分，提到一条狗。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustFirstInteractionLines.beggarsTrust1ThirdLine.audioGroup.subtitle.Text`** — EN: `Promises more, thanks for attention, comments/interacts with dog.\nAsks that you donate to the bin, for the community's sake.`
+  - **暂定译法**：答应下次接着讲，感谢对方聆听，随后提到那条狗或与它互动。
+请对方为街坊们着想，往募捐箱里捐点东西。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustFourthInteractionLines.beggarsTrust4FirstLine.audioGroup.subtitle.Text`** — EN: `Speechless at the sight of dust. Scared to try it.`
+  - **暂定译法**：见到尘粉时震惊得说不出话，不敢尝试。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。 dust 暂译“尘粉”，与正式对白中的萨沃是否同物尚不明确。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustFourthInteractionLines.beggarsTrust4SecondLine.audioGroup.subtitle.Text`** — EN: `Determined. Will leverage this opportunity for a better outcome. Owes it to his community, and his loyal dog.`
+  - **暂定译法**：下定决心，要抓住这次机会改变现状。他不能辜负街坊们和忠心耿耿的爱犬。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustJustATaste.audioGroup.subtitle.Text`** — EN: `Expresses agony over withdrawal symptoms`
+  - **暂定译法**：倾诉戒断症状带来的痛苦
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustPleaseDonate.audioGroup.subtitle.Text`** — EN: `Asks for you to donate to the community.\nHe'll continue his story after.`
+  - **暂定译法**：请你为街坊们捐点钱。
+之后他会接着讲故事。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustSecondInteractionLines.beggarsTrust2FirstLine.audioGroup.subtitle.Text`** — EN: `Comments on and appreciates your return.`
+  - **暂定译法**：见你回来，向你道谢。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustSecondInteractionLines.beggarsTrust2SecondLine.audioGroup.subtitle.Text`** — EN: `Tells part two of personal story. Dog is significant.`
+  - **暂定译法**：接着讲述自己的往事。那条狗在这段故事中很重要。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustSecondInteractionLines.beggarsTrust2ThirdLine.audioGroup.subtitle.Text`** — EN: `Wishes to see you again soon.\nMentions donations are always appreciated.\nFor the community.`
+  - **暂定译法**：希望很快能再见到你。
+表示随时欢迎捐助。
+为了街坊们。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustThirdInteractionLines.beggarsTrust3FirstLine.audioGroup.subtitle.Text`** — EN: `Thanks you for you generosity. He worries for his community.`
+  - **暂定译法**：感谢你慷慨解囊。他很担心街坊们。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustThirdInteractionLines.beggarsTrust3SecondLine.audioGroup.subtitle.Text`** — EN: `Owes you the rest of his story.\nGives the conclusion to his tales.\nIt involves the dog.`
+  - **暂定译法**：说自己还欠你一个结局。
+讲完自己的故事。
+结局和那条狗有关。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustThirdInteractionLines.beggarsTrust3ThirdLine.audioGroup.subtitle.Text`** — EN: `Admits to his dust addiction.\nWants to go back to his glory days.\nWithdrawal holds him back, a taste might help.`
+  - **暂定译法**：承认自己染上了尘粉瘾。
+想重现往日的风光。
+戒断反应让他有心无力，或许尝一点就能好受些。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。 dust 暂译“尘粉”，与正式对白中的萨沃是否同物尚不明确。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.mainBeggarBeggarsTrustNpcView.proximityActions.compassionateDogComment1.audioGroup.subtitle.Text`** — EN: `Comforting dog, it's all going to be alright.`
+  - **暂定译法**：安抚小狗，一切都会好起来的。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustInteraction1.audioGroup.subtitle.Text`** — EN: `Likes [Main Beggar]. He takes care of them. Worries for his health.`
+  - **暂定译法**：喜欢[Main Beggar]，因为他一直照顾大家。担心他的身体。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：制作备注中的 [Main Beggar] 原样保留，待核对正式台词和角色名。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustInteraction2.audioGroup.subtitle.Text`** — EN: `Info about community`
+  - **暂定译法**：街坊们的近况
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.beggarsTrustInteraction3.audioGroup.subtitle.Text`** — EN: `Fun fact about community`
+  - **暂定译法**：街坊趣闻
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.chestBeggarInteractions.retalk.audioGroup.subtitle.Text`** — EN: `Even Ellsworth’s turned a blind eye to our corner of Sacrament. Just because we have nothing, doesn’t mean we’re not people too.`
+  - **暂定译法**：就连艾斯沃斯都对我们圣城的这个角落视而不见。我们一无所有，不代表我们就不是人。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 就连艾斯沃斯都对我们圣城的这个角落视而不见。我们一无所有，不代表我们就不是人。 | 命中词汇: Sacrament=圣城; Ellsworth=艾斯沃斯
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.chestBeggarInteractions.showMercy.audioGroup.subtitle.Text`** — EN: `Please, show some mercy to those of us who’ve fallen on hard times.`
+  - **暂定译法**：求求你，可怜可怜我们这些落难的人吧。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 求求你，可怜可怜我们这些落难的人吧。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.chestBeggarInteractions.spareAFewCoppers.audioGroup.subtitle.Text`** — EN: `Spare a few coppers, will you? That we might forget our troubles, if only for a time.`
+  - **暂定译法**：能赏几个铜板吗？让我们能暂时忘掉烦恼，哪怕只有一会儿也好。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 能赏几个铜板吗？让我们能暂时忘掉烦恼，哪怕只有一会儿也好。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.chestBeggarInteractions.sufferingWithinWalls.audioGroup.subtitle.Text`** — EN: `Everyone speaks of the suffering beyond our walls, but ignores those of us suffering within them.`
+  - **暂定译法**：大家都在谈论城墙外的苦难，却对我们这些在城墙内受苦的人视若无睹。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 大家都在谈论城墙外的苦难，却对我们这些在城墙内受苦的人视若无睹。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.mainBeggarDied.mainBeggarDied1.audioGroup.subtitle.Text`** — EN: `Main beggar has died. \nSaddened by his death. They'll miss him.\nHe tried his best, but dust takes them all in the end.`
+  - **暂定译法**：领头的乞丐死了。
+大家都很难过，会想念他的。
+他已经尽力了，可尘粉到头来谁也不放过。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。 dust 暂译“尘粉”，与正式对白中的萨沃是否同物尚不明确。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.beggarsTrustMainBeggarInteractions.mainBeggarDied.mainBeggarDied2.audioGroup.subtitle.Text`** — EN: `He is burried to the south east.\nCross the bridge to the east. Follow the river south. \nNext to a bridge, you will find the humble grave.`
+  - **暂定译法**：他葬在东南方。
+过东边的桥，沿着河往南走。
+在一座桥旁，你会找到那座简陋的坟墓。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 他葬在东南方。
+过东边的桥，沿着河往南走。
+在一座桥旁，你会找到那座简陋的坟墓。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.proximityActions.aBitofHelp.audioGroup.subtitle.Text`** — EN: `A bit of help?`
+  - **暂定译法**：帮个忙好吗？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 帮个忙好吗？
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.beggarsTrustQuestNPCs.sideBeggarMaleBeggarsTrustNpcView.proximityActions.thankYouSir.audioGroup.subtitle.Text`** — EN: `Thank you!`
+  - **暂定译法**：谢谢！
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 谢谢！
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.rootsThatBindNPCs.zombieVillagerView.dialogAfterWinnicksVignette.timeline1.audioGroup.subtitle.Text`** — EN: `Have we no allies in the south? Where are Tir's forces? Where are the Floodlanders?`
+  - **暂定译法**：难道我们在南方就没有盟友吗？提尔的军队在哪里？泛滥地人又在哪里？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 难道我们在南方就没有盟友吗？提尔的军队在哪里？泛滥地人又在哪里？
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.rootsThatBindNPCs.zombieVillagerView.dialogAfterWinnicksVignette.timeline2.audioGroup.subtitle.Text`** — EN: `These fools really think there's still hope for us.`
+  - **暂定译法**：这些傻瓜真以为我们还有希望。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 这些傻瓜真以为我们还有希望。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.rootsThatBindNPCs.zombieVillagerView.dialogAfterWinnicksVignette.timeline3.audioGroup.subtitle.Text`** — EN: `Cerim? Here in Sacrament? Now I've seen it all.`
+  - **暂定译法**：塞利姆？在圣城？这下我真是什么都见识过了。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 塞利姆？在圣城？这下我真是什么都见识过了。 | 命中词汇: Cerim=塞利姆; Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.rootsThatBindNPCs.zombieVillagerView.dialogAfterWinnicksVignette.timeline4.audioGroup.subtitle.Text`** — EN: `Keep walking, stranger.`
+  - **暂定译法**：走你的路吧，陌生人。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 走你的路吧，陌生人。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.rootsThatBindNPCs.zombieVillagerView.dialogAfterWinnicksVignette.timeline5.audioGroup.subtitle.Text`** — EN: `If we could fight the plague with words, I'd listen to a hundred more of Winnick's speeches. But we need swords.`
+  - **暂定译法**：要是能用言语对抗瘟疫，我愿意再听温尼克讲一百次话。但我们需要的是剑。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 要是能用言语对抗瘟疫，我愿意再听温尼克讲一百次话。但我们需要的是剑。 | 命中词汇: Plague=瘟疫; Winnick=温尼克
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.rootsThatBindNPCs.zombieVillagerView.dialogDefault.timeline1.audioGroup.subtitle.Text`** — EN: `You're from the islands to the south, I hear? Your mistake, comin' north.`
+  - **暂定译法**：听说你是从南方群岛来的？跑来北方，是你失算了。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 听说你是从南方群岛来的？跑来北方，是你失算了。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.rootsThatBindNPCs.zombieVillagerView.dialogDefault.timeline2.audioGroup.subtitle.Text`** — EN: `Some don't take kindly to strangers. I happen to be one of them.`
+  - **暂定译法**：有些人不太欢迎外地人。我碰巧就是其中之一。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 有些人不太欢迎外地人。我碰巧就是其中之一。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.rootsThatBindNPCs.zombieVillagerView.dialogDefault.timeline3.audioGroup.subtitle.Text`** — EN: `It's enough that those folks from Havenport have the run of the town. Apparently anyone's welcome to Sacrament these days...'cept for the raiders, or course.`
+  - **暂定译法**：那些海文港来的人在城里横行霸道就已经够了。看来这年头谁都能来圣城...当然，袭击者除外。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 那些海文港来的人在城里横行霸道就已经够了。看来这年头谁都能来圣城...当然，袭击者除外。 | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.rootsThatBindNPCs.zombieVillagerView.dialogWhileListeningtoWinnickVignette.timeline.audioGroup.subtitle.Text`** — EN: `Oy, quiet down!`
+  - **暂定译法**：喂，安静点！
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 喂，安静点！
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.royalSealNPCs.warRoomBribableGuard.defaultInteractionDialog.preAnythingTalk.audioGroup.subtitle.Text`** — EN: `You've no bussiness in the War Room Cerim. Leave.`
+  - **暂定译法**：作战指挥室没你的事，塞利姆。离开。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 作战指挥室没你的事，塞利姆。离开。 | 命中词汇: Cerim=塞利姆
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.royalSealNPCs.warRoomBribableGuard.defaultInteractionDialog.retalk3_AlreadyBribed.audioGroup.subtitle.Text`** — EN: `Make it quick.`
+  - **暂定译法**：快点。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 快点。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.wolfAtTheGateNPCs.mikaoNpcView.wolfAtTheGateInteractions.wolfAtTheGateFirstInteractionLine.wolfAtTheGate1FirstLine.audioGroup.subtitle.Text`** — EN: `Begs for help, her child was murdered by the wolf, but the wolf is nowhere to be found. \nOther child is next to her crying uncontrollably.`
+  - **暂定译法**：她苦苦求救，说自己的孩子被狼咬死了，可那头狼已不见踪影。
+另一个孩子在她身边哭个不停。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.questNPCs.wolfAtTheGateNPCs.mikaoNpcView.wolfAtTheGateInteractions.wolfAtTheGateSecondInteractionLines.wolfAtTheGate2FirstLine.audioGroup.subtitle.Text`** — EN: `Agrees to follow you to town for shelter and to bury her child.\n(To be continued)`
+  - **暂定译法**：同意跟你进城避难，并安葬她的孩子。
+（未完待续）
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文是剧情提纲，暂译为叙述性说明。待核实是否显示给玩家或有正式台词替换。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.baurus.baurusEntityView.defaultTalk.audioGroup.subtitle.Text`** — EN: `Good day`
+  - **暂定译法**：日安
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 日安
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.ellsworth.ellsworthView.weepingSistersWarRoom.retalks.ellsworthHillsFirstEncounterRetalkA.audioGroup.subtitle.Text`** — EN: `You go on ahead. There should be a hunter's camp to the south of here - they can shepherd us to the Sisters.`
+  - **暂定译法**：<%g 你 | 妳 %>先走吧。这里南边应该有个猎人营地，他们可以带我们去哭泣姊妹之地。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: <%g 你 | 妳 %>先走吧。这里南边应该有个猎人营地，他们可以带我们去哭泣姊妹之地。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCaptain.tutorialShipCaptain.proximityTriggeredAction1.timeline.audioGroup.subtitle.Text`** — EN: `PLACEHOLDER PROXIMITY TRIGGERED DIALOG 1`
+  - **暂定译法**：占位文本：靠近触发对话 1
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文明确标作占位对话，暂保留占位标记，待核对正式台词或实际显示。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCaptain.tutorialShipCaptain.proximityTriggeredAction2.timeline.audioGroup.subtitle.Text`** — EN: `PLACEHOLDER PROXIMITY TRIGGERED DIALOG 2`
+  - **暂定译法**：占位文本：靠近触发对话 2
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文明确标作占位对话，暂保留占位标记，待核对正式台词或实际显示。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCaptain.tutorialShipCaptain.shipBeingAttackedInteractionDialog.timeline.audioGroup.subtitle.Text`** — EN: `PLACEHOLDER DIALOG: To Arms! To Arms!`
+  - **暂定译法**：占位对话：抄起武器！准备迎敌！
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文明确标作占位对话，暂保留占位标记，待核对正式台词或实际显示。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCrew.tutorialShipCabinBoy.proximityTriggeredDialog.eavesdrop1Timeline.audioGroup.subtitle.Text`** — EN: `My ma said your kind was a myth.`
+  - **暂定译法**：我娘说你们这种人只是传说。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我娘说你们这种人只是传说。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCrew.tutorialShipCarpenter.defaultInteractionDialog.talk1Timeline.audioGroup.subtitle.Text`** — EN: `I heard you were all seven feet tall, and big as oaks.`
+  - **暂定译法**：我听说你们个个身高七尺，壮得像橡树一样。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我听说你们个个身高七尺，壮得像橡树一样。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCrew.tutorialShipCarpenter.defaultInteractionDialog.talk2Timeline.audioGroup.subtitle.Text`** — EN: `Don’t look so tough to me.`
+  - **暂定译法**：在我看来也没多厉害嘛。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 在我看来也没多厉害嘛。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCrew.tutorialShipCook.defaultInteractionDialog.talk1Timeline.audioGroup.subtitle.Text`** — EN: `How ‘bout you lemme be a Cerim too? Wear a bit of that fancy armor I saw you got stashed down below.`
+  - **暂定译法**：要不让我也当个塞利姆怎么样？我看见<%g 你 | 妳 %>在底舱藏了些花哨的护甲，让我也穿穿呗。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 要不让我也当个塞利姆怎么样？我看见<%g 你 | 妳 %>在底舱藏了些花哨的护甲，让我也穿穿呗。 | 命中词汇: Cerim=塞利姆
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCrew.tutorialShipDyingCabinBoy.dyingInteraction.dyingRetalk1.audioGroup.subtitle.Text`** — EN: `...`
+  - **暂定译法**：...
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：源文仅有省略号，保留原样，待确认是否应有临终对白。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCrew.tutorialShipFirstMate.defaultInteractionDialog.talk1Timeline.audioGroup.subtitle.Text`** — EN: `Well... The captain wants a word before we reach port. He’s up at the bow.`
+  - **暂定译法**：嗯……船长想在靠港前跟<%g 你 | 妳 %>谈谈。他在船头。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 嗯……船长想在靠港前跟<%g 你 | 妳 %>谈谈。他在船头。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCrew.tutorialShipFirstMate.defaultInteractionDialog.talk2Timeline.audioGroup.subtitle.Text`** — EN: `The captain’s up at the bow, keeping an eye on the storm.`
+  - **暂定译法**：船长在船头，盯着暴风雨呢。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 船长在船头，盯着暴风雨呢。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.shipCrew.tutorialShipFirstMate.proximityTriggeredDialog.eavesdrop1Timeline.audioGroup.subtitle.Text`** — EN: `Thought your kind died out long ago.`
+  - **暂定译法**：我还以为你们这种人早就绝迹了。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我还以为你们这种人早就绝迹了。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.winnickSoldier.winnickSoldierUnarmedView.randomRetalkMeanAfterWinnickVignette.timeline.audioGroup.subtitle.Text`** — EN: `You with the Sacramenters, are you? They take all kinds down here, don't they?`
+  - **暂定译法**：<%g 你 | 妳 %>是跟圣城那帮人一伙的吧？这儿什么人都收，对吧？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: <%g 你 | 妳 %>是跟圣城那帮人一伙的吧？这儿什么人都收，对吧？
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.winnickSoldier.winnickSoldierUnarmedView.randomRetalkMeanAfterWinnickVignette.timeline1.audioGroup.subtitle.Text`** — EN: `I hear Ellsworth leads with a light touch--no standin' militia and all that. All well 'n good until raiders come knocking at the gates.`
+  - **暂定译法**：听说艾斯沃斯管得很宽松——没有常备民兵什么的。一切都挺好，直到劫掠者打上门来。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 听说艾斯沃斯管得很宽松——没有常备民兵什么的。一切都挺好，直到劫掠者打上门来。 | 命中词汇: Ellsworth=艾斯沃斯
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.winnickSoldier.winnickSoldierUnarmedView.randomRetalkMeanAfterWinnickVignette.timeline2.audioGroup.subtitle.Text`** — EN: `Havenport won't always be around to pay the price for Sacrament's freedom.`
+  - **暂定译法**：海文港不会一直替圣城的自由付出代价。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 海文港不会一直替圣城的自由付出代价。 | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.winnickSoldier.winnickSoldierUnarmedView.randomRetalkNiceAfterWinnickVignette.timeline3.audioGroup.subtitle.Text`** — EN: `You folks down here ever need help with raiders, you just let us know.`
+  - **暂定译法**：你们这儿的人要是需要帮忙对付劫掠者，尽管开口。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你们这儿的人要是需要帮忙对付劫掠者，尽管开口。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.winnickSoldier.winnickSoldierUnarmedView.randomRetalkNiceAfterWinnickVignette.timeline4.audioGroup.subtitle.Text`** — EN: `We're used to dealing with this kind of trouble up north. Why, I've sailed right up to Lion's Mound, I have. Dreadful place. No wonder the raiders want to leave.`
+  - **暂定译法**：在北方，我们早就习惯应付这种麻烦了。我可是一路航行到过狮丘呢。那地方真可怕。难怪劫掠者都想离开。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 在北方，我们早就习惯应付这种麻烦了。我可是一路航行到过狮丘呢。那地方真可怕。难怪劫掠者都想离开。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.storyNPCs.winnickSoldier.winnickSoldierUnarmedView.retalkWhileListeningtoWinnickVignette.timeline.audioGroup.subtitle.Text`** — EN: `Not now.`
+  - **暂定译法**：现在不行。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 现在不行。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.vendors.finley.finleyNPC.firstInteraction.firstInteractionLine1.audioGroup.subtitle.Text`** — EN: `Shh, here he comes... Ah, Cerim, spectral warrior, weaver of the aether, no?`
+  - **暂定译法**：嘘，<%g 他 | 她 %>来了……啊，塞利姆，幽魂战士，以太的编织者，对吧？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 嘘，<%g 他 | 她 %>来了……啊，塞利姆，幽魂战士，以太的编织者，对吧？ | 命中词汇: Cerim=塞利姆
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.vendors.finley.finleyNPC.firstInteraction.firstInteractionLine2.audioGroup.subtitle.Text`** — EN: `I too walk the planes above and below our own. I -- I'm getting to that!`
+  - **暂定译法**：我也行走于我们世界之上和之下的位面。我——我正要说到这个！
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我也行走于我们世界之上和之下的位面。我——我正要说到这个！
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.vendors.finley.finleyNPC.firstInteraction.firstInteractionLine3.audioGroup.subtitle.Text`** — EN: `I offer the inconceivable, the unheard of, the unobtainable.`
+  - **暂定译法**：我提供难以想象、闻所未闻、可望而不可即之物。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我提供难以想象、闻所未闻、可望而不可即之物。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.vendors.finley.finleyNPC.firstInteraction.firstInteractionLine4.audioGroup.subtitle.Text`** — EN: `All for a small fee. And I - I am not longwinded!`
+  - **暂定译法**：只需一点小小的费用。还有，我——我才不啰嗦！
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 只需一点小小的费用。还有，我——我才不啰嗦！
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.vendors.whittacker.whittackerView_old.talkMenuOption.defaultLineA.audioGroup.subtitle.Text`** — EN: `PLACEHOLDER TALK DIALOG 1`
+  - **暂定译法**：占位文本：交谈对话 1
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文明确标作占位对话，暂保留占位标记，待核对正式台词或实际显示。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.vendors.whittacker.whittackerView_old.talkMenuOption.defaultLineB.audioGroup.subtitle.Text`** — EN: `PLACEHOLDER TALK DIALOG 2`
+  - **暂定译法**：占位文本：交谈对话 2
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文明确标作占位对话，暂保留占位标记，待核对正式台词或实际显示。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.beggars.beggarSittingNpcView.proximityActions.sittingPlead.audioGroup.subtitle.Text`** — EN: `Alms, good sir or madam!`
+  - **暂定译法**：行行好吧，好心的先生、女士！
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 行行好吧，好心的先生、女士！
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.beggars.beggarStandingNpcView.idleActions.getAttention.subtitle.TextRecordRef`** — EN: `I'm it! I'm the one you want!`
+  - **暂定译法**：就是我！<%g 你 | 妳 %>要找的就是我！
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 就是我！<%g 你 | 妳 %>要找的就是我！
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.beggars.beggarStandingNpcView.idleActions.plead.subtitle.TextRecordRef`** — EN: `Me kingdom for a clink o' coin in me jar.`
+  - **暂定译法**：只要我罐子里能响起一声铜板叮当，拿我的王国来换都行。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 只要我罐子里能响起一声铜板叮当，拿我的王国来换都行。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerFemaleATalkingLoopView.dialogWidowEavesdropBeth.timeline1.audioGroup.subtitle.Text`** — EN: `Is it true you killed the monster at the gate?`
+  - **暂定译法**：听说<%g 你 | 妳 %>杀了城门那头怪物，是真的吗？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 听说<%g 你 | 妳 %>杀了城门那头怪物，是真的吗？
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerFemaleATalkingLoopView.dialogWidowEavesdropBeth.timeline2.audioGroup.subtitle.Text`** — EN: `Raiders have taken a lot from us. The plague even more. 'Bout time we fought back.`
+  - **暂定译法**：劫掠者从我们这儿抢走了很多。瘟疫夺走的更多。是时候反击了。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 劫掠者从我们这儿抢走了很多。瘟疫夺走的更多。是时候反击了。 | 命中词汇: Plague=瘟疫
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerFemaleBTalkingLoopView.widowEavesdropMartha.timeline1.audioGroup.subtitle.Text`** — EN: `You're new. As if we didn't have enough mouths to feed already.`
+  - **暂定译法**：你是新来的。好像我们要养活的嘴还不够多似的。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你是新来的。好像我们要养活的嘴还不够多似的。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerFemaleBTalkingLoopView.widowEavesdropMartha.timeline2.audioGroup.subtitle.Text`** — EN: `You waiting for a warm welcome? Weren't the massacre at the gates enough?`
+  - **暂定译法**：你还指望有人热烈欢迎你？城门口那场屠杀还不够吗？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你还指望有人热烈欢迎你？城门口那场屠杀还不够吗？
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerLeaningAView.defaultDialog.timeline.audioGroup.subtitle.Text`** — EN: `Well, would ya look at that..`
+  - **暂定译法**：哎呀，瞧瞧这是什么……
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 哎呀，瞧瞧这是什么……
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerLeaningAView.defaultDialog.timeline1.audioGroup.subtitle.Text`** — EN: `Ehh?`
+  - **暂定译法**：嗯？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 嗯？
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerLeaningAView.defaultDialog.timeline2.audioGroup.subtitle.Text`** — EN: `That creature outside the walls..  What in all hell was that?!`
+  - **暂定译法**：城墙外的那头怪物……那到底是什么鬼东西？！
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 城墙外的那头怪物……那到底是什么鬼东西？！
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerLeaningAView.phalenGossiperBViewDialog.retalk_A.audioGroup.subtitle.Text`** — EN: `I'll see you around. If I'm still around, that is.`
+  - **暂定译法**：回头见。前提是我还活着。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 回头见。前提是我还活着。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerLeaningAView.phalenGossiperBViewDialog.talk_A.audioGroup.subtitle.Text`** — EN: `You picked a real backwater to visit. And at such a lovely time.`
+  - **暂定译法**：你可真会挑，跑到这种穷乡僻壤来。还挑了这么“美好”的时候。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你可真会挑，跑到这种穷乡僻壤来。还挑了这么“美好”的时候。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerLeaningBView.phalenGossiperA.firstInteraction.talk_A.audioGroup.subtitle.Text`** — EN: `Ah, heard we had visitors in town. Welcome. Sacrament may not be much to look at, but we love her. And her walls.`
+  - **暂定译法**：啊，听说城里来了客人。欢迎。圣城看着也许不起眼，但我们爱她。也爱她的城墙。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 啊，听说城里来了客人。欢迎。圣城看着也许不起眼，但我们爱她。也爱她的城墙。 | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.commonerLeaningBView.phalenGossiperA.retalks.retalk_A.audioGroup.subtitle.Text`** — EN: `Sacrament will weather this storm as she has so many before. You'll see.`
+  - **暂定译法**：圣城会挺过这场风暴的，就像她以前挺过无数次那样。你就等着瞧吧。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 圣城会挺过这场风暴的，就像她以前挺过无数次那样。你就等着瞧吧。 | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.patrollingPissingCommonerView.talkInteractionGraph.default.timeline.subtitle.Text`** — EN: `Ungghhgh...`
+  - **暂定译法**：呃嗯嗯……
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 呃嗯嗯……
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.sacramentCommonerBView.dialogDefault.timeline2.audioGroup.subtitle.Text`** — EN: `The gods will provide. Always have.`
+  - **暂定译法**：神明自会眷顾。向来如此。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 神明自会眷顾。向来如此。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.sacramentCommonerBView.dialogDefault.timeline3.audioGroup.subtitle.Text`** — EN: `Say, you look familiar. You look like...no, never mind.`
+  - **暂定译法**：哎，你看着挺眼熟的。你长得像……不，没什么。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 哎，你看着挺眼熟的。你长得像……不，没什么。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.sacramentCommonerDView.defaultDialog.timeline1.audioGroup.subtitle.Text`** — EN: `Hello, stranger. How you finding Sacrament?`
+  - **暂定译法**：你好，陌生人。觉得圣城怎么样？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你好，陌生人。觉得圣城怎么样？ | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.sacramentCommonerDView.defaultDialog.timeline2.audioGroup.subtitle.Text`** — EN: `Sacrament's small but she's got it where it counts, thanks to Ellsworth.`
+  - **暂定译法**：圣城虽小，但该有的都有，这多亏了艾斯沃斯。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 圣城虽小，但该有的都有，这多亏了艾斯沃斯。 | 命中词汇: Sacrament=圣城; Ellsworth=艾斯沃斯
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.sacramentCommonerDView.defaultDialog.timeline3.audioGroup.subtitle.Text`** — EN: `Phalen may think they can tell us how to live our lives, but if they try, they've got a surprise coming.`
+  - **暂定译法**：法伦也许以为他们能对我们的生活指手画脚，但他们要是真敢试，就等着吃惊吧。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 法伦也许以为他们能对我们的生活指手画脚，但他们要是真敢试，就等着吃惊吧。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.sacramentCommonerEView.dialogGossiperMaleInteraction.timeline.audioGroup.subtitle.Text`** — EN: `You northerners and your garb...Hard to believe Havenport and Sacrament are on the same little isle.`
+  - **暂定译法**：你们这些北方人，还有你们这身打扮……真难相信海文港和圣城居然在同一座小岛上。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你们这些北方人，还有你们这身打扮……真难相信海文港和圣城居然在同一座小岛上。 | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.sacramentCommonerEView.dialogGossiperMaleInteraction.timeline1.audioGroup.subtitle.Text`** — EN: `Never seen that style of weave before. You one of Winnick's?`
+  - **暂定译法**：我从没见过那种织法。你是温尼克的人吗？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我从没见过那种织法。你是温尼克的人吗？ | 命中词汇: Winnick=温尼克
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.sacramentCommonerSeatedTalkingBView.talkInteractionGraph.default.timeline.subtitle.Text`** — EN: `Seated Talking Commoner B Placeholder Dialog 1`
+  - **暂定译法**：平民 B 坐姿交谈占位对话 1
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文明确标作占位对话，暂保留占位标记，待核对正式台词或实际显示。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.commoners.sacramentCommonerSeatedTalkingBView.talkInteractionGraph.default.timeline1.subtitle.Text`** — EN: `Seated Talking Commoner B Placeholder Dialog 2`
+  - **暂定译法**：平民 B 坐姿交谈占位对话 2
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+  - **人工备注**：英文明确标作占位对话，暂保留占位标记，待核对正式台词或实际显示。
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.smuggler.smugglerView.firstInteract.timelineA.audioGroup.subtitle.Text`** — EN: `Times may be hard in Sacrament, but you and I know it's the same all over, true?`
+  - **暂定译法**：圣城的日子也许不好过，但你我都清楚，哪儿都一样，对吧？
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 圣城的日子也许不好过，但你我都清楚，哪儿都一样，对吧？ | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.smuggler.smugglerView.firstInteract.timelineB.audioGroup.subtitle.Text`** — EN: `You know what makes times harder? Want. Want for food, for spice, for the many tangible accoutrements of life.`
+  - **暂定译法**：你知道什么会让日子更难熬吗？匮乏。缺食物、缺香料，缺生活中各种实实在在的享受。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你知道什么会让日子更难熬吗？匮乏。缺食物、缺香料，缺生活中各种实实在在的享受。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.smuggler.smugglerView.firstInteract.timelineC.audioGroup.subtitle.Text`** — EN: `Me? I fill those gaps left when things fall apart. Make life better for those in want.`
+  - **暂定译法**：我？我专门填补世道崩坏时留下的空缺。让那些缺东少西的人过得好一点。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我？我专门填补世道崩坏时留下的空缺。让那些缺东少西的人过得好一点。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.smuggler.smugglerView.retalk.timelineG.audioGroup.subtitle.Text`** — EN: `I'll keep my eye on you. This could be the start of something special.`
+  - **暂定译法**：我会留意你的。这也许会是某种特别关系的开始。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我会留意你的。这也许会是某种特别关系的开始。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.smuggler.smugglerView.secondInteract.timelineD.audioGroup.subtitle.Text`** — EN: `The people I help, they tell me things. I've heard about you, for instance.`
+  - **暂定译法**：我帮过的人会告诉我一些事。比如说，我就听说过你的事。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我帮过的人会告诉我一些事。比如说，我就听说过你的事。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.smuggler.smugglerView.secondInteract.timelineE.audioGroup.subtitle.Text`** — EN: `Some seem to think you can help us with this plague.`
+  - **暂定译法**：有些人好像觉得你能帮我们对付这场瘟疫。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 有些人好像觉得你能帮我们对付这场瘟疫。 | 命中词汇: Plague=瘟疫
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.smuggler.smugglerView.secondInteract.timelineF.audioGroup.subtitle.Text`** — EN: `But if you really want to help people, you'll do what I do. Get them what they need.`
+  - **暂定译法**：但如果你真想帮人，就学我吧。给他们需要的东西。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 但如果你真想帮人，就学我吧。给他们需要的东西。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.tirMerchants.tirMerchant.tirMerchantInteractions.randomComments.timelineA.audioGroup.subtitle.Text`** — EN: `Unless you've got a brilliant plan for restoring our ransacked goods, I don't want to hear it.`
+  - **暂定译法**：除非你有什么高明的计划能挽回我们被洗劫的货物，否则我不想听。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 除非你有什么高明的计划能挽回我们被洗劫的货物，否则我不想听。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.tirMerchants.tirMerchant.tirMerchantInteractions.randomComments.timelineB.audioGroup.subtitle.Text`** — EN: `You heard our caravan was taken on the road, but you weren't there. You didn't see the creatures...the blood. You didn't hear the screams.`
+  - **暂定译法**：你听说我们的商队在路上遭了劫，可你当时不在场。你没看见那些怪物……那些血。没听见那些惨叫。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你听说我们的商队在路上遭了劫，可你当时不在场。你没看见那些怪物……那些血。没听见那些惨叫。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.tirMerchants.tirMerchant.tirMerchantInteractions.randomComments.timelineC.audioGroup.subtitle.Text`** — EN: `Sacrament is rough around the edges, yes, but there is a vibrancy to her people I find exhilerating.`
+  - **暂定译法**：圣城确实有些粗犷，但这里的人有种活力，让我觉得很振奋。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 圣城确实有些粗犷，但这里的人有种活力，让我觉得很振奋。 | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.tirMerchants.tirMerchant.tirMerchantInteractions.randomComments.timelineD.audioGroup.subtitle.Text`** — EN: `You're from the southern islands, yes? Next time you come, bring a trading vessel and we'll make you rich.`
+  - **暂定译法**：你是从南方群岛来的吧？下次来的时候，带艘商船过来，我们保准让你发大财。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你是从南方群岛来的吧？下次来的时候，带艘商船过来，我们保准让你发大财。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.tirMerchants.tirMerchant.tirMerchantInteractions.randomComments.timelineE.audioGroup.subtitle.Text`** — EN: `The looms in sacrament can't compare to those of Tir, but the fabric does have a certain...rustic charm.`
+  - **暂定译法**：圣城的织布机跟提尔的根本没法比，不过这儿的布料倒是有种……质朴的魅力。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 圣城的织布机跟提尔的根本没法比，不过这儿的布料倒是有种……质朴的魅力。 | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.tirMerchants.tirMerchant.tirMerchantInteractions.randomComments.timelineF.audioGroup.subtitle.Text`** — EN: `Sacrament best do its part to keep the roads safer between here and Tir, or they'll get no custom from us.`
+  - **暂定译法**：圣城最好出份力，让这儿到提尔之间的道路安全些，不然别想再做我们的生意。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 圣城最好出份力，让这儿到提尔之间的道路安全些，不然别想再做我们的生意。 | 命中词汇: Sacrament=圣城
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.tirMerchants.tirWealthyMerchant.tirWealthyMerchantInteractions.randomComments.interactA.audioGroup.subtitle.Text`** — EN: `Looks like you're true Cerim. Not like those charlatans on the Council.`
+  - **暂定译法**：看来你是真正的塞利姆。不像议会里那些骗子。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 看来你是真正的塞利姆。不像议会里那些骗子。 | 命中词汇: Cerim=塞利姆
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.tirMerchants.tirWealthyMerchant.tirWealthyMerchantInteractions.randomComments.interactB.audioGroup.subtitle.Text`** — EN: `You'd be royalty there. Half Tir may be starving, but you'd get your banquet, oh yes.`
+  - **暂定译法**：在那儿你会被奉为上宾。就算半个提尔都在挨饿，你也照样有盛宴可享，哦，那是自然。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 在那儿你会被奉为上宾。就算半个提尔都在挨饿，你也照样有盛宴可享，哦，那是自然。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.NPCs.windowDressingNPCs.tirMerchants.tirWealthyMerchant.tirWealthyMerchantInteractions.randomComments.interactC.audioGroup.subtitle.Text`** — EN: `If you've any honor, you'll give that wretched place a wide berth. May the Pestilence take them all.`
+  - **暂定译法**：你要是还有点荣誉心，就离那个鬼地方远点。愿灾疠把他们统统带走。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你要是还有点荣誉心，就离那个鬼地方远点。愿灾疠把他们统统带走。 | 命中词汇: Pestilence=灾疠
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置
+- [ ] **`needsReview.AddressableAssets.quantumPrefabs.characters.interactionGraphs.talkInteractionGraph.default.timeline.subtitle.Text`** — EN: `Good day.`
+  - **暂定译法**：日安。
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 日安。
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：开发商待整理新键（likely 新系统 UI：ui.menuSelector）
+
+- [ ] **`needsReview.ui.menuSelector.classes`** — EN: `Classes`
+  - **暂定译法**：职业
+  - **拿不准原因**：`needs_review_key` — 属于 needsReview.* 键，位置与用途尚未定型，需游戏内核对
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 职业 | 命中词汇: Classes=职业
+  - **排查建议**：在 Open Beta 游戏内触发对应界面后查看 untranslated_runtime.log 或按 F9/F10 验证位置；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：悬赏任务 / 圣城建设（达诺斯） / 灾疠爆发活动
+
+- [ ] **`activities.npc.danos.vendorUpgrades.willem.willemUpgrade.name`** — EN: `Willem Upgrade`
+  - **暂定译法**：农场升级
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 农场升级
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.gordon.gordonFunctions`** — EN: `Pantry`
+  - **暂定译法**：餐馆
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 餐馆 | 参考[0.67] Gordon's Pantry => 戈登的餐馆 (entities.npcs.friendly.vendors.danos.projects.vendors.gordon.name) | 参考[0.67] Gordon's Pantry => 戈登的食品储藏室 (worlds.isolaSacra.sacrament.gordonsPantry.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.gordon.gordonLevel2Functions`** — EN: `Pantry \nStove`
+  - **暂定译法**：餐馆 \n炉子
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 餐馆 \n炉子
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.grinnich.grinnichFunctions`** — EN: `General Goods`
+  - **暂定译法**：杂货
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 杂货 | 参考[0.80] Grinnich's General Goods => 格林尼奇的市场摊位 (entities.npcs.friendly.vendors.danos.projects.vendors.grinnich.name) | 参考[0.67] General => 通用 (ui.stats.general)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.markos.markosFunctions`** — EN: `Alchemist`
+  - **暂定译法**：炼金术士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 炼金术士
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.randolph.randolphFunctions`** — EN: `Bounties \nChallenges`
+  - **暂定译法**：悬赏 \n挑战
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 悬赏 \n挑战 | 参考[0.79] Bounties & Challenges => 悬赏和挑战 (ui.tutorials.systems.bountiesChallenges.title) | 参考[0.67] BOUNTIES => 悬赏 (ui.activityScreen.bountiesCategoryLabel)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.whittacker.whittackerFunctions`** — EN: `Carpentry`
+  - **暂定译法**：木工
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 木工 | 参考[0.71] Carpenter => 木匠 (entities.npcs.friendly.story.shipCrew.tutorialShipCook.Carpenter)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.willem.cyrielFunctions`** — EN: `General Goods`
+  - **暂定译法**：杂货
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 杂货 | 参考[0.80] Grinnich's General Goods => 格林尼奇的市场摊位 (entities.npcs.friendly.vendors.danos.projects.vendors.grinnich.name) | 参考[0.67] General => 通用 (ui.stats.general)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.willem.dolanFunctions`** — EN: `Blacksmith`
+  - **暂定译法**：铁匠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁匠 | 参考[0.67] Blacksmith’s Folly => 铁匠的愚行 (items.gear.weapons.1Handed.clubs.blacksmithsFolly.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.willem.finleyFunctions`** — EN: `Curiosity Shoppe`
+  - **暂定译法**：奇珍小铺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 奇珍小铺
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.willem.ilariaFunctions`** — EN: `Martial Arts`
+  - **暂定译法**：武术
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 武术
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.willem.irmgardFunctions`** — EN: `Trader`
+  - **暂定译法**：商人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 商人 | 参考[0.86] Trade => 交易 (ui.common.trade)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.willem.treloFunctions`** — EN: `Alchemist`
+  - **暂定译法**：炼金术士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 炼金术士
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.willem.watcherPreFaFFunctions`** — EN: `Ichor`
+  - **暂定译法**：脓液
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脓液 | 参考[0.67] Plague Ichor => 瘟疫脓液 (items.questItems.questItem.plagueIchor.Name) | 参考[0.67] Refined Ichor => 精炼脓液 (items.questItems.questItem.refinedIchor.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`activities.npc.willem.willemFunctions`** — EN: `Farming Goods`
+  - **暂定译法**：农业用品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 农业用品
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：抄写台的配方转录确认框
+
+- [ ] **`ui.scribe.disassembleConfirm`** — EN: `Transcribe [!sHighlight]{0}[/s] to learn its recipe?\nThis will destroy the item.`
+  - **暂定译法**：要转录[!sHighlight]{0}[/s]以学会其配方吗？\n转录后，该物品将被销毁。
+  - **拿不准原因**：`manual_review` — 第一波逐条复核后仍需确认
+  - **资源包定位**：static_scenes_all_ab63ec334f291b5769120e798d6a6712.bundle
+  - **排查建议**：中英文原始数据均含字面量 \n。保留原格式，确认游戏是否将它显示为换行。
+
+### 很可能出现的位置：新手引导 / 屏幕提示 / 交互按键提示
+
+- [ ] **`ui.hints.inLineHints.WateringCanToolHint`** — EN: `Refill`
+  - **暂定译法**：装水
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 装水
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.hints.inLineHints.shortEmberBloomnteractionHint`** — EN: `Place Ember Bloom`
+  - **暂定译法**：放置余烬之花
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 放置余烬之花
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.hints.inLineHints.shortScatterMincedWymer`** — EN: `Scatter Minced Wymer`
+  - **暂定译法**：撒下怀默肉末
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：Wymer 仅见于这条操作提示，暂用“怀默”。核对任务物品或交互对象的名称。
+- [ ] **`ui.hints.inLineHints.shortSerothsKeyInteractionHint`** — EN: `Place Seroth's Key`
+  - **暂定译法**：放置塞罗斯的钥匙
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 放置塞罗斯的钥匙
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.hints.interactives.hintInteractFailedGeneric`** — EN: `Failed`
+  - **暂定译法**：失败
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 失败 | 参考[0.67] Connection Failed => 连接失败 (ui.twitchScreen.failedConnect)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.hints.sideNotifications.shipTutorial.sprintattack.title`** — EN: `Sprint Attack`
+  - **暂定译法**：冲刺攻击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 冲刺攻击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.hints.tutorial.shipTutorial.tutorialAlliesAndEnemies.title`** — EN: `Allies and Enemies`
+  - **暂定译法**：盟友与敌人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 盟友与敌人
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.bombAim.title`** — EN: `Bomb Aiming`
+  - **暂定译法**：炸弹瞄准
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 炸弹瞄准 | 参考[0.67] Bomb => 爆弹 (items.type.bomb)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.classes.title`** — EN: `Classes`
+  - **暂定译法**：职业
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 职业 | 命中词汇: Classes=职业
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.cores.title`** — EN: `Cerim Cores`
+  - **暂定译法**：塞利姆核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 塞利姆核心 | 命中词汇: Cerim=塞利姆
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.horde.title`** — EN: `Horde Mode`
+  - **暂定译法**：敌潮模式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 敌潮模式
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.items.foodToggling.controls2.action`** — EN: `Flick to Use`
+  - **暂定译法**：轻扫使用
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 轻扫使用
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.items.foodToggling.controls3.action`** — EN: `Set Default`
+  - **暂定译法**：设为默认
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 设为默认 | 参考[0.71] Default => 默认 (ui.settings.graphics.dlssPresetModel.default) | 参考[0.70] Reset to default => 重置为默认 (ui.settings.controls.mappingResettoDefault)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.luring.title`** — EN: `Luring Enemies`
+  - **暂定译法**：引诱敌人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 引诱敌人
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.mechanics.lowToolDurability.title`** — EN: `Low Tool Durability`
+  - **暂定译法**：工具耐久值低
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 工具耐久值低
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.mechanics.plagueOutbreaks.title`** — EN: `Plague Escalation`
+  - **暂定译法**：瘟疫的扩散
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 瘟疫的扩散 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.shipTutorial.food.description`** — EN: `You've obtained <color=#5B9968>Food</color>! Eating food typically restores [IconHealth], but some may provide <color=#F2E6BD>temporary buffs</color> instead.`
+  - **暂定译法**：你获得了一些<color=#5B9968>食物</color>！吃下食物通常可恢复[IconHealth]，还有些食物可以提供<color=#F2E6BD>临时增益</color>。
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你获得了一些<color=#5B9968>食物</color>！吃下食物通常可恢复[IconHealth]，还有些食物可以提供<color=#F2E6BD>临时增益</color>。 | 旧公测译文: 你获得了一些<color=#5B9968>食物</color>！吃下这些食物通常会为你恢复[IconHealth]，还有些食物可以为你提供<color=#F2E6BD>临时增益</color>。 (旧EN: You've obtained <color=#5B9968>Food</color>! Eating food typically restores [IconHealth], but some may provide <color=#F2E6BD>temporary buffs</color> instead.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [ ] **`ui.tutorials.stealth.title`** — EN: `Stealth`
+  - **暂定译法**：潜行
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 潜行
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.systems.CoresCapacity.title`** — EN: `Cerim Cores Capacity`
+  - **暂定译法**：塞利姆核心容量
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 塞利姆核心容量 | 命中词汇: Cerim=塞利姆
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.systems.fishing.title`** — EN: `Fishing`
+  - **暂定译法**：钓鱼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 钓鱼 | 参考[0.71] Fishing Rod => 钓竿 (items.type.fishingRod) | 参考[0.67] Gone Fishing => 愿者上钩 (activities.npc.captainRandolph.challenges.harvestResources.fishingName)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：海莉对话
+
+- [ ] **`npcOrisonHaleyBGREndInteraction1_Line0`** — EN: `Cerim. What news do you bring from Jorah and the westerly wind?`
+  - **暂定译法**：塞利姆。<%g 你 | 妳 %>从约拉与西风那边带来了什么消息？
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：pooled_prefabs
+  - **排查建议**：Jorah 暂译“约拉”，westerly wind 暂按“西风”处理。需核对任务中的人名和西风所指。
+
+### 很可能出现的位置：游戏 UI 界面（bagScreen）
+
+- [ ] **`ui.bagScreen.bagUpgrade`** — EN: `Bag Upgrade`
+  - **暂定译法**：背包升级
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 背包升级
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.bagScreen.bagUpgradeaAcquired`** — EN: `Acquired Upgrades {0}`
+  - **暂定译法**：已获得的升级：{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 已获得的升级：{0}
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（builderProjects）
+
+- [ ] **`ui.builderProjects.Constructing`** — EN: `Constructing…`
+  - **暂定译法**：正在建造...
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 正在建造...
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.builderProjects.SacramentInfrastucure`** — EN: `Sacrament Infrastucure`
+  - **暂定译法**：圣城基础设施
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 圣城基础设施 | 命中词汇: Sacrament=圣城
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.builderProjects.Unlocks`** — EN: `Unlocks`
+  - **暂定译法**：解锁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 解锁 | 参考[0.89] Unlock => 解锁 (ui.whisperUpgrade.chooseUpgradePrompt)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（classes）
+
+- [ ] **`ui.classes.traitRequiresLevel`** — EN: `Requires level {0}`
+  - **暂定译法**：需要等级{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 需要等级{0} | 参考[0.80] Requires <color=#F2E6BD>{0}</color>. => 需要<color=#F2E6BD>{0}</color>。 (ui.hints.systems.hintToolRequired)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classes.traitRequiresQuest`** — EN: `Requires {0}`
+  - **暂定译法**：需要{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 需要{0} | 参考[1.00] Requires <color=#F2E6BD>{0}</color>. => 需要<color=#F2E6BD>{0}</color>。 (ui.hints.systems.hintToolRequired)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classes.traitTierUnlockedClassListAnd`** — EN: `{0} and {1}`
+  - **暂定译法**：{0}和{1}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: {0}和{1} | 参考[0.67] {0} and {1} won a duel => {0}和{1}赢得了一场决斗 (ui.realmDiary.duelTeamWonEvent) | 参考[0.67] {0} discovered {1} => {0}发现了{1} (ui.realmDiary.areaDiscoveredEvent) | 参考[0.67] {0} killed {1} => {0}击杀了{1} (ui.realmDiary.enemyKillEvent)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classes.traitTierUnlockedSubtitle`** — EN: `New Traits Available`
+  - **暂定译法**：有新的特质可用
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 有新的特质可用 | 命中词汇: Traits=特质
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classes.traitTierUnlockedTitle`** — EN: `{0} Tier {1}`
+  - **暂定译法**：{0}{1}级
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: {0}{1}级
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（codex）
+
+- [ ] **`ui.codex.tutorials.gameplay.attacks.poisedamage.title`** — EN: `Poise Damage`
+  - **暂定译法**：韧性伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 韧性伤害 | 命中词汇: Poise=韧性
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.codex.tutorials.gameplay.movement.traversal.entry1title`** — EN: `Clambering`
+  - **暂定译法**：攀越
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 攀越
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（combo）
+
+- [ ] **`ui.combo.action.aimedAction`** — EN: `AIMED ACTION`
+  - **暂定译法**：瞄准动作
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 瞄准动作
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.backstab`** — EN: `BACKSTAB`
+  - **暂定译法**：背刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 背刺 | 参考[0.99] Backstab => 背刺 (ui.hints.tutorial.shipTutorial.tutorialBackstab.title) | 命中词汇: Backstab=背刺
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.block`** — EN: `BLOCK`
+  - **暂定译法**：格挡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 格挡 | 参考[0.67] <b>Block</b> disabled => 无法<b>格挡</b> (enchantments.blockingDisabled.Description)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.blockBreaker`** — EN: `BLOCK BREAKER`
+  - **暂定译法**：破防
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 破防
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.chargedAttack`** — EN: `CHARGED`
+  - **暂定译法**：蓄力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 蓄力 | 参考[0.67] Charged Bolt => 蓄能霹雳 (items.runes.chargedBolt.Name) | 参考[0.67] Charged Attack => 蓄力攻击 (ui.control.configs.chargedAttack) | 参考[0.67] Charged Spells => 蓄力法术 (ui.tutorials.mechanics.chargedSpells.title)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.criticalHit`** — EN: `CRITICAL`
+  - **暂定译法**：暴击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 暴击 | 参考[0.67] Critical Mastery => 暴击之道 (boons.rare.critical.criticalMastery.Name) | 参考[0.67] Critical Damage => 暴击伤害 (ui.boonScreen.Types.CriticalDamage)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.doubleKill`** — EN: `DOUBLE KILL`
+  - **暂定译法**：双杀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 双杀
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.fatality`** — EN: `FATALITY`
+  - **暂定译法**：终结技
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 终结技 | 参考[0.99] Fatality => 致命伤 (keywords.triggers.fatality.Name) | 命中词汇: Fatality=致命伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.fester`** — EN: `FESTER`
+  - **暂定译法**：溃烂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 溃烂 | 参考[0.73] Festering => 腐化 (keywords.facets.plagueDamageOverride.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.fullCombo`** — EN: `FULL COMBO`
+  - **暂定译法**：全套连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 全套连击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.interrupt`** — EN: `INTERRUPT`
+  - **暂定译法**：打断
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 打断
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.kill`** — EN: `KILL`
+  - **暂定译法**：击杀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 击杀 | 参考[0.80] Kills => 击杀 (ui.activityVendorScreen.kills) | 参考[0.67] Kill Streak => 杀戮连击 (boons.rare.damage.killStreak.Name) | 参考[0.67] Kill {0} => 杀死{0} (ui.activityVendorScreen.kill)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.knockdown`** — EN: `KNOCKDOWN`
+  - **暂定译法**：击倒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 击倒 | 参考[0.70] Knockdown Swirl => 击倒漩涡 (items.runes.knockdownSwirl.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.meleeHit`** — EN: `MELEE`
+  - **暂定译法**：近战
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 近战 | 参考[0.99] Melee => 近战 (items.categories.melee)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.overload`** — EN: `OVERLOAD`
+  - **暂定译法**：过载
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 过载
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.parry`** — EN: `PARRY`
+  - **暂定译法**：招架
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 招架 | 参考[0.99] Parry => 招架 (ui.control.configs.parry) | 命中词汇: Parry=招架
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.perfectDodge`** — EN: `PERFECT DODGE`
+  - **暂定译法**：完美闪避
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 完美闪避 | 参考[0.67] Perfect => 完美 (ui.perfectGather.rankPerfect)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.plungeAttack`** — EN: `PLUNGE`
+  - **暂定译法**：俯冲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 俯冲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.rampage`** — EN: `RAMPAGE`
+  - **暂定译法**：暴走
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 暴走
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.rangedHit`** — EN: `RANGED`
+  - **暂定译法**：远程
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 远程 | 参考[0.67] Ranged Weapons => 远程武器 (items.categories.rangedWeapon)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.rearAttack`** — EN: `REAR ATTACK`
+  - **暂定译法**：背后攻击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 背后攻击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.runeAttack`** — EN: `RUNE ATTACK`
+  - **暂定译法**：符文攻击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 符文攻击 | 参考[0.99] Rune Attack => 符文攻击 (ui.settings.controls.mappingsruneattack) | 命中词汇: Rune=符文; Rune Attack=符文攻击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.searing`** — EN: `SEARING`
+  - **暂定译法**：灼烧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 灼烧 | 参考[0.67] Searing Strike => 炽热突击 (boons.unique.critical.searingStrike.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.shatter`** — EN: `SHATTER`
+  - **暂定译法**：粉碎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 粉碎 | 参考[0.99] Shatter => 粉碎 (boons.common.ice.shatter.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.sneakAttack`** — EN: `SNEAK ATTACK`
+  - **暂定译法**：偷袭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 偷袭
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.specialAttack`** — EN: `RUNE COMBO`
+  - **暂定译法**：符文连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 符文连击 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.stagger`** — EN: `STAGGER`
+  - **暂定译法**：硬直攻击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 硬直攻击 | 命中词汇: Stagger=硬直
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.statusClimax`** — EN: `CLIMAX`
+  - **暂定译法**：巅峰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 巅峰
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.action.tripleKill`** — EN: `TRIPLE KILL`
+  - **暂定译法**：三杀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 三杀
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.fail.fail`** — EN: `BROKEN!`
+  - **暂定译法**：中断！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 中断！ | 参考[0.67] Broken Phoenix => 不完整凤凰 (boons.unique.health.brokenPhoenix.Name) | 参考[0.67] Broken Vow => 背誓人 (entities.npcs.enemies.bosses.executioner.name) | 参考[0.67] Broken Forge => 炉砖 (items.gear.weapons.1Handed.hammers.brokenForge.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.label.superMeterReady`** — EN: `READY!`
+  - **暂定译法**：就绪！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 就绪！ | 参考[0.67] Get Ready! => 准备！ (ui.duelHud.getReadyToast) | 参考[0.67] Ready Shield => 举盾 (ui.control.configs.shield)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.milestone.10hits`** — EN: `10 HITS`
+  - **暂定译法**：10连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 10连击 | 参考[0.67] HITS => 击杀 (ui.activityVendorScreen.bountyHits)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.milestone.15hits`** — EN: `15 HITS`
+  - **暂定译法**：15连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 15连击 | 参考[0.67] HITS => 击杀 (ui.activityVendorScreen.bountyHits)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.milestone.20hits`** — EN: `20 HITS`
+  - **暂定译法**：20连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 20连击 | 参考[0.67] HITS => 击杀 (ui.activityVendorScreen.bountyHits)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.milestone.30hits`** — EN: `30 HITS`
+  - **暂定译法**：30连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 30连击 | 参考[0.67] HITS => 击杀 (ui.activityVendorScreen.bountyHits)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.milestone.50hits`** — EN: `50 HITS`
+  - **暂定译法**：50连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 50连击 | 参考[0.67] HITS => 击杀 (ui.activityVendorScreen.bountyHits)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.milestone.5hits`** — EN: `5 HITS`
+  - **暂定译法**：5连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 5连击 | 参考[0.67] HITS => 击杀 (ui.activityVendorScreen.bountyHits)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.proc.double`** — EN: `DOUBLE PROC!`
+  - **暂定译法**：双重触发！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 双重触发！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.proc.multi`** — EN: `MULTI PROC!`
+  - **暂定译法**：多重触发！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 多重触发！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.proc.procBonus`** — EN: `TRAIT BONUS`
+  - **暂定译法**：特质加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 特质加成 | 命中词汇: Traits=特质
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.proc.quad`** — EN: `QUAD PROC!`
+  - **暂定译法**：四重触发！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 四重触发！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.proc.single`** — EN: `PROC!`
+  - **暂定译法**：触发！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 触发！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.proc.triple`** — EN: `TRIPLE PROC!`
+  - **暂定译法**：三重触发！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 三重触发！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.rating.amazing`** — EN: `Amazing!`
+  - **暂定译法**：令人惊叹！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 令人惊叹！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.rating.excellent`** — EN: `Excellent!`
+  - **暂定译法**：优秀！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 优秀！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.rating.godlike`** — EN: `Godlike!`
+  - **暂定译法**：神级！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 神级！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.rating.good`** — EN: `Good!`
+  - **暂定译法**：不错！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 不错！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.rating.great`** — EN: `Great!`
+  - **暂定译法**：很好！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 很好！ | 参考[0.67] Great Axe => 巨斧 (items.categories.greatAxe) | 参考[0.67] Great Club => 巨棒 (items.categories.greatClub) | 参考[0.67] Great Hammer => 巨锤 (items.categories.greatHammer)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.rating.legendary`** — EN: `Legendary!`
+  - **暂定译法**：堪称传奇！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 堪称传奇！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.rating.mythic`** — EN: `Mythic!`
+  - **暂定译法**：神话！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 神话！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.rating.transcendent`** — EN: `Wicked!`
+  - **暂定译法**：酷毙了！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 酷毙了！
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.statusEffect.bleed`** — EN: `BLEEDING`
+  - **暂定译法**：流血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 流血
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.statusEffect.burn`** — EN: `BURNED`
+  - **暂定译法**：灼伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 灼伤
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.statusEffect.creepInfection`** — EN: `CORRUPTED`
+  - **暂定译法**：腐化
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 腐化 | 参考[0.70] Corrupted Heart => 堕落之心 (boons.unique.plague.corruptedHeart.Name) | 参考[0.67] Corrupted Champion => 堕落冠军 (achievementCorruptedDefenderName)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.statusEffect.frost`** — EN: `FROZEN`
+  - **暂定译法**：冰冻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 冰冻 | 参考[0.67] Frozen Stride => 冰封跋涉 (boons.plagued.elemental.frozenStride.Name) | 参考[0.67] Frozen Core => 冰冻核心 (boons.plagued.ice.frozenCore.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.statusEffect.infection`** — EN: `PLAGUED`
+  - **暂定译法**：染疫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 染疫 | 参考[0.99] Plagued => 染疫者 (entities.npcs.enemies.types.plagued) | 参考[0.99] Plagued => 染疫 (ui.boonScreen.RarityPurple)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.combo.statusEffect.shock`** — EN: `SHOCKED`
+  - **暂定译法**：触电
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 触电
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（compendium）
+
+- [ ] **`ui.compendium.encounters`** — EN: `Encounters`
+  - **暂定译法**：遭遇战
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 遭遇战
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.compendium.encounters.easyDifficulty`** — EN: `Easy`
+  - **暂定译法**：简单
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 简单
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.compendium.encounters.hardDifficulty`** — EN: `Hard`
+  - **暂定译法**：困难
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 困难
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.compendium.encounters.normalDifficulty`** — EN: `Normal`
+  - **暂定译法**：一般
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 一般 | 旧公测译文: 中型 (旧EN: Normal)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.compendium.encounters.participants`** — EN: `Participants:`
+  - **暂定译法**：参与者：
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 参与者：
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.compendium.encounters.possibleRewards`** — EN: `Possible rewards`
+  - **暂定译法**：可能获得的奖励
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 可能获得的奖励 | 参考[0.67] Rewards => 奖励 (ui.activityRewardPanel.rewardsLabel)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.compendium.encounters.returnToRealm`** — EN: `Return to Realm`
+  - **暂定译法**：返回国度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 返回国度 | 命中词汇: Realm=国度
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（control）
+
+- [ ] **`ui.control.configs.equip`** — EN: `Equip`
+  - **暂定译法**：装备
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 装备 | 参考[0.67] Equipped => 已装备 (ui.common.equipped) | 参考[0.67] Equip <color=#F2E6BD>{0}</color>. => 装备<color=#F2E6BD>{0}</color>。 (ui.hints.inLineHints.shorthintToolRequired) | 参考[0.67] EQUIP / UNEQUIP => 装备/卸下 (ui.inventory.equipUnequip)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.control.configs.jump`** — EN: `Jump`
+  - **暂定译法**：跳跃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 跳跃 | 参考[0.67] Evade Jump => 闪避跳跃 (items.runes.evadeJump.Name) | 参考[0.67] Jump Cut => 跳跃斩击 (items.runes.jumpCut.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（crucible）
+
+- [ ] **`ui.crucible.boss.name`** — EN: `Boss`
+  - **暂定译法**：首领
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 首领 | 参考[0.67] Boss Here => 首领在此 (ui.gesturesScreen.CalloutBossHere)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.crucible.horde.name`** — EN: `Horde`
+  - **暂定译法**：大群
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 大群
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.crucible.roguelike.name`** — EN: `Roguelike`
+  - **暂定译法**：经典肉鸽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: Roguelike
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：Roguelike 暂保留“经典肉鸽”，待对照两种模式的说明及界面宽度。
+- [ ] **`ui.crucible.roguelite.name`** — EN: `Roguelite`
+  - **暂定译法**：轻度肉鸽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: Roguelite
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：Roguelite 暂保留“轻度肉鸽”，待对照两种模式的说明及界面宽度。
+
+### 很可能出现的位置：游戏 UI 界面（deathScreen）
+
+- [ ] **`ui.deathScreen.timePlayedMinutes`** — EN: `{0} min`
+  - **暂定译法**：{0}分钟
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: {0}分钟
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（encounters）
+
+- [ ] **`ui.encounters.general.overtime`** — EN: `Overtime`
+  - **暂定译法**：加时
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 加时
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（fasttravelscreen）
+
+- [ ] **`ui.fasttravelscreen.currentCategoryWhispers`** — EN: `{0} Whispers`
+  - **暂定译法**：{0}低语处
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: {0}低语处 | 参考[0.75] Whispers => 低语 (ui.common.cerimWhispers) | 参考[0.67] Whisper => 低语 (ui.common.whisper) | 命中词汇: Whisper=低语
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（gesturesScreen）
+
+- [ ] **`ui.gesturesScreen.CalloutOutOfFocus`** — EN: `Out of Focus!`
+  - **暂定译法**：专注不足！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 专注不足！ | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.gesturesScreen.emoteSeveredHand`** — EN: `Severed Hand Sign`
+  - **暂定译法**：断手会手势
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 断手会手势
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（inputBinding）
+
+- [ ] **`ui.inputBinding.consumeFood`** — EN: `Consume Food`
+  - **暂定译法**：吃下食物
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 吃下食物 | 参考[0.67] Consume Food | Hold: Food Picker => 吃下食物 | 长按：选择食物 (ui.controlsScreen.food)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.equipSelected`** — EN: `Equip Selected`
+  - **暂定译法**：装备所选物品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 装备所选物品
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.housingBuildFloorDown`** — EN: `Floor Down`
+  - **暂定译法**：楼层向下
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 楼层向下
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.housingBuildFloorUp`** — EN: `Floor Up`
+  - **暂定译法**：楼层向上
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 楼层向上
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.housingBuildMode`** — EN: `Build Mode`
+  - **暂定译法**：建造模式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 建造模式
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.housingBuildPan`** — EN: `Pan Camera`
+  - **暂定译法**：平移视角
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 平移视角
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.housingBuildRemove`** — EN: `Remove Item`
+  - **暂定译法**：移除物品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 移除物品 | 参考[0.67] Remove => 移除 (ui.common.remove)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.housingBuildRotateClockwise`** — EN: `Rotate Clockwise`
+  - **暂定译法**：顺时针旋转
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 顺时针旋转 | 参考[0.67] Rotate => 旋转 (ui.common.rotate)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.housingBuildSelect`** — EN: `Select / Place`
+  - **暂定译法**：选择／放置
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 选择／放置 | 参考[0.67] Select => 选择 (ui.common.select)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.interrupt`** — EN: `Interrupt`
+  - **暂定译法**：中断
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 中断
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.lockTarget`** — EN: `Lock Target`
+  - **暂定译法**：锁定目标
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 锁定目标 | 参考[1.00] Target Lock => 锁定目标 (ui.settings.controls.mappingsTargetLock) | 参考[0.80] Toggle Target Lock => 切换锁定目标 (ui.controlRemapping.toggleTargetLock) | 参考[0.67] Target => 目标 (ui.activityScreen.targetEnemyTypeLabel)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.moveDown`** — EN: `Move Down`
+  - **暂定译法**：向下移动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 向下移动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.moveLeft`** — EN: `Move Left`
+  - **暂定译法**：向左移动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 向左移动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.moveRight`** — EN: `Move Right`
+  - **暂定译法**：向右移动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 向右移动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.moveToPointer`** — EN: `Move to pointer`
+  - **暂定译法**：移动到指针处
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 移动到指针处
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.moveUp`** — EN: `Move Up`
+  - **暂定译法**：向上移动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 向上移动
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.navigateDown`** — EN: `Navigate Down`
+  - **暂定译法**：向下导航
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 向下导航 | 参考[0.71] Navigate => 导航 (ui.common.navigate)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.navigateLeft`** — EN: `Navigate Left`
+  - **暂定译法**：向左导航
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 向左导航 | 参考[0.71] Navigate => 导航 (ui.common.navigate)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.navigateRight`** — EN: `Navigate Right`
+  - **暂定译法**：向右导航
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 向右导航 | 参考[0.67] Navigate => 导航 (ui.common.navigate)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.navigateUp`** — EN: `Navigate Up`
+  - **暂定译法**：向上导航
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 向上导航 | 参考[0.80] Navigate => 导航 (ui.common.navigate)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.nextMenu`** — EN: `Next Menu`
+  - **暂定译法**：下一个菜单
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 下一个菜单
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.nextTab`** — EN: `Next Tab`
+  - **暂定译法**：下一个标签页
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 下一个标签页 | 参考[0.67] NEXT => 下一页 (ui.tutorialdirector.bigtutorial.next.text)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.offhandAction`** — EN: `Offhand Action`
+  - **暂定译法**：副手动作
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 副手动作
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openActivities`** — EN: `Open Activities`
+  - **暂定译法**：打开活动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开活动 | 参考[0.76] Activities => 活动 (ui.common.activities)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openChat`** — EN: `Open Chat`
+  - **暂定译法**：打开聊天
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开聊天
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openCompendium`** — EN: `Open Compendium`
+  - **暂定译法**：打开图鉴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开图鉴 | 参考[0.80] Compendium => 图鉴 (ui.menuSelector.compendium) | 参考[0.75] The Compendium  => 图鉴  (ui.tutorials.multiplayer.compendium.title)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openInventory`** — EN: `Open Inventory`
+  - **暂定译法**：打开物品栏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开物品栏 | 参考[0.74] Inventory => 物品栏 (ui.common.inventory) | 参考[0.67] [inventory] => [inventory] (ui.tutorials.items.discovery.cta)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openKnownScrolls`** — EN: `Open Known Scrolls`
+  - **暂定译法**：打开已知卷轴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开已知卷轴 | 参考[0.82] KNOWN SCROLLS => 已知卷轴 (ui.menuSelector.knownScrolls)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openMap`** — EN: `Open Map`
+  - **暂定译法**：打开地图
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开地图 | 参考[0.80] [select] Open Map => [select]打开地图 (ui.tutorials.systems.fogOfWarRespawn.popoutMini)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openMenu`** — EN: `Open Menu`
+  - **暂定译法**：打开菜单
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开菜单 | 参考[0.80] Open Menu Selector => 打开菜单选择器 (ui.hints.tutorial.shipTutorial.tutorialInventory.controls1.action)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openQuickMenu`** — EN: `Open Quick Menu`
+  - **暂定译法**：打开快捷菜单
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开快捷菜单 | 参考[0.67] Open Menu Selector => 打开菜单选择器 (ui.hints.tutorial.shipTutorial.tutorialInventory.controls1.action)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openRealmScreen`** — EN: `Open Realm Screen`
+  - **暂定译法**：打开国度界面
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开国度界面 | 命中词汇: Realm=国度
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openSettings`** — EN: `Open Settings`
+  - **暂定译法**：打开设置
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开设置 | 参考[0.73] Main Settings => 主设置 (ui.settings.audio.mainSettings) | 参考[0.71] Settings => 设置 (ui.common.settings) | 参考[0.71] SETTINGS => 设置 (ui.mainMenu.settings)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openStatusScreen`** — EN: `Open Status Screen`
+  - **暂定译法**：打开属性界面
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开属性界面
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.parkour`** — EN: `Parkour`
+  - **暂定译法**：跑酷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 跑酷
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.placeHousingItem`** — EN: `Place Housing Item`
+  - **暂定译法**：放置房屋物品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 放置房屋物品
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.previousMenu`** — EN: `Previous Menu`
+  - **暂定译法**：上一个菜单
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 上一个菜单
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.previousTab`** — EN: `Previous Tab`
+  - **暂定译法**：上一个标签页
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 上一个标签页
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.reelInFish`** — EN: `Reel in Fish`
+  - **暂定译法**：收线拉鱼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 收线拉鱼
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.rune1`** — EN: `Use Rune 1`
+  - **暂定译法**：使用符文1
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 使用符文1 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.rune2`** — EN: `Use Rune 2`
+  - **暂定译法**：使用符文2
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 使用符文2 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.rune3`** — EN: `Use Rune 3`
+  - **暂定译法**：使用符文3
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 使用符文3 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.rune4`** — EN: `Use Rune 4`
+  - **暂定译法**：使用符文4
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 使用符文4 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.rune5`** — EN: `Use Rune 5`
+  - **暂定译法**：使用符文5
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 使用符文5 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.rune6`** — EN: `Use Rune 6`
+  - **暂定译法**：使用符文6
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 使用符文6 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.selectGesture`** — EN: `Select Gesture`
+  - **暂定译法**：选择姿势
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 选择姿势 | 参考[0.67] Select => 选择 (ui.common.select)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.toggleSnapping`** — EN: `Toggle Snapping`
+  - **暂定译法**：切换吸附模式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 切换吸附模式
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.toggleSneaking`** — EN: `Toggle Sneaking`
+  - **暂定译法**：切换潜行
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 切换潜行
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.uiAction1`** — EN: `UI Action 1`
+  - **暂定译法**：界面操作 1
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 界面操作 1
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.uiAction2`** — EN: `UI Action 2`
+  - **暂定译法**：界面操作 2
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 界面操作 2
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.uiAction3`** — EN: `UI Action 3`
+  - **暂定译法**：界面操作 3
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 界面操作 3
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.uiAction4`** — EN: `UI Action 4`
+  - **暂定译法**：界面操作 4
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 界面操作 4
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（inventory）
+
+- [ ] **`ui.inventory.classBindingText`** — EN: `Class Binding`
+  - **暂定译法**：职业绑定
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 职业绑定 | 命中词汇: Classes=职业
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inventory.emptyFusionLink`** — EN: `Fusion Link`
+  - **暂定译法**：融合连接
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：空位键名为 emptyFusionLink，暂译“融合连接”。查看实际位置，确认是连接、槽位还是操作。
+- [ ] **`ui.inventory.weightClassTier1`** — EN: `Featherweight`
+  - **暂定译法**：超轻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 超轻 | 参考[0.82] Featherweight Gear => 羽量装备 (boons.rare.equipment.featherweightGear.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inventory.weightClassTier2`** — EN: `Light`
+  - **暂定译法**：轻
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 轻 | 旧公测译文: 光源 (旧EN: Light)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inventory.weightClassTier3`** — EN: `Medium`
+  - **暂定译法**：中等
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 中等 | 参考[0.67] Medium Cupboard => 中号橱柜 (entities.items.houseItems.furniture.cupboards.mediumCupboard.mediumCupboardData.assetContainerNameRef) | 参考[0.67] Medium Skull => 头骨（中） (items.gems.skulls.mediumSkull.Name) | 参考[0.67] Medium Chest => 中号箱子 (items.houseItems.furniture.chests.mediumChest.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inventory.weightClassTier4`** — EN: `Heavy`
+  - **暂定译法**：重
+  - **拿不准原因**：`ambiguous_homonym` — 同英文存在多个不同官中译法，需结合位置消歧
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 重 | 参考[1.00] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[1.00] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inventory.weightClassTier6`** — EN: `Overloaded`
+  - **暂定译法**：极重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 极重
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（mainMenu）
+
+- [ ] **`ui.mainMenu.earlyAccessTitle`** — EN: `First Born`
+  - **暂定译法**：初生者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 初生者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.mainMenu.joinDiscord`** — EN: `Join Discord`
+  - **暂定译法**：加入 Discord
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **线索与候选**：官中基础包译文: 加入 Discord
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（mannequin）
+
+- [ ] **`ui.mannequin.swap`** — EN: `Swap`
+  - **暂定译法**：交换
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 交换 | 参考[0.67] Swap Slot => 交换栏位 (ui.runeScreen.switchRuneSlots)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（mending）
+
+- [ ] **`ui.mending.mendItem`** — EN: `Mend`
+  - **暂定译法**：修理
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 修理
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（notifications）
+
+- [ ] **`ui.notifications.gestureUnlocked`** — EN: `Gesture Unlocked`
+  - **暂定译法**：姿势已解锁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 姿势已解锁
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.notifications.toasts.health`** — EN: ` Health`
+  - **暂定译法**： 生命值
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文:  生命值 | 参考[0.99] Health => 生命值 (items.type.health)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.notifications.toasts.power`** — EN: ` Power`
+  - **暂定译法**： 威力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文:  威力 | 参考[0.67] Cursed Power => 诅咒之力 (boons.plagued.damage.cursedPower.Name) | 参考[0.67] Sublime Power => 升灵之力 (boons.rare.focus.sublimePower.Name) | 参考[0.67] Bestial Power => 凶残之力 (ui.gesturesScreen.kingkong)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（perfectGather）
+
+- [ ] **`ui.perfectGather.fishingFailed`** — EN: `Failed`
+  - **暂定译法**：失败
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 失败 | 参考[0.67] Connection Failed => 连接失败 (ui.twitchScreen.failedConnect)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（runeScreen）
+
+- [ ] **`ui.runeScreen.utilityName`** — EN: `Utility`
+  - **暂定译法**：功能
+  - **拿不准原因**：`ambiguous_homonym` — 同英文存在多个不同官中译法，需结合位置消歧
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 功能 | 参考[1.00] Utility => 功能 (ui.boonScreen.Types.Utility) | 参考[1.00] Utility => 实用设施 (ui.comfortSystem.category.utility)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（scribe）
+
+- [ ] **`ui.scribe.disassemble`** — EN: `Transcribe`
+  - **暂定译法**：转录
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 转录
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.scribe.disassembleItem`** — EN: `Transcribe`
+  - **暂定译法**：转录
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 转录
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（whisperUpgrade）
+
+- [ ] **`ui.whisperUpgrade.gearRepairDescription`** — EN: `Whispers repair gear`
+  - **暂定译法**：低语会修理装备
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 低语会修理装备 | 命中词汇: Whisper=低语
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏设置界面（画面 / 音频 / 按键）
+
+- [ ] **`ui.settings.controls.onScreenKeyboardName`** — EN: `On Screen Keyboard`
+  - **暂定译法**：屏幕键盘
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 屏幕键盘
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.settings.display.uiScreenMargin`** — EN: `UI Screen Margin`
+  - **暂定译法**：界面屏幕边距
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 界面屏幕边距
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 
 ### 很可能出现的位置：职业选择 / 职业特质界面
 
+- [ ] **`classes.archerName`** — EN: `Archer`
+  - **暂定译法**：弓箭手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 弓箭手
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.asceticName`** — EN: `Ascetic`
+  - **暂定译法**：苦行者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 苦行者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.assassinName`** — EN: `Assassin`
+  - **暂定译法**：刺客
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 刺客
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.barbarianName`** — EN: `Barbarian`
+  - **暂定译法**：野蛮人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 野蛮人
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.blademasterName`** — EN: `Blademaster`
+  - **暂定译法**：刀锋大师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 刀锋大师
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.cerimDescription`** — EN: `TBD`
+  - **暂定译法**：待定
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 待定
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.cerimName`** — EN: `Cerim`
+  - **暂定译法**：塞利姆
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 塞利姆 | 命中词汇: Cerim=塞利姆
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.clericName`** — EN: `Cleric`
+  - **暂定译法**：牧师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 牧师
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.contortionistName`** — EN: `Contortionist`
+  - **暂定译法**：柔术师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 柔术师
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.crusaderName`** — EN: `Crusader`
+  - **暂定译法**：圣战骑士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 圣战骑士
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.cutthroatName`** — EN: `Cutthroat`
+  - **暂定译法**：割喉者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 割喉者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.dragoonName`** — EN: `Dragoon`
+  - **暂定译法**：龙骑兵
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 龙骑兵
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.exorcistName`** — EN: `Exorcist`
+  - **暂定译法**：驱魔人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 驱魔人
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.factions.factionHuntersName`** — EN: `Hunters' Guild`
+  - **暂定译法**：猎人公会
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 猎人公会
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.factions.factionSacramentGuardName`** — EN: `Sacrament Guard`
+  - **暂定译法**：圣城卫队
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 圣城卫队 | 参考[0.77] Sacrament Guardian Helm => 圣城卫士头盔 (items.gear.armor.tier2.sacramentSoldier.heroSacramentSoldierHelmet.Name) | 参考[0.74] Sacrament Guardian Armor => 圣城卫士铠甲 (items.gear.armor.tier2.sacramentSoldier.heroSacramentSoldierBodyArmor.Name) | 参考[0.74] Sacrament Guardian Pants => 圣城卫士裤子 (items.gear.armor.tier2.sacramentSoldier.heroSacramentSoldierPants.Name) | 命中词汇: Sacrament=圣城
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.factions.factionScuttlersName`** — EN: `Scuttlers`
+  - **暂定译法**：赶海人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 赶海人
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.factions.factionSeveredHandName`** — EN: `Severed Hand`
+  - **暂定译法**：断手会
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 断手会
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.factions.factionUnspokenName`** — EN: `The Unspoken`
+  - **暂定译法**：不言者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 不言者 | 参考[0.71] Path of the Unspoken  => 不言者之路  (ui.mainMenu.pathTier3) | 命中词汇: Unspoken=不言者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.fencerName`** — EN: `Fencer`
+  - **暂定译法**：剑斗士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 剑斗士
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.flagellantName`** — EN: `Flagellant`
+  - **暂定译法**：鞭笞者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 鞭笞者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.frostMageName`** — EN: `Frost Mage`
+  - **暂定译法**：冰霜法师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 冰霜法师
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.guardianName`** — EN: `Guardian`
+  - **暂定译法**：守护者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 守护者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.harbingerName`** — EN: `Harbinger`
+  - **暂定译法**：预言者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 预言者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.knightName`** — EN: `Knight`
+  - **暂定译法**：骑士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 骑士
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.lancerName`** — EN: `Lancer`
+  - **暂定译法**：枪骑兵
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 枪骑兵
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.marauderName`** — EN: `Marauder`
+  - **暂定译法**：掠夺者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 掠夺者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.marksmanName`** — EN: `Marksman`
+  - **暂定译法**：神射手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 神射手
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.monkName`** — EN: `Monk`
+  - **暂定译法**：僧人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 僧人
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`classes.mysticName`** — EN: `Mystic`
   - **暂定译法**：神秘（待确认是否改为秘术师/神秘学者）
   - **拿不准原因**：`pre_open_beta_watch` — 旧公测 classes.mysticName 译作“神秘”（同时 keywords.facets.focusGainIncreased2.Name 亦作“神秘”），需看 Open Beta 职业说明定名。
   - **资源包定位**：qdb_assets_all(核心数据表)
   - **线索与候选**：旧公测 classes.mysticName => 神秘 | 旧公测 descriptions 为 Mocked description for Mystic.
   - **排查建议**：在 Open Beta 职业创建面板查看 Mystic 的具体描述与技能流派后再最终定名。
+- [ ] **`classes.necromancerName`** — EN: `Necromancer`
+  - **暂定译法**：死灵法师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 死灵法师
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.paladinName`** — EN: `Paladin`
+  - **暂定译法**：圣骑士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 圣骑士
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.pilgrimName`** — EN: `Pilgrim`
+  - **暂定译法**：朝圣者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 朝圣者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.pyromancerName`** — EN: `Pyromancer`
+  - **暂定译法**：炎术师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 炎术师
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.rogueName`** — EN: `Rogue`
+  - **暂定译法**：游侠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 游侠
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.sentinelName`** — EN: `Sentinel`
+  - **暂定译法**：哨兵
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 哨兵
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.stormBringerName`** — EN: `Storm Bringer`
+  - **暂定译法**：驭雷者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 驭雷者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.templarName`** — EN: `Templar`
+  - **暂定译法**：圣殿骑士
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 圣殿骑士
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.tricksterName`** — EN: `Trickster`
+  - **暂定译法**：诡术师
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 诡术师
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.ui.swapTrait`** — EN: `Swap Trait`
+  - **暂定译法**：交换特质
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 交换特质 | 命中词汇: Traits=特质
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.ui.traitClass`** — EN: `Trait class:`
+  - **暂定译法**：特质所属职业：
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 特质所属职业： | 命中词汇: Traits=特质; Classes=职业
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.ui.traits`** — EN: `Traits`
+  - **暂定译法**：特质
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 特质 | 命中词汇: Traits=特质
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.ui.viewClass`** — EN: `View class`
+  - **暂定译法**：查看职业
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 查看职业 | 命中词汇: Classes=职业
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.viperName`** — EN: `Viper`
+  - **暂定译法**：蛇使
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 蛇使
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.warlordName`** — EN: `Warlord`
+  - **暂定译法**：军阀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 军阀
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.witchName`** — EN: `Witch`
+  - **暂定译法**：女巫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 女巫
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`classes.wraithName`** — EN: `Wraith`
+  - **暂定译法**：幽魂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 幽魂
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.activeTraits`** — EN: `Active Traits:`
+  - **暂定译法**：已激活特质：
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 已激活特质： | 参考[0.67] Active => 已激活 (ui.common.active) | 命中词汇: Traits=特质
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.applicable`** — EN: `Applicable:`
+  - **暂定译法**：适用：
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 适用：
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.cerimRunes`** — EN: `Cerim Runes`
+  - **暂定译法**：塞利姆符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 塞利姆符文 | 命中词汇: Cerim=塞利姆; Rune=符文
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.classArmors`** — EN: `{0} Armors`
+  - **暂定译法**：{0}护甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: {0}护甲
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.classManageLoadout`** — EN: `Manage Loadout`
+  - **暂定译法**：管理配置
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 管理配置 | 参考[0.67] Manage => 管理 (ui.common.manage)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.classWeapons`** — EN: `{0} Weapons`
+  - **暂定译法**：{0}武器
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: {0}武器
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.compatibility`** — EN: `Compatibility:`
+  - **暂定译法**：兼容性：
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 兼容性：
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.dualWeaponRunes`** — EN: `Dual Weapon Rune`
+  - **暂定译法**：双持武器符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 双持武器符文 | 命中词汇: Rune=符文
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.factionNameHunters`** — EN: `The Hunter's Guild`
+  - **暂定译法**：猎人公会
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 猎人公会 | 参考[0.71] The Hunter's Vale => 猎人谷 (worlds.isolaSacra.theHuntersVale.name)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.factionNameSacrament`** — EN: `The Sacrament Guard`
+  - **暂定译法**：圣城卫队
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 圣城卫队 | 参考[0.68] Sacrament Guardian Helm => 圣城卫士头盔 (items.gear.armor.tier2.sacramentSoldier.heroSacramentSoldierHelmet.Name) | 参考[0.67] Sacrament Guardian Armor => 圣城卫士铠甲 (items.gear.armor.tier2.sacramentSoldier.heroSacramentSoldierBodyArmor.Name) | 参考[0.67] Sacrament Guardian Pants => 圣城卫士裤子 (items.gear.armor.tier2.sacramentSoldier.heroSacramentSoldierPants.Name) | 命中词汇: Sacrament=圣城
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.factionNameScutters`** — EN: `Scuttlers`
+  - **暂定译法**：赶海人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 赶海人
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.factionNameSeveredHand`** — EN: `The Severed Hand`
+  - **暂定译法**：断手会
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 断手会
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.factionNameUnspoken`** — EN: `Unspoken`
+  - **暂定译法**：不言者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 不言者 | 参考[0.71] Unspoken Hero => 无名英雄 (achievementUnspokenDifficultyName) | 参考[0.67] Unspoken Resolve => 不言者的决意 (boons.rare.focus.unspokenResolve.Name) | 命中词汇: Unspoken=不言者
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.magicWeaponRunes`** — EN: `Magical Weapon Rune`
+  - **暂定译法**：魔法武器符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 魔法武器符文 | 命中词汇: Rune=符文
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.mainhandWeaponRunes`** — EN: `Mainhand Weapon Runes`
+  - **暂定译法**：主手武器符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 主手武器符文 | 命中词汇: Rune=符文
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.maxed`** — EN: `Maxed`
+  - **暂定译法**：已完全解锁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 已完全解锁
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.noOffhand`** — EN: `No Offhand`
+  - **暂定译法**：无副手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 无副手
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.offhandWeaponRunes`** — EN: `Offhand Weapon Runes`
+  - **暂定译法**：副手武器符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 副手武器符文 | 命中词汇: Rune=符文
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.oneHandedWeaponRunes`** — EN: `One-Handed Weapon Rune`
+  - **暂定译法**：单手武器符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 单手武器符文 | 命中词汇: Rune=符文; One-Handed=单手用
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.slotted`** — EN: `Slotted`
+  - **暂定译法**：已镶嵌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 已镶嵌
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.traitAugment`** — EN: `ascension`
+  - **暂定译法**：升华
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 升华
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.traitDefenisve`** — EN: `defensive`
+  - **暂定译法**：防御
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 防御 | 参考[0.67] DEFENSE => 防御 (ui.stats.defense)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.traitOffesnive`** — EN: `offensive`
+  - **暂定译法**：进攻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 进攻
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.traitTier1`** — EN: `Tier 1`
+  - **暂定译法**：1级
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 1级
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.traitTier2`** — EN: `Tier 2`
+  - **暂定译法**：2级
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 2级
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.traitTier3`** — EN: `Tier 3`
+  - **暂定译法**：3级
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 3级
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.traitTier4`** — EN: `Tier 4`
+  - **暂定译法**：4级
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 4级
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.traitUtility`** — EN: `utility`
+  - **暂定译法**：辅助
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 辅助 | 参考[0.99] Utility => 功能 (ui.boonScreen.Types.Utility) | 参考[0.99] Utility => 实用设施 (ui.comfortSystem.category.utility)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.twoHandedWeaponRunes`** — EN: `Two-Handed Weapon Rune`
+  - **暂定译法**：双手武器符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 双手武器符文 | 命中词汇: Rune=符文; Two-Handed=双手用
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.undiscovered`** — EN: `Undiscovered`
+  - **暂定译法**：未发现
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 未发现 | 参考[0.71] Discovery => 发现 (ui.tutorials.categories.discovery)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.classScreen.weaponBindings`** — EN: `Weapons Bindings`
+  - **暂定译法**：武器绑定
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 武器绑定
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.inputBinding.openClassScreen`** — EN: `Open Class Screen`
+  - **暂定译法**：打开职业界面
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 打开职业界面 | 命中词汇: Classes=职业
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.systems.classScreen.title1`** — EN: `Current Class`
+  - **暂定译法**：当前职业
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 当前职业 | 命中词汇: Classes=职业
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.systems.classScreen.title2`** — EN: `Traits`
+  - **暂定译法**：特质
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 特质 | 命中词汇: Traits=特质
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.systems.classScreen.title3`** — EN: `Slotting the Trait`
+  - **暂定译法**：镶嵌特质
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 镶嵌特质 | 命中词汇: Traits=特质
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.systems.classScreen.title4`** — EN: `Weapon Runes`
+  - **暂定译法**：武器符文
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 武器符文 | 参考[0.95] Weapon Rune => 武器符文 (ui.inventory.weaponRune) | 命中词汇: Rune=符文
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 
-### 很可能出现的位置：通用 UI 按钮 / 弹窗标签（或被职业系统复用）
+### 很可能出现的位置：背包物品 / 道具详情（consumables）
 
-- [ ] **`ui.common.insight`** — EN: `Insight`
-  - **暂定译法**：洞察（若仍在非职业详情弹窗则保留“详情”）
-  - **拿不准原因**：`pre_open_beta_watch` — 旧公测 ui.common.insight 译作“详情”，但 Open Beta 职业系统 Insight 译为“洞察”，需确认该键实际归属界面。
+- [ ] **`items.consumables.beverages.herbalBrews.dragonbarkBrew.Name`** — EN: `Dragonbark Brew`
+  - **暂定译法**：龙树皮饮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 龙树皮饮
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.consumables.beverages.herbalBrews.stoneleafTonic.Name`** — EN: `Stoneleaf Tonic`
+  - **暂定译法**：石叶滋补饮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 石叶滋补饮
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.consumables.beverages.herbalBrews.wanderersTea.Name`** — EN: `Wanderer's Tea`
+  - **暂定译法**：流浪者之茶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 流浪者之茶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.consumables.beverages.winesAndCiders.appleCider.Name`** — EN: `Apple Cider`
+  - **暂定译法**：苹果酒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 苹果酒
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.consumables.beverages.winesAndCiders.emberDraught.Name`** — EN: `Ember Draught`
+  - **暂定译法**：余烬酒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬酒
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.consumables.beverages.winesAndCiders.foragersBlue.Name`** — EN: `Forager's Blue`
+  - **暂定译法**：采集者之蓝
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 采集者之蓝
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.consumables.newLine.Description`** — EN: `<b></b>`
+  - **暂定译法**：<b></b>
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: <b></b>
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（cookingIngredients）
+
+- [ ] **`items.cookingIngredients.eggs.chickenEgg.Name`** — EN: `Chicken Egg`
+  - **暂定译法**：鸡蛋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鸡蛋
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（farming）
+
+- [ ] **`items.farming.fertilizers.peat.Name`** — EN: `Peat`
+  - **暂定译法**：泥炭肥
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 泥炭肥 | 参考[0.67] Peat Fertilizer => 泥炭肥 (items.farming.fertilizers.peatFertilizer.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（gear）
+
+- [ ] **`items.gear.offHands.pipes.cappedCinder.Name`** — EN: `Capped Cinder`
+  - **暂定译法**：封烬烟斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 封烬烟斗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.deadlyHabit.Name`** — EN: `Deadly Habit`
+  - **暂定译法**：致命嗜好
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 致命嗜好 | 参考[0.67] Deadly => 致命 (ui.areas.dangerLevel.deadlyDangerLevel)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.smokesnail.Name`** — EN: `Smokesnail`
+  - **暂定译法**：烟蜗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 烟蜗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.smolderingAmbition.Name`** — EN: `Smoldering Ambition`
+  - **暂定译法**：暗燃野心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗燃野心
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.splitChimney.Name`** — EN: `Split Chimney`
+  - **暂定译法**：裂口烟囱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裂口烟囱 | 参考[0.67] Chimney => 烟囱 (items.houseItems.furniture.chimneys.chimney.chimney.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.swinishPipe.Name`** — EN: `Swinish Pipe`
+  - **暂定译法**：豕形烟斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 豕形烟斗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.topazDudeen.Name`** — EN: `Topaz Dudeen`
+  - **暂定译法**：黄玉短烟斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 黄玉短烟斗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.tomes.bloodboughHymnal.Name`** — EN: `Bloodbough Hymnal`
+  - **暂定译法**：血枝圣咏集
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 血枝圣咏集
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.tomes.bookofBanishment.Name`** — EN: `Book of Banishment`
+  - **暂定译法**：暂无描述
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暂无描述
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.tomes.celestialLedger.Name`** — EN: `Celestial Ledger`
+  - **暂定译法**：暂无描述
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暂无描述
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.trinkets.alchemistSatchel.Name`** — EN: `Alchemist's Satchel`
+  - **暂定译法**：炼金术士的挎包
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 炼金术士的挎包
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.trinkets.bandolier.Name`** — EN: `Bandolier`
+  - **暂定译法**：弹药带
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弹药带
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.trinkets.beadedEyes.Name`** — EN: `Beaded Eyes`
+  - **暂定译法**：珠串之眼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 珠串之眼
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.trinkets.scabbard.Name`** — EN: `Red Scabbard`
+  - **暂定译法**：赤红剑鞘
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 赤红剑鞘
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.trinkets.weights.Name`** — EN: `Weights`
+  - **暂定译法**：负重坠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 负重坠 | 参考[0.89] Weight => 重量 (ui.stats.weight)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.rings.commonRing.Name`** — EN: `Common Ring`
+  - **暂定译法**：普通指环
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 普通指环 | 参考[0.67] Common => 普通 (ui.boonScreen.RarityCommon)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（keyItems）
+
+- [ ] **`items.keyItems.grotto.petrifiedHandle.Name`** — EN: `Petrified Handle`
+  - **暂定译法**：石化把手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 石化把手
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.keyItems.hills.LeverHandleForHillsCaveA.Name`** — EN: `Copper Mine Key`
+  - **暂定译法**：铜矿钥匙
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铜矿钥匙
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.keyItems.hills.rustyIronKey.Name`** — EN: `Rusty Iron Key`
+  - **暂定译法**：生锈铁钥匙
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 生锈铁钥匙
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.keyItems.sewerDungeon.cerimTotem.Name`** — EN: `Cerim Totem`
+  - **暂定译法**：塞利姆图腾
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 塞利姆图腾 | 命中词汇: Cerim=塞利姆
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（questItems）
+
+- [ ] **`items.questItems.brokenBonds.loveLetter.Name`** — EN: `Love Letter (OBSOLETE)`
+  - **暂定译法**：情书 (OBSOLETE)
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 情书 (OBSOLETE)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.questItems.houseBornGod.craneLever.Name`** — EN: `Mining Crane Lever`
+  - **暂定译法**：采矿起重机拉杆
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 采矿起重机拉杆
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（tools）
+
+- [ ] **`items.tools.hoes.adeptHoe.Name`** — EN: `Adept Hoe`
+  - **暂定译法**：熟手锄头
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 熟手锄头
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.tools.hoes.noviceHoe.Name`** — EN: `Novice Hoe`
+  - **暂定译法**：新手锄头
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 新手锄头
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.tools.scythes.pineScythe.Name`** — EN: `Harvest Scythe`
+  - **暂定译法**：收割镰刀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 收割镰刀 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest) | 命中词汇: Scythe=镰刀
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.tools.wateringCans.adeptWateringCan.Name`** — EN: `Adept Watering Can`
+  - **暂定译法**：熟手浇水壶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 熟手浇水壶 | 参考[0.80] Watering Can => 浇水壶 (items.categories.wateringCan) | 参考[0.71] Iron Watering Can => 铁浇水壶 (items.tools.wateringCans.ironWateringCan.Name) | 参考[0.69] Needs <color=#F2E6BD>Watering Can</color> => 需要<color=#F2E6BD>浇水壶</color> (ui.hints.inLineHints.WatercanNoTool)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.tools.wateringCans.noviceWateringCan.Name`** — EN: `Novice Watering Can`
+  - **暂定译法**：新手浇水壶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 新手浇水壶 | 参考[0.80] Watering Can => 浇水壶 (items.categories.wateringCan) | 参考[0.69] Iron Watering Can => 铁浇水壶 (items.tools.wateringCans.ironWateringCan.Name) | 参考[0.67] Titanite Watering Can => 钛浇水壶 (items.tools.wateringCans.titaniteWateringCan.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（upgrades）
+
+- [ ] **`items.upgrades.whispers.whisperShard.Name`** — EN: `Whisper Shard`
+  - **暂定译法**：低语碎片
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 低语碎片 | 参考[0.67] Whisper => 低语 (ui.common.whisper) | 命中词汇: Whisper=低语
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：装备栏 / 掉落装备详情 / 铁匠铺
+
+- [ ] **`items.gear.armor.tier5.deadTideHarpoonier.deadTideHarpoonierBodyArmor.Name`** — EN: `Tidewarden Coat`
+  - **暂定译法**：守潮者外套
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守潮者外套
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.armor.tier5.deadTideHarpoonier.deadTideHarpoonierGloves.Name`** — EN: `Tidewarden Gloves`
+  - **暂定译法**：守潮者手套
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守潮者手套
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.armor.tier5.deadTideHarpoonier.deadTideHarpoonierHelmet.Name`** — EN: `Tidewarden Mask`
+  - **暂定译法**：守潮者面具
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守潮者面具
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.armor.tier5.deadTideHarpoonier.deadTideHarpoonierPants.Name`** — EN: `Tidewarden Trousers`
+  - **暂定译法**：守潮者长裤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守潮者长裤
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.clubs.crueltyUnbound.Name`** — EN: `Cruelty Unbound`
+  - **暂定译法**：无拘的残酷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 无拘的残酷
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.clubs.dullstud.Name`** — EN: `Dullstud`
+  - **暂定译法**：钝钉锤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 钝钉锤
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.curvedSwords.buriedYatagan.Name`** — EN: `Buried Yatagan`
+  - **暂定译法**：深埋曲刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 深埋曲刃 | 参考[0.67] Etched Yatagan => 雕花曲刃 (items.gear.weapons.1Handed.curvedSwords.etchedYatagan.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.curvedSwords.etchedFlyssa.Name`** — EN: `Etched Flyssa`
+  - **暂定译法**：蚀纹弗利萨刀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蚀纹弗利萨刀
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.daggers.nocturneOfTeeth.Name`** — EN: `Nocturne of Teeth`
+  - **暂定译法**：利齿夜曲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 利齿夜曲
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.doubleDaggers.braidedAnelaces.Name`** — EN: `Braided Anelaces`
+  - **暂定译法**：编织双匕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 编织双匕
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.hammers.splinteredWing.Name`** — EN: `Splintered Wing`
+  - **暂定译法**：折翼
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 折翼
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.maces.ironKnuckle.Name`** — EN: `Iron Knuckle`
+  - **暂定译法**：铁拳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁拳
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.maces.throneOfBone.Name`** — EN: `Throne of Bone`
+  - **暂定译法**：骨王座
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 骨王座
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.straightSwords.rustySkewer.Name`** — EN: `Rusty Skewer`
+  - **暂定译法**：锈签
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锈签
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.straightSwords.sayersVow.Name`** — EN: `Sayer's Vow`
+  - **暂定译法**：出言者之誓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 出言者之誓 | 命中词汇: Sayer=出言者
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.1Handed.wakizashis.stolenEddy.Name`** — EN: `Stolen Eddy`
+  - **暂定译法**：窃流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 窃流
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.curvedGreatswords.brittleFalx.Name`** — EN: `Brittle Falx`
+  - **暂定译法**：脆裂镰形剑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 脆裂镰形剑 | 参考[0.67] Brittle Frost => 脆弱霜冻 (boons.rare.ice.brittleFrost.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.curvedGreatswords.engravedKilij.Name`** — EN: `Engraved Kilij`
+  - **暂定译法**：刻文弯刀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 刻文弯刀
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.curvedGreatswords.ethericDadao.Name`** — EN: `Etheric Dadao`
+  - **暂定译法**：以太大刀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以太大刀
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.curvedGreatswords.liarsPath.Name`** — EN: `Liar's Path`
+  - **暂定译法**：骗徒之径
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 骗徒之径
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.greatclubs.bloodiedPlumage.Name`** — EN: `Bloodied Plumage`
+  - **暂定译法**：染血羽衣
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 染血羽衣
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.greatclubs.mothersTouch.Name`** — EN: `Mother's Touch`
+  - **暂定译法**：母神之触
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 母神之触
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.greatclubs.wretchedBreaker.Name`** — EN: `Wretched Breaker`
+  - **暂定译法**：恶毒破坏者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶毒破坏者
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.greathammers.drumsOfWar.Name`** — EN: `Drums of War`
+  - **暂定译法**：战鼓
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 战鼓 | 参考[0.67] Fog of War => 战争迷雾 (ui.tutorials.systems.fogOfWarRespawn.title)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.halberds.gristleborn.Name`** — EN: `Gristleborn`
+  - **暂定译法**：恶魔软骨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 恶魔软骨
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.halberds.oceanSweeper.Name`** — EN: `Ocean Sweeper`
+  - **暂定译法**：碧海掘铲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碧海掘铲
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.scythes.blightedSickle.Name`** — EN: `Blighted Sickle`
+  - **暂定译法**：疫腐镰刀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 疫腐镰刀
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.scythes.decayedFoice.Name`** — EN: `Decayed Foice`
+  - **暂定译法**：腐朽收割
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐朽收割
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.weapons.2Handed.scythes.jotunsJaw.Name`** — EN: `Jotun's Jaw`
+  - **暂定译法**：巨人颚
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 巨人颚
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：装备词缀 / 战斗机制关键词提示
+
+- [ ] **`keywords.facets.blunt.Description`** — EN: `Poise Damage increased`
+  - **暂定译法**：韧性伤害增加
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 韧性伤害增加 | 参考[0.85] <b>Poise Damage</b> increased by {0} => <b>韧性伤害</b>增加{0} (enchantments.magical.poise.poiseDamageIncreased.Description) | 参考[0.68] Poise Damage increased
+Focus Gain reduced => 韧性伤害增加
+专注获取率降低 (keywords.facets.poiseDamageIncreased1.Description) | 参考[0.67] Critical Chance increased
+Poise Damage reduced => 暴击几率增加
+韧性伤害减少 (keywords.facets.criticalChanceIncreased1.Description) | 命中词汇: Poise=韧性
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.durable.Description`** — EN: `Durability increased`
+  - **暂定译法**：耐久值增加
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 耐久值增加 | 参考[0.69] [StatDurability] <b>Durability</b> increased by {0} => [StatDurability]<b>耐久值</b>增加{0} (enchantments.durabilityIncreased.Description) | 参考[0.67] Durability => 耐久值 (ui.tutorials.mechanics.durability.title) | 参考[0.66] Durability increased
+Focus Gain reduced => 耐久值提高
+专注获取率降低 (keywords.facets.durabilityIncreased.Description)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.festering.Description`** — EN: `Gain Plague Infusion`
+  - **暂定译法**：获得瘟疫注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 获得瘟疫注入 | 参考[0.75] Gain Plague Infusion
+Damage reduced => 获得瘟疫注入
+伤害减少 (keywords.facets.plagueDamageOverride.Description) | 参考[0.67] Gain [StatPlagueDamage] [!sPlague]Plague[/s] Infusion => [StatPlagueDamage][!sPlague]瘟疫伤害[/s]注入 (boons.common.plague.plagueShock.Description) | 参考[0.67] Gain [StatPlagueDamage] [!sPlague]Plague[/s] Infusion => 获得[StatPlagueDamage][!sPlague]瘟疫[/s]注入 (enchantments.plagueDamageOverride.Description) | 命中词汇: Plague=瘟疫; Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.flaming.Description`** — EN: `Gain Fire Infusion`
+  - **暂定译法**：获得火焰注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 获得火焰注入 | 参考[0.75] Gain Fire Infusion
+Damage reduced => 获得火焰注入
+伤害减少 (keywords.facets.fireDamageOverride.Description) | 参考[0.67] Gain [StatFireDamage] [!sFire]Fire[/s] Infusion => [StatFireDamage][!sFire]火焰伤害[/s]注入 (boons.common.fire.heatShock.Description) | 参考[0.67] Gain [StatFireDamage] [!sFire]Fire[/s] Infusion => 获得[StatFireDamage][!sFire]火焰[/s]注入 (enchantments.fireDamageOverride.Description) | 命中词汇: Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.frigid.Description`** — EN: `Gain Ice Infusion`
+  - **暂定译法**：获得寒冷注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 获得寒冷注入 | 参考[0.75] Gain Ice Infusion
+Damage reduced => 获得寒冷注入
+伤害减少 (keywords.facets.iceDamageOverride.Description) | 参考[0.67] Gain [StatColdDamage] [!sIce]Ice[/s] Infusion => [StatColdDamage][!sIce]寒冷伤害[/s]注入 (boons.common.cold.coldShock.Description) | 参考[0.67] Gain [StatColdDamage] [!sIce]Ice[/s] Infusion => 获得[StatColdDamage][!sIce]寒冷[/s]注入 (enchantments.coldDamageOverride.Description) | 命中词汇: Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.heavy.Name`** — EN: `Heavy`
+  - **暂定译法**：沉重
+  - **拿不准原因**：`ambiguous_homonym` — 同英文存在多个不同官中译法，需结合位置消歧
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沉重 | 参考[1.00] Heavy => 沉重 (keywords.facets.damageIncreased1.Name) | 参考[1.00] Heavy => 重型 (ui.common.heavy)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.meditative.Description`** — EN: `Focus Gain increased`
+  - **暂定译法**：专注获取率增加
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 专注获取率增加 | 参考[0.75] Focus Gain increased
+Stamina Cost increased => 专注获取率增加
+体力消耗增加 (keywords.facets.focusGainOnHitIncreased1.Description) | 参考[0.75] Damage increased
+Focus Gain reduced => 伤害增加
+专注获取率降低 (keywords.facets.damageIncreased2.Description) | 参考[0.75] Durability increased
+Focus Gain reduced => 耐久值提高
+专注获取率降低 (keywords.facets.durabilityIncreased.Description) | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.mystic.Description`** — EN: `Innate Focus increased`
+  - **暂定译法**：固有专注增加
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 固有专注增加 | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.nimble.Description`** — EN: `Stamina Cost reduced`
+  - **暂定译法**：体力消耗减少
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 体力消耗减少 | 参考[0.75] Stamina Cost reduced
+Focus Gain reduced => 体力消耗减少
+专注获取率降低 (keywords.facets.attackStaminaCostDecreased1.Description) | 参考[0.69] <b>Blocking Stamina Cost</b> reduced by {0} => <b>招架体力消耗</b>减少{0} (enchantments.magical.stamina.blockingStaminaCostDecreased.Description) | 参考[0.69] <b>Climbing Stamina Cost</b> reduced by {0} => <b>攀爬体力消耗</b>减少{0} (enchantments.magical.stamina.climbingStaminaCostDecreased.Description) | 命中词汇: Stamina=体力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.quick.Description`** — EN: `Attack Speed increased`
+  - **暂定译法**：攻击速度增加
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 攻击速度增加 | 参考[0.75] Attack Speed increased
+Damage reduced => 攻击速度增加
+伤害减少 (keywords.facets.attackSpeedIncreased1.Description) | 参考[0.75] Damage increased
+Attack Speed reduced => 伤害增加
+攻击速度降低 (keywords.facets.damageIncreased3.Description) | 参考[0.71] [StatAttackSpeed] <b>Attack Speed</b> increased by {0} => [StatAttackSpeed]<b>攻击速度</b>增加{0} (enchantments.attackSpeedIncreased.Description)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.facets.razor.Description`** — EN: `Gain Bleed Infusion`
+  - **暂定译法**：获得流血注入
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 获得流血注入 | 参考[0.67] Gain [StatBleed] [!sBleed]Bleed[/s] Infusion => 获得[StatBleed][!sBleed]流血[/s]注入 (enchantments.bleedBuildupEnabled.Description) | 命中词汇: Infuse=镶嵌
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.attackSpeed.Description`** — EN: `Attack Speed`
+  - **暂定译法**：攻击速度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 攻击速度
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.lifesteal.Description`** — EN: `Lifesteal`
+  - **暂定译法**：生命值吸取
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 生命值吸取 | 参考[0.78] Has <b>Lifesteal</b> => 拥有<b>生命值吸取</b> (affixes.corruptionAffixLifesteal.Description)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.maxFocus.Description`** — EN: `Max Focus`
+  - **暂定译法**：最大专注
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最大专注 | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.maxHealth.Description`** — EN: `Max Health`
+  - **暂定译法**：最大生命值
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最大生命值
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.maxStamina.Description`** — EN: `Max Stamina`
+  - **暂定译法**：最大体力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最大体力 | 命中词汇: Stamina=体力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.meleeDamage.Description`** — EN: `Melee Damage`
+  - **暂定译法**：近战伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 近战伤害
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.movementSpeed.Description`** — EN: `Movement Speed`
+  - **暂定译法**：移动速度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 移动速度 | 参考[0.67] Movement => 移动 (ui.controlsScreen.movement)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.rangedDamage.Description`** — EN: `Ranged Damage`
+  - **暂定译法**：远程伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 远程伤害
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.retaliation.Description`** — EN: `Retaliation`
+  - **暂定译法**：反击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 反击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.skillDamage.Description`** — EN: `Skill Damage`
+  - **暂定译法**：技能伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 技能伤害
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`keywords.sets.spellDamage.Description`** — EN: `Spell Damage`
+  - **暂定译法**：法术伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 法术伤害
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：角色属性与数值面板
+
+- [ ] **`ui.stats.FireDamageBonus`** — EN: `Fire Bonus`
+  - **暂定译法**：火焰加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 火焰加成
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.IceDamageBonus`** — EN: `Ice Bonus`
+  - **暂定译法**：寒冷加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 寒冷加成
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.LightingDamageBonus`** — EN: `Lighting Bonus`
+  - **暂定译法**：闪电加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 闪电加成 | 参考[0.67] Lighting => 照明 (ui.comfortSystem.category.lighting)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.PlagueDamageBonus`** — EN: `Plague Bonus`
+  - **暂定译法**：瘟疫加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 瘟疫加成 | 命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.armorPenetration`** — EN: `Armor Penetration`
+  - **暂定译法**：护甲穿透
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 护甲穿透
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.attackDamage`** — EN: `Attack Damage`
+  - **暂定译法**：攻击伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 攻击伤害
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.backstabDamage`** — EN: `Backstab Damage`
+  - **暂定译法**：背刺伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 背刺伤害 | 参考[0.67] Backstab => 背刺 (ui.hints.tutorial.shipTutorial.tutorialBackstab.title) | 命中词汇: Backstab=背刺
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.blockPoise`** — EN: `Block Poise`
+  - **暂定译法**：格挡韧性
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 格挡韧性 | 命中词汇: Poise=韧性
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.blockStrength`** — EN: `Block Strength`
+  - **暂定译法**：格挡强度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 格挡强度 | 参考[0.67] Strength => 力量 (ui.stats.strengh) | 命中词汇: Strength=力量
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.criticalChance`** — EN: `Critical Chance`
+  - **暂定译法**：暴击几率
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 暴击几率
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.dodgeWindowBonus`** — EN: `Dodge Window Bonus`
+  - **暂定译法**：闪避判定时间窗口加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 闪避判定时间窗口加成
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.healingEfficiency`** — EN: `Healing Efficiency`
+  - **暂定译法**：治疗效能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 治疗效能 | 参考[0.67] Healing => 治疗 (items.categories.healing)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.innateFocus`** — EN: `Innate Focus`
+  - **暂定译法**：固有专注
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 固有专注 | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.meleeDamageBonus`** — EN: `Melee Bonus`
+  - **暂定译法**：近战加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 近战加成 | 参考[0.67] Melee => 近战 (items.categories.melee)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.offenseHeader`** — EN: `Offense`
+  - **暂定译法**：攻击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 攻击
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.parryWindowBonus`** — EN: `Parry Window Bonus`
+  - **暂定译法**：招架判定时间窗口加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 招架判定时间窗口加成 | 命中词汇: Parry=招架
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.physicalDamageBonus`** — EN: `Physical Bonus`
+  - **暂定译法**：物理加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 物理加成
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.power`** — EN: `Power`
+  - **暂定译法**：威力
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 威力 | 参考[0.67] Cursed Power => 诅咒之力 (boons.plagued.damage.cursedPower.Name) | 参考[0.67] Sublime Power => 升灵之力 (boons.rare.focus.sublimePower.Name) | 参考[0.67] Bestial Power => 凶残之力 (ui.gesturesScreen.kingkong)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.rangedDamageBonus`** — EN: `Ranged Bonus`
+  - **暂定译法**：远程加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 远程加成
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.retribution`** — EN: `Retribution`
+  - **暂定译法**：反伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 反伤 | 参考[0.67] Infernal Retribution => 地狱复仇 (boons.unique.punishment.infernalRetribution.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.runes`** — EN: `Runes {0}`
+  - **暂定译法**：符文{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 符文{0} | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.skillDamageBonus`** — EN: `Rune Skill Bonus`
+  - **暂定译法**：符文技能加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 符文技能加成 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.spellDamageBonus`** — EN: `Rune Spell Bonus`
+  - **暂定译法**：符文法术加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 符文法术加成 | 命中词汇: Rune=符文
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.staggerDamage`** — EN: `Stagger Damage`
+  - **暂定译法**：硬直伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 硬直伤害 | 命中词汇: Stagger=硬直
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.staggerResistance`** — EN: `Stagger Resistance`
+  - **暂定译法**：硬直抗性
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 硬直抗性 | 参考[0.67] Ice Resistance => 寒冷抗性 (ui.stats.iceResistance) | 命中词汇: Stagger=硬直
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.staminaAttackCost`** — EN: `Attack Cost`
+  - **暂定译法**：攻击消耗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 攻击消耗
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.staminaCostDodge`** — EN: `Dodge Cost`
+  - **暂定译法**：闪避消耗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 闪避消耗 | 参考[0.67] Dodge => 闪避 (ui.controlsScreen.dodge) | 参考[0.67] [dodge] => [dodge] (ui.hints.tutorial.shipTutorial.tutorialCombatBasics.controls3.binding)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.staminaCostParry`** — EN: `Parry Cost`
+  - **暂定译法**：招架消耗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 招架消耗 | 参考[0.67] Parry => 招架 (ui.control.configs.parry) | 参考[0.67] [parry] Parry => [parry]招架 (ui.hints.sideNotifications.combat.parry.popout) | 参考[0.67] [parry] => [parry] (ui.hints.tutorial.shipTutorial.tutorialAdvancedCombat.controls1.binding) | 命中词汇: Parry=招架
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.stats.vitalsHeader`** — EN: `Vitals`
+  - **暂定译法**：生命体征
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 生命体征
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：达诺斯工程 · 山口升降梯
+
+- [ ] **`entities.npcs.friendly.vendors.danos.projects.structures.mountainPassElevator.description`** — EN: `Danos will repair the </color></b>old elevator which once carried passengers from near the bottom of the bridge all the way up to Nameless Pass.</color></b> `
+  - **暂定译法**：达诺斯将修复这座</color></b>旧升降梯。过去，乘客可以搭乘它从大桥底部附近直达高处的无名山口。</color></b>
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：qdb
+  - **排查建议**：英文含两组 </color></b>，均缺起始标签。已逐个保留，待核实工程面板是否露出标签。
+
+### 很可能出现的位置：达诺斯工程 · 脚手架
+
+- [ ] **`entities.npcs.friendly.vendors.danos.projects.structures.painterScaffolding.description`** — EN: `Danos will finish building a scaffolding and staircase which will <b><color=#F2E6BD>connect...</color></b> `
+  - **暂定译法**：达诺斯将搭好脚手架，建成楼梯，用于<b><color=#F2E6BD>连接...</color></b>
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：qdb
+  - **排查建议**：英文在 connect... 处中断。未补写连接地点，待核实工程面板是否另有拼接文本。
+
+### 很可能出现的位置：达诺斯工程 · 马林森林升降梯
+
+- [ ] **`entities.npcs.friendly.vendors.danos.projects.structures.marinWoodElevator.description`** — EN: `Danos will repair the </color></b>old elevator which once carried passengers from Marin Wood exit all the way up to the Castle.</color></b> `
+  - **暂定译法**：达诺斯将修复这座</color></b>旧升降梯。过去，乘客可以搭乘它从马林森林出口直达高处的城堡。</color></b>
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：qdb
+  - **排查建议**：英文含两组 </color></b>，均缺起始标签。已逐个保留，待核实工程面板是否露出标签。
+
+### 很可能出现的位置：通用 UI 按钮 / 弹窗标签（多处界面复用）
+
+- [ ] **`ui.common.bags`** — EN: `Bags`
+  - **暂定译法**：背包
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 背包
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.discover`** — EN: `Learn`
+  - **暂定译法**：学习
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 学习 | 参考[0.67] Learn recipe => 学习配方 (ui.inventory.learnRecipe) | 参考[0.67] Learn recipe? => 学习配方？ (ui.inventory.learnRecipeQuestion)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.discoverRecipes`** — EN: `Learn Recipes`
+  - **暂定译法**：学习配方
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 学习配方 | 参考[0.95] Learn recipe => 学习配方 (ui.inventory.learnRecipe) | 参考[0.91] Learn recipe? => 学习配方？ (ui.inventory.learnRecipeQuestion)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.floor`** — EN: `Floor`
+  - **暂定译法**：楼层
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 楼层
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.locked`** — EN: `Locked`
+  - **暂定译法**：已锁定
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 已锁定 | 参考[0.67] Slot Locked => 栏位已锁定 (ui.runeScreen.slotLocked)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.mend`** — EN: `Mend`
+  - **暂定译法**：修理
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：官中基础包译文: 修理
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.place`** — EN: `Place`
+  - **暂定译法**：放置
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 放置
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetype`** — EN: `Archetype:`
+  - **暂定译法**：类型：
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：官中基础包译文: 类型：
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeAoe`** — EN: `AoE`
+  - **暂定译法**：范围伤害
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 范围伤害
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeAreaDenial`** — EN: `Area Denial`
+  - **暂定译法**：区域封锁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 区域封锁
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeAura`** — EN: `Aura`
+  - **暂定译法**：灵光
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 灵光 | 参考[0.67] Frigid Aura => 寒冰灵光 (boons.common.ice.frigidAura.Name) | 参考[0.67] Shocking Aura => 电击灵光 (boons.plagued.elemental.shockingAura.Name) | 参考[0.67] Hellfire Aura => 地狱火灵光 (boons.unique.fire.hellfireAura.Name)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeBasic`** — EN: `Basic`
+  - **暂定译法**：普通
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 普通 | 旧公测译文: 基本 (旧EN: Basic)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeBlockBreaker`** — EN: `Block Breaker`
+  - **暂定译法**：破防
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 破防
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeBuff`** — EN: `Buff`
+  - **暂定译法**：增益
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 增益
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeCombo`** — EN: `Combo`
+  - **暂定译法**：连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 连击 | 参考[0.67] Combo Attack => 连击 (ui.hints.sideNotifications.shipTutorial.sprintattack.controls1.action) | 参考[0.67] Combo Attacks => 连击 (ui.tutorials.multiplayer.comboattacks.title)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeDebuff`** — EN: `Debuff`
+  - **暂定译法**：减益
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 减益
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeEvasion`** — EN: `Evasion`
+  - **暂定译法**：闪避
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 闪避
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeExploit`** — EN: `Exploit`
+  - **暂定译法**：弱点攻击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 弱点攻击
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeGapCloser`** — EN: `Gap Closer`
+  - **暂定译法**：突进
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 突进
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeKnockdown`** — EN: `Knockdown`
+  - **暂定译法**：击倒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 击倒 | 参考[0.70] Knockdown Swirl => 击倒漩涡 (items.runes.knockdownSwirl.Name)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypePowerStrike`** — EN: `Power Strike`
+  - **暂定译法**：强力打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 强力打击
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeRanged`** — EN: `Ranged`
+  - **暂定译法**：远程
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 远程 | 参考[0.67] Ranged Weapons => 远程武器 (items.categories.rangedWeapon)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeSuper`** — EN: `Super`
+  - **暂定译法**：超级技能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 超级技能
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeTeleport`** — EN: `Teleport`
+  - **暂定译法**：传送
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 传送
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.runeArchetypeUtility`** — EN: `Utility`
+  - **暂定译法**：功能
+  - **拿不准原因**：`ambiguous_homonym` — 同英文存在多个不同官中译法，需结合位置消歧
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 功能 | 参考[1.00] Utility => 功能 (ui.boonScreen.Types.Utility) | 参考[1.00] Utility => 实用设施 (ui.comfortSystem.category.utility)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：野蛮人特质「岁月之重」
+
+- [ ] **`statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitWeightOfAges.Description`** — EN: `<style=Heavy>Primal Smash</style> has [StatDamage]  <style=TraitStat>Damage</style> increased by 25% for every 30 <style=TraitStat>Weight</style> [StatWeight], up to <style=TraitDamage>350% damage</style>.`
+  - **暂定译法**：<style=Heavy>原始重击</style>的[StatDamage]<style=TraitStat>伤害</style>随<style=TraitStat>重量</style>[StatWeight]提高，每增加30点重量，伤害提高25%，最高可造成<style=TraitDamage>350%伤害</style>。
+  - **拿不准原因**：`manual_review` — 第一波逐条复核后仍需确认
+  - **资源包定位**：qdb
+  - **排查建议**：英文写的是 up to 350% damage。按伤害上限译，繁中仍写最多提升350%。需用满重量时的原始重击说明核实。
+
+### 很可能出现的位置：附魔商店（埃莉诺） / 武器符文与词条面板
+
+- [ ] **`enchantments.damageTakenDecreased.Description`** — EN: `[StatDamageTaken] <b>Damage Resistance</b> increased by {0}`
+  - **暂定译法**：[StatDamageTaken]<b>伤害抗性</b>增加{0}
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: [StatDamageTaken]<b>伤害抗性</b>增加{0} | 旧公测译文: [StatDamageTaken]<b>受到的伤害</b>减少{0} (旧EN: [StatDamageTaken] <b>Damage Resistance</b> increased by {0})
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [ ] **`enchantments.extraGemSlot.Description`** — EN: `Extra Gem Slot`
+  - **暂定译法**：额外宝石栏位
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 额外宝石栏位
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`enchantments.fireInfusion.Description`** — EN: `Gain [StatFireDamage] [!sFire]Fire[/s] Infusion`
+  - **暂定译法**：获得[StatFireDamage][!sFire]火焰[/s]注入
+  - **拿不准原因**：`ambiguous_homonym` — 同英文存在多个不同官中译法，需结合位置消歧
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 获得[StatFireDamage][!sFire]火焰[/s]注入 | 参考[1.00] Gain [StatFireDamage] [!sFire]Fire[/s] Infusion => [StatFireDamage][!sFire]火焰伤害[/s]注入 (boons.common.fire.heatShock.Description) | 参考[1.00] Gain [StatFireDamage] [!sFire]Fire[/s] Infusion => 获得[StatFireDamage][!sFire]火焰[/s]注入 (enchantments.fireDamageOverride.Description) | 命中词汇: Infuse=镶嵌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [ ] **`enchantments.gainHealthRegenInCombat.Description`** — EN: `Gain {0} [StatHealthRegen] <b>Health Regeneration</b> in Combat`
+  - **暂定译法**：在战斗中获得{0}点[StatHealthRegen]<b>生命值恢复</b>
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 在战斗中获得{0}点[StatHealthRegen]<b>生命值恢复</b> | 旧公测译文: 在战斗中[StatHealthRegen]<b>回复生命值</b> (旧EN: Gain {0} [StatHealthRegen] <b>Health Regeneration</b> in Combat)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [ ] **`enchantments.iceInfusion.Description`** — EN: `Gain [StatColdDamage] [!sIce]Ice[/s] Infusion`
+  - **暂定译法**：获得[StatColdDamage][!sIce]寒冷[/s]注入
+  - **拿不准原因**：`ambiguous_homonym` — 同英文存在多个不同官中译法，需结合位置消歧
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 获得[StatColdDamage][!sIce]寒冷[/s]注入 | 参考[1.00] Gain [StatColdDamage] [!sIce]Ice[/s] Infusion => [StatColdDamage][!sIce]寒冷伤害[/s]注入 (boons.common.cold.coldShock.Description) | 参考[1.00] Gain [StatColdDamage] [!sIce]Ice[/s] Infusion => 获得[StatColdDamage][!sIce]寒冷[/s]注入 (enchantments.coldDamageOverride.Description) | 命中词汇: Infuse=镶嵌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [ ] **`enchantments.lightningInfusion.Description`** — EN: `Gain [StatLightningDamage] [!sLightning]Lightning[/s] Infusion`
+  - **暂定译法**：获得[StatLightningDamage][!sLightning]闪电[/s]注入
+  - **拿不准原因**：`ambiguous_homonym` — 同英文存在多个不同官中译法，需结合位置消歧
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 获得[StatLightningDamage][!sLightning]闪电[/s]注入 | 参考[1.00] Gain [StatLightningDamage] [!sLightning]Lightning[/s] Infusion => [StatLightningDamage][!sLightning]闪电伤害[/s]注入 (boons.common.lightning.electricShock.Description) | 参考[1.00] Gain [StatLightningDamage] [!sLightning]Lightning[/s] Infusion => 获得[StatLightningDamage][!sLightning]闪电[/s]注入 (enchantments.lightningDamageOverride.Description) | 命中词汇: Infuse=镶嵌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [ ] **`enchantments.plagueInfusion.Description`** — EN: `Gain [StatPlagueDamage] [!sPlague]Plague[/s] Infusion`
+  - **暂定译法**：获得[StatPlagueDamage][!sPlague]瘟疫[/s]注入
+  - **拿不准原因**：`ambiguous_homonym` — 同英文存在多个不同官中译法，需结合位置消歧
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 获得[StatPlagueDamage][!sPlague]瘟疫[/s]注入 | 参考[1.00] Gain [StatPlagueDamage] [!sPlague]Plague[/s] Infusion => [StatPlagueDamage][!sPlague]瘟疫伤害[/s]注入 (boons.common.plague.plagueShock.Description) | 参考[1.00] Gain [StatPlagueDamage] [!sPlague]Plague[/s] Infusion => 获得[StatPlagueDamage][!sPlague]瘟疫[/s]注入 (enchantments.plagueDamageOverride.Description) | 命中词汇: Plague=瘟疫; Infuse=镶嵌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [ ] **`items.runes.archerHeartseeker.Name`** — EN: `Heartseeker`
+  - **暂定译法**：追心箭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 追心箭
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.archerMultishot.Name`** — EN: `Triple Shot`
+  - **暂定译法**：三连射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 三连射
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.assassinSmokeBomb.Name`** — EN: `Smoke Bomb`
+  - **暂定译法**：烟雾弹
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 烟雾弹
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.barbarianAftershock.Name`** — EN: `Aftershock`
+  - **暂定译法**：余震
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余震
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.barbarianBonebreaker.Name`** — EN: `Bonebreaker`
+  - **暂定译法**：碎骨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碎骨 | 参考[0.71] Icebreaker => 破冰锋 (items.gear.weapons.2Handed.greatswords.icebreaker.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.barbarianEarthsplitter.Name`** — EN: `Earthsplitter`
+  - **暂定译法**：裂地击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裂地击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.barbarianPrimalLeap.Name`** — EN: `Primal Leap`
+  - **暂定译法**：原始跃击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 原始跃击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.barbarianSavageReprisal.Name`** — EN: `Savage Reprisal`
+  - **暂定译法**：野蛮报复
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 野蛮报复
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.barbarianWhirlwind.Name`** — EN: `Whirling Fury`
+  - **暂定译法**：回旋怒火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回旋怒火
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.berserkerHeadlong.Name`** — EN: `Headlong`
+  - **暂定译法**：一往无前
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 一往无前
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.berserkerMode.Name`** — EN: `Berserker Mode`
+  - **暂定译法**：狂战士模式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂战士模式 | 参考[0.74] Berserker => 狂战士 (boons.unique.damage.berserker.Name) | 命中词汇: Berserker=狂战士
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.berserkerOlympianThrow.Name`** — EN: `Giant's Hurl`
+  - **暂定译法**：巨人投掷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 巨人投掷
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.berserkerRamThrough.Name`** — EN: `Ram Through`
+  - **暂定译法**：冲撞贯穿
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冲撞贯穿
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.boomerangAxe.Name`** — EN: `Plunder`
+  - **暂定译法**：掠夺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 掠夺 | 参考[0.67] Plunder Seeker => 搜刮宝箱 (activities.npc.captainRandolph.challenges.tier2.daily.lootChestsChallenge.lootChestsChallenge.name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.bruteBarbedEdge.Name`** — EN: `Barbed Edge`
+  - **暂定译法**：倒刺锋刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 倒刺锋刃
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.bruteHunker.Name`** — EN: `Hunker`
+  - **暂定译法**：蜷伏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蜷伏
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.bruteNailDrop.Name`** — EN: `Nail Drop`
+  - **暂定译法**：落钉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 落钉
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.bruteQuillStorm.Name`** — EN: `Quill Storm`
+  - **暂定译法**：尖刺风暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 尖刺风暴
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.bruteSpikedReprise.Name`** — EN: `Spiked Reprise`
+  - **暂定译法**：尖刺回击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 尖刺回击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.categorySkill`** — EN: `Skill`
+  - **暂定译法**：技能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 技能
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.categorySpell`** — EN: `Spell`
+  - **暂定译法**：法术
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 法术 | 参考[0.86] Spells => 法术 (ui.tutorials.mechanics.firstStaffWand.title)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.cerimStar.Name`** — EN: `Cerim Star`
+  - **暂定译法**：塞利姆之星
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 塞利姆之星 | 命中词汇: Cerim=塞利姆
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.chargingFuryA.Name`** — EN: `Charging Fury`
+  - **暂定译法**：冲锋怒火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冲锋怒火
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.clericAntiphon.Name`** — EN: `Antiphon`
+  - **暂定译法**：应答圣歌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 应答圣歌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.clericBeacon.Name`** — EN: `Beacon`
+  - **暂定译法**：信标
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 信标
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.clericCenserArc.Name`** — EN: `Censer Arc`
+  - **暂定译法**：香炉弧旋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 香炉弧旋
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.clericLibation.Name`** — EN: `Libation`
+  - **暂定译法**：奠酒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 奠酒
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.clericPyrePrayer.Name`** — EN: `Pyre Prayer`
+  - **暂定译法**：火葬祷言
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火葬祷言
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.clericResonance.Name`** — EN: `Resonance`
+  - **暂定译法**：共鸣
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 共鸣
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.closingStride.Name`** — EN: `Closing Stride`
+  - **暂定译法**：疾步逼近
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 疾步逼近
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.condemnAxe.Name`** — EN: `Condemn Axe`
+  - **暂定译法**：裁决飞斧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裁决飞斧
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.crusaderAnvilStrike.Name`** — EN: `Anvil Strike`
+  - **暂定译法**：铁砧打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁砧打击 | 参考[0.67] Recoil Strike => 反冲突击 (items.runes.recoilStrike.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.crusaderHallowedStorm.Name`** — EN: `Hallowed Storm`
+  - **暂定译法**：神圣风暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 神圣风暴
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.crusaderScatterTheStorm.Name`** — EN: `Scatter the Storm`
+  - **暂定译法**：驱散风暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 驱散风暴
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.crusaderSecondThunder.Name`** — EN: `Second Thunder`
+  - **暂定译法**：二重雷击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 二重雷击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.crusaderStormsplitter.Name`** — EN: `Stormsplitter`
+  - **暂定译法**：裂暴者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裂暴者
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.crusaderThunderfall.Name`** — EN: `Thunderfall`
+  - **暂定译法**：雷霆坠击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雷霆坠击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.cutthroatBarBrawl.Name`** — EN: `Bar Brawl`
+  - **暂定译法**：酒馆斗殴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 酒馆斗殴
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.cutthroatCheapShot.Name`** — EN: `Cheap Shot`
+  - **暂定译法**：阴招
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 阴招
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.cutthroatDevilsDust.Name`** — EN: `Moon Dust`
+  - **暂定译法**：月尘
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 月尘
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.cutthroatGrabBag.Name`** — EN: `Smuggler's Satchel`
+  - **暂定译法**：走私者的挎包
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 走私者的挎包
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.cutthroatLastCall.Name`** — EN: `Last Call`
+  - **暂定译法**：最后一轮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最后一轮
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.cutthroatSnakeOil.Name`** — EN: `Snake Oil`
+  - **暂定译法**：蛇油
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蛇油
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.daggerThrow.Name`** — EN: `Dagger Throw`
+  - **暂定译法**：匕首投掷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 匕首投掷 | 命中词汇: Knife=匕首
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.dirtyCaltrops.Name`** — EN: `Dirty Caltrops`
+  - **暂定译法**：污秽蒺藜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 污秽蒺藜
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.dodgeForward.Name`** — EN: `Slipstrike`
+  - **暂定译法**：滑步突袭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 滑步突袭
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.doubleDaggerThrow.Name`** — EN: `Twin Fang Throw`
+  - **暂定译法**：双牙投掷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双牙投掷
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.dragoonStrike.Name`** — EN: `Skyfall Strike`
+  - **暂定译法**：天坠击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 天坠击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.dragoonThunderlunge.Name`** — EN: `Thunderlunge`
+  - **暂定译法**：雷霆突进
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 雷霆突进
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.fencerGrandRiposte.Name`** — EN: `Grand Riposte`
+  - **暂定译法**：华丽还击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 华丽还击 | 参考[0.69] Parry and Riposte => 见招拆招 (activities.npc.captainRandolph.challenges.tier2.daily.parrying.parryingChallenge.name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.fencerLunge.Name`** — EN: `Lunge`
+  - **暂定译法**：弓步突刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 弓步突刺
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.fencerSidestep.Name`** — EN: `Sidestep`
+  - **暂定译法**：侧步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 侧步
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.fencerStitch.Name`** — EN: `Stitch`
+  - **暂定译法**：缝刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 缝刺
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.fencerUnthread.Name`** — EN: `Unthread`
+  - **暂定译法**：拆线
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 拆线
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.fireAssault.Name`** — EN: `Fire Assault`
+  - **暂定译法**：火焰突袭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 火焰突袭
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.fireUpswing.Name`** — EN: `Fire Upswing`
+  - **暂定译法**：烈焰上挑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 烈焰上挑
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.fortify.Name`** — EN: `Fortify`
+  - **暂定译法**：坚守
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 坚守
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.frostMageIceBeam.Name`** — EN: `Ice Beam`
+  - **暂定译法**：寒冰射线
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冰射线
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.groundExplosion.Name`** — EN: `Ground Explosion`
+  - **暂定译法**：大地爆破
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 大地爆破
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.guardianPirouette.Name`** — EN: `Pirouette`
+  - **暂定译法**：回旋舞步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 回旋舞步 | 参考[0.67] Slashing Pirouette => 切割螺旋 (items.runes.slashingPirouette.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.guardianSpecialBeam.Name`** — EN: `Sunlance`
+  - **暂定译法**：日光之枪
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 日光之枪
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.guardianStrikeDown.Name`** — EN: `Strike Down`
+  - **暂定译法**：重劈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 重劈
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.guardianTwinCut.Name`** — EN: `Twin Cut`
+  - **暂定译法**：双斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双斩
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.guardianUltimateBarrage.Name`** — EN: `March of Blades`
+  - **暂定译法**：刀锋行军
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 刀锋行军
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.hammerMultihit.Name`** — EN: `Hammer Flurry`
+  - **暂定译法**：重锤乱舞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 重锤乱舞 | 参考[0.67] Hammer => 锤 (items.categories.hammer)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.harbingerBloodHarvest.Name`** — EN: `Blood Harvest`
+  - **暂定译法**：鲜血收获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 鲜血收获 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.harbingerFrenziedCleave.Name`** — EN: `Festering Cleave`
+  - **暂定译法**：腐化劈斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腐化劈斩 | 参考[0.82] Festering Cleft => 脓溃裂岩 (items.gear.weapons.2Handed.greathammers.festeringCleft.Name) | 参考[0.67] Festering => 腐化 (keywords.facets.plagueDamageOverride.Name) | 命中词汇: Festering=腐化
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.harbingerGrimHarvest.Name`** — EN: `Grim Harvest`
+  - **暂定译法**：狰狞收获
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狰狞收获 | 参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.harbingerReapersToss.Name`** — EN: `Reaper's Toss`
+  - **暂定译法**：冥使投掷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冥使投掷
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.iceAssault.Name`** — EN: `Ice Assault`
+  - **暂定译法**：寒冷突袭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冷突袭
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.iceFlurry.Name`** — EN: `Ice Flurry`
+  - **暂定译法**：寒冰乱舞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冰乱舞 | 参考[0.71] Fire Flurry => 烈火乱舞 (items.runes.fireFlurry.Name) | 参考[0.71] Pole Flurry => 长兵乱舞 (items.runes.poleFlurry.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.iceSwipe.Name`** — EN: `Ice Swipe`
+  - **暂定译法**：寒冰横扫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冰横扫 | 参考[0.67] Fire Swipe => 烈火扫击 (items.runes.fireSwipe.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.iceWhirlwind.Name`** — EN: `Ice Whirlwind`
+  - **暂定译法**：寒冰旋风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒冰旋风 | 参考[0.78] Fire Whirlwind => 烈火旋风 (items.runes.fireWhirlwind.Name) | 参考[0.78] Ice Whirl => 寒冰漩涡 (items.runes.iceWhirl.Name) | 参考[0.78] Whirlwind => 旋风 (items.runes.whirlwind.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.katanaDodge.Name`** — EN: `Drawing Cut`
+  - **暂定译法**：拔刀斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 拔刀斩
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.knifeFan.Name`** — EN: `Knife Fan`
+  - **暂定译法**：扇形匕首
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 扇形匕首 | 参考[0.67] Knife => 匕首 (items.categories.knife) | 命中词汇: Knife=匕首
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.knightAdvance.Name`** — EN: `Advance`
+  - **暂定译法**：推进
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 推进 | 参考[0.67] Advance Dialogue => 推进对话 (ui.settings.controls.advanceDialogue)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.knightBastionBlow.Name`** — EN: `Bastion Blow`
+  - **暂定译法**：棱堡重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 棱堡重击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.knightBastionCharge.Name`** — EN: `Bastion Charge`
+  - **暂定译法**：棱堡冲锋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 棱堡冲锋
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.knightEarthbreaker.Name`** — EN: `Earthbreaker`
+  - **暂定译法**：裂地者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裂地者
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.knightHeadsman.Name`** — EN: `Headsman`
+  - **暂定译法**：刽子手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 刽子手
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.knightNoQuarter.Name`** — EN: `No Quarter`
+  - **暂定译法**：绝不留情
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 绝不留情
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.knightSunderingThrust.Name`** — EN: `Sundering Thrust`
+  - **暂定译法**：碎甲突刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碎甲突刺
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.lacerationKnife.Name`** — EN: `Laceration Knife`
+  - **暂定译法**：割裂飞刀
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 割裂飞刀 | 命中词汇: Knife=匕首
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.lastWord.Name`** — EN: `Last Word`
+  - **暂定译法**：盖棺定论
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 盖棺定论 | 参考[0.80] The Last Word => 最后遗嘱 (items.gear.weapons.1Handed.maces.theLastWord.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.lightningCrush.Name`** — EN: `Lightning Crush`
+  - **暂定译法**：闪电碎击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪电碎击 | 参考[0.72] Lightning Claw => 闪电爪 (items.runes.piercingFlash.Name) | 参考[0.67] Lightning Rod => 引雷针 (boons.unique.lightning.lightningRod.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.lightningWhirlwind.Name`** — EN: `Lightning Whirlwind`
+  - **暂定译法**：闪电旋风
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪电旋风 | 参考[0.87] Lightning Whirl => 闪电漩涡 (items.runes.lightningWhirl.Name) | 参考[0.67] Whirlwind => 旋风 (items.runes.whirlwind.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.marauderFimbulwinter.Name`** — EN: `Fimbulwinter`
+  - **暂定译法**：芬布尔之冬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 芬布尔之冬
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.marauderGlacierCharge.Name`** — EN: `Glacier Charge`
+  - **暂定译法**：冰川冲锋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川冲锋
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.marauderHailstorm.Name`** — EN: `Hailstorm`
+  - **暂定译法**：冰雹风暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰雹风暴
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.marauderRanged.Name`** — EN: `Glacial Hurl`
+  - **暂定译法**：冰川投掷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 冰川投掷
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.marauderRimebreaker.Name`** — EN: `Rimebreaker`
+  - **暂定译法**：碎霜者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碎霜者 | 参考[0.71] Icebreaker => 破冰锋 (items.gear.weapons.2Handed.greatswords.icebreaker.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.marauderWintersHowl.Name`** — EN: `Winter's Howl`
+  - **暂定译法**：凛冬咆哮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凛冬咆哮
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.maraudersBarrage.Name`** — EN: `Marauder's Barrage`
+  - **暂定译法**：掠夺者连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 掠夺者连击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.monkStormOfBlows.Name`** — EN: `Storm of Blows`
+  - **暂定译法**：拳雨风暴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 拳雨风暴
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.monkThousandFists.Name`** — EN: `Thousand Fists`
+  - **暂定译法**：千拳
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 千拳
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.multiKnife.Name`** — EN: `Knife Volley`
+  - **暂定译法**：飞刀齐射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 飞刀齐射 | 参考[0.67] Knife => 匕首 (items.categories.knife) | 命中词汇: Knife=匕首
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.overheadSpin.Name`** — EN: `Warden's Quake`
+  - **暂定译法**：守望者之震
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守望者之震
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.paladinFinalJudgment.Name`** — EN: `Final Judgment`
+  - **暂定译法**：最终审判
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 最终审判
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.paladinForgeStrike.Name`** — EN: `Forge Strike`
+  - **暂定译法**：锻炉打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 锻炉打击 | 参考[0.76] Charge Strike => 蓄力突击 (items.runes.chargeStrike.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.paladinLivingEffigy.Name`** — EN: `Living Effigy`
+  - **暂定译法**：活体人偶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体人偶 | 参考[0.67] Effigy => 雕像 (ui.common.effigyVendorOption)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.paladinRadiantBlast.Name`** — EN: `Radiant Blast`
+  - **暂定译法**：光辉爆裂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 光辉爆裂
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.paladinTrinityBarrage.Name`** — EN: `Trinity Barrage`
+  - **暂定译法**：三重连击
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 三重连击 | 旧公测译文: 三重刃 (旧EN: Trinity Barrage)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plagueAssault.Name`** — EN: `Plague Assault`
+  - **暂定译法**：瘟疫突袭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫突袭 | 命中词汇: Plague=瘟疫
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plagueFrenzy.Name`** — EN: `Plague Frenzy`
+  - **暂定译法**：瘟疫狂乱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫狂乱 | 命中词汇: Plague=瘟疫
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plagueSmash.Name`** — EN: `Plague Smash`
+  - **暂定译法**：瘟疫猛砸
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫猛砸 | 参考[0.70] Plague Smite => 疫毒重击 (items.runes.plagueSmite.Name) | 命中词汇: Plague=瘟疫
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plagueSwipe.Name`** — EN: `Plague Swipe`
+  - **暂定译法**：瘟疫横扫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘟疫横扫 | 参考[0.80] Plague Swirl => 疫毒漩涡 (items.runes.plagueSwirl.Name) | 参考[0.70] Plague Sweep => 疫毒扫荡 (items.runes.plagueSweep.Name) | 命中词汇: Plague=瘟疫
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plaguebearerBloatedRat.Name`** — EN: `Bloated Rat`
+  - **暂定译法**：肿胀之鼠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 肿胀之鼠
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plaguebearerBloodsuckers.Name`** — EN: `Bloodsuckers`
+  - **暂定译法**：吸血水蛭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 吸血水蛭
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plaguebearerCrabTide.Name`** — EN: `Bile Bomb`
+  - **暂定译法**：胆汁爆弹
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 胆汁爆弹
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plaguebearerMiasma.Name`** — EN: `Miasma`
+  - **暂定译法**：瘴气
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 瘴气
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plaguebearerSiphon.Name`** — EN: `Siphon`
+  - **暂定译法**：虹吸
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 虹吸
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.plaguebearerWormburst.Name`** — EN: `Wormburst`
+  - **暂定译法**：虫群迸发
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 虫群迸发
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.powerfulHit.Name`** — EN: `Warden's Toll`
+  - **暂定译法**：守望者的钟鸣
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守望者的钟鸣
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.pulseOfHealth.Name`** — EN: `Living Rampart`
+  - **暂定译法**：活体壁垒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 活体壁垒
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.rogueCoiledStrike.Name`** — EN: `Coiled Strike`
+  - **暂定译法**：盘蛇突袭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 盘蛇突袭
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.seedOfHealing.Name`** — EN: `Seed of Healing`
+  - **暂定译法**：治疗之种
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 治疗之种 | 参考[0.70] Need Healing => 需要治疗 (ui.gesturesScreen.CalloutNeedHealing) | 参考[0.69] Tome of Healing => 治疗宝典 (items.gear.offHands.tomes.tomeOfHealing.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelBlightShade.Name`** — EN: `Blight Shade`
+  - **暂定译法**：枯萎之影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 枯萎之影 | 参考[0.67] Blight => 瘟疫 (ui.common.blight)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelBlightShadeEcho.Name`** — EN: `Blight Shade`
+  - **暂定译法**：枯萎之影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 枯萎之影 | 参考[0.67] Blight => 瘟疫 (ui.common.blight)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelCitadel.Name`** — EN: `Citadel`
+  - **暂定译法**：要塞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 要塞
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelCitadelEcho.Name`** — EN: `Citadel`
+  - **暂定译法**：要塞
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 要塞
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelEmberShade.Name`** — EN: `Ember Shade`
+  - **暂定译法**：余烬之影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬之影 | 参考[0.67] Ember => 余烬 (items.categories.ember)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelEmberShadeEcho.Name`** — EN: `Ember Shade`
+  - **暂定译法**：余烬之影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 余烬之影 | 参考[0.67] Ember => 余烬 (items.categories.ember)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelFrostShade.Name`** — EN: `Frost Shade`
+  - **暂定译法**：寒霜之影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒霜之影
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelFrostShadeEcho.Name`** — EN: `Frost Shade`
+  - **暂定译法**：寒霜之影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 寒霜之影
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelStormShade.Name`** — EN: `Storm Shade`
+  - **暂定译法**：风暴之影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴之影
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelStormShadeEcho.Name`** — EN: `Storm Shade`
+  - **暂定译法**：风暴之影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴之影
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.sentinelWardensSweep.Name`** — EN: `Warden's Sweep`
+  - **暂定译法**：守望者横扫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 守望者横扫
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.shadowAttack.Name`** — EN: `Umbral Strike`
+  - **暂定译法**：暗影打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗影打击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.shatterRiposte.Name`** — EN: `Shatter Riposte`
+  - **暂定译法**：粉碎还击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 粉碎还击 | 参考[0.67] Shatter => 粉碎 (boons.common.ice.shatter.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.shatterpoint.Name`** — EN: `Shatterpoint`
+  - **暂定译法**：碎裂之点
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碎裂之点 | 参考[0.67] Shatter => 粉碎 (boons.common.ice.shatter.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.shockSlamdown.Name`** — EN: `Shock Slamdown`
+  - **暂定译法**：电击下砸
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 电击下砸 | 参考[0.67] Slamdown => 下砸 (items.runes.slamdown.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.shockSwipe.Name`** — EN: `Shock Swipe`
+  - **暂定译法**：闪电横扫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪电横扫
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.shockTriple.Name`** — EN: `Shock Triple`
+  - **暂定译法**：闪电三连
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪电三连
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.shotgunAxe.Name`** — EN: `Shotgun Axe`
+  - **暂定译法**：霰弹飞斧
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 霰弹飞斧
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.skewer.Name`** — EN: `Skewer`
+  - **暂定译法**：穿刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 穿刺 | 参考[0.67] Fish Skewer => 烤鱼串 (items.consumables.cookedMeals.elegantPlatter.fishSkewer.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.skyshatter.Name`** — EN: `Skyshatter`
+  - **暂定译法**：裂空
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裂空 | 参考[0.77] Shatter => 粉碎 (boons.common.ice.shatter.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.skyward.Name`** — EN: `Skyward`
+  - **暂定译法**：腾空
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 腾空
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.specialDodge.Name`** — EN: `Watchful Step`
+  - **暂定译法**：警觉步法
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 警觉步法
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.spiritTorrent.Name`** — EN: `Spirit Torrent`
+  - **暂定译法**：精神洪流
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 精神洪流
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.stormLunge.Name`** — EN: `Storm Lunge`
+  - **暂定译法**：风暴突刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风暴突刺
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.strikeDown.Name`** — EN: `Strike Down`
+  - **暂定译法**：重劈
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 重劈
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.swampSlam.Name`** — EN: `Swamp Slam`
+  - **暂定译法**：沼泽猛砸
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 沼泽猛砸
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.swordCrush.Name`** — EN: `Skullcracker`
+  - **暂定译法**：碎颅
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 碎颅
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.throw360.Name`** — EN: `Ring of Knives`
+  - **暂定译法**：飞刀环阵
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 飞刀环阵 | 命中词汇: Knife=匕首
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.throwRock.Name`** — EN: `Distraction`
+  - **暂定译法**：投石
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 投石
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.throwSpear.Name`** — EN: `Spear Throw`
+  - **暂定译法**：掷矛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 掷矛 | 参考[0.67] Spear => 长矛 (items.categories.spear) | 命中词汇: Spear=长矛
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.toTheHilt.Name`** — EN: `To the Hilt`
+  - **暂定译法**：没柄深刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 没柄深刺
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.twoCut.Name`** — EN: `Twin Cut`
+  - **暂定译法**：双斩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 双斩
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.ultimateBarrage.Name`** — EN: `Unbroken Barrage`
+  - **暂定译法**：无间猛攻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 无间猛攻
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.vanquish.Name`** — EN: `Vanquish`
+  - **暂定译法**：征服
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 征服
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.warlordBloodletting.Name`** — EN: `Bloodletting`
+  - **暂定译法**：放血
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 放血
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.warlordButchersWheel.Name`** — EN: `Butcher's Wheel`
+  - **暂定译法**：屠夫之轮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 屠夫之轮 | 参考[0.72] Butcher's Work => 屠夫生计 (items.gear.weapons.1Handed.daggers.butchersWork.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.warlordCleaverRush.Name`** — EN: `Cleaver Rush`
+  - **暂定译法**：砍刀突进
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 砍刀突进
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.warlordCrimsonArc.Name`** — EN: `Crimson Arc`
+  - **暂定译法**：猩红弧光
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 猩红弧光
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.warlordCull.Name`** — EN: `Cull`
+  - **暂定译法**：肃清
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 肃清
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.warlordMassacre.Name`** — EN: `Massacre`
+  - **暂定译法**：屠戮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 屠戮
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.winterTakesItAll.Name`** — EN: `Winter Reclaims`
+  - **暂定译法**：凛冬尽取
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 凛冬尽取
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.wraithBlinkStrike.Name`** — EN: `Blink Strike`
+  - **暂定译法**：闪现打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 闪现打击
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.wraithPhantomSeverance.Name`** — EN: `Phantom Severance`
+  - **暂定译法**：幻影断绝
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 幻影断绝
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.wraithShadowDouble.Name`** — EN: `Shadow Double`
+  - **暂定译法**：暗影分身
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗影分身
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.wraithShadowLunge.Name`** — EN: `Shadow Lunge`
+  - **暂定译法**：暗影突刺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 暗影突刺
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.wrathfulScream.Name`** — EN: `Wrathful Scream`
+  - **暂定译法**：愤怒啸叫
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 愤怒啸叫 | 参考[0.67] Scream => 啸叫术 (items.runes.scream.Name)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.runes.zenState.Name`** — EN: `Zen State`
+  - **暂定译法**：禅境
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 禅境
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：驭雷者 · 雷霆环
+
+- [ ] **`statusEffects.classes.stormbringer.traits.thunderCoil.Description`** — EN: `At full charge, your next hit triggers <style=Highlight>Active Shock</style>.`
+  - **暂定译法**：充能完毕后，下次命中会触发<style=Highlight>激活感电</style>。
+  - **拿不准原因**：`manual_review` — 第二波逐条复核后仍需确认
+  - **资源包定位**：qdb
+  - **排查建议**：Active Shock 暂沿用“激活感电”。待核实蓄满后触发的实际状态名。
+
+## 已敲定归档 (447)
+
+### 很可能出现的位置：NPC 对话 / 字幕（sacramentGeneric）
+
+- [x] **`NPCs.sacramentGeneric.beggars.amaranthTheCommunityChestBeggar.eavesdrop2`** — EN: `Need to start over... Can't start a life without copper...`
+  - **定稿译法**：得从头再来...可连个铜板都没有，怎么过日子啊...
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 不管是硬币还是面包屑，给点就好。 | 旧公测译文: 不管是硬币还是面包屑，给点就好。 (旧EN: Any bit will help, coins or crumbs.)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼
+- [x] **`NPCs.sacramentGeneric.beggars.amaranthTheCommunityChestBeggar.eavesdrop3`** — EN: `I'll be back on my feet one day... You'll see...`
+  - **定稿译法**：总有一天我能翻身的...等着瞧吧...
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 慈善不是对我骂骂咧咧。慈善是填饱我的肚子，是满足你的良心。 | 旧公测译文: 慈善不是对我骂骂咧咧。慈善是填饱我的肚子，是满足你的良心。 (旧EN: Charity ain't some dirty word. It can feed our stomachs and your soul.)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼
+- [x] **`NPCs.sacramentGeneric.guards.rend.randomEavesdrop1`** — EN: `On point.`
+  - **定稿译法**：保持戒备。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 圣城永存！ | 旧公测译文: 圣城永存！ (旧EN: Sacrament stands!)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`NPCs.sacramentGeneric.guards.rend.randomEavesdrop2`** — EN: `On alert.`
+  - **定稿译法**：提高警惕。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 城市的眼睛。 | 旧公测译文: 城市的眼睛。 (旧EN: The eyes of the city.)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`NPCs.sacramentGeneric.guards.vynwood.eavesdrop1`** — EN: `Eyes up!`
+  - **定稿译法**：把眼睛睁大点！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：参考[1.00] Eyes up. => 张大眼睛。 (NPCs.sacramentGeneric.guards.anot.randomeavesdrop1)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`NPCs.sacramentGeneric.guards.vynwood.eavesdrop2`** — EN: `Beware the Hollow.`
+  - **定稿译法**：小心石窟。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`NPCs.sacramentGeneric.guards.vynwood.eavesdrop3`** — EN: `Ready for anything.`
+  - **定稿译法**：严阵以待。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`NPCs.sacramentGeneric.mabelTheTavernRegular.var1.eavesdrop2`** — EN: `Well well well...`
+  - **定稿译法**：哟，瞧瞧这是谁...
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：任务 [holdstates] · NPC [roan]（主动交谈台词）
+
+- [x] **`NPCs.quests.holdstates.roan.afterSpilledBloodIntro.interaction1_Line1`** — EN: `I can’t promise the Watcher will help again. His wisdom is vast, but his mind is like a ransacked library.`
+  - **定稿译法**：守望者会不会再帮我们，我可说不准。他学识渊博，可脑子里就像一座遭了洗劫的藏书楼，乱成一团。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 我不能保证守望者会再次出手帮忙。他的智慧深邃无比，但他的心灵...怎么说呢，空乏如一座被洗劫一空的图书馆。 | 旧公测译文: 我不能保证守望者会再次出手帮忙。他的智慧深邃无比，但他的心灵...怎么说呢，空乏如一座被洗劫一空的图书馆。 (旧EN: I can’t promise the Watcher will help again. His wisdom is vast, but his mind is… well, it's like a ransacked library.) | 命中词汇: Watcher=守望者
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼
+
+### 很可能出现的位置：任务 [potionSeller] · NPC [questCompletion]（主动交谈台词）
+
+- [x] **`NPCs.quests.potionSeller.questCompletion.interactBLine2`** — EN: `But I suppose it’s time I made my way back.`
+  - **定稿译法**：不过我想，也该动身回去了。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 但也许那里有更多的人配得上我的礼物。 | 旧公测译文: 但也许那里有更多的人配得上我的礼物。 (旧EN: But maybe there are more people there deserving of my gifts.)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼
+- [x] **`NPCs.quests.potionSeller.questCompletion.interactBLine3`** — EN: `I’ve experiments, er, I mean customers to tend to. Once I catch this damned beetle.`
+  - **定稿译法**：我还得照看我的实验...呃，我是说，招呼我的客人。等我先抓住这只该死的甲虫。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 是了，我决定了！我要走进它的城门，提供我的服务。先等我捉住这只可恶的甲虫。 | 旧公测译文: 是了，我决定了！我要走进它的城门，提供我的服务。先等我捉住这只可恶的甲虫。 (旧EN: Yes, a decision! I shall enter its walls and offer my services. Once I catch this damned beetle.)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼
+
+### 很可能出现的位置：任务 [rootsThatBind] · NPC [tallum]（主动交谈台词）
+
+- [x] **`NPCs.quests.rootsThatBind.tallum.duringRTBInteraction1Line2`** — EN: `Didn’t realize that old sparrow Alden was both.`
+  - **定稿译法**：没想到奥尔登那只老麻雀竟然两样都占了。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 没想到那个达沙老看守人竟然又蠢又绝望。 | 旧公测译文: 没想到那个达沙老看守人竟然又蠢又绝望。 (旧EN: Didn’t realize that old Dasha Caretaker was both.)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼
+
+### 很可能出现的位置：任务 [rootsThatBind] · NPC [tallum]（路过偷听台词）
+
+- [x] **`NPCs.quests.rootsThatBind.tallum.beforeRTBEavesdrop`** — EN: `Hmm, not a birdman, and no Dasha sparrow either.`
+  - **定稿译法**：嗯哼，既不是鸟人，也不是达沙麻雀。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 嗯哼，既不是鸟人，也不是达沙人。 | 旧公测译文: 嗯哼，既不是鸟人，也不是达沙人。 (旧EN: Hmm, not a birdman, and not Dasha neither.) | 命中词汇: Dasha=达沙
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼
+
+### 很可能出现的位置：任务日志 / 任务目标追踪（theRoyalSeal）
+
+- [x] **`quests.theRoyalSeal.JournalEntry07`** — EN: `A survivor in the quarry warned us that a faction of escaped inmates fled toward the Cerim ruins beyond the prison. We must be on our guard as we search for the Madrigal.`
+  - **定稿译法**：采石场的一名幸存者警告我们，一伙囚犯越狱后逃往监狱另一侧的塞利姆遗迹。我们在搜寻牧歌主教的同时必须保持警惕。
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 采石场的一位幸存者发出警告，有一伙逃犯逃向了塞利姆遗迹。我们必须在寻找麦卓戈的同时提高警惕。 | 旧公测译文: 采石场的一个幸存者警告我们，有一伙逃犯逃向了塞利姆遗迹。我们必须在寻找牧歌主教的同时提高警惕。 (旧EN: A survivor in the quarry warned us that a faction of escaped inmates fled toward the Cerim ruins beyond the prison. We must be on our guard as we search for the Madrigal.) | 命中词汇: Cerim=塞利姆; Madrigal=牧歌主教
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`quests.theRoyalSeal.JournalEntry08`** — EN: `The Madrigal believes we can help her open the ancient gate which has sealed off the city of Caylen. She thinks the key lies in a hidden chamber nearby.`
+  - **定稿译法**：牧歌主教认定我们可以帮她打开封锁凯伦城的古老大门。她认为钥匙就在附近的一间密室里。
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 麦卓戈认定我们可以帮她打开封住凯伦城的古老大门。她认为钥匙就在附近的一个密室里。 | 旧公测译文: 牧歌主教认定我们可以帮她打开封住凯伦城的古老大门。她认为钥匙就在附近的一个密室里。 (旧EN: The Madrigal believes we can help her open the ancient gate which has sealed off the city of Caylen. She thinks the key lies in a hidden chamber nearby.) | 命中词汇: Madrigal=牧歌主教; Caylen=凯伦
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`quests.theRoyalSeal.JournalEntry11`** — EN: `The Madrigal has dismissed us as a heretic, and vowed to tear down the gate herself. We are no longer welcome here. We should return to Sacrament.`
+  - **定稿译法**：牧歌主教斥我们为异端，并发誓要亲手破开大门。这里已经不欢迎我们了。我们该返回圣城了。
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 麦卓戈怒斥我们为异教徒，并发誓要亲手破开大门。这里已经不欢迎我们了。该回到圣城了。 | 旧公测译文: 牧歌主教怒斥我们为异教徒，并发誓要亲手破开大门。这里已经不欢迎我们了。该回到圣城了。 (旧EN: The Madrigal has dismissed us as a heretic, and vowed to tear down the gate herself. We are no longer welcome here. We should return to Sacrament.) | 命中词汇: Madrigal=牧歌主教; Sacrament=圣城
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+
+### 很可能出现的位置：其他模块（Assets/textMessages/items/categories/offhandTrinket）
+
+- [x] **`Assets/textMessages/items/categories/offhandTrinket`** — EN: `Trinket`
+  - **定稿译法**：饰品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：参考[0.91] Trinkets => 饰品 (items.categories.trinkets)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（SentinelIriiFirstInteract_1）
+
+- [x] **`SentinelIriiFirstInteract_1`** — EN: `Unspoken remains.`
+  - **定稿译法**：不言者尚存。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：命中词汇: Unspoken=不言者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（SentinelIriiFirstInteract_2）
+
+- [x] **`SentinelIriiFirstInteract_2`** — EN: `Take what need.`
+  - **定稿译法**：取你所需。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（SentinelIriiFirstInteract_3）
+
+- [x] **`SentinelIriiFirstInteract_3`** — EN: `Then begone.`
+  - **定稿译法**：而后离去。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（SentinelValisFirstInteract_1）
+
+- [x] **`SentinelValisFirstInteract_1`** — EN: `The Unspoken lingers.`
+  - **定稿译法**：不言者尚留此间。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：命中词汇: Unspoken=不言者
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（SentinelValisFirstInteract_3）
+
+- [x] **`SentinelValisFirstInteract_3`** — EN: `If we must.`
+  - **定稿译法**：若势在必行。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（TempestSurge_Name）
+
+- [x] **`TempestSurge_Name`** — EN: `Tempest Surge`
+  - **定稿译法**：暴风涌动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（entities）
+
+- [x] **`entities.crafting.refineries.furnace.tier1VendorFurnaceData.assetHintTextRecordRef`** — EN: `Press [interact] to use the <color=#F2E6BD>Furnace</color>.`
+  - **定稿译法**：按[interact]键使用<color=#F2E6BD>熔炉</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[interact]键使用<color=#F2E6BD>熔炉</color>。 | 旧公测译文: 按[interact]键使用<color=#F2E6BD>熔炉</color>。 (旧EN: Press [interact] to <color=#F2E6BD>use the furnace</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.interactives.bountyBoard.bountyBoardInteractable.assetInteractionHintRef`** — EN: `Press [interact] to read the <color=#F2E6BD>Bounty Board</color>.`
+  - **定稿译法**：按[interact]键查看<color=#F2E6BD>赏金公告板</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[interact]键浏览<color=#F2E6BD>赏金公告板</color>。 | 旧公测译文: 按[interact]键浏览<color=#F2E6BD>赏金公告板</color>。 (旧EN: Press [interact] to  read the <color=#F2E6BD>Bounty Board</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.interactives.discoverableNotes.interactionHint`** — EN: `Press [interact] to <color=#F2E6BD>Read Note</color>.`
+  - **定稿译法**：按[interact]键<color=#F2E6BD>阅读笔记</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[interact]键<color=#F2E6BD>浏览笔记</color>。 | 旧公测译文: 按[interact]键<color=#F2E6BD>浏览笔记</color>。 (旧EN: Press [interact] to <color=#F2E6BD>Read Note </color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.interactives.generalInteractives.chooseHelmetRewardInteractableA.assetInteractionHintRef`** — EN: `Press [interact] to <color=#F2E6BD>Choose Captain's Helmet</color>.`
+  - **定稿译法**：按[interact]键<color=#F2E6BD>选择队长头盔</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[interact]键<color=#F2E6BD>选择队长头盔</color>。 | 旧公测译文: 按[interact]键<color=#F2E6BD>选择队长头盔</color>。 (旧EN: Press [interact] to <color=#F2E6BD>Choose Captain's Helmet </color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.interactives.generalInteractives.chooseHelmetRewardInteractableB.assetInteractionHintRef`** — EN: `Press [interact] to <color=#F2E6BD>Choose Cleric's Helmet</color>.`
+  - **定稿译法**：按[interact]键<color=#F2E6BD>选择教士头盔</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[interact]键<color=#F2E6BD>选择教士头盔</color>。 | 旧公测译文: 按[interact]键<color=#F2E6BD>选择教士头盔</color>。 (旧EN: Press [interact] to <color=#F2E6BD>Choose Cleric's Helmet </color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.interactives.generalInteractives.chooseHelmetRewardInteractableC.assetInteractionHintRef`** — EN: `Press [interact] to <color=#F2E6BD>Choose Plague Doctor's Helmet</color>.`
+  - **定稿译法**：按[interact]键<color=#F2E6BD>选择瘟疫医生头盔</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[interact]键<color=#F2E6BD>选择瘟疫医生头盔</color>。 | 旧公测译文: 按[interact]键<color=#F2E6BD>选择瘟疫医生头盔</color>。 (旧EN: Press [interact] to <color=#F2E6BD>Choose Plague Doctor's Helmet </color>.) | 命中词汇: Plague=瘟疫
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.interactives.generalInteractives.fallenEmberOfferingGeneralInteractable.assetInteractionFailedHintRef`** — EN: `Offering made, enter pool to start crucible run. Press [interact] to make another <color=#F2E6BD>Offering</color>.`
+  - **定稿译法**：献祭已完成，进入水池即可开始试炼。按[interact]键再次进行<color=#F2E6BD>献祭</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 献祭已完成，进入水池即可开始试炼。 | 旧公测译文: 献祭已完成，进入水池即可开始试炼。 (旧EN: Offering made, enter pool to start crucible run.) | 命中词汇: Crucible=试炼
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.interactives.resourceNodes.farming.farmableGroundData.assetPlaguedHintTextRecordRef`** — EN: `Cure Plague`
+  - **定稿译法**：治愈染疫作物
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：与荨麻药剂的效果、农夫台词相互对应。
+- [x] **`entities.interactives.resourceNodes.farming.farmableGroundData.stageGrown`** — EN: `Grown`
+  - **定稿译法**：成株
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.interactives.resourceNodes.farming.farmableGroundData.stageMature`** — EN: `Mature`
+  - **定稿译法**：成熟
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.75] Nature => 自然 (ui.comfortSystem.category.nature)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.interactives.resourceNodes.farming.farmableGroundData.stagePrime`** — EN: `Prime`
+  - **定稿译法**：盛熟
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.interactives.resourceNodes.farming.farmableGroundData.stageSeed`** — EN: `Seed`
+  - **定稿译法**：种子
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.80] Seeds => 种子 (items.categories.seed)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.interactives.resourceNodes.farming.farmableGroundData.stageSeedling`** — EN: `Seedling`
+  - **定稿译法**：幼苗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.interactives.resourceNodes.farming.farmableGroundData.statusNeedsWater`** — EN: `Needs Water`
+  - **定稿译法**：需要浇水
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.72] Needs <color=#F2E6BD>Watering Can</color> => 需要<color=#F2E6BD>浇水壶</color> (ui.hints.inLineHints.WatercanNoTool)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.interactives.resourceNodes.farming.farmableGroundData.statusPlagued`** — EN: `Plagued`
+  - **定稿译法**：染疫
+  - **拿不准原因**：`ambiguous_homonym` — 同英文存在多个不同官中译法，需结合位置消歧
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[1.00] Plagued => 染疫者 (entities.npcs.enemies.types.plagued) | 参考[1.00] Plagued => 染疫 (ui.boonScreen.RarityPurple) | 参考[1.00] Plagued => 染疫 (ui.boonScreen.Types.Plagued)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.interactives.resourceNodes.farming.farmableGroundData.statusStunted`** — EN: `Stunted`
+  - **定稿译法**：发育受阻
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.interactives.resourceNodes.refillWateringCanResourceData.assetHasToolHintRecordRef`** — EN: `Press [interact] to <color=#F2E6BD>refill your watering can</color>.`
+  - **定稿译法**：按[interact]键<color=#F2E6BD>给浇水壶加满水</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[interact]键<color=#F2E6BD>重新装满浇水壶</color>。 | 旧公测译文: 按[interact]键<color=#F2E6BD>重新装满浇水壶</color>。 (旧EN: Press [interact] to <color=#F2E6BD> refill your watering can</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.items.houseItems.craftingTables.alchemyTable.houseAlchemyTableData.assetInteractionHintRecordRef`** — EN: `Press [block] to <color=#F2E6BD>pick up the alchemy table</color>.`
+  - **定稿译法**：按[block]键<color=#F2E6BD>收起炼金台</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[block]键<color=#F2E6BD>收起炼金台</color>。 | 旧公测译文: 按[block]键<color=#F2E6BD>收起炼金台</color>。 (旧EN: Press [block] to <color=#F2E6BD>to pick up the alchemy table</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.items.houseItems.craftingTables.anvil.houseAnvilData.assetInteractionHintRecordRef`** — EN: `Press [block] to <color=#F2E6BD>pick up the anvil</color>.`
+  - **定稿译法**：按[block]键<color=#F2E6BD>收起铁砧</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[block]键<color=#F2E6BD>收起铁砧</color>。 | 旧公测译文: 按[block]键<color=#F2E6BD>收起铁砧</color>。 (旧EN: Press [block] to <color=#F2E6BD>to pick up the anvil</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.items.houseItems.craftingTables.old.scribeTable.houseScribeTableData.assetInteractionHintRecordRef`** — EN: `Press [block] to <color=#F2E6BD>pick up the scribe table</color>.`
+  - **定稿译法**：按[block]键<color=#F2E6BD>收起抄写台</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[block]键<color=#F2E6BD>收起抄写台</color>。 | 旧公测译文: 按[block]键<color=#F2E6BD>收起抄写台</color>。 (旧EN: Press [block] to <color=#F2E6BD>to pick up the scribe table</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.items.houseItems.craftingTables.sewingTable.houseSewingTableData.assetInteractionHintRecordRef`** — EN: `Press [block] to <color=#F2E6BD>pick up the sewing table</color>.`
+  - **定稿译法**：按[block]键<color=#F2E6BD>收起缝纫台</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[block]键<color=#F2E6BD>收起缝纫台</color>。 | 旧公测译文: 按[block]键<color=#F2E6BD>收起缝纫台</color>。 (旧EN: Press [block] to <color=#F2E6BD>to pick up the sewing table</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.items.houseItems.craftingTables.stove.houseStoveData.assetInteractionHintRecordRef`** — EN: `Press [block] to <color=#F2E6BD>pick up the stove</color>.`
+  - **定稿译法**：按[block]键<color=#F2E6BD>收起炉子</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[block]键<color=#F2E6BD>收起炉子</color>。 | 旧公测译文: 按[block]键<color=#F2E6BD>收起炉子</color>。 (旧EN: Press [block] to <color=#F2E6BD>to pick up the stove</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.items.houseItems.craftingTables.workbench.houseWorkbenchData.assetInteractionHintRecordRef`** — EN: `Press [block] to <color=#F2E6BD>pick up the workbench</color>.`
+  - **定稿译法**：按[block]键<color=#F2E6BD>收起工作台</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[block]键<color=#F2E6BD>收起工作台</color>。 | 旧公测译文: 按[block]键<color=#F2E6BD>收起工作台</color>。 (旧EN: Press [block] to <color=#F2E6BD>to pick up the workbench</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.items.houseItems.furniture.benches.whittledShortBench.whittledShortBenchData.assetInteractionHintRecordRef`** — EN: `Press [interact] to <color=#F2E6BD>sit</color> | Press [block] to pick up the <color=#F2E6BD>Whittled Short Bench</color>.`
+  - **定稿译法**：按[interact]键<color=#F2E6BD>坐下</color> | 按[block]键收起<color=#F2E6BD>木削短凳</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[interact]键<color=#F2E6BD>坐下</color> | 按[block]键收起<color=#F2E6BD>木削短凳</color>。 | 旧公测译文: 按[interact]键<color=#F2E6BD>坐下</color> | 按[block]键收起<color=#F2E6BD>木削短凳</color>。 (旧EN: Press [interact] to <color=#F2E6BD>sit</color> | Press [block] to pick up the <color=#F2E6BD>Whittled Short  Bench</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.npcs.enemies.nonHumanoids.trainingDummy.Name`** — EN: `Training Dummy`
+  - **定稿译法**：训练假人
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.npcs.friendly.quest.weepingSisters.hunters.hunterMalvo.interactionHint`** — EN: `Press [interact] to <color=#F2E6BD>talk to Mavlo</color>.`
+  - **定稿译法**：按[interact]键<color=#F2E6BD>与马夫洛对话</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 按[interact]键<color=#F2E6BD>与马尔沃对话</color>。 | 旧公测译文: 按[interact]键<color=#F2E6BD>与马尔沃对话</color>。 (旧EN: Press [interact] to <color=#F2E6BD>talk to Malvo</color>.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`entities.npcs.friendly.quest.weepingSisters.hunters.hunterMalvo.name`** — EN: `Mavlo`
+  - **定稿译法**：马夫洛
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 马尔沃 | 旧公测译文: 马尔沃 (旧EN: Malvo)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.secondCrucibleStatue.description`** — EN: `Awaken a new Crucible trial in the <color=#F2E6BD>Atrium</color> where Cerim must defeat endless waves of enemies.`
+  - **定稿译法**：在<color=#F2E6BD>中庭</color>唤醒一项新试炼。塞利姆必须击败一波又一波来袭的敌人。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 唤醒<color=#F2E6BD>中庭</color>中的一项新的塞利姆试炼，塞利姆可以在此连续挑战过往遭遇的最强大的对手。 | 旧公测译文: 唤醒<color=#F2E6BD>中庭</color>中的一项新的塞利姆试炼，塞利姆可以在此连续挑战过往遭遇的最强大的对手。 (旧EN: Awaken a new Crucible trial in the <color=#F2E6BD>Atrium</color> where Cerim can face their mightiest adversaries from the past in succession.) | 命中词汇: Cerim=塞利姆; Crucible=试炼
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+  - **人工备注**：试炼目标为迎战不断涌来的敌人。
+- [x] **`entities.npcs.friendly.vendors.danos.projects.structures.marinWoodElevator.name`** — EN: `Marin Wood Elevator`
+  - **定稿译法**：马林森林升降梯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.npcs.friendly.vendors.danos.projects.structures.mountainPassElevator.name`** — EN: `Mountain Pass Elevator`
+  - **定稿译法**：山口升降梯
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.npcs.friendly.vendors.danos.projects.structures.painterScaffolding.name`** — EN: `Painter Scaffolding`
+  - **定稿译法**：画师脚手架
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.npcs.friendly.vendors.danos.projects.vendors.caroline.name`** — EN: `Caroline's Tavern`
+  - **定稿译法**：卡罗琳的旅店
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 卡罗琳的旅店 | 旧公测译文: 卡罗琳的旅店 (旧EN: Caroline's Inn) | 命中词汇: Caroline=卡罗琳
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`entities.npcs.friendly.windowDressing.sacramentSoldiers.sacramentSoldierSpearView.GuardVynwood`** — EN: `Guard Vynwood`
+  - **定稿译法**：守卫文伍德
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（firePocketBomb_Name）
+
+- [x] **`firePocketBomb_Name`** — EN: `Pocket Inferno`
+  - **定稿译法**：口袋炼狱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：参考[0.67] Inferno => 炼狱 (boons.rare.fire.inferno.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（frostPocketBomb_Name）
+
+- [x] **`frostPocketBomb_Name`** — EN: `Pocket Winter`
+  - **定稿译法**：口袋严冬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（guardCalloLAJunctureEavesdropA）
+
+- [x] **`guardCalloLAJunctureEavesdropA`** — EN: `Oh damn!`
+  - **定稿译法**：哦，该死！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（guardCalloLAJunctureEavesdropB）
+
+- [x] **`guardCalloLAJunctureEavesdropB`** — EN: `Curse my luck!`
+  - **定稿译法**：真倒霉！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（lightningPocketBomb_Name）
+
+- [x] **`lightningPocketBomb_Name`** — EN: `Pocket Thunder`
+  - **定稿译法**：口袋惊雷
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（plaguePocketBomb_Name）
+
+- [x] **`plaguePocketBomb_Name`** — EN: `Plague Pocket Bomb`
+  - **定稿译法**：瘟疫口袋爆弹
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（statusEffects）
+
+- [x] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitFletchyRescueCooldown.Name`** — EN: `Guardian Wing Cooldown`
+  - **定稿译法**：守护之翼冷却
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitSnapShotStacks.Name`** — EN: `Snap Shot`
+  - **定稿译法**：快射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.archer.kinshipKit.archerKinshipTraitUntouchedGuard.Name`** — EN: `Untouched`
+  - **定稿译法**：毫发无伤
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.archer.traits.secondVersion.arrowFrenzy.Name`** — EN: `Arrow Frenzy`
+  - **定稿译法**：箭矢狂热
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Arrow => 蓄力箭 (items.runes.chargedShot.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.archer.traits.secondVersion.barrage.Name`** — EN: `Barrage`
+  - **定稿译法**：连射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Lightning Barrage => 闪电弹幕 (items.runes.lightningBarrage.Name) | 参考[0.67] Plague Barrage => 疫毒弹幕 (items.runes.plagueBarrage.Name) | 参考[0.67] Trinity Barrage => 三重刃 (items.runes.trinityBarrage.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.archer.traits.secondVersion.huntersInstinct.Name`** — EN: `Hunter's Instinct`
+  - **定稿译法**：猎人本能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.archer.traits.secondVersion.huntersInstinctFlag.Name`** — EN: `Hunter's Instinct`
+  - **定稿译法**：猎人本能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.barbarian.primalKit.barbarianTraitDemonWithinModifierBuff.Name`** — EN: `Demon Within`
+  - **定稿译法**：心魔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.brute.traits.offBalance.Name`** — EN: `Off-Balance`
+  - **定稿译法**：失去平衡
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Balanced => 平衡 (ui.settings.audio.audioQuality.balanced)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.brute.traits.punishEffect.Name`** — EN: `Punish`
+  - **定稿译法**：惩戒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Punishment => 惩罚 (ui.boonScreen.Types.Punishment)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.cleric.traits.vesselOfGraceStacks.Name`** — EN: `Vessel of Grace`
+  - **定稿译法**：恩典之器
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.crusader.reworkKit.crusaderReworkTraitLivingLightningCharge.Name`** — EN: `Living Lightning`
+  - **定稿译法**：活体闪电
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.72] Lightning Leap => 闪电之跃 (items.runes.lightningLeap.Name) | 参考[0.67] Lightning Rod => 引雷针 (boons.unique.lightning.lightningRod.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.cutthroat.traits.overdose.Name`** — EN: `Overdose`
+  - **定稿译法**：过量
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.cutthroat.traits.quickstep.Name`** — EN: `Quickstep`
+  - **定稿译法**：快速撤步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：命中词汇: Quickstep=快速撤步
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.cutthroat.traits.secondServing.Name`** — EN: `Second Serving`
+  - **定稿译法**：再来一份
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.cutthroat.traits.weak.Name`** — EN: `Weak`
+  - **定稿译法**：虚弱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitCaughtSteelActive.Name`** — EN: `Light Footwork`
+  - **定稿译法**：轻盈步法
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.fencer.needleKit.fencerNeedleTraitIronStanceEdge.Name`** — EN: `Razor's Edge`
+  - **定稿译法**：锋锐之刃
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitGlacialWardModifierBarrier.Name`** — EN: `Glacial Ward`
+  - **定稿译法**：冰川守护
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.guardian.traits.reservoir.Name`** — EN: `Reservoir`
+  - **定稿译法**：蓄能池
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Arcane Reservoir => 奥术之源 (boons.unique.focus.arcaneReservoir.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.monk.traits.combo.Name`** — EN: `Combo`
+  - **定稿译法**：连击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Combo Attack => 连击 (ui.hints.sideNotifications.shipTutorial.sprintattack.controls1.action) | 参考[0.67] Combo Attacks => 连击 (ui.tutorials.multiplayer.comboattacks.title)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.paladin.traits.riteOfEmbersStack.Name`** — EN: `Rite of Embers`
+  - **定稿译法**：余烬仪式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Stag of Embers => 余烬神鹿 (items.gear.weapons.2Handed.staves.stagOfEmbers.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.plaguebearer.maladyKit.plaguebearerTraitBrainFever.Name`** — EN: `Brain Fever`
+  - **定稿译法**：脑热
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.plaguebearer.traits.graveWard.Name`** — EN: `Grave Ward`
+  - **定稿译法**：坟墓结界
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.plaguebearer.traits.theRotRotten.Name`** — EN: `The Rot Rotten`
+  - **定稿译法**：腐朽
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.sentinel.traits.undyingRotStacks.Name`** — EN: `Undying Rot`
+  - **定稿译法**：不灭腐败
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.stormbringer.traits.thunderCoil.Name`** — EN: `Thunder Coil`
+  - **定稿译法**：雷霆环
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitSpiritVeilPenalty.Name`** — EN: `Spirit Veil`
+  - **定稿译法**：灵魂帷幕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitUnburdenedActive.Name`** — EN: `Unburdened`
+  - **定稿译法**：无拘无束
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitVanishingAct.Name`** — EN: `Vanishing Act`
+  - **定稿译法**：消逝之术
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.classes.wraith.mirageKit.wraithMirageTraitVanishingActLockout.Name`** — EN: `Vanishing Act`
+  - **定稿译法**：消逝之术
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.blackIce.blackIceAura1.Name`** — EN: `On Black Ice`
+  - **定稿译法**：黑冰之上
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.blackIce.blackIceAura2.Name`** — EN: `On Black Ice`
+  - **定稿译法**：黑冰之上
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.blackIce.blackIceAura3.Name`** — EN: `On Black Ice`
+  - **定稿译法**：黑冰之上
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.brand.pyromancerAzurefireText.Name`** — EN: `Azurefire`
+  - **定稿译法**：蔚蓝之火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.brand.pyromancerReworkEverburnBrand.Name`** — EN: `Brand`
+  - **定稿译法**：烙印
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.guardianAegis.guardianAegisStrike.Name`** — EN: `Aegis Strike`
+  - **定稿译法**：神盾打击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.harvest.harvestMoon.Name`** — EN: `Harvest Moon`
+  - **定稿译法**：收获之月
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.harvest.harvestMoonGorged.Name`** — EN: `Gorged`
+  - **定稿译法**：饱食
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.heat.pyromancerReworkHeatSun.Name`** — EN: `Heat`
+  - **定稿译法**：高温
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Heat Shock => 高温冲击 (boons.common.fire.heatShock.Name) | 参考[0.67] Heat Mastery => 高温掌控 (boons.rare.fire.heatMastery.Name) | 参考[0.67] Heat Affliction => 灼热折磨 (items.runes.heatAffliction.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.plaguebearerMalady.plaguebearerNecrosis.Name`** — EN: `Necrosis`
+  - **定稿译法**：坏死
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`statusEffects.keywordModifiers.buffs.primalSmash.barbarianPrimalSmashAftershock.Name`** — EN: `Primal Smash`
+  - **定稿译法**：原始重击
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（status）
+
+- [x] **`status.fencer.needle_thread.name`** — EN: `Needle Thread`
+  - **定稿译法**：穿针引线
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`status.guardian.barrier_renewal_progress.name`** — EN: `Barrier Renewal`
+  - **定稿译法**：护盾复苏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：其他模块（waybackEavesdrop2）
+
+- [x] **`waybackEavesdrop2`** — EN: `Is it done?`
+  - **定稿译法**：事情办妥了吗？
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：圣城市场商贩对话（farmerWill）
+
+- [x] **`NPCs.sacramentVendors.farmerWill.menuExit1`** — EN: `Oh, well, goodbye.`
+  - **定稿译法**：哦，那...再见了。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`NPCs.sacramentVendors.farmerWill.menuExit3`** — EN: `Can't blame you.`
+  - **定稿译法**：这也怪不得你。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：在 old_beta/bilingual_en_zh.tsv 搜同一 NPC 前缀看上下句语气与称呼；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：圣城房屋与家具布置界面
+
+- [x] **`items.houseItems.decorativeItems.musicBoxes.spiritsMelodyBox.songkeeper.Description`** — EN: `An ornate device that can create music out of wood and metal. Its gentle melody seems borrowed from another world.\n\nMust be placed inside a <color=#F2E6BD>house</color>.`
+  - **定稿译法**：一件能让木头与金属奏出乐声的华美装置。轻柔的旋律仿佛来自另一个世界。
+
+必须放置在一栋<color=#F2E6BD>房屋</color>内。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 能用木头和金属创造音乐的华丽装置。其轻柔的旋律仿佛是异世之音。
+
+必须放置在一栋<color=#F2E6BD>房屋</color>内。  | 旧公测译文: 能用木头和金属创造音乐的华丽装置。其轻柔的旋律仿佛是异世之音。
+
+必须放置在一栋<color=#F2E6BD>房屋</color>内。  (旧EN: An ornate device that can create music out of wood and metal. Its gentle melody seems borrowed from another world. 
+
+Must be placed inside a <color=#F2E6BD>house</color>. )
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.houseItems.decorativeItems.statues.championsStatue.championsStatue.Description`** — EN: `A sculpture commemorating the arrival of the Cerim on Sacra.\n\nMust be placed inside a <color=#F2E6BD>house</color>.`
+  - **定稿译法**：纪念塞利姆人抵达圣地岛的雕塑。
+
+必须放置在一栋<color=#F2E6BD>房屋</color>内。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 纪念塞利姆人抵达圣地岛的雕塑。
+
+必须放置在一栋<color=#F2E6BD>房屋</color>内。  | 旧公测译文: 纪念塞利姆人抵达圣地岛的雕塑。
+
+必须放置在一栋<color=#F2E6BD>房屋</color>内。  (旧EN: A sculpture commemorating the arrival of the Cerim on Sacra.
+
+Must be placed inside a <color=#F2E6BD>house</color>. ) | 命中词汇: Cerim=塞利姆
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.houseItems.games.chessBoard.Name`** — EN: `Chess Board`
+  - **定稿译法**：国际象棋棋盘
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.houseItems.games.mahjongSet.Name`** — EN: `Mahjong Set`
+  - **定稿译法**：麻将牌组
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：塞利姆试炼 · 恩赐/回声选择界面
+
+- [x] **`boons.unique.critical.assassinsBlade.Description`** — EN: `Guaranteed [StatCritical] <b>Critical Hit</b> against Staggered Enemies`
+  - **定稿译法**：对陷入硬直的敌人必定造成[StatCritical]<b>暴击</b>
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 必定对硬直的敌人造成[StatCritical]<b>暴击</b> | 旧公测译文: 必定对硬直的敌人造成[StatCritical]<b>暴击</b> (旧EN: Guaranteed [StatCritical] <b>Critical Strike</b> against Staggered Enemies)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+
+### 很可能出现的位置：悬赏任务 / 圣城建设（达诺斯） / 灾疠爆发活动
+
+- [x] **`activities.npc.captainRandolph.bounties.generic.balakTawBounty.name`** — EN: `Of a Feather`
+  - **定稿译法**：羽衣狂徒
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 羽衣狂徒 | 旧公测译文: 羽衣狂徒 (旧EN: Of A Feather)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：赏金描述中的巴勒陶身披羽毛，保留任务名。
+- [x] **`activities.npc.captainRandolph.challenges.tier1.daily.enchantWeapon.enchantWeaponChallenge.descriptionA`** — EN: `An Awakening Ember or a Corrupting Ember can enchant your weapons and armor with mystical properties. Show me some enchanted gear, and I'll offer you a reward. You need all the strength you can get.\n\n<color=#89888b>OBJECTIVE:</color>\n<color=#f2e6bd>Enchant Weapons</color>`
+  - **定稿译法**：用唤醒余烬或腐蚀余烬给<%g 你 | 妳 %>的武器和盔甲附魔，就能赋予它们神秘的力量。拿件附过魔的装备给我瞧瞧，我就给<%g 你 | 妳 %>一份奖赏。眼下，<%g 你 | 妳 %>能多一分力量就多一分。
+
+<color=#89888b>目标：</color>
+<color=#f2e6bd>附魔武器</color>
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 只要准备好合适的材料，埃莉诺就可以为<%g 你 | 妳 %>的武器和盔甲进行附魔，为它们提供神秘的力量。去附魔些装备给我看看，然后我就会给<%g 你 | 妳 %>一份奖励。<%g 你 | 妳 %>必须要尽量提升自己的力量。
+
+<color=#89888b>目标：</color>
+<color=#f2e6bd>附魔武器</color> | 旧公测译文: 只要准备好合适的材料，埃莉诺就可以为<%g 你 | 妳 %>的武器和盔甲进行附魔，为它们提供神秘的力量。去附魔些装备给我看看，然后我就会给<%g 你 | 妳 %>一份奖励。<%g 你 | 妳 %>必须要尽量提升自己的力量。
+
+<color=#89888b>目标：</color>
+<color=#f2e6bd>附魔武器</color> (旧EN: With the right materials, Eleanor can enchant your weapons and armor with mystical properties. Show me some enchanted gear, and I'll offer you a reward. You need all the strength you can get.
+
+<color=#89888b>OBJECTIVE:</color>
+<color=#f2e6bd>Enchant Weapons</color>) | 命中词汇: Enchantment=附魔; Strength=力量
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.captainRandolph.challenges.tier1.daily.enchantWeapon.enchantWeaponChallenge.descriptionB`** — EN: `An Awakening Ember or a Corrupting Ember can enchant your weapons and armor with mystical properties. Show me some enchanted gear, and I'll offer you a reward. You need all the strength you can get.\n\n<color=#89888b>OBJECTIVE:</color>\n<color=#f2e6bd>Enchant Armors</color>`
+  - **定稿译法**：用唤醒余烬或腐蚀余烬给<%g 你 | 妳 %>的武器和盔甲附魔，就能赋予它们神秘的力量。拿件附过魔的装备给我瞧瞧，我就给<%g 你 | 妳 %>一份奖赏。眼下，<%g 你 | 妳 %>能多一分力量就多一分。
+
+<color=#89888b>目标：</color>
+<color=#f2e6bd>附魔盔甲</color>
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 只要准备好合适的材料，埃莉诺就可以为<%g 你 | 妳 %>的武器和盔甲进行附魔，为它们提供神秘的力量。去附魔些装备给我看看，然后我就会给<%g 你 | 妳 %>一份奖励。<%g 你 | 妳 %>必须要尽量提升自己的力量。
+
+<color=#89888b>目标：</color>
+<color=#f2e6bd>附魔盔甲</color> | 旧公测译文: 只要准备好合适的材料，埃莉诺就可以为<%g 你 | 妳 %>的武器和盔甲进行附魔，为它们提供神秘的力量。去附魔些装备给我看看，然后我就会给<%g 你 | 妳 %>一份奖励。<%g 你 | 妳 %>必须要尽量提升自己的力量。
+
+<color=#89888b>目标：</color>
+<color=#f2e6bd>附魔盔甲</color> (旧EN: With the right materials, Eleanor can enchant your weapons and armor with mystical properties. Show me some enchanted gear, and I'll offer you a reward. You need all the strength you can get.
+
+<color=#89888b>OBJECTIVE:</color>
+<color=#f2e6bd>Enchant Armors</color>) | 命中词汇: Enchantment=附魔; Strength=力量
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.structureUpgrades.orumMasonry.level1.orumMasonryUpgradeLevel1.name`** — EN: `Orum Masonry Completed`
+  - **定稿译法**：奥鲁姆石匠铺已完工
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`activities.npc.danos.structureUpgrades.orumMasonry.orumMasonryUpgrade.name`** — EN: `Orum Masonry`
+  - **定稿译法**：奥鲁姆石匠铺
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Masonry => 石匠铺 (worlds.isolaSacra.sacrament.masonry.name) | 参考[0.67] Orum => 奥鲁姆 (entities.npcs.friendly.windowDressing.sacrament.orum.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`activities.npc.danos.vendorUpgrades.caroline.level1.carolineVendorLevel1.name`** — EN: `Caroline's Tavern Level 1`
+  - **定稿译法**：卡罗琳的旅店1级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 旅店1级 | 旧公测译文: 旅店1级 (旧EN: Caroline Level 1) | 命中词汇: Caroline=卡罗琳
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.caroline.level2.carolineVendorLevel2.name`** — EN: `Caroline's Tavern Level 2`
+  - **定稿译法**：卡罗琳的旅店2级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 旅店2级 | 旧公测译文: 旅店2级 (旧EN: Caroline Level 2) | 命中词汇: Caroline=卡罗琳
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.caroline.level3.carolineVendorLevel3.name`** — EN: `Caroline's Tavern Level 3`
+  - **定稿译法**：卡罗琳的旅店3级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 旅店3级 | 旧公测译文: 旅店3级 (旧EN: Caroline Level 3) | 命中词汇: Caroline=卡罗琳
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.caroline.level4.carolineVendorLevel4.name`** — EN: `Caroline's Tavern Level 4`
+  - **定稿译法**：卡罗琳的旅店4级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 旅店4级 | 旧公测译文: 旅店4级 (旧EN: Caroline Level 4) | 命中词汇: Caroline=卡罗琳
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.eleanor.level1.enchanterVendorLevel1.name`** — EN: `Eleanor's Enchantment Shop Level 1`
+  - **定稿译法**：埃莉诺的附魔商店1级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 默认附魔师 | 旧公测译文: 默认附魔师 (旧EN: Eleanor Level 1) | 命中词汇: Eleanor=埃莉诺; Enchantment=附魔
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.eleanor.level2.enchanterVendorLevel2.name`** — EN: `Eleanor's Enchantment Shop Level 2`
+  - **定稿译法**：埃莉诺的附魔商店2级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 附魔师2级 | 旧公测译文: 附魔师2级 (旧EN: Eleanor Level 2) | 命中词汇: Eleanor=埃莉诺; Enchantment=附魔
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.eleanor.level3.enchanterVendorLevel3.name`** — EN: `Eleanor's Enchantment Shop Level 3`
+  - **定稿译法**：埃莉诺的附魔商店3级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 附魔师3级 | 旧公测译文: 附魔师3级 (旧EN: Eleanor Level 3) | 命中词汇: Eleanor=埃莉诺; Enchantment=附魔
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.eleanor.level4.enchanterVendorLevel4.name`** — EN: `Eleanor's Enchantment Shop Level 4`
+  - **定稿译法**：埃莉诺的附魔商店4级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 附魔师4级 | 旧公测译文: 附魔师4级 (旧EN: Eleanor Level 4) | 命中词汇: Eleanor=埃莉诺; Enchantment=附魔
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.filmore.level1.blacksmithVendorLevel1.name`** — EN: `Fillmore's Smithy Level 1`
+  - **定稿译法**：菲尔莫的铁匠铺1级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁匠1级 | 旧公测译文: 铁匠1级 (旧EN: Filmore Level 1) | 命中词汇: Fillmore=菲尔莫
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.filmore.level2.blacksmithVendorLevel2.name`** — EN: `Fillmore's Smithy Level 2`
+  - **定稿译法**：菲尔莫的铁匠铺2级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁匠2级 | 旧公测译文: 铁匠2级 (旧EN: Filmore Level 2) | 命中词汇: Fillmore=菲尔莫
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.filmore.level3.blacksmithVendorLevel3.name`** — EN: `Fillmore's Smithy Level 3`
+  - **定稿译法**：菲尔莫的铁匠铺3级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁匠3级 | 旧公测译文: 铁匠3级 (旧EN: Filmore Level 3) | 命中词汇: Fillmore=菲尔莫
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.filmore.level4.blacksmithVendorLevel4.name`** — EN: `Fillmore's Smithy Level 4`
+  - **定稿译法**：菲尔莫的铁匠铺4级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 铁匠4级 | 旧公测译文: 铁匠4级 (旧EN: Filmore Level 4) | 命中词汇: Fillmore=菲尔莫
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.gordon.level1.gordonVendorLevel1.name`** — EN: `Gordon's Pantry Level 1`
+  - **定稿译法**：戈登的餐馆1级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 厨师1级 | 旧公测译文: 厨师1级 (旧EN: Gordon Level 1) | 命中词汇: Gordon=戈登
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.gordon.level2.gordonVendorLevel2.name`** — EN: `Gordon's Pantry Level 2`
+  - **定稿译法**：戈登的餐馆2级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 厨师2级 | 旧公测译文: 厨师2级 (旧EN: Gordon Level 2) | 命中词汇: Gordon=戈登
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.gordon.level4.gordonVendorLevel4.name`** — EN: `Gordon's Pantry Level 4`
+  - **定稿译法**：戈登的餐馆4级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 厨师4级 | 旧公测译文: 厨师4级 (旧EN: Gordon Level 4) | 命中词汇: Gordon=戈登
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.grinnich.level1.merchantVendorLevel1.name`** — EN: `Grinnich's General Goods Level 1`
+  - **定稿译法**：格林尼奇的市场摊位1级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 默认商人 | 旧公测译文: 默认商人 (旧EN: Grinnich Level 1) | 命中词汇: Grinnich=格林尼奇
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.grinnich.level2.merchantVendorLevel2.name`** — EN: `Grinnich's General Goods Level 2`
+  - **定稿译法**：格林尼奇的市场摊位2级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 商人2级 | 旧公测译文: 商人2级 (旧EN: Grinnich Level 2) | 命中词汇: Grinnich=格林尼奇
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.grinnich.level3.merchantVendorLevel3.name`** — EN: `Grinnich's General Goods Level 3`
+  - **定稿译法**：格林尼奇的市场摊位3级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 商人3级 | 旧公测译文: 商人3级 (旧EN: Grinnich Level 3) | 命中词汇: Grinnich=格林尼奇
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.grinnich.level4.merchantVendorLevel4.name`** — EN: `Grinnich's General Goods Level 4`
+  - **定稿译法**：格林尼奇的市场摊位4级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 商人4级 | 旧公测译文: 商人4级 (旧EN: Grinnich Level 4) | 命中词汇: Grinnich=格林尼奇
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.markos.level1.alchemistVendorLevel1.name`** — EN: `Markos' Alchemy Stand Level 1`
+  - **定稿译法**：马科斯的炼金摊位1级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 默认炼金术士 | 旧公测译文: 默认炼金术士 (旧EN: Markos Level 1) | 命中词汇: Markos=马科斯
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.markos.level2.alchemistVendorLevel2.name`** — EN: `Markos' Alchemy Stand Level 2`
+  - **定稿译法**：马科斯的炼金摊位2级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 炼金术士2级 | 旧公测译文: 炼金术士2级 (旧EN: Markos Level 2) | 命中词汇: Markos=马科斯
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.mirabelleAndMeriweather.level1.mirabelleAndMeriweatherVendorLevel1.name`** — EN: `Mira and Meri's Tailor Shop Level 1`
+  - **定稿译法**：米拉和梅丽的裁缝铺1级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 默认裁缝 | 旧公测译文: 默认裁缝 (旧EN: Mira and Meri Level 1)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.mirabelleAndMeriweather.level2.mirabelleAndMeriweatherVendorLevel2.name`** — EN: `Mira and Meri's Tailor Shop Level 2`
+  - **定稿译法**：米拉和梅丽的裁缝铺2级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裁缝2级 | 旧公测译文: 裁缝2级 (旧EN: Mira and Meri Level 2)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.mirabelleAndMeriweather.level3.mirabelleAndMeriweatherVendorLevel3.name`** — EN: `Mira and Meri's Tailor Shop Level 3`
+  - **定稿译法**：米拉和梅丽的裁缝铺3级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裁缝3级 | 旧公测译文: 裁缝3级 (旧EN: Mira and Meri Level 3)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.mirabelleAndMeriweather.level4.mirabelleAndMeriweatherVendorLevel4.name`** — EN: `Mira and Meri's Tailor Shop Level 4`
+  - **定稿译法**：米拉和梅丽的裁缝铺4级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 裁缝4级 | 旧公测译文: 裁缝4级 (旧EN: Mira and Meri Level 4)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.whittacker.level1.woodcrafterVendorLevel1.name`** — EN: `Whittacker's Crafting Shack Level 1`
+  - **定稿译法**：惠特克的手工小屋1级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 默认木匠 | 旧公测译文: 默认木匠 (旧EN: Whittaker Level 1) | 命中词汇: Whittacker=惠特克
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.whittacker.level2.woodcrafterVendorLevel2.name`** — EN: `Whittacker's Crafting Shack Level 2`
+  - **定稿译法**：惠特克的手工小屋2级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 木匠2级 | 旧公测译文: 木匠2级 (旧EN: Whittaker Level 2) | 命中词汇: Whittacker=惠特克
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.danos.vendorUpgrades.whittacker.level3.woodcrafterVendorLevel3.name`** — EN: `Whittacker's Crafting Shack Level 3`
+  - **定稿译法**：惠特克的手工小屋3级
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 木匠3级 | 旧公测译文: 木匠3级 (旧EN: Whittaker Level 3) | 命中词汇: Whittacker=惠特克
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`activities.npc.finley.sacrament.sacramentRareItemMerchant.description`** — EN: `Finley's Finest Finds is now open for business.`
+  - **定稿译法**：芬利的稀世珍宝现已开业。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 芬利的稀世珍宝现已开业。 | 旧公测译文: 芬利的稀世珍宝现已开业。 (旧EN: Finley's Finest Finds is now open for bussiness.) | 命中词汇: Finley=芬利
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+
+### 很可能出现的位置：新手引导 / 屏幕提示 / 交互按键提示
+
+- [x] **`ui.hints.combat.hintUseSpecialsReminder`** — EN: `Your <color=#F2E6BD>Focus is full</color>! Hold [rightBumper] and press [run], [cancel], [attack] or [interact] to <color=#F2E6BD>use your skills</color>.`
+  - **定稿译法**：你的<color=#F2E6BD>专注已满</color>！长按[rightBumper]并按[run]、[cancel]、[attack]或[interact]以<color=#F2E6BD>使用技能</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：官中基础包译文: 你的<color=#F2E6BD>专注已满</color>！长按[rightBumper]并按[run]、[cancel]、[attack]或[interact]以<color=#F2E6BD>使用技能</color>。 | 旧公测译文: 你的<color=#F2E6BD>专注已满</color>！长按[rightBumper]并按[run]、[cancel]、[attack]或[interact]以<color=#F2E6BD>使用技能</color>。 (旧EN: Your <color=#F2E6BD>Focus is full</color>! Hold [rightBumper] and press [run] , [cancel] , [attack] or [interact] to <color=#F2E6BD>use your skills</color>.) | 命中词汇: Focus=专注
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.hints.housing.cycleSelection`** — EN: `{0} Cycle`
+  - **定稿译法**：{0} 切换
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.hints.inLineHints.shortCure`** — EN: `Cure`
+  - **定稿译法**：治疗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.hints.inLineHints.shortCureCrop`** — EN: `Cure {0}`
+  - **定稿译法**：治疗{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.hints.inLineHints.shortHarvestCrop`** — EN: `Harvest {0}`
+  - **定稿译法**：收获{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.71] Harvest => 收获 (ui.hints.inLineHints.shortHarvest)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.hints.inLineHints.shortPlaceLute`** — EN: `Place Lute`
+  - **定稿译法**：放置鲁特琴
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.hints.inLineHints.shorthintScrubStatue`** — EN: `Scrub Statue`
+  - **定稿译法**：擦洗雕像
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.hints.shipTutorial.hintFocusAttackShipPrologue`** — EN: `You gain <color=#F2E6BD>Focus</color> every time you <color=#F2E6BD>attack</color> or <color=#F2E6BD>parry</color> your foes. \n  \nOnce you have enough focus, you can perform powerful <color=#F2E6BD>Focus Attacks</color> by holding [rightBumper] and pressing [attack] | [interact] | [cancel] or [run].\n\n<color=#F2E6BD>Focus Attacks</color> do not consume <color=#F2E6BD>stamina</color>.`
+  - **定稿译法**：<color=#F2E6BD>专注</color>会在你每次<color=#F2E6BD>攻击</color>或<color=#F2E6BD>招架</color>敌人时增加。
+
+专注足够时，要施展强力的<color=#F2E6BD>专注攻击</color>，请按住[rightBumper]，再按[attack]、[interact]、[cancel]或[run]。
+
+<color=#F2E6BD>专注攻击</color>不会消耗<color=#F2E6BD>体力</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：worldscenes_scenes_shipprologuea_a6eb43ccde5addef0527540eeaec122f.bundle
+  - **线索与候选**：官中基础包译文: 你每一次<color=#F2E6BD>攻击</color>敌人或<color=#F2E6BD>格挡</color>敌人的攻击时都会获得<color=#F2E6BD>专注</color>。
+
+当你拥有足够的专注时，就可以通过长按[rightBumper]并按[attack]、[interact]、[cancel]或[run]以进行强力的<color=#F2E6BD>专注攻击</color>。
+
+<color=#F2E6BD>专注攻击</color>不会消耗<color=#F2E6BD>体力</color>。 | 旧公测译文: 你每一次<color=#F2E6BD>攻击</color>敌人或<color=#F2E6BD>格挡</color>敌人的攻击时都会获得<color=#F2E6BD>专注</color>。
+
+当你拥有足够的专注时，就可以通过长按[rightBumper]并按[attack]、[interact]、[cancel]或[run]以进行强力的<color=#F2E6BD>专注攻击</color>。
+
+<color=#F2E6BD>专注攻击</color>不会消耗<color=#F2E6BD>体力</color>。 (旧EN: You gain <color=#F2E6BD>Focus</color> every time you <color=#F2E6BD>attack</color> or <color=#F2E6BD>parry</color> your foes. 
+  
+Once you have enough focus, you can perform powerful <color=#F2E6BD>Focus Attacks</color> by holding [rightBumper] and pressing [attack] | [interact] | [cancel] or [run] .
+
+<color=#F2E6BD>Focus Attacks</color> do not consume <color=#F2E6BD>stamina</color>.) | 命中词汇: Focus=专注; Stamina=体力; Parry=招架
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.hints.worlds.sacrament.doorToCaroline`** — EN: `Press [interact] to <color=#F2E6BD>enter Caroline's Tavern</color>.`
+  - **定稿译法**：按[interact]键<color=#F2E6BD>进入卡罗琳的旅店</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：worldscenes_scenes_sacramenta_f46b73dcd4d32b60ae145218a96ffd3f.bundle
+  - **线索与候选**：官中基础包译文: 按[interact]键<color=#F2E6BD>进入卡罗琳的旅店</color>。 | 旧公测译文: 按[interact]键<color=#F2E6BD>进入卡罗琳的旅店</color>。 (旧EN: Press [interact] to <color=#F2E6BD>enter Caroline's Inn</color>.) | 命中词汇: Caroline=卡罗琳
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.tutorials.mechanics.fishDifficulty.title`** — EN: `Fish Difficulty`
+  - **定稿译法**：钓鱼难度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：参考[0.76] Difficulty => 难度 (ui.realmsScreen.difficulty)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tutorials.multiplayer.combatbalance.description`** — EN: `When multiple Cerim travel together within a realm, [!sHighlight]more enemies will spawn[/s]; and the health, damage and poise resistance values of enemies will increase.\n\nCerim who are far away in the realm do not affect multiplayer scaling.`
+  - **定稿译法**：多名塞利姆在同一国度结伴同行时，[!sHighlight]会出现更多敌人[/s]，敌人的生命值、伤害和韧性抗性也会提高。
+
+同一国度内相距较远的塞利姆不会影响多人游戏的难度。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 当多名塞里姆在一个国度内结伴同行时，[!sHighlight]会刷新更多敌人[/s]，且敌人的生命值、伤害以及韧性抗性都会提升。
+
+如果你能看到另一名塞利姆的[!sHighlight]肖像[/s]，即表示对方属于你的队伍。国度内距离很远的塞利姆不会影响本地敌人的刷新。 | 旧公测译文: 当多名塞里姆在一个国度内结伴同行时，[!sHighlight]会刷新更多敌人[/s]，且敌人的生命值、伤害以及韧性抗性都会提升。
+
+如果你能看到另一名塞利姆的[!sHighlight]肖像[/s]，即表示对方属于你的队伍。国度内距离很远的塞利姆不会影响本地敌人的刷新。 (旧EN: When multiple Cerim travel together within a realm, [!sHighlight]more enemies will spawn[/s]; and the health, damage and poise resistance values of enemies will increase.
+
+If you can see another Cerim's [!sHighlight]portrait[/s], that means they're part of your group. Cerim who are far away on a realm do not affect local enemy spawning.) | 命中词汇: Cerim=塞利姆; Realm=国度; Poise=韧性
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.tutorials.shipTutorial.sprintJump.side.description`** — EN: `Hold [Parkour] while running to [!sHighlight]jump[/s] across small gaps and [!sHighlight]clamber[/s] onto higher ledges.`
+  - **定稿译法**：奔跑时按住[Parkour]，即可[!sHighlight]跳过[/s]较窄的沟壑，或[!sHighlight]攀上[/s]更高的平台。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: <color=#F2E6BD>冲刺跑出</color>地面或边缘以<color=#F2E6BD>跳跃</color>，并越过较小的缺口。 | 旧公测译文: <color=#F2E6BD>冲刺跑出</color>地面或边缘以<color=#F2E6BD>跳跃</color>，并越过较小的缺口。 (旧EN: <color=#F2E6BD>Sprint off</color> surfaces or ledges to <color=#F2E6BD>jump</color> and get across small gaps.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.tutorials.systems.bountiesChallenges.description`** — EN: `Hunt down bounty targets or complete challenges to claim [!sHighlight]daily[/s] rewards.\n\nPin activities from the [!sHighlight]Activity[/s] screen and then use the [!sHighlight][action_activities_log][/s] to track progress of accepted activities.\n\nUpon completion, visit Randolph to claim your rewards.\n[!sSubtext]Activities can be cancelled at any time.[/s]\n\n[!sHeadingMuted][IconBounty] Bounty Markers[/s]\nActive bounties can be located on the map and next to targets.`
+  - **定稿译法**：追捕悬赏目标或完成挑战，即可领取[!sHighlight]每日[/s]奖励。
+
+在[!sHighlight]活动[/s]界面标记活动，再按[!sHighlight][action_activities_log][/s]即可追踪已接取活动的进度。
+
+完成后，找兰道夫领取奖励。
+[!sSubtext]可随时取消活动。[/s]
+
+[!sHeadingMuted][IconBounty] 悬赏标记[/s]
+进行中的悬赏会在地图上和目标身旁显示标记。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 追捕悬赏目标或完成挑战，可领取[!sHighlight]每日[/s]与[!sHighlight]每周[/s]奖励。
+
+在[!sHighlight]活动[/s]界面中标记活动，随后使用[!sHighlight][action_activities_log][/s]追踪已接受活动的进度。
+
+完成后，找到兰道夫队长领取你的奖励。
+[!sSubtext]活动可随时取消。[/s]
+
+[!sHeadingMuted][IconBounty]悬赏标记[/s]
+追踪中的悬赏会标示在地图和目标附近。 | 旧公测译文: 追捕悬赏目标或完成挑战，可领取[!sHighlight]每日[/s]与[!sHighlight]每周[/s]奖励。
+
+在[!sHighlight]活动[/s]界面中标记活动，随后使用[!sHighlight][action_activities_log][/s]追踪已接受活动的进度。
+
+完成后，找到兰道夫队长领取你的奖励。
+[!sSubtext]活动可随时取消。[/s]
+
+[!sHeadingMuted][IconBounty]悬赏标记[/s]
+追踪中的悬赏会标示在地图和目标附近。 (旧EN: Hunt down bounty targets or complete challenges to claim [!sHighlight]daily[/s] and [!sHighlight]weekly[/s] rewards.
+
+Pin activities from the [!sHighlight]Activity[/s] screen and then use the [!sHighlight][action_activities_log][/s] to track progress of accepted activities.
+
+Upon completion, visit Randolph to claim your rewards.
+[!sSubtext]Activities can be cancelled at any time.[/s]
+
+[!sHeadingMuted][IconBounty] Bounty Markers[/s]
+Active bounties can be located on the map and next to targets.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+
+### 很可能出现的位置：游戏 UI 界面（boardGames）
+
+- [x] **`ui.boardGames.chess.acceptDraw`** — EN: `Accept the draw`
+  - **定稿译法**：接受和棋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.acceptRematch`** — EN: `Accept the rematch`
+  - **定稿译法**：接受再战
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.check`** — EN: `Check!`
+  - **定稿译法**：将军！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.checkmate`** — EN: `Checkmate`
+  - **定稿译法**：将死
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.computer`** — EN: `Computer`
+  - **定稿译法**：电脑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.confirmLeave`** — EN: `Forfeit and leave`
+  - **定稿译法**：认负并离开
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.confirmResign`** — EN: `Resign the game`
+  - **定稿译法**：本局认输
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.drawAgreed`** — EN: `Draw agreed`
+  - **定稿译法**：已达成和棋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.drawOffered`** — EN: `Draw offered`
+  - **定稿译法**：已提出和棋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.drawTitle`** — EN: `Draw`
+  - **定稿译法**：和棋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.emptySeat`** — EN: `Empty seat`
+  - **定稿译法**：空位
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：参考[0.67] Empty => 空 (ui.common.empty)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.gameOver`** — EN: `Game over`
+  - **定稿译法**：对局结束
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.keepPlaying`** — EN: `Keep playing`
+  - **定稿译法**：继续对局
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.leave`** — EN: `Leave the table`
+  - **定稿译法**：离开棋桌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.lossTitle`** — EN: `You lose`
+  - **定稿译法**：你输了
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.moveNumber`** — EN: `Move {0}`
+  - **定稿译法**：第{0}步
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：参考[0.80] Remove {0}? => 删除 {0}？ (ui.common.removeXQuestion)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.offerDraw`** — EN: `Offer a draw`
+  - **定稿译法**：提出和棋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.opponentResigned`** — EN: `{0} resigned`
+  - **定稿译法**：{0}已认输
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.opponentToMove`** — EN: `{0} to move`
+  - **定稿译法**：轮到{0}走棋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **线索与候选**：参考[0.75] Move {0} to slot {1}? => 要将{0}移动至{1}栏位吗？ (ui.runeScreen.movePrompt)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.playVsAi`** — EN: `Play the computer`
+  - **定稿译法**：对战电脑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.playsBlack`** — EN: `Plays black`
+  - **定稿译法**：执黑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.playsWhite`** — EN: `Plays white`
+  - **定稿译法**：执白
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.rematch`** — EN: `Rematch`
+  - **定稿译法**：再战
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.rematchRequested`** — EN: `Rematch requested`
+  - **定稿译法**：已请求再战
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.resign`** — EN: `Resign`
+  - **定稿译法**：认输
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.stalemate`** — EN: `Stalemate`
+  - **定稿译法**：逼和
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.thinking`** — EN: `thinking`
+  - **定稿译法**：思考中
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.title`** — EN: `Chess`
+  - **定稿译法**：国际象棋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.unknownPlayer`** — EN: `Traveller`
+  - **定稿译法**：旅行者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.winTitle`** — EN: `You win!`
+  - **定稿译法**：你赢了！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.youPlayBlack`** — EN: `You play black`
+  - **定稿译法**：你执黑
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.youPlayWhite`** — EN: `You play white`
+  - **定稿译法**：你执白
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.youResigned`** — EN: `You resigned`
+  - **定稿译法**：你已认输
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.chess.yourMove`** — EN: `Your move`
+  - **定稿译法**：轮到你走棋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.clearedTitle`** — EN: `Cleared!`
+  - **定稿译法**：全部消除！
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.finishedHeadline`** — EN: `Game over`
+  - **定稿译法**：对局结束
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.keepPlaying`** — EN: `Keep playing`
+  - **定稿译法**：继续对局
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.leave`** — EN: `Leave the table`
+  - **定稿译法**：离开牌桌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.movesLabel`** — EN: `Moves available`
+  - **定稿译法**：可配对数
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：显示当前可匹配的牌对数量。
+- [x] **`ui.boardGames.mahjong.newGame`** — EN: `New layout`
+  - **定稿译法**：新牌局
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.noMovesHeadline`** — EN: `No moves left`
+  - **定稿译法**：已无可配对的牌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.outOfMovesTitle`** — EN: `Out of moves`
+  - **定稿译法**：无法继续配对
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.pairsCount`** — EN: `Pairs: {0}`
+  - **定稿译法**：配对数：{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.playingHeadline`** — EN: `Find matching pairs`
+  - **定稿译法**：找出牌面相同的两张牌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.shuffle`** — EN: `Shuffle`
+  - **定稿译法**：洗牌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.tilesLeftLabel`** — EN: `Tiles left`
+  - **定稿译法**：剩余牌数
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.title`** — EN: `Shanghai`
+  - **定稿译法**：上海麻将
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.boardGames.mahjong.unknownPlayer`** — EN: `Traveller`
+  - **定稿译法**：旅行者
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：pooled_prefabs_assets_all(通用UI/交互预制体)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（characterCreation）
+
+- [x] **`ui.characterCreation.bodyAbdomen`** — EN: `Abdomen`
+  - **定稿译法**：腹部
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.bodyArms`** — EN: `Arms`
+  - **定稿译法**：手臂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **线索与候选**：参考[0.67] Arms Collector => 武器收藏家 (achievementDiscoverWeapons30Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.bodyChest`** — EN: `Chest`
+  - **定稿译法**：胸部
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **线索与候选**：参考[0.67] Community Chest => 社区储物箱 (entities.interactives.chests.chest.communityChestData.assetContainerNameRef) | 参考[0.67] House Chest => 房屋储物箱 (entities.items.houseItems.furniture.chests.mediumChest.mediumChestData.assetContainerNameRef) | 参考[0.67] Medium Chest => 中号箱子 (items.houseItems.furniture.chests.mediumChest.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.bodyHead`** — EN: `Head`
+  - **定稿译法**：头部
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.bodyLegs`** — EN: `Legs`
+  - **定稿译法**：腿部
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **线索与候选**：参考[0.67] Bastard's Legs => 恶种的裤子 (items.gear.armor.tier2.boarskinBastard.boarskinBastardPants.Name) | 参考[0.67] Grifkin's Legs => 格里夫族的护腿 (items.gear.armor.tier4.goatman.grifkinsLegs.Name) | 参考[0.67] Taleweaver's Legs => 叙史者裤子 (items.gear.armor.tier4.winnick.heroWinnickPants.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.bodyTattoos`** — EN: `Body Tattoos`
+  - **定稿译法**：身体纹身
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **线索与候选**：参考[0.67] Body => 身体 (items.categories.body)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.checkBones`** — EN: `Cheekbones`
+  - **定稿译法**：颧骨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.chinBackwards`** — EN: `Chin Depth`
+  - **定稿译法**：颌部深度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.eyebrows`** — EN: `Eyebrows`
+  - **定稿译法**：眉毛
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **线索与候选**：参考[0.67] Eyebrows position => 眉毛位置 (ui.characterCreation.eyebrowsPosition)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.eyebrowsFrown`** — EN: `Brow Frown`
+  - **定稿译法**：皱眉程度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.eyesRotate`** — EN: `Eye Rotation`
+  - **定稿译法**：眼睛倾斜角度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.eyesSquint`** — EN: `Eye Squint`
+  - **定稿译法**：眯眼程度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.hairline`** — EN: `Hairline`
+  - **定稿译法**：发际线
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.headTattoos`** — EN: `Head Tattoos\n`
+  - **定稿译法**：头部纹身
+
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.mouthCorners`** — EN: `Mouth Corners`
+  - **定稿译法**：嘴角
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **线索与候选**：参考[0.67] Mouth => 嘴巴 (ui.common.mouth)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.noseBridge`** — EN: `Nose Bridge`
+  - **定稿译法**：鼻梁
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.noseForward`** — EN: `Nose Protrusion`
+  - **定稿译法**：鼻子突出度
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.nostrils`** — EN: `Nostrils`
+  - **定稿译法**：鼻孔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.randomizeButton`** — EN: `Randomize`
+  - **定稿译法**：随机生成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.skinTones`** — EN: `Skin Tone`
+  - **定稿译法**：肤色
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.characterCreation.stubble`** — EN: `Stubble`
+  - **定稿译法**：胡茬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：worldscenes_scenes_mainmenu_87905abe4fb615f3530f44511275e170.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（classes）
+
+- [x] **`ui.classes.gainClassTrait`** — EN: `Gain {0}`
+  - **定稿译法**：获得{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：参考[0.67] Gain {0} [StatLifesteal] <b>Lifesteal</b> => 获得{0}[StatLifesteal]<b>生命值吸取</b> (boons.unique.health.lifeblood.Description) | 参考[0.67] Gain {0} [StatThorns] <b>Thorns</b> => 获得{0}[StatThorns]<b>荆棘效果</b> (enchantments.thornsIncreased.Description)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（compendium）
+
+- [x] **`ui.compendium.encounters.extremeDifficulty`** — EN: `Extreme`
+  - **定稿译法**：极难
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（crucible）
+
+- [x] **`ui.crucible.statueContributionMenu.selectOffering`** — EN: `Select an Offering`
+  - **定稿译法**：选择献祭道具
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.67] Make an Offering => 献祭 (ui.hints.inLineHints.shorthintMakeOffering)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（hud）
+
+- [x] **`ui.hud.plagueEscalationLives`** — EN: `Lives`
+  - **定稿译法**：剩余命数
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（inputBinding）
+
+- [x] **`ui.inputBinding.categories.farming`** — EN: `Farming`
+  - **定稿译法**：农耕
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.inputBinding.farmingApplyFertilizer`** — EN: `Apply Fertilizer`
+  - **定稿译法**：施肥
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：参考[0.73] Fertilizer => 肥料 (items.type.fertilizer) | 参考[0.67] Peat Fertilizer => 泥炭肥 (items.farming.fertilizers.peatFertilizer.Name) | 参考[0.67] Apply => 应用 (ui.common.apply)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.inputBinding.farmingCycleCure`** — EN: `Cycle Plague Cure`
+  - **定稿译法**：切换瘟疫治疗剂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.inputBinding.farmingCycleTool`** — EN: `Cycle Farm Tool`
+  - **定稿译法**：切换农具
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.inputBinding.farmingPlantSeed`** — EN: `Plant Seed`
+  - **定稿译法**：播种
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.inputBinding.farmingUseTool`** — EN: `Use Farm Tool`
+  - **定稿译法**：使用农具
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（inventory）
+
+- [x] **`ui.inventory.potentialPoints`** — EN: `Potential Points: {0}`
+  - **定稿译法**：潜能点数：{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（languages）
+
+- [x] **`ui.languages.turkish`** — EN: `Türkçe (Turkish)`
+  - **定稿译法**：Türkçe（土耳其语）
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（loadingScreenHints）
+
+- [x] **`ui.loadingScreenHints.captainRandolph`** — EN: `Captain Randolph offers a regular rotation of bounties and challenges. Completing these offers a chance to improve gear and increase experience.`
+  - **定稿译法**：兰道夫队长会定期更换悬赏和挑战。完成后有机会强化装备并获得经验。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 兰道夫队长是圣城守卫的队长，会发布持续轮替的悬赏与挑战。完成这些任务有助于提升装备并获取经验。 | 旧公测译文: 兰道夫队长是圣城守卫的队长，会发布持续轮替的悬赏与挑战。完成这些任务有助于提升装备并获取经验。 (旧EN: Captain Randolph is leader of Sacrament's Guard. He offers a changing rotation of bounties and challenges. Completing these is a vital tool to improve gear and increase experience.) | 命中词汇: Captain Randolph=兰道夫队长
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.fallenEmbers`** — EN: `Fallen Embers can be used to add enchantments or re-roll enchantments on magical and plagued gear.`
+  - **定稿译法**：堕落余烬可用于为魔法和染疫装备添加或重掷附魔。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 堕落余烬可用于添加附魔或重置魔法和染疫装备的附魔，在试炼中解锁后，也可用于重新分配属性点。 | 旧公测译文: 堕落余烬可用于添加附魔或重置魔法和染疫装备的附魔，在试炼中解锁后，也可用于重新分配属性点。 (旧EN: Fallen Embers can be used to add enchantments or re-roll enchantments on magical and plagued gear. They can also be used to reassign attribute points once unlocked from the Crucible.) | 命中词汇: Fallen Ember=堕落余烬; Enchantment=附魔
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.fillmore`** — EN: `Fillmore the blacksmith can repair and upgrade weapons, as well as sell additional weapons and blueprints. Upgrade his station with Maker Danos to unlock refined resources and his anvil crafting station.`
+  - **定稿译法**：铁匠菲尔莫可以修理和升级武器，也出售武器和制作图。找匠人达诺斯升级铁匠铺，即可解锁精炼资源和铁砧。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 铁匠菲尔莫可以修理并升级武器，同时出售武器和武器制作图。通过匠人达诺斯升级其设施以解锁精炼资源和他的铁砧。 | 旧公测译文: 铁匠菲尔莫可以修理并升级武器，同时出售武器和武器制作图。通过匠人达诺斯升级其设施以解锁精炼资源和他的铁砧。 (旧EN: Fillmore the blacksmith can repair and upgrade weapons, as well as sell additional weapons and weapon blueprints. Upgrade his station with Maker Danos to unlock refined resources and his anvil crafting station.) | 命中词汇: Fillmore=菲尔莫; Danos=达诺斯
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.finley`** — EN: `Once unlocked, Finley the rare items merchant sells items that can be especially hard to obtain. Find him hunting oddities in various places on Isola Sacra.`
+  - **定稿译法**：解锁后，稀有物品商人芬利会出售尤为难以获取的物品。你可以在圣地岛各处找到正在搜寻奇珍异宝的他。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 解锁后，稀有物品商人芬利会出售难以获取的物品。但他只在特定时间现身圣城。 | 旧公测译文: 解锁后，稀有物品商人芬利会出售难以获取的物品。但他只在特定时间现身圣城。 (旧EN: Once unlocked, Finley the rare items merchant sells items that can be especially hard to obtain. However he only appears at specific times in Sacrament.) | 命中词汇: Isola Sacra=圣地岛; Finley=芬利
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.gordon`** — EN: `Gordon the cook sells cooked meals and raw ingredients. He can also teach you new recipes and help you to heal more during combat.`
+  - **定稿译法**：厨师戈登出售菜肴和生鲜食材。他还能教你新食谱，帮你在战斗中恢复更多生命值。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 厨师戈登出售饭菜和烹饪材料。前往匠人达诺斯附近的抄写台可以解锁更多食谱。 | 旧公测译文: 厨师戈登出售饭菜和烹饪材料。前往匠人达诺斯附近的抄写台可以解锁更多食谱。 (旧EN: Gordon the cook sells meals and cooking ingredients. Visit the Scribe Table near Maker Danos in order to unlock additional recipes.) | 命中词汇: Gordon=戈登
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.grinnich`** — EN: `Grinnich the merchant sells a wide array of items to improve your journey. He can also restock all vendors for a price.`
+  - **定稿译法**：商人格林尼奇出售多种对你的旅途大有裨益的物品。你也可以花钱让他为所有商人补货。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 商人格林尼奇出售多种对你的旅途大有裨益的物品。他会定期补充商品库存。 | 旧公测译文: 商人格林尼奇出售多种对你的旅途大有裨益的物品。他会定期补充商品库存。 (旧EN: Grinnich the merchant sells a wide array of items to improve your journey. His wares are regularly restocked.) | 命中词汇: Grinnich=格林尼奇
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.housing1`** — EN: `There are houses available for purchase throughout Sacrament. You can buy or sell a home by interacting with the sign posted outside.`
+  - **定稿译法**：圣城各处都有房产可供购买。你可以通过与房外的招牌互动来购买或出售房屋。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 圣城有若干处房产可供购买。你可以通过与房外的招牌进行互动以购买或出售房子。  | 旧公测译文: 圣城有若干处房产可供购买。你可以通过与房外的招牌进行互动以购买或出售房子。  (旧EN: There are several houses in Sacrament available for purchase. You can buy or sell a home by interacting with the sign posted outside. ) | 命中词汇: Sacrament=圣城
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.housing2`** — EN: `Once you own a home, you can buy furniture, crafting equipment, and decorations to customize your space. Some houses come with a farm plot for planting and growing food.`
+  - **定稿译法**：拥有房屋后，你可以购买家具、制作设备和装饰品来装点自己的空间。部分房屋还带有农田，可以种植作物。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 当拥有一幢房屋之后，你还可以购买家具、打造装备、并装饰和自定义你的房子。 | 旧公测译文: 当拥有一幢房屋之后，你还可以购买家具、打造装备、并装饰和自定义你的房子。 (旧EN: Once you own a home, you can buy furniture, crafting equipment, and decorations to customize your space.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.infusionEnchantments`** — EN: `Infusions convert weapon damage to a specific elemental damage type. You can gain permanent infusions from gem fusions and class traits as well as temporary infusions from oils, runes and class traits.`
+  - **定稿译法**：注入可将武器伤害转化为特定的元素伤害类型。你可以通过宝石融合与职业特质获得永久性注入，也可以通过武器油、符文与职业特质获得暂时性注入。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 注入可将武器伤害转化为特定的元素伤害类型。你可以通过宝石和词缀获得永久性注入，通过武器油获得暂时性注入。 | 旧公测译文: 注入可将武器伤害转化为特定的元素伤害类型。你可以通过宝石和词缀获得永久性注入，通过武器油获得暂时性注入。 (旧EN: Infusions convert weapon damage to a specific elemental damage type. You can gain permanent infusions from gems & facets and temporary infusions from oils.) | 命中词汇: Rune=符文; Traits=特质; Classes=职业
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.makerDanos`** — EN: `Visit Maker Danos to upgrade vendor stalls, and undertake various building projects to improve the city.`
+  - **定稿译法**：前往匠人达诺斯处升级商贩摊位，并开展各类建设项目以改善圣城。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 前往匠人达诺斯处升级商贩摊位或购买可在房屋内使用的制作设施和精炼设施，并启动各类建设项目以打造升级圣城。 | 旧公测译文: 前往匠人达诺斯处升级商贩摊位或购买可在房屋内使用的制作设施和精炼设施，并启动各类建设项目以打造升级圣城。 (旧EN: Visit Maker Danos to upgrade vendor stalls, purchase crafting stations and refineries for your house, and undertake various building projects to improve the city.) | 命中词汇: Danos=达诺斯
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.mirabelleAndMeriweather`** — EN: `Mirabelle and Meriweather the tailor sisters can repair and upgrade armor, upgrade your bags, as well as sell additional armor. Upgrade their station with Maker Danos to gain access to their spinning wheel and leather tanning bench.`
+  - **定稿译法**：裁缝姐妹米拉贝尔和梅丽韦瑟可以修理和升级护甲、扩充背包，也出售护甲。找匠人达诺斯升级裁缝铺，即可使用她们的纺车和鞣革架。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 裁缝姐妹米拉贝尔和梅丽韦瑟可以修理并升级盔甲，同时出售盔甲和盔甲制作图。通过匠人达诺斯升级其设施可解锁她们的纺车和鞣革架。 | 旧公测译文: 裁缝姐妹米拉贝尔和梅丽韦瑟可以修理并升级盔甲，同时出售盔甲和盔甲制作图。通过匠人达诺斯升级其设施可解锁她们的纺车和鞣革架。 (旧EN: Mirabelle and Meriweather the tailor sisters can repair and upgrade armor, as well as sell additional armor and blueprints. Upgrade their station with Maker Danos to gain access to their spinning wheel and leather tanning bench.) | 命中词汇: Danos=达诺斯
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.poise`** — EN: `Both enemies and players have a poise bar that increases through various combat actions. If a poise bar is filled, poise is broken, and they are temporarily staggered.`
+  - **定稿译法**：敌人和玩家都有韧性槽。各种战斗动作都会使韧性槽逐渐蓄满。蓄满后，角色会破韧并短暂陷入硬直。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 敌人和玩家都拥有韧性槽，收到攻击时会增加韧性。韧性槽满后，玩家或敌人将被破韧，会暂时陷入硬直。 | 旧公测译文: 敌人和玩家都拥有韧性槽，收到攻击时会增加韧性。韧性槽满后，玩家或敌人将被破韧，会暂时陷入硬直。 (旧EN: Both enemies and players have a poise bar that increases as damage is dealt. If a poise bar fills, a player or enemy's poise is broken, and they are temporarily staggered.) | 命中词汇: Poise=韧性
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.runes2`** — EN: `Some runes affix to your weapons, while others affix to you directly. Many weapons come with a rune, unlock that rune to slot into other weapons via the Class Screen.`
+  - **定稿译法**：有些符文装在武器上，有些则直接装备在角色身上。许多武器自带符文，解锁后就能通过职业界面将这些符文装到其他武器上。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 部分符文可应用于武器，其他则直接应用于你本身。许多武器自带符文，附魔师埃莉诺还可为你的武器或你本身附着额外符文。 | 旧公测译文: 部分符文可应用于武器，其他则直接应用于你本身。许多武器自带符文，附魔师埃莉诺还可为你的武器或你本身附着额外符文。 (旧EN: Some runes affix to your weapons, while others affix to you directly. Many weapons come with a rune, and Eleanor the enchanter can socket additional runes into your weapons or person.) | 命中词汇: Rune=符文; Classes=职业
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+- [x] **`ui.loadingScreenHints.whispers`** — EN: `Any Cerim Whisper will allow you to travel instantly to Upgraded Whispers. Upon death, you will be spoken anew at the last Whisper you visited.`
+  - **定稿译法**：任何塞利姆低语都能让你立即传送至已升级的低语。死亡后，你会在最后访问的低语处复活。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：官中基础包译文: 你可以在塞利姆低语处保存你的进度或立即传送至特定低语处。死亡时，你穿戴的装备会损失耐久值，但你会在最后一个访问的低语处复活。 | 旧公测译文: 你可以在塞利姆低语处保存你的进度或立即传送至特定低语处。死亡时，你穿戴的装备会损失耐久值，但你会在最后一个访问的低语处复活。 (旧EN: At Cerim Whispers, you can record your progress, as well as travel instantly to certain Whispers. Upon death, your equipped gear will incur a durability loss, but you will be spoken anew at the last Whisper you visited.) | 命中词汇: Cerim=塞利姆; Whisper=低语
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
+
+### 很可能出现的位置：游戏 UI 界面（map）
+
+- [x] **`ui.map.track`** — EN: `Track`
+  - **定稿译法**：追踪
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（notifications）
+
+- [x] **`ui.notifications.plagueEscalation`** — EN: `Plague Escalation`
+  - **定稿译法**：瘟疫升阶
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：命中词汇: Plague=瘟疫
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：与教程标题“瘟疫升阶”一致。
+
+### 很可能出现的位置：游戏 UI 界面（plagueBurn）
+
+- [x] **`ui.plagueBurn.offerTornEffigy`** — EN: `Offer`
+  - **定稿译法**：献祭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonFarmSuppliesPlagueSystemReward`** — EN: `Seeds, Fertilizer`
+  - **定稿译法**：种子、肥料
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.70] Fertilizer => 肥料 (items.type.fertilizer) | 参考[0.67] Seeds => 种子 (items.categories.seed)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonForagingPlagueSystemReward`** — EN: `Stone, Plants`
+  - **定稿译法**：石料、植物
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonHerbsAndRootsPlagueSystemReward`** — EN: `Root`
+  - **定稿译法**：根茎
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Artemisia Root => 青蒿根 (items.cookingIngredients.roots.artemisiaRoot.Name) | 参考[0.67] Dracaena Root => 龙血树根 (items.cookingIngredients.roots.dracaenaRoot.Name) | 参考[0.67] Grimradish Root => 鬼萝卜根 (items.cookingIngredients.roots.grimradishRoot.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonHidesPlagueSystemReward`** — EN: `Hide`
+  - **定稿译法**：兽皮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Basic Hide => 初级兽皮 (items.craftingMaterials.hides.basicHide.Name) | 参考[0.67] Fine Hide => 精致兽皮 (items.craftingMaterials.hides.fineHide.Name) | 参考[0.67] Pristine Hide => 原始兽皮 (items.craftingMaterials.hides.pristineHide.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonHuntingPlagueSystemReward`** — EN: `Meat, Hide`
+  - **定稿译法**：肉类、兽皮
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonLarderPlagueSystemReward`** — EN: `Meat, Fish`
+  - **定稿译法**：肉类、鱼类
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonLooseGemPlagueSystemReward`** — EN: `Random Gem`
+  - **定稿译法**：随机宝石
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonOreHaulPlagueSystemReward`** — EN: `Ore`
+  - **定稿译法**：矿石
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonProvisionsPlagueSystemReward`** — EN: `Food, Potion`
+  - **定稿译法**：食物、药剂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Potion => 药剂 (items.type.potion)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonQuarryPlagueSystemReward`** — EN: `Stone, Coal`
+  - **定稿译法**：石料、煤炭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonRawMaterialsPlagueSystemReward`** — EN: `Ore, Wood`
+  - **定稿译法**：矿石、木材
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonThreadPlagueSystemReward`** — EN: `Thread`
+  - **定稿译法**：线材
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonTimberPlagueSystemReward`** — EN: `Wood`
+  - **定稿译法**：木材
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Birch Wood => 桦树 (items.craftingMaterials.wood.birchWood.Name) | 参考[0.67] Maple Wood => 枫木 (items.craftingMaterials.wood.mapleWood.Name) | 参考[0.67] Oak Wood => 橡木 (items.craftingMaterials.wood.oakWood.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonTinkeringPlagueSystemReward`** — EN: `Monster Parts, Thread`
+  - **定稿译法**：怪物部件、线材
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.commonToolPlagueSystemReward`** — EN: `Tool`
+  - **定稿译法**：工具
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.80] Tools => 工具 (items.categories.tool)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedArmorPlagueSystemReward`** — EN: `Plagued Armor, Ember`
+  - **定稿译法**：染疫护甲、余烬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedBlueprintsPlagueSystemReward`** — EN: `Blueprint, Ingot`
+  - **定稿译法**：制作图、金属锭
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedBodyArmorPlagueSystemReward`** — EN: `Plagued Body Armor`
+  - **定稿译法**：染疫胸甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.80] Body Armor => 铠甲 (ui.stats.bodyarmor)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedEmberPouchPlagueSystemReward`** — EN: `Random Ember`
+  - **定稿译法**：随机余烬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedGearPlagueSystemReward`** — EN: `Plagued Gear, Ember`
+  - **定稿译法**：染疫装备、余烬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedGemSetPlagueSystemReward`** — EN: `Random Gem`
+  - **定稿译法**：随机宝石
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedGlovesPlagueSystemReward`** — EN: `Plagued Gloves`
+  - **定稿译法**：染疫手套
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Plagued => 染疫者 (entities.npcs.enemies.types.plagued) | 参考[0.67] Plagued => 染疫 (ui.boonScreen.RarityPurple)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedHelmPlagueSystemReward`** — EN: `Plagued Helm`
+  - **定稿译法**：染疫头盔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Plague Helmet => 瘟疫头盔 (ui.hints.inLineHints.shorthintPlagueHelmet) | 参考[0.67] Plagued => 染疫者 (entities.npcs.enemies.types.plagued) | 参考[0.67] Plagued => 染疫 (ui.boonScreen.RarityPurple)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedOffHandPlagueSystemReward`** — EN: `Plagued Off-Hand`
+  - **定稿译法**：染疫副手物品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedPantsPlagueSystemReward`** — EN: `Plagued Pants`
+  - **定稿译法**：染疫裤子
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Plagued => 染疫者 (entities.npcs.enemies.types.plagued) | 参考[0.67] Plagued => 染疫 (ui.boonScreen.RarityPurple)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedRingPlagueSystemReward`** — EN: `Random Ring`
+  - **定稿译法**：随机指环
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedTwoPiecesPlagueSystemReward`** — EN: `Plagued Gear`
+  - **定稿译法**：染疫装备
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Plagued => 染疫者 (entities.npcs.enemies.types.plagued) | 参考[0.67] Plagued => 染疫 (ui.boonScreen.RarityPurple)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.plaguedWeaponPlagueSystemReward`** — EN: `Plagued Weapon, Gem`
+  - **定稿译法**：染疫武器、宝石
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareArsenalPlagueSystemReward`** — EN: `Bomb, Weapon Oil`
+  - **定稿译法**：爆弹、武器油
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.80] Weapon Oil => 武器油 (items.type.weaponOil) | 参考[0.70] Weapon Oils => 武器油 (items.categories.weaponOil)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareBlueprintPlagueSystemReward`** — EN: `Blueprint`
+  - **定稿译法**：制作图
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.70] Estoc Blueprint => 穿刺制作图 (items.scrolls.blueprintsAndPatterns.gear.weapons.estocBlueprint.Name) | 参考[0.67] Assegai Blueprint => 击鬣枪制作图 (items.scrolls.blueprintsAndPatterns.gear.weapons.assegaiBlueprint.Name) | 参考[0.67] Claymore Blueprint => 双刃斩剑制作图 (items.scrolls.blueprintsAndPatterns.gear.weapons.claymoreBlueprint.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareEnchantedBodyArmorPlagueSystemReward`** — EN: `Enchanted Body Armor`
+  - **定稿译法**：附魔胸甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.80] Body Armor => 铠甲 (ui.stats.bodyarmor)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareEnchantedCatalystPlagueSystemReward`** — EN: `Enchanted Catalyst`
+  - **定稿译法**：附魔法器
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareEnchantedClothArmorPlagueSystemReward`** — EN: `Enchanted Cloth Armor`
+  - **定稿译法**：附魔布甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareEnchantedGlovesPlagueSystemReward`** — EN: `Enchanted Gloves`
+  - **定稿译法**：附魔手套
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.69] Enchanted Gear => 附魔装备 (activities.npc.captainRandolph.challenges.tier1.daily.enchantWeapon.enchantWeaponChallenge.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareEnchantedHelmPlagueSystemReward`** — EN: `Enchanted Helm`
+  - **定稿译法**：附魔头盔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Enchanted Gear => 附魔装备 (activities.npc.captainRandolph.challenges.tier1.daily.enchantWeapon.enchantWeaponChallenge.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareEnchantedMeshArmorPlagueSystemReward`** — EN: `Enchanted Mesh Armor`
+  - **定稿译法**：附魔锁甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：命中词汇: Mesh=锁甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareEnchantedOffHandPlagueSystemReward`** — EN: `Enchanted Off-Hand`
+  - **定稿译法**：附魔副手物品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareEnchantedPantsPlagueSystemReward`** — EN: `Enchanted Pants`
+  - **定稿译法**：附魔裤子
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Enchanted Gear => 附魔装备 (activities.npc.captainRandolph.challenges.tier1.daily.enchantWeapon.enchantWeaponChallenge.name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareEnchantedPlateArmorPlagueSystemReward`** — EN: `Enchanted Plate Armor`
+  - **定稿译法**：附魔板甲
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：命中词汇: Plate=板甲
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rarePairOfGemsPlagueSystemReward`** — EN: `Random Gem`
+  - **定稿译法**：随机宝石
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareRefinedMaterialsPlagueSystemReward`** — EN: `Ingot, Planks`
+  - **定稿译法**：金属锭、木板
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Planks => 木板 (items.type.planks)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareRingPlagueSystemReward`** — EN: `Random Ring`
+  - **定稿译法**：随机指环
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareTailoringPlagueSystemReward`** — EN: `Leather, Garment`
+  - **定稿译法**：皮革、织物
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：命中词汇: Garment=织物
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.rareWeaponPlagueSystemReward`** — EN: `Enchanted Weapon, Gem`
+  - **定稿译法**：附魔武器、宝石
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.uniqueClearGemPairPlagueSystemReward`** — EN: `Clear Gem`
+  - **定稿译法**：纯净宝石
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.uniqueClearGemPlagueSystemReward`** — EN: `Clear Gem`
+  - **定稿译法**：纯净宝石
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.uniqueOffHandPlagueSystemReward`** — EN: `Unique Off-Hand`
+  - **定稿译法**：独特副手物品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.uniquePlaguedArmorSetPlagueSystemReward`** — EN: `Plagued Armor Set`
+  - **定稿译法**：染疫护甲套装
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.uniqueRingPlagueSystemReward`** — EN: `Unique Ring`
+  - **定稿译法**：独特指环
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Unique => 独特 (ui.boonScreen.RarityGold)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.uniqueThreePlaguedPiecesPlagueSystemReward`** — EN: `Plagued Gear`
+  - **定稿译法**：染疫装备
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Plagued => 染疫者 (entities.npcs.enemies.types.plagued) | 参考[0.67] Plagued => 染疫 (ui.boonScreen.RarityPurple)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.plagueBurn.rewards.uniqueWeaponPlagueSystemReward`** — EN: `Plagued Weapons`
+  - **定稿译法**：染疫武器
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（playerMenu）
+
+- [x] **`ui.playerMenu.plagueIchor.claimCore`** — EN: `Claim Core`
+  - **定稿译法**：领取核心
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.playerMenu.plagueIchor.researchIchor`** — EN: `Research Ichor`
+  - **定稿译法**：研究脓液
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.67] Research => 研究 (ui.researchRecipes.research)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（repairScreen）
+
+- [x] **`ui.repairScreen.freeRepair`** — EN: `Free Repair`
+  - **定稿译法**：免费修理
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（researchRecipes）
+
+- [x] **`ui.researchRecipes.plusIngredients`** — EN: `+ Ingredients`
+  - **定稿译法**：+ 材料
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[1.00] Ingredients => 食材 (items.categories.ingredient) | 参考[0.84] Ingredient => 食材 (items.type.ingridient)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（statusEffects）
+
+- [x] **`ui.statusEffects.emptyHistoryDescription`** — EN: `No recent effects.`
+  - **定稿译法**：近期没有状态效果。
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.statusEffects.emptyStatusTitle`** — EN: `Empty status slot`
+  - **定稿译法**：空状态栏位
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.statusEffects.historyTitle`** — EN: `Effects History`
+  - **定稿译法**：效果记录
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.statusEffects.remainingTime`** — EN: `Remaining: {0}s`
+  - **定稿译法**：剩余：{0}秒
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.statusEffects.stacks`** — EN: `Stacks: {0}/{1}`
+  - **定稿译法**：层数：{0}/{1}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（tavernGames）
+
+- [x] **`ui.tavernGames.bank`** — EN: `Bank {0}`
+  - **定稿译法**：存分 {0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.challenge`** — EN: `Challenge`
+  - **定稿译法**：挑战
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.93] CHALLENGES => 挑战 (ui.activityScreen.challengesCategoryLabel) | 参考[0.93] Challenges => 挑战 (ui.common.challenges) | 参考[0.67] ABANDON CHALLENGE => 放弃挑战 (ui.activityVendorScreen.abandonChallengeLabel)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.change`** — EN: `Change`
+  - **定稿译法**：更改
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.67] Change Tabs => 更改标签页 (ui.hints.sideNotifications.ui.inventoryTabs.controls1.action)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.diceGameA.name`** — EN: `Shut the Box`
+  - **定稿译法**：合箱骰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.diceGameB.name`** — EN: `Farkle`
+  - **定稿译法**：法克尔
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.diceGameC.name`** — EN: `Battle Box`
+  - **定稿译法**：合箱对决
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.headlineFirstTo`** — EN: `First to {0}`
+  - **定稿译法**：先达 {0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.headlineRound`** — EN: `Round {0}`
+  - **定稿译法**：第 {0} 局
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.leaveForfeit`** — EN: `Forfeit`
+  - **定稿译法**：弃权
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.leaveStay`** — EN: `Stay`
+  - **定稿译法**：留下
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.leaveTable`** — EN: `Leave table`
+  - **定稿译法**：离开牌桌
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.maximum`** — EN: `Maximum`
+  - **定稿译法**：最大
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.minimum`** — EN: `Minimum`
+  - **定稿译法**：最小
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.openTiles`** — EN: `Open {0}`
+  - **定稿译法**：翻开 {0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.opponentFallback`** — EN: `Opponent`
+  - **定稿译法**：对手
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.play`** — EN: `Play`
+  - **定稿译法**：开始
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.67] Play Offline => 离线游戏 (ui.login.playOffline) | 参考[0.67] Play Online => 在线游戏 (ui.login.playOnline)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.playerName`** — EN: `You`
+  - **定稿译法**：你
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.purse`** — EN: `{0}'s purse`
+  - **定稿译法**：{0}的钱袋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.purseUnnamed`** — EN: `Opponent's purse`
+  - **定稿译法**：对手的钱袋
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.resultHostWon`** — EN: `{0} won`
+  - **定稿译法**：{0} 获胜
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.roll`** — EN: `Roll`
+  - **定稿译法**：掷骰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.rollDice`** — EN: `Roll {0} dice`
+  - **定稿译法**：掷 {0} 颗骰子
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.rollOneDie`** — EN: `Roll one die`
+  - **定稿译法**：掷一颗骰子
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.scoreCaptionLeftOpen`** — EN: `Left open`
+  - **定稿译法**：未合点数
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.scoreCaptionPoints`** — EN: `Points`
+  - **定稿译法**：得分
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.67] Attribute Points => 属性点 (ui.stats.attributePoints) | 参考[0.67] Focus Points => 专注点 (ui.stats.focusPoints) | 参考[0.67] Hit Points => 生命值 (ui.stats.hitPoints)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.scoreCaptionTiles`** — EN: `Tiles`
+  - **定稿译法**：牌数
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.shutTiles`** — EN: `Shut {0}`
+  - **定稿译法**：合上 {0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.statusHostTurn`** — EN: `{0}'s turn`
+  - **定稿译法**：{0} 的回合
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.statusPlayerTurn`** — EN: `Your turn`
+  - **定稿译法**：你的回合
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.statusRolling`** — EN: `Rolling`
+  - **定稿译法**：掷骰中
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.statusSeating`** — EN: `Taking your seat`
+  - **定稿译法**：正在入座
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.title`** — EN: `Tavern Games`
+  - **定稿译法**：旅店游戏
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.turnScore`** — EN: `Turn score: {0}`
+  - **定稿译法**：本回合得分：{0}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.wager`** — EN: `Wager`
+  - **定稿译法**：赌注
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.tavernGames.yourGold`** — EN: `Your gold`
+  - **定稿译法**：你的金币
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏 UI 界面（vendors）
+
+- [x] **`ui.vendors.buyback`** — EN: `Buyback`
+  - **定稿译法**：回购
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.vendors.stock`** — EN: `Stock`
+  - **定稿译法**：库存
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.75] Rostock => 罗斯托克 (items.gear.weapons.1Handed.hammers.rostock.Name)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：游戏设置界面（画面 / 音频 / 按键）
+
+- [x] **`ui.settings.controls.GamepadInputStyleAutoName`** — EN: `Auto`
+  - **定稿译法**：自动
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.bindingsSaveFailed`** — EN: `Save Failed`
+  - **定稿译法**：保存失败
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **线索与候选**：参考[0.80] Save Validation Failed => 存档验证失败 (ui.network.resync.invalidSaveData)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.conflictDuplicateBinding`** — EN: `Conflicts with {0}`
+  - **定稿译法**：与{0}冲突
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.glyphModeKeyboard`** — EN: `Keyboard`
+  - **定稿译法**：键盘
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：参考[0.67] Keyboard & Mouse => 键盘和鼠标 (ui.settings.controls.PCSchemesGeneralSettingsDisplayName)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.glyphModeName`** — EN: `Glyph Mode`
+  - **定稿译法**：按键图标模式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.glyphModeSteamDeck`** — EN: `Steam Deck`
+  - **定稿译法**：Steam Deck
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.glyphModeSwitch`** — EN: `Nintendo Switch`
+  - **定稿译法**：Nintendo Switch
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.mixedInputModeAllow`** — EN: `Allow`
+  - **定稿译法**：允许
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.mixedInputModeDisallow`** — EN: `Disallow`
+  - **定稿译法**：禁止
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.mixedInputModeName`** — EN: `Mixed Mode Input`
+  - **定稿译法**：混合输入模式
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.pressAnyKey`** — EN: `Press any key`
+  - **定稿译法**：按任意键
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.controls.unbind`** — EN: `Unbind`
+  - **定稿译法**：解除绑定
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedAmbientShading`** — EN: `Ambient Shading`
+  - **定稿译法**：环境光着色
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedEffects`** — EN: `Effects`
+  - **定稿译法**：特效
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedGeometry`** — EN: `Model Detail`
+  - **定稿译法**：模型细节
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedLightAndShadow`** — EN: `Light & Shadow`
+  - **定稿译法**：光影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedParticles`** — EN: `Particles`
+  - **定稿译法**：粒子效果
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedPostProcessing`** — EN: `Glow & Transparency`
+  - **定稿译法**：发光与透明效果
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedReflections`** — EN: `Reflections`
+  - **定稿译法**：反射
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedSettings`** — EN: `Advanced Settings`
+  - **定稿译法**：高级设置
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：参考[0.67] Settings => 设置 (ui.common.settings) | 参考[0.67] SETTINGS => 设置 (ui.mainMenu.settings)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedShadows`** — EN: `Shadows`
+  - **定稿译法**：阴影
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedSmallObjectDetail`** — EN: `Small Object Detail`
+  - **定稿译法**：小物件细节
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedTextures`** — EN: `Textures`
+  - **定稿译法**：纹理
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.advancedVolumetricLighting`** — EN: `Volumetric Lighting`
+  - **定稿译法**：体积光
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：参考[0.67] Lighting => 照明 (ui.comfortSystem.category.lighting)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.frameGeneration`** — EN: `Frame Generation`
+  - **定稿译法**：帧生成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.qualityPreset.veryLow`** — EN: `Best Performance`
+  - **定稿译法**：最佳性能
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：参考[0.78] Performance => 性能 (ui.settings.graphics.qualityPreset.low) | 参考[0.71] Peak Performance => 巅峰表现 (achievementAllSlotsMaxedName) | 参考[0.69] Ultra Performance => 超高性能 (ui.settings.graphics.upscalingQualityMode.ultraPerformance)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.reflexBoost`** — EN: `Reflex Boost`
+  - **定稿译法**：Reflex 增强
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.settings.graphics.upscalingMode.FSR_4`** — EN: `AMD FSR 4.1`
+  - **定稿译法**：AMD FSR 4.1
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: AMD FSR 4.1 | 参考[0.75] AMD FSR 2.2.1 => AMD FSR 2.2.1 (ui.settings.graphics.upscalingMode.FSR_2) | 参考[0.67] AMD FSR 3.1.5 => AMD FSR 3.1.5 (ui.settings.graphics.upscalingMode.FSR_3)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：保留技术名称及版本号。
+
+### 很可能出现的位置：职业选择 / 职业特质界面
+
+- [x] **`classes.keywords.freeze`** — EN: `Freeze`
+  - **定稿译法**：冻结
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Glacial Freeze => 冰川冻结 (boons.rare.ice.glacialFreeze.Name) | 参考[0.67] Free => 免费 (ui.common.free) | 参考[0.67] Free => 空置 (ui.realmsScreen.free)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`classes.keywords.iceShards`** — EN: `Ice Shards`
+  - **定稿译法**：冰棱
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`classes.keywords.infection`** — EN: `Infection`
+  - **定稿译法**：感染
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`classes.keywords.shock`** — EN: `Shock`
+  - **定稿译法**：感电
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Cold Shock => 寒冷冲击 (boons.common.cold.coldShock.Name) | 参考[0.67] Heat Shock => 高温冲击 (boons.common.fire.heatShock.Name) | 参考[0.67] Electric Shock => 电流冲击 (boons.common.lightning.electricShock.Name)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`classes.keywords.tempestSpheres`** — EN: `Tempest Spheres`
+  - **定稿译法**：暴风球
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.classScreen.noOffhandEquipped`** — EN: `No Offhand Equipped`
+  - **定稿译法**：未装备副手物品
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：去职业创建/特质界面截图核对，并检查是否与 Insight（洞察）/ Traits（特质）同屏；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（consumables）
+
+- [x] **`items.consumables.cookedMeals.succulentFeast.crabStuffedMushroom.Name`** — EN: `Crab-Stuffed Mushroom`
+  - **定稿译法**：蟹肉蘑菇串
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蟹肉蘑菇串 | 旧公测译文: 蟹肉蘑菇串 (旧EN: Crab Stuffed Mushroom)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.consumables.cookedMeals.tavernSoups.carolinesChowder.Name`** — EN: `Caroline's Chowder`
+  - **定稿译法**：卡罗琳杂烩
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：命中词汇: Caroline=卡罗琳
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.consumables.cookedMeals.tavernSoups.tavernGruel.Name`** — EN: `Tavern Gruel`
+  - **定稿译法**：旅店稀粥
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.consumables.feastbone.Name`** — EN: `Feastbone`
+  - **定稿译法**：盛宴之骨
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.consumables.potions.mediumAntidotePotion.Description`** — EN: `Grants <color=#5B9968>{0}</color> <color=#F2E6BD>Insight</color> for your current class.`
+  - **定稿译法**：使当前职业获得<color=#5B9968>{0}</color>点<color=#F2E6BD>洞察</color>。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 一瓶能<color=#F2E6BD>解</color>少量<color=#F2E6BD>中毒</color>的药水。 | 旧公测译文: 一瓶能<color=#F2E6BD>解</color>少量<color=#F2E6BD>中毒</color>的药水。 (旧EN: A vial that can <color=#F2E6BD>cure</color> a mild dose of <color=#F2E6BD>poison</color>.) | 命中词汇: Insight=洞察; Classes=职业
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+  - **人工备注**：沿用现有键名，英文与药剂名称均指当前职业的洞察。
+- [x] **`items.consumables.weaponOils.bladeOil.Description`** — EN: `Applies [!sBleed]Bleed[/s] Infusion to your weapon and increases [!sPhysical]Physical Damage[/s] dealt by {0}.`
+  - **定稿译法**：使你的武器获得[!sBleed]流血[/s]注入，且造成的[!sPhysical]物理伤害[/s]增加{0}。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 使你的武器获得[!sPhysical]流血[/s]注入，且造成的[!sPhysical]物理伤害[/s]增加{0}，持续<color=#F2E6BD>{1}秒</color>。 | 旧公测译文: 使你的武器获得[!sPhysical]流血[/s]注入，且造成的[!sPhysical]物理伤害[/s]增加{0}，持续<color=#F2E6BD>{1}秒</color>。 (旧EN: Applies [!sPhysical]Bleed[/s] Infusion to your weapon and increases [!sPhysical]Physical Damage[/s] dealt by {0} for <color=#F2E6BD>{1} Seconds</color>.) | 命中词汇: Infuse=镶嵌
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+
+### 很可能出现的位置：背包物品 / 道具详情（craftingMaterials）
+
+- [x] **`items.craftingMaterials.mulch.plaguedMulch.Name`** — EN: `Plagued Mulch`
+  - **定稿译法**：染疫腐殖物
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Plagued => 染疫者 (entities.npcs.enemies.types.plagued) | 参考[0.67] Plagued => 染疫 (ui.boonScreen.RarityPurple)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（farming）
+
+- [x] **`items.farming.cures.greaterNettleDraft.Name`** — EN: `Greater Nettle Draught`
+  - **定稿译法**：强效荨麻药剂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：沿用农夫对话和交互提示中的“荨麻药剂”。
+- [x] **`items.farming.cures.nettleDraft.Name`** — EN: `Lesser Nettle Draught`
+  - **定稿译法**：次级荨麻药剂
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：沿用农夫对话和交互提示中的“荨麻药剂”。
+- [x] **`items.farming.fertilizers.boneMeal.Name`** — EN: `Bone Meal`
+  - **定稿译法**：骨粉
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.farming.fertilizers.primeCompost.Name`** — EN: `Prime Compost`
+  - **定稿译法**：特级堆肥
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.farming.fertilizers.richCompost.Name`** — EN: `Rich Compost`
+  - **定稿译法**：肥沃堆肥
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.farming.fertilizers.wardedCompost.Name`** — EN: `Warded Compost`
+  - **定稿译法**：护佑堆肥
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.farming.fertilizers.woodAsh.Name`** — EN: `Wood Ash`
+  - **定稿译法**：草木灰
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（gear）
+
+- [x] **`items.gear.offHands.shields.mediumShields.barredEntry.Description`** — EN: `"A good shield is like a doorway to the heart. It must never be opened." - Lorig the Blacksmith`
+  - **定稿译法**：“好的盾牌就像一扇通往心脏的大门，绝对不能打开。”——铁匠罗利格
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: “好的盾牌就像一扇通往心脏的大门，绝对不能打开。”——铁匠罗利格 | 旧公测译文: “好的盾牌就像一扇通往心脏的大门，绝对不能打开。”——铁匠罗利格 (旧EN: "A good shield is like a doorway to the heart. It must never be opened."  -Lorig the Blacksmith)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.gear.rings.ringOfDetermination.Description`** — EN: `"The Born God knew you in the beforelife, as he will again in the afterlife. Are you worth knowing?" - Litany of Fealty`
+  - **定稿译法**：“前世，本源神便已识得你，来世亦将如此。你可值得祂记住？”——《忠贞的祷文》
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: “本源神识得你的前世，亦知晓你的来世。你是否有此资格？”——《忠贞的祷文》 | 旧公测译文: “本源神识得你的前世，亦知晓你的来世。你是否有此资格？”——《忠贞的祷文》 (旧EN: "The Born God knew you in the beforelife, as he will again in the afterlife. Are you worth knowing?" -  Litany of Fealty)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.gear.rings.scarletRing.Description`** — EN: `"They want what you have. They are what you want. Take." - Prayer of Betrayal`
+  - **定稿译法**：“他们渴求你拥有的。他们正是你渴求的。夺去吧。”——《背叛的呼嚎》
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: “他们渴求你拥有的。他们正是你渴求的。夺去吧。”——《背叛的呼嚎》 | 旧公测译文: “他们渴求你拥有的。他们正是你渴求的。夺去吧。”——《背叛的呼嚎》 (旧EN: "They want what you have. They are what you want. Take." -  Prayer of Betrayal)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+
+### 很可能出现的位置：背包物品 / 道具详情（questItems）
+
+- [x] **`items.questItems.questItem.darakPlagueIchor.Name`** — EN: `Darak's Plague Ichor`
+  - **定稿译法**：达拉克的瘟疫脓液
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.80] Plague Ichor => 瘟疫脓液 (items.questItems.questItem.plagueIchor.Name) | 命中词汇: Plague=瘟疫; Plague Ichor=瘟疫脓液; Darak=达拉克
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.questItems.questItem.warrickPlagueIchor.Name`** — EN: `Warrick's Plague Ichor`
+  - **定稿译法**：沃里克的瘟疫脓液
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.80] Plague Ichor => 瘟疫脓液 (items.questItems.questItem.plagueIchor.Name) | 命中词汇: Plague=瘟疫; Plague Ichor=瘟疫脓液; Warrick the Torn=变异者沃里克
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：背包物品 / 道具详情（scrolls）
+
+- [x] **`items.scrolls.blueprintsAndPatterns.gear.armors.apprentice.apprenticeArmorSetPattern.Description`** — EN: `Detailed Instructions for how to craft an <color=#F2E6BD>Apprentice Armor Set</color>.\nThis item can only be crafted at a <color=#F2E6BD>Sewing Table</color>.`
+  - **定稿译法**：记载了制作<color=#F2E6BD>学徒套装</color>的详细方法。
+该物品只能在<color=#F2E6BD>缝纫台</color>进行制作。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 记载了制作<color=#F2E6BD>学徒套装</color>的详细方法。
+该物品只能在<color=#F2E6BD>缝纫台</color>进行制作。 | 旧公测译文: 记载了制作<color=#F2E6BD>学徒套装</color>的详细方法。
+该物品只能在<color=#F2E6BD>缝纫台</color>进行制作。 (旧EN: Detailed Instructions for how to craft a <color=#F2E6BD>Apprentice Armor Set</color>.
+This item can only be crafted at a <color=#F2E6BD>Sewing Table</color>.)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.scrolls.blueprintsAndPatterns.housing.craftingTables.simpleArtificerTableBlueprint.Description`** — EN: `Detailed Instructions for how to craft a <color=#F2E6BD>Simple Artificer Table</color>.\nThis item can only be crafted at a <color=#F2E6BD>Workbench</color>.`
+  - **定稿译法**：记载了制作<color=#F2E6BD>简易匠造台</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 记载了制作<color=#F2E6BD>简易匠造台</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 | 旧公测译文: 记载了制作<color=#F2E6BD>简易匠造台</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 (旧EN: Detailed Instructions for how to craft an <color=#F2E6BD>Simple Artificer Table</color>.
+This item can only be crafted at a <color=#F2E6BD>Workbench</color>.)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.scrolls.blueprintsAndPatterns.housing.craftingTables.sturdyArtificerTableBlueprint.Description`** — EN: `Detailed Instructions for how to craft a <color=#F2E6BD>Sturdy Artificer Table</color>.\nThis item can only be crafted at a <color=#F2E6BD>Workbench</color>.`
+  - **定稿译法**：记载了制作<color=#F2E6BD>结实匠造台</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 记载了制作<color=#F2E6BD>结实匠造台</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 | 旧公测译文: 记载了制作<color=#F2E6BD>结实匠造台</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 (旧EN: Detailed Instructions for how to craft an <color=#F2E6BD>Sturdy Artificer Table</color>.
+This item can only be crafted at a <color=#F2E6BD>Workbench</color>.)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.scrolls.blueprintsAndPatterns.housing.furniture.beds.adventurersRespiteBedBlueprint.Description`** — EN: `Detailed Instructions for how to craft an <color=#F2E6BD>Adventurer's Respite Bed</color>.\nThis item can only be crafted at a <color=#F2E6BD>Workbench</color>.`
+  - **定稿译法**：记载了制作<color=#F2E6BD>冒险者之疗愈床</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 记载了制作<color=#F2E6BD>冒险者之疗愈床</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 | 旧公测译文: 记载了制作<color=#F2E6BD>冒险者之疗愈床</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 (旧EN: Detailed Instructions for how to craft a <color=#F2E6BD>Adventurer's Respite Bed</color>.
+This item can only be crafted at a <color=#F2E6BD>Workbench</color>.)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.scrolls.blueprintsAndPatterns.housing.furniture.chairs.engravedHearthguardChairBlueprint.Description`** — EN: `Detailed Instructions for how to craft an <color=#F2E6BD>Engraved Hearthguard Chair</color>.\nThis item can only be crafted at a <color=#F2E6BD>Workbench</color>.`
+  - **定稿译法**：记载了制作<color=#F2E6BD>雕花壁炉椅</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 记载了制作<color=#F2E6BD>雕花壁炉椅</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 | 旧公测译文: 记载了制作<color=#F2E6BD>雕花壁炉椅</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 (旧EN: Detailed Instructions for how to craft a <color=#F2E6BD>Engraved Hearthguard Chair</color>.
+This item can only be crafted at a <color=#F2E6BD>Workbench</color>.)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.scrolls.blueprintsAndPatterns.housing.furniture.chairs.sculptedEleganceChairBlueprint.Description`** — EN: `Detailed Instructions for how to craft a <color=#F2E6BD>Sculpted Elegance Chair</color>.\nThis item can only be crafted at a <color=#F2E6BD>Workbench</color>.`
+  - **定稿译法**：记载了制作<color=#F2E6BD>风雅雕花椅</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 记载了制作<color=#F2E6BD>风雅雕花椅</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 | 旧公测译文: 记载了制作<color=#F2E6BD>风雅雕花椅</color>的详细方法。
+该物品只能在<color=#F2E6BD>工作台</color>进行制作。 (旧EN: Detailed Instructions for how to craft a <color=#F2E6BD>Simple Elegance Chair</color>.
+This item can only be crafted at a <color=#F2E6BD>Workbench</color>.)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.scrolls.blueprintsAndPatterns.housing.furniture.chairs.sculptedEleganceChairBlueprint.Name`** — EN: `Sculpted Elegance Chair Blueprint`
+  - **定稿译法**：风雅雕花椅制作图
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 风雅雕花椅制作图 | 旧公测译文: 风雅雕花椅制作图 (旧EN: Simple Elegance Chair Blueprint)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.scrolls.foodRecipes.elegantPlatter.anglersDelightChowderFoodRecipe.Description`** — EN: `Teaches the reader how to prepare an <color=#F2E6BD>Angler's Delight Chowder</color>.\nThis recipe needs to be prepared at a <color=#F2E6BD>Fire Pit</color>.`
+  - **定稿译法**：记载了<color=#F2E6BD>渔乐杂烩</color>的烹饪方法。
+这道菜须在<color=#F2E6BD>火堆</color>上烹饪。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 记载了<color=#F2E6BD>渔乐杂烩</color>的烹饪方法。
+该食谱需要在<color=#F2E6BD>火堆</color>上进行操作。 | 旧公测译文: 记载了<color=#F2E6BD>渔乐杂烩</color>的烹饪方法。
+该食谱需要在<color=#F2E6BD>火堆</color>上进行操作。 (旧EN: Teaches the reader how to prepare a <color=#F2E6BD>Angler's Delight Chowder</color>.
+This recipe needs to be prepared at a <color=#F2E6BD>Fire Pit</color>.)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.scrolls.foodRecipes.succulentFeast.crabStuffedMushroomFoodRecipe.Name`** — EN: `Crab-Stuffed Mushroom Recipe`
+  - **定稿译法**：蟹肉蘑菇串食谱
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 蟹肉蘑菇串食谱 | 旧公测译文: 蟹肉蘑菇串食谱 (旧EN: Crab-stuffed Mushroom Recipe)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+
+### 很可能出现的位置：装备栏 / 掉落装备详情 / 铁匠铺
+
+- [x] **`items.gear.armor.tier2.swampEnemy.traditionalNithGarbs.Description`** — EN: `"Spores give strength!" - rumored Nith mantra`
+  - **定稿译法**：“孢子赋予力量！”——传闻中的尼斯咒语
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: “孢子赋予力量！”——传闻中的尼斯咒语 | 旧公测译文: “孢子赋予力量！”——传闻中的尼斯咒语 (旧EN: "Spores give strength!" -rumored Nith mantra) | 命中词汇: Nith=尼斯; Strength=力量
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.gear.armor.tier3.birdLeader.plumeOftheBeak.Description`** — EN: `It is said that the cloak of the Great Beak contains one feather from every creature that flies in all the realms of Atlan.`
+  - **定稿译法**：相传，阿特兰各个国度的飞禽，无论哪一种，都有一根羽毛缀在巨喙的斗篷上。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 相传，巨喙的斗篷上缀满了阿特兰各个地域中每一种飞禽的一根羽毛。 | 旧公测译文: 相传，巨喙的斗篷上缀满了阿特兰各个地域中每一种飞禽的一根羽毛。 (旧EN: Is it said that the cloak of the Great Beak contains one feather from every creature that flies in all the realms of Atlan.) | 命中词汇: Realm=国度
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.gear.armor.tier3.birdLeader.tailOftheBeak.Description`** — EN: `"Beware the tree that moves when the wind is still." - only known words spoken by the Great Beak to have been translated in the common tongue`
+  - **定稿译法**：“无风之时，当心那棵会动的树。”——巨喙说过的话中，已知仅此一句译成了通用语
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: “风止之时，需警惕那移动的树。”——这是巨喙唯一被译为通用语的名言 | 旧公测译文: “风止之时，需警惕那移动的树。”——这是巨喙唯一被译为通用语的名言 (旧EN: "Beware the tree that moves when the wind is still." -only known words spoken by the Great Beak to have been translated in the common tongue)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.gear.armor.tier3.birdWarriorF.boneHawkPants.Description`** — EN: `"There's only so much land, but there's always more air." - rumored Balak Taw proverb`
+  - **定稿译法**：“土地有限，但天空无限。”——据传为巴勒陶谚语
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: “土地有限，但天空无限。”——据传为巴勒陶谚语 | 旧公测译文: “土地有限，但天空无限。”——据传为巴勒陶谚语 (旧EN: "There's only so much land, but there's always more air." --rumored Balak Taw proverb) | 命中词汇: Balak Taw=巴勒陶
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.gear.armor.tier3.dummy.groveguardArmor.Description`** — EN: `"Why put a target on my back, when I can wear one on my front?" - Groveguard of Havenport`
+  - **定稿译法**：“与其背后挨箭，不如胸前扛靶。”——海文港的丛林守卫
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: “与其背后挨箭，不如胸前扛靶。”——海文港的丛林守卫 | 旧公测译文: “与其背后挨箭，不如胸前扛靶。”——海文港的丛林守卫 (旧EN: "Why put a target on my back, when I can wear one on my front?"  - Groveguard of Havenport)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.gear.armor.tier5.roan.heroRoanPants.Description`** — EN: `Cloth trousers, washed infrequently. The pursuit of knowledge must not be interrupted.`
+  - **定稿译法**：一条不常洗的布裤。求知之路，岂能为洗衣所阻。
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 这条皮裤洗得并不勤快。因为对于知识的追求不可以被打扰。 | 旧公测译文: 这条皮裤洗得并不勤快。因为对于知识的追求不可以被打扰。 (旧EN: Leather trousers, washed infrequently. The pursuit of knowledge must not be interrupted.)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行
+- [x] **`items.gear.weapons.2Handed.greatswords.corpseSmearedBlade.Name`** — EN: `Corpse-Smeared Blade`
+  - **定稿译法**：尸水染
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 尸水染 | 旧公测译文: 尸水染 (旧EN: Corpse Smeared Blade)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：角色属性与数值面板
+
+- [x] **`ui.stats.barrierGain`** — EN: `Barrier Gain`
+  - **定稿译法**：护盾获取率
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.stats.baseFocusGain`** — EN: `Base Focus Gain`
+  - **定稿译法**：基础专注获取率
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：参考[0.80] Focus Gain => 专注获取率 (ui.stats.focusGain) | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.stats.baseStaminaCost`** — EN: `Base Stamina Cost`
+  - **定稿译法**：基础体力消耗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：命中词汇: Stamina=体力
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.stats.fireResistanceBonus`** — EN: `Fire Resistance Bonus`
+  - **定稿译法**：火焰抗性加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.81] Fire Resistance => 火焰抗性 (ui.stats.fireResistance) | 参考[0.71] Ice Resistance => 寒冷抗性 (ui.stats.iceResistance)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.stats.focusRegen`** — EN: `Focus Regen`
+  - **定稿译法**：专注恢复
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **线索与候选**：官中基础包译文: 专注恢复 | 旧公测译文: 专注恢复 (旧EN: Focus Regeneration) | 命中词汇: Focus=专注
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.stats.iceResistanceBonus`** — EN: `Ice Resistance Bonus`
+  - **定稿译法**：寒冷抗性加成
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.83] Ice Resistance => 寒冷抗性 (ui.stats.iceResistance) | 参考[0.67] Fire Resistance => 火焰抗性 (ui.stats.fireResistance)
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：通用 UI 和职业面板
+
+- [x] **`ui.common.insight`** — EN: `Insight`
+  - **定稿译法**：洞察
+  - **拿不准原因**：`pre_open_beta_watch` — 旧公测的“详情”与 Open Beta 专有名词冲突。
   - **资源包定位**：qdb_assets_all / static_scenes_all
-  - **线索与候选**：旧公测 ui.common.insight => 详情 | Open Beta 已知职业系统 Insight => 洞察
-  - **排查建议**：开服后先打开职业与属性界面看是否显示“洞察”，再对照背包/物品弹窗是否仍用此键表示“详情”。
+  - **线索与候选**：旧公测 ui.common.insight => 详情 | 旧公测 Cerim's Scroll of Insight => 塞利姆洞察卷轴
+  - **排查建议**：首启时检查职业面板是否显示“洞察”。
+  - **人工备注**：已在 glossary.json 锁定独立词条 Insight → 洞察，新旧键统一生效。
+
+### 很可能出现的位置：通用 UI 按钮 / 弹窗标签（多处界面复用）
+
+- [x] **`ui.common.cancelCompare`** — EN: `Cancel compare`
+  - **定稿译法**：取消比较
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_8a90570c2c5f6ac28f341f8eb18a189f.bundle
+  - **线索与候选**：参考[0.67] Compare => 比较 (ui.common.compare) | 参考[0.67] Cancel => 取消 (ui.common.cancel)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.common.exit`** — EN: `Exit`
+  - **定稿译法**：退出
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.common.ownedTriat`** — EN: `Owned`
+  - **定稿译法**：已拥有
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[1.00] Owned: => 已拥有： (ui.builderProjects.ownedLabel)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.common.restock`** — EN: `Restock`
+  - **定稿译法**：补货
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.common.runeArchetypeAimed`** — EN: `Aimed`
+  - **定稿译法**：瞄准
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_assets_all(静态配置表)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.common.stageWithFertilizer`** — EN: `{0} · {1}`
+  - **定稿译法**：{0} · {1}
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`ui.common.summonThePestilence`** — EN: `Summon the Pestilence`
+  - **定稿译法**：召唤灾疠
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：static_scenes_all(全局常驻UI/主菜单)
+  - **线索与候选**：参考[0.67] Pestilence Summoned => 灾疠已被召唤 (ui.notifications.plagueBossReveal) | 命中词汇: Pestilence=灾疠
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+
+### 很可能出现的位置：附魔商店（埃莉诺） / 武器符文与词条面板
+
+- [x] **`items.runes.assassinBleedKnifeThrow.Name`** — EN: `Bleed Knife`
+  - **定稿译法**：流血匕首
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：参考[0.67] Knife => 匕首 (items.categories.knife) | 命中词汇: Knife=匕首
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：与投掷匕首的物品说明及词表一致。
+- [x] **`items.runes.assassinPlagueKnifeThrow.Name`** — EN: `Plague Knife`
+  - **定稿译法**：瘟疫匕首
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：命中词汇: Plague=瘟疫; Knife=匕首
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+  - **人工备注**：与投掷匕首的物品说明及词表一致。
+- [x] **`items.runes.berserkStrike.Name`** — EN: `Rallying Strike`
+  - **定稿译法**：集结突击
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂暴突击 | 旧公测译文: 狂暴突击 (旧EN: Berserk Strike)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.runes.crushingDodge.Name`** — EN: `Thunderous Slam`
+  - **定稿译法**：雷霆砸击
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 狂暴砸击 | 旧公测译文: 狂暴砸击 (旧EN: Berserk Slam)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.runes.doubleTake.Name`** — EN: `Twin Fang`
+  - **定稿译法**：双牙
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 二连击 | 旧公测译文: 二连击 (旧EN: Double Take)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.runes.frontflipKick.Name`** — EN: `Flip Kick`
+  - **定稿译法**：空翻飞踢
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 前空翻飞踢 | 旧公测译文: 前空翻飞踢 (旧EN: Frontflip Kick)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.runes.risenFury.Name`** — EN: `Risen Fury`
+  - **定稿译法**：反抗军怒火
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 复生怒火 | 命中词汇: The Risen=反抗军
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [x] **`items.runes.swipeKick.Name`** — EN: `Crescent Sweep`
+  - **定稿译法**：新月横扫
+  - **拿不准原因**：`official_stale_en_changed` — Open Beta 英文已变动但官中基础包仍沿用旧公测译文，高度疑似漏更新或数值/机制错译
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 扫堂腿 | 旧公测译文: 扫堂腿 (旧EN: Swipe Kick)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 

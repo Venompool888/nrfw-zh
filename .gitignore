@@ -1,7 +1,9 @@
 # Compiled binaries & third-party assemblies
 tools/bin/*.exe
 tools/bin/*.dll
-mod/dist/*.dll
+mod/dist/
+mod/native_proxy/build_obj/
+mod/native_proxy/third_party/
 
 # Large regenerable 旧公测 extracted dumps & fonts
 kb/old_beta/fonts/*.otf
