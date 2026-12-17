@@ -1,0 +1,108 @@
+{
+    "label":  "old_beta",
+    "extracted_at_utc":  "2026-12-17T06:16:51.1952294Z",
+    "game_dir":  "D:\\SteamLibrary\\steamapps\\common\\NoRestForTheWicked",
+    "unity_version":  "6000.1.15f1",
+    "raw_localized_message_count":  12279,
+    "localized_text_asset_count":  2,
+    "legacy_string_resource_count":  6630,
+    "extra_text_audit_count":  156,
+    "bundles":  [
+                    {
+                        "bundle":  "resources.assets",
+                        "size_bytes":  118382104,
+                        "serialized_files":  1,
+                        "localized_messages":  266,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "96f91f0ffa73a2e48b992373b0be129e_monoscripts_516c0ac9dbc4950328d986645c6c00ce.bundle",
+                        "size_bytes":  243264,
+                        "serialized_files":  1,
+                        "localized_messages":  0,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "b760750f690c39d1bc2543f0297bbc6a_unitybuiltinassets_a22ca82719d51cb34ee4ad1f93212e00.bundle",
+                        "size_bytes":  939424,
+                        "serialized_files":  1,
+                        "localized_messages":  0,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "duplicateassetisolation_assets_all_1241714521824fe3cb084d28d2b047b9.bundle",
+                        "size_bytes":  6993370736,
+                        "serialized_files":  1,
+                        "localized_messages":  599,
+                        "localized_text_assets":  2,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "pooled_prefabs_assets_all_6a69bcea0a7415b4dd817ea36e029211.bundle",
+                        "size_bytes":  10852288624,
+                        "serialized_files":  1,
+                        "localized_messages":  3650,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  94
+                    },
+                    {
+                        "bundle":  "qdb_assets_all_6c538eadb43f7e2c9a1bd77b6f2d6c99.bundle",
+                        "size_bytes":  1396531376,
+                        "serialized_files":  1,
+                        "localized_messages":  5591,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "qdb_binary_assets_all_482aacefd21b185e7e3bc5374ac5292b.bundle",
+                        "size_bytes":  426680608,
+                        "serialized_files":  1,
+                        "localized_messages":  0,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "static_assets_all_d377520c3a442ccba2e16036d89798d9.bundle",
+                        "size_bytes":  352708032,
+                        "serialized_files":  1,
+                        "localized_messages":  279,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "static_early_assets_all_f7d7685e8f39aa2808cf790a97eb31dc.bundle",
+                        "size_bytes":  197536,
+                        "serialized_files":  1,
+                        "localized_messages":  0,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "static_scenes_all_4e4f044bdfbea60ea0d603528a2da4ef.bundle",
+                        "size_bytes":  631725568,
+                        "serialized_files":  2,
+                        "localized_messages":  859,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "world_assets_all_6c4dd5b803a3affa0fe183d5e89b2d4f.bundle",
+                        "size_bytes":  329725136,
+                        "serialized_files":  1,
+                        "localized_messages":  0,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  0
+                    },
+                    {
+                        "bundle":  "world_scenes_all_5f502c61f55d268c5b4fe3752669718d.bundle",
+                        "size_bytes":  20580439296,
+                        "serialized_files":  4154,
+                        "localized_messages":  1035,
+                        "localized_text_assets":  0,
+                        "subtitle_audit_hits":  62
+                    }
+                ]
+}

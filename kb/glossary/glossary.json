@@ -1,0 +1,978 @@
+{
+  "version": "1.0",
+  "source": "Extracted directly from live No Rest for the Wicked LocalizedMessage assets",
+  "terms": [
+    {
+      "en": "Cerim",
+      "en_variants": ["Cerims", "Cerim's"],
+      "zh_cn": "塞利姆",
+      "zh_cn_aliases": [],
+      "domain": "lore",
+      "strict": true,
+      "notes": "官方固定译名为“塞利姆”（非“赛利姆”）。"
+    },
+    {
+      "en": "Pestilence",
+      "en_variants": ["Pestilence's"],
+      "zh_cn": "灾疠",
+      "zh_cn_aliases": [],
+      "domain": "lore",
+      "strict": true,
+      "notes": "官方固定译名为“灾疠”（非“灾利”），注意与 Plague（瘟疫）严格区分。"
+    },
+    {
+      "en": "Plague",
+      "en_variants": ["Plague's"],
+      "zh_cn": "瘟疫",
+      "zh_cn_aliases": ["染疫"],
+      "domain": "lore",
+      "strict": false,
+      "notes": "普通/伤害属性通常译为“瘟疫”，装备品质或状态形容词可作“染疫”。"
+    },
+    {
+      "en": "Plague Ichor",
+      "en_variants": [],
+      "zh_cn": "瘟疫脓液",
+      "zh_cn_aliases": ["瘟疫灵液"],
+      "domain": "item",
+      "strict": true,
+      "notes": "道具名与商人选项固定为“瘟疫脓液”（仅个别成就描述曾译作“瘟疫灵液”）。"
+    },
+    {
+      "en": "Cerim Crucible",
+      "en_variants": ["The Cerim Crucible"],
+      "zh_cn": "塞利姆试炼",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": "专有玩法区域名。"
+    },
+    {
+      "en": "Crucible",
+      "en_variants": [],
+      "zh_cn": "试炼",
+      "zh_cn_aliases": ["试炼场"],
+      "domain": "location",
+      "strict": false,
+      "notes": "区域或界面简称为“试炼”。"
+    },
+    {
+      "en": "Crucible Atrium",
+      "en_variants": [],
+      "zh_cn": "试炼中庭",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Cerim Chamber",
+      "en_variants": [],
+      "zh_cn": "塞利姆密室",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Whisper",
+      "en_variants": ["Whispers"],
+      "zh_cn": "低语",
+      "zh_cn_aliases": ["低语处"],
+      "domain": "mechanic",
+      "strict": false,
+      "notes": "传送点/存档点统一称“低语”。"
+    },
+    {
+      "en": "Quiet One",
+      "en_variants": ["Quiet Ones"],
+      "zh_cn": "无声者",
+      "zh_cn_aliases": [],
+      "domain": "lore",
+      "strict": true,
+      "notes": "总管对主角/同族的称呼，官方译为“无声者”。"
+    },
+    {
+      "en": "Unspoken",
+      "en_variants": ["The Unspoken"],
+      "zh_cn": "不言者",
+      "zh_cn_aliases": [],
+      "domain": "lore",
+      "strict": true,
+      "notes": "注意与 Quiet One（无声者）区分：Unspoken 为“不言者”。"
+    },
+    {
+      "en": "Echo Knight",
+      "en_variants": ["Echo Knights"],
+      "zh_cn": "回声骑士",
+      "zh_cn_aliases": [],
+      "domain": "lore",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Sayer",
+      "en_variants": ["Sayer's"],
+      "zh_cn": "出言者",
+      "zh_cn_aliases": [],
+      "domain": "lore",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Madrigal Seline",
+      "en_variants": [],
+      "zh_cn": "牧歌主教塞琳",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": "单用 Madrigal 时译为“牧歌主教”，单用 Seline 时译为“塞琳”。"
+    },
+    {
+      "en": "Madrigal",
+      "en_variants": ["Madrigal's"],
+      "zh_cn": "牧歌主教",
+      "zh_cn_aliases": [],
+      "domain": "lore",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Seline",
+      "en_variants": ["Seline's"],
+      "zh_cn": "塞琳",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Inquisition",
+      "en_variants": ["The Inquisition"],
+      "zh_cn": "宗教裁判所",
+      "zh_cn_aliases": [],
+      "domain": "faction",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Inquisitor",
+      "en_variants": ["Inquisitors"],
+      "zh_cn": "审判者",
+      "zh_cn_aliases": [],
+      "domain": "faction",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Bolein",
+      "en_variants": [],
+      "zh_cn": "波林",
+      "zh_cn_aliases": [],
+      "domain": "faction",
+      "strict": true,
+      "notes": "家族/势力的音译名，如波林家、波林骑士。"
+    },
+    {
+      "en": "Keepers",
+      "en_variants": ["Keeper"],
+      "zh_cn": "守誓者",
+      "zh_cn_aliases": [],
+      "domain": "faction",
+      "strict": false,
+      "notes": "塞琳麾下卫队译为“守誓者”。"
+    },
+    {
+      "en": "The Risen",
+      "en_variants": ["Risen"],
+      "zh_cn": "反抗军",
+      "zh_cn_aliases": [],
+      "domain": "faction",
+      "strict": true,
+      "notes": "敌对人类阵营译为“反抗军”。"
+    },
+    {
+      "en": "Harvesters",
+      "en_variants": ["Harvester"],
+      "zh_cn": "收割者",
+      "zh_cn_aliases": [],
+      "domain": "faction",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Balak Taw",
+      "en_variants": [],
+      "zh_cn": "巴勒陶",
+      "zh_cn_aliases": [],
+      "domain": "faction",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Boarskin",
+      "en_variants": ["Boarskins"],
+      "zh_cn": "野猪皮",
+      "zh_cn_aliases": ["野猪皮氏族"],
+      "domain": "faction",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Knights of Tanth",
+      "en_variants": [],
+      "zh_cn": "坦斯骑士",
+      "zh_cn_aliases": [],
+      "domain": "faction",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "False Ones",
+      "en_variants": [],
+      "zh_cn": "伪装者",
+      "zh_cn_aliases": [],
+      "domain": "enemy",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "The Gloam",
+      "en_variants": ["Gloam"],
+      "zh_cn": "戈洛姆",
+      "zh_cn_aliases": [],
+      "domain": "enemy",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Nith",
+      "en_variants": [],
+      "zh_cn": "尼斯",
+      "zh_cn_aliases": [],
+      "domain": "enemy",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "The Torn",
+      "en_variants": ["Torn"],
+      "zh_cn": "变异怪物",
+      "zh_cn_aliases": ["变异人类", "变异野兽", "变异"],
+      "domain": "enemy",
+      "strict": false,
+      "notes": "Torn Humans 译“变异人类”，Torn Beasts 译“变异野兽”，泛称“变异怪物”。"
+    },
+    {
+      "en": "Dasha",
+      "en_variants": [],
+      "zh_cn": "达沙",
+      "zh_cn_aliases": ["达沙人"],
+      "domain": "lore",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Isola Sacra",
+      "en_variants": [],
+      "zh_cn": "圣地岛",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Sacrament",
+      "en_variants": ["Sacrament's"],
+      "zh_cn": "圣城",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "The Shallows",
+      "en_variants": ["Shallows"],
+      "zh_cn": "浅滩",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Saltborn Tower",
+      "en_variants": [],
+      "zh_cn": "盐裔之塔",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Mariner's Keep",
+      "en_variants": [],
+      "zh_cn": "水手寨",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Orban Glades",
+      "en_variants": [],
+      "zh_cn": "欧尔班沼泽地",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "The Black Trench",
+      "en_variants": ["Black Trench"],
+      "zh_cn": "黑沟渠",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Nameless Pass",
+      "en_variants": ["The Nameless Pass"],
+      "zh_cn": "无名山口",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Lowland Meadows",
+      "en_variants": [],
+      "zh_cn": "低地草甸",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Marin Woods",
+      "en_variants": [],
+      "zh_cn": "马林森林",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Marin Village",
+      "en_variants": [],
+      "zh_cn": "马林村",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Caylen",
+      "en_variants": [],
+      "zh_cn": "凯伦",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Mountain Gate",
+      "en_variants": ["The Mountain Gate"],
+      "zh_cn": "山门",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Rookery",
+      "en_variants": [],
+      "zh_cn": "鸦巢",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Phalen Cathedral",
+      "en_variants": [],
+      "zh_cn": "法伦教堂",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Iona's Cavern",
+      "en_variants": [],
+      "zh_cn": "伊欧纳洞窟",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Brine Vault",
+      "en_variants": [],
+      "zh_cn": "盐水地窖",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Temple of Day and Night",
+      "en_variants": [],
+      "zh_cn": "日夜神殿",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Sovann Circle",
+      "en_variants": [],
+      "zh_cn": "索万神殿",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Weeping Sisters",
+      "en_variants": [],
+      "zh_cn": "哭泣姊妹之地",
+      "zh_cn_aliases": ["哭泣姊妹"],
+      "domain": "location",
+      "strict": false,
+      "notes": "地点为“哭泣姊妹之地”，任务线同名或指代时作“哭泣姊妹”。"
+    },
+    {
+      "en": "Bilsgard's Quarry",
+      "en_variants": [],
+      "zh_cn": "比尔斯加德的采石场",
+      "zh_cn_aliases": [],
+      "domain": "location",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Odessa",
+      "en_variants": ["Odessa's"],
+      "zh_cn": "奥德萨",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Ellsworth",
+      "en_variants": ["Ellsworth's"],
+      "zh_cn": "艾斯沃斯",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Winnick",
+      "en_variants": ["Winnick's"],
+      "zh_cn": "温尼克",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Captain Randolph",
+      "en_variants": [],
+      "zh_cn": "兰道夫队长",
+      "zh_cn_aliases": ["兰道夫"],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Fillmore",
+      "en_variants": ["Fillmore's"],
+      "zh_cn": "菲尔莫",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Danos",
+      "en_variants": ["Maker Danos", "Danos'"],
+      "zh_cn": "达诺斯",
+      "zh_cn_aliases": ["匠人达诺斯"],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Grinnich",
+      "en_variants": ["Grinnich's"],
+      "zh_cn": "格林尼奇",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Eleanor",
+      "en_variants": ["Eleanor's"],
+      "zh_cn": "埃莉诺",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Whittacker",
+      "en_variants": ["Whittacker's"],
+      "zh_cn": "惠特克",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Caroline",
+      "en_variants": ["Caroline's"],
+      "zh_cn": "卡罗琳",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Finley",
+      "en_variants": ["Finley's"],
+      "zh_cn": "芬利",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Gordon",
+      "en_variants": ["Gordon's"],
+      "zh_cn": "戈登",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Ilaria",
+      "en_variants": ["Ilaria's"],
+      "zh_cn": "伊拉里亚",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Markos",
+      "en_variants": ["Markos'"],
+      "zh_cn": "马科斯",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Elsa",
+      "en_variants": [],
+      "zh_cn": "艾尔莎",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Roan",
+      "en_variants": ["Roan's"],
+      "zh_cn": "洛安",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Irmgard",
+      "en_variants": ["Irmgard's"],
+      "zh_cn": "伊姆加德",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Watcher",
+      "en_variants": ["The Watcher"],
+      "zh_cn": "守望者",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Seneschal",
+      "en_variants": ["The Seneschal"],
+      "zh_cn": "总管",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Rattigan",
+      "en_variants": [],
+      "zh_cn": "拉蒂根",
+      "zh_cn_aliases": [],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Captain Talvic",
+      "en_variants": ["Talvic"],
+      "zh_cn": "塔尔维克",
+      "zh_cn_aliases": ["船长塔尔维克"],
+      "domain": "npc",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Cyvion",
+      "en_variants": ["Cyvion the Echo Knight"],
+      "zh_cn": "塞维昂",
+      "zh_cn_aliases": ["回声骑士塞维昂"],
+      "domain": "boss",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Falstead Darak",
+      "en_variants": ["Falstead"],
+      "zh_cn": "颠覆者达拉克",
+      "zh_cn_aliases": ["颠覆者", "达拉克"],
+      "domain": "boss",
+      "strict": true,
+      "notes": "Falstead 意译为“颠覆者”，Darak 音译“达拉克”。"
+    },
+    {
+      "en": "Darak",
+      "en_variants": [],
+      "zh_cn": "达拉克",
+      "zh_cn_aliases": [],
+      "domain": "boss",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Warrick the Torn",
+      "en_variants": ["Warrick"],
+      "zh_cn": "变异者沃里克",
+      "zh_cn_aliases": ["沃里克"],
+      "domain": "boss",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Riven Twins",
+      "en_variants": ["The Riven Twins"],
+      "zh_cn": "裂隙双子",
+      "zh_cn_aliases": ["分裂双子"],
+      "domain": "boss",
+      "strict": true,
+      "notes": "成就名用“裂隙双子”，过场台词曾用“分裂双子”，建议优先统一为“裂隙双子”。"
+    },
+    {
+      "en": "Broken Vow",
+      "en_variants": [],
+      "zh_cn": "背誓人",
+      "zh_cn_aliases": [],
+      "domain": "boss",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "The Lost Huntress",
+      "en_variants": ["Lost Huntress"],
+      "zh_cn": "失落女猎手",
+      "zh_cn_aliases": [],
+      "domain": "boss",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "The Caretaker",
+      "en_variants": [],
+      "zh_cn": "看守人",
+      "zh_cn_aliases": [],
+      "domain": "boss",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "The Winged Mother",
+      "en_variants": [],
+      "zh_cn": "飞翼母虫",
+      "zh_cn_aliases": [],
+      "domain": "boss",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "The Winged Brood",
+      "en_variants": [],
+      "zh_cn": "飞翼幼虫",
+      "zh_cn_aliases": [],
+      "domain": "boss",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Fallen Ember",
+      "en_variants": ["Fallen Embers"],
+      "zh_cn": "堕落余烬",
+      "zh_cn_aliases": [],
+      "domain": "item",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Masterwork",
+      "en_variants": [],
+      "zh_cn": "匠器",
+      "zh_cn_aliases": [],
+      "domain": "item",
+      "strict": true,
+      "notes": "普通装备 4 宝石孔全镶嵌后的状态称“匠器”。"
+    },
+    {
+      "en": "Realm",
+      "en_variants": ["Realms"],
+      "zh_cn": "国度",
+      "zh_cn_aliases": [],
+      "domain": "system",
+      "strict": false,
+      "notes": "存档世界/服务器实例在官方中译为“国度”。"
+    },
+    {
+      "en": "Rune",
+      "en_variants": ["Runes"],
+      "zh_cn": "符文",
+      "zh_cn_aliases": [],
+      "domain": "system",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Rune Attack",
+      "en_variants": [],
+      "zh_cn": "符文攻击",
+      "zh_cn_aliases": [],
+      "domain": "combat",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Enchantment",
+      "en_variants": ["Enchantments", "Enchant"],
+      "zh_cn": "附魔",
+      "zh_cn_aliases": [],
+      "domain": "system",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Infuse",
+      "en_variants": ["Infusion"],
+      "zh_cn": "镶嵌",
+      "zh_cn_aliases": ["注入"],
+      "domain": "system",
+      "strict": false,
+      "notes": "宝石/符文界面动词作“镶嵌”，属性词条作“注入”（如流血注入）。"
+    },
+    {
+      "en": "Exalt",
+      "en_variants": ["Exaltation"],
+      "zh_cn": "晋升",
+      "zh_cn_aliases": ["升华"],
+      "domain": "system",
+      "strict": false,
+      "notes": "UI 动词为“晋升”，总管工程/成就名多作“升华”。"
+    },
+    {
+      "en": "Focus",
+      "en_variants": ["Focus Points", "Focus Gain"],
+      "zh_cn": "专注",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Stamina",
+      "en_variants": ["Stamina Points"],
+      "zh_cn": "体力",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Poise",
+      "en_variants": [],
+      "zh_cn": "韧性",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Equip Load",
+      "en_variants": [],
+      "zh_cn": "装备负重",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Weight Class",
+      "en_variants": [],
+      "zh_cn": "重量等级",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": true,
+      "notes": "三档：轻型（快速撤步）、中型（翻滚）、重型（缓慢翻滚+肩撞）。"
+    },
+    {
+      "en": "Quickstep",
+      "en_variants": [],
+      "zh_cn": "快速撤步",
+      "zh_cn_aliases": [],
+      "domain": "combat",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Shoulder barge",
+      "en_variants": [],
+      "zh_cn": "肩撞",
+      "zh_cn_aliases": [],
+      "domain": "combat",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Stagger",
+      "en_variants": ["Stagger Damage", "Stagger Chance"],
+      "zh_cn": "硬直",
+      "zh_cn_aliases": [],
+      "domain": "combat",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Parry",
+      "en_variants": ["Parrying"],
+      "zh_cn": "招架",
+      "zh_cn_aliases": [],
+      "domain": "combat",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Backstab",
+      "en_variants": ["Backstabs"],
+      "zh_cn": "背刺",
+      "zh_cn_aliases": [],
+      "domain": "combat",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Strength",
+      "en_variants": [],
+      "zh_cn": "力量",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Dexterity",
+      "en_variants": [],
+      "zh_cn": "敏捷",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Intelligence",
+      "en_variants": [],
+      "zh_cn": "智力",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Faith",
+      "en_variants": [],
+      "zh_cn": "信仰",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Fire Damage",
+      "en_variants": [],
+      "zh_cn": "火焰伤害",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": true,
+      "notes": "注意：单独的恩赐分类 Fire 在 Boon 界面作“高温”，但属性面板作“火焰伤害/火焰抗性”。"
+    },
+    {
+      "en": "Ice Damage",
+      "en_variants": [],
+      "zh_cn": "寒冷伤害",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Lightning Damage",
+      "en_variants": [],
+      "zh_cn": "闪电伤害",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Plague Damage",
+      "en_variants": [],
+      "zh_cn": "瘟疫伤害",
+      "zh_cn_aliases": [],
+      "domain": "stat",
+      "strict": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Compiled binaries & third-party assemblies
+tools/bin/*.exe
+tools/bin/*.dll
+mod/dist/*.dll
+
+# Large regenerable 旧公测 extracted dumps & fonts
+kb/old_beta/fonts/*.otf
+kb/old_beta/fonts/*.ttf
+kb/old_beta/localized_messages*.jsonl
+kb/old_beta/bilingual_en_zh.tsv
+kb/old_beta/string_resources_legacy.jsonl
+kb/old_beta/extra_text_audit.jsonl
+kb/old_beta/localized_text_assets.json
+kb/tm/*.json
+
+# Regenerable Open Beta extraction/work/output caches (keep overrides/overrides.jsonl!)
+kb/patches/open_beta/extracted/
+kb/patches/open_beta/work/
+kb/patches/open_beta/output/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

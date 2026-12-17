@@ -1,0 +1,26 @@
+{
+  "extracted_at_utc": "2026-12-17T06:28:36.3321745Z",
+  "source_game_dir": "D:\\SteamLibrary\\steamapps\\common\\NoRestForTheWicked",
+  "filter": "NotoSerifSC",
+  "font_count": 2,
+  "fonts": [
+    {
+      "name": "NotoSerifSC-Bold",
+      "file": "NotoSerifSC-Bold.otf",
+      "path_id": 801,
+      "format": "OTF",
+      "magic": "OTTO",
+      "byte_length": 10851032,
+      "sha256": "8ba1c5e512f27425f6edd3e3a1d8eee1ac18976312282b3d47dfe69c6a2a3008"
+    },
+    {
+      "name": "NotoSerifSC-Regular",
+      "file": "NotoSerifSC-Regular.otf",
+      "path_id": 812,
+      "format": "OTF",
+      "magic": "OTTO",
+      "byte_length": 10731800,
+      "sha256": "2e8a27c1f22c3aef6e5f38e01d7e36eb8042736791a7fdd63f0d796adaa048c1"
+    }
+  ]
+}

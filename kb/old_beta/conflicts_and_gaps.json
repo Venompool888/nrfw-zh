@@ -1,0 +1,1211 @@
+{
+  "raw_entry_count": 12279,
+  "canonical_entry_count": 11763,
+  "translated_count": 11198,
+  "untranslated_in_baseline_count": 562,
+  "empty_count": 3,
+  "duplicate_conflict_count": 0,
+  "conflicts": [],
+  "untranslated_sample": [
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesRoan.eavesdropLine1",
+      "category": "NPCs.quests",
+      "asset_name": "eavesdropLine1",
+      "en": "It’s all come to ruin."
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesRoan.interaction1Line1",
+      "category": "NPCs.quests",
+      "asset_name": "interaction1Line1",
+      "en": "All those poor souls in Marin... Homes. Families."
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesRoan.interaction1Line2",
+      "category": "NPCs.quests",
+      "asset_name": "interaction1Line2",
+      "en": "Now Odessa’s gone - she must’ve slipped out last night. And Ellsworth and Winnick have retreated to the War Room."
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesRoan.interaction1Line3",
+      "category": "NPCs.quests",
+      "asset_name": "interaction1Line3",
+      "en": "How could this have happened?"
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesRoan.retalkLine1",
+      "category": "NPCs.quests",
+      "asset_name": "retalkLine1",
+      "en": "They claim the oak in the center of Marin shaded thirty generations under its branches."
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesRoan.retalkLine2",
+      "category": "NPCs.quests",
+      "asset_name": "retalkLine2",
+      "en": "Now it’s ash. All of it. The tree and those beneath it."
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesWarRoom.winnick.interaction1Line1",
+      "category": "NPCs.quests",
+      "asset_name": "interaction1Line1",
+      "en": "I always planned to die in one of two ways, Cerim."
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesWarRoom.winnick.interaction1Line2",
+      "category": "NPCs.quests",
+      "asset_name": "interaction1Line2",
+      "en": "A drunken old gizzard whose heart gives out in a brothel."
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesWarRoom.winnick.interaction1Line3",
+      "category": "NPCs.quests",
+      "asset_name": "interaction1Line3",
+      "en": "Or on the field of battle, surrounded by my enemies."
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesWarRoom.winnick.interaction1Line4",
+      "category": "NPCs.quests",
+      "asset_name": "interaction1Line4",
+      "en": "And to think I was starting to look forward to the former."
+    },
+    {
+      "id": "NPCs.quests.ritesOfTheFallen.afterRitesWarRoom.winnick.retalkLine1",
+      "category": "NPCs.quests",
+      "asset_name": "retalkLine1",
+      "en": "I hear Odessa was gone before daybreak. I wouldn’t hold it against you if you did the same."
+    },
+    {
+      "id": "NPCs.quests.safeHarbor.rattigan.corneredByEnemiesEavesdrop2Line1",
+      "category": "NPCs.quests",
+      "asset_name": "corneredByEnemiesEavesdrop2Line1",
+      "en": "Cerim... \nCouldn’t be anyone else."
+    },
+    {
+      "id": "NPCs.quests.safeHarbor.rattigan.corneredByEnemiesInteract2Line1",
+      "category": "NPCs.quests",
+      "asset_name": "corneredByEnemiesInteract2Line1",
+      "en": "I’m not one to spend a lot of time kneeling in churches. But what happened at the Gate... a man’s got questions."
+    },
+    {
+      "id": "NPCs.quests.safeHarbor.rattigan.corneredByEnemiesInteract2Line2",
+      "category": "NPCs.quests",
+      "asset_name": "corneredByEnemiesInteract2Line2",
+      "en": "Not saying I’m out here making amends. Not saying I’m not either. But it helps to have powerful friends."
+    },
+    {
+      "id": "NPCs.quests.safeHarbor.rattigan.corneredByEnemiesInteract2Line3",
+      "category": "NPCs.quests",
+      "asset_name": "corneredByEnemiesInteract2Line3",
+      "en": "And who’s more powerful than You Know Who."
+    },
+    {
+      "id": "NPCs.quests.safeHarbor.rattigan.corneredByEnemiesRetalkLine1",
+      "category": "NPCs.quests",
+      "asset_name": "corneredByEnemiesRetalkLine1",
+      "en": "Look for the lighthouse if you want to reach that wreck."
+    },
+    {
+      "id": "NPCs.quests.safeHarbor.rattigan.corneredByEnemiesRetalkLine2",
+      "category": "NPCs.quests",
+      "asset_name": "corneredByEnemiesRetalkLine2",
+      "en": "And don’t take this the wrong way, but with any luck we’ll never lay eyes on each other again."
+    },
+    {
+      "id": "NPCs.sacramentGeneric.randelCombatVeteran.randomLine1",
+      "category": "NPCs.sacramentGeneric",
+      "asset_name": "randomLine1",
+      "en": "I can see you're liable to make a name for yourself on this island. Killed a few of the Torn, have you? Hm. You have no idea what war is."
+    },
+    {
+      "id": "NPCs.sacramentGeneric.randelCombatVeteran.randomLine2",
+      "category": "NPCs.sacramentGeneric",
+      "asset_name": "randomLine2",
+      "en": "A blade and fancy armor do not make a warrior. You, my friend, need to learn patience. Cunning. And most importantly - when to retreat."
+    },
+    {
+      "id": "NPCs.sacramentGeneric.randelCombatVeteran.randomLine3",
+      "category": "NPCs.sacramentGeneric",
+      "asset_name": "randomLine3",
+      "en": "Want to learn something? Always watch your enemies carefully. Study their attacks. Their aggression is your opportunity."
+    },
+    {
+      "id": "NPCs.sacramentGeneric.randelCombatVeteran.randomLine4",
+      "category": "NPCs.sacramentGeneric",
+      "asset_name": "randomLine4",
+      "en": "Have you ever been stabbed, Cerim? Felt the cold plunge of steel inside your ribcage? I have. And I'll tell you... I'd like to feel it again."
+    },
+    {
+      "id": "classes.archerDescription",
+      "category": "classes.archerDescription",
+      "asset_name": "archerDescription",
+      "en": "Mocked description for Archer."
+    },
+    {
+      "id": "classes.archerName",
+      "category": "classes.archerName",
+      "asset_name": "archerName",
+      "en": "Archer"
+    },
+    {
+      "id": "classes.asceticDescription",
+      "category": "classes.asceticDescription",
+      "asset_name": "asceticDescription",
+      "en": "A spiritual martial artist dual-wielding nunchucks with fervent skill."
+    },
+    {
+      "id": "classes.asceticName",
+      "category": "classes.asceticName",
+      "asset_name": "asceticName",
+      "en": "Ascetic"
+    },
+    {
+      "id": "classes.assassinDescription",
+      "category": "classes.assassinDescription",
+      "asset_name": "assassinDescription",
+      "en": "Stealth, backstabs, off-hand empty."
+    },
+    {
+      "id": "classes.assassinName",
+      "category": "classes.assassinName",
+      "asset_name": "assassinName",
+      "en": "Assassin"
+    },
+    {
+      "id": "classes.barbarianDescription",
+      "category": "classes.barbarianDescription",
+      "asset_name": "barbarianDescription",
+      "en": "Ferocious warriors with raw physicality, wielding huge clubs to smash through enemy lines."
+    },
+    {
+      "id": "classes.barbarianName",
+      "category": "classes.barbarianName",
+      "asset_name": "barbarianName",
+      "en": "Barbarian"
+    },
+    {
+      "id": "classes.berserkerDescription",
+      "category": "classes.berserkerDescription",
+      "asset_name": "berserkerDescription",
+      "en": "Dominant warriors wielding massive greataxes for devastating sweeps. Wades directly into combat and stays there. Benefits from staying in combat and trading blows with enemies."
+    },
+    {
+      "id": "classes.blademasterDescription",
+      "category": "classes.blademasterDescription",
+      "asset_name": "blademasterDescription",
+      "en": "A devout swordsman wielding curved greatswords with elegant devastation."
+    },
+    {
+      "id": "classes.blademasterName",
+      "category": "classes.blademasterName",
+      "asset_name": "blademasterName",
+      "en": "Blademaster"
+    },
+    {
+      "id": "classes.bruteDescription",
+      "category": "classes.bruteDescription",
+      "asset_name": "bruteDescription",
+      "en": "A brawler that thrives on dodges and aggressive stamina use. Best suited for 1H clubs."
+    },
+    {
+      "id": "classes.clericDescription",
+      "category": "classes.clericDescription",
+      "asset_name": "clericDescription",
+      "en": "Support-focused holy warriors who heal allies and smite foes with divine magic."
+    },
+    {
+      "id": "classes.clericName",
+      "category": "classes.clericName",
+      "asset_name": "clericName",
+      "en": "Cleric"
+    },
+    {
+      "id": "classes.contortionistDescription",
+      "category": "classes.contortionistDescription",
+      "asset_name": "contortionistDescription",
+      "en": "Mocked description for Contortionist."
+    },
+    {
+      "id": "classes.contortionistName",
+      "category": "classes.contortionistName",
+      "asset_name": "contortionistName",
+      "en": "Contortionist"
+    },
+    {
+      "id": "classes.crusaderDescription",
+      "category": "classes.crusaderDescription",
+      "asset_name": "crusaderDescription",
+      "en": "A divine warrior wielding massive greathammers to smite evil."
+    },
+    {
+      "id": "classes.crusaderName",
+      "category": "classes.crusaderName",
+      "asset_name": "crusaderName",
+      "en": "Crusader"
+    },
+    {
+      "id": "classes.cutthroatDescription",
+      "category": "classes.cutthroatDescription",
+      "asset_name": "cutthroatDescription",
+      "en": "Agile and flamboyant swordsmen relying on speed and precision."
+    },
+    {
+      "id": "classes.cutthroatName",
+      "category": "classes.cutthroatName",
+      "asset_name": "cutthroatName",
+      "en": "Cutthroat"
+    },
+    {
+      "id": "classes.dragoonDescription",
+      "category": "classes.dragoonDescription",
+      "asset_name": "dragoonDescription",
+      "en": "Lithe spearmen harnessing faith-based leaps to pierce defenses."
+    },
+    {
+      "id": "classes.dragoonName",
+      "category": "classes.dragoonName",
+      "asset_name": "dragoonName",
+      "en": "Dragoon"
+    },
+    {
+      "id": "classes.exorcistDescription",
+      "category": "classes.exorcistDescription",
+      "asset_name": "exorcistDescription",
+      "en": "Mocked description for Exorcist."
+    },
+    {
+      "id": "classes.exorcistName",
+      "category": "classes.exorcistName",
+      "asset_name": "exorcistName",
+      "en": "Exorcist"
+    },
+    {
+      "id": "classes.fencerDescription",
+      "category": "classes.fencerDescription",
+      "asset_name": "fencerDescription",
+      "en": "Elegant duelists adept at swift, precise thrusts and agile footwork."
+    },
+    {
+      "id": "classes.fencerName",
+      "category": "classes.fencerName",
+      "asset_name": "fencerName",
+      "en": "Fencer"
+    },
+    {
+      "id": "classes.flagellantDescription",
+      "category": "classes.flagellantDescription",
+      "asset_name": "flagellantDescription",
+      "en": "Mocked description for Flagellant."
+    },
+    {
+      "id": "classes.flagellantName",
+      "category": "classes.flagellantName",
+      "asset_name": "flagellantName",
+      "en": "Flagellant"
+    },
+    {
+      "id": "classes.frostMageDescription",
+      "category": "classes.frostMageDescription",
+      "asset_name": "frostMageDescription",
+      "en": "A cold-themed mage who freezes, chills, and shatters enemies."
+    },
+    {
+      "id": "classes.frostMageName",
+      "category": "classes.frostMageName",
+      "asset_name": "frostMageName",
+      "en": "Frost Mage"
+    },
+    {
+      "id": "classes.guardianDescription",
+      "category": "classes.guardianDescription",
+      "asset_name": "guardianDescription",
+      "en": "Balanced fighters wielding straight swords, equally adept with Strength and Dexterity."
+    },
+    {
+      "id": "classes.guardianName",
+      "category": "classes.guardianName",
+      "asset_name": "guardianName",
+      "en": "Guardian"
+    },
+    {
+      "id": "classes.harbingerDescription",
+      "category": "classes.harbingerDescription",
+      "asset_name": "harbingerDescription",
+      "en": "A dark harbinger wielding scythes, merging necrotic spells with unholy fervor."
+    },
+    {
+      "id": "classes.harbingerName",
+      "category": "classes.harbingerName",
+      "asset_name": "harbingerName",
+      "en": "Harbinger"
+    },
+    {
+      "id": "classes.knightDescription",
+      "category": "classes.knightDescription",
+      "asset_name": "knightDescription",
+      "en": "A stalwart champion swinging massive two-handed greatswords."
+    },
+    {
+      "id": "classes.knightName",
+      "category": "classes.knightName",
+      "asset_name": "knightName",
+      "en": "Knight"
+    },
+    {
+      "id": "classes.marauderDescription",
+      "category": "classes.marauderDescription",
+      "asset_name": "marauderDescription",
+      "en": "A warrior type class that focuses on in-your-face combos. Trading blows is a plus as it increases damage capabilities. No nonsense axe combos."
+    },
+    {
+      "id": "classes.marauderName",
+      "category": "classes.marauderName",
+      "asset_name": "marauderName",
+      "en": "Marauder"
+    },
+    {
+      "id": "classes.marksmanDescription",
+      "category": "classes.marksmanDescription",
+      "asset_name": "marksmanDescription",
+      "en": "Mocked description for Marksman."
+    },
+    {
+      "id": "classes.marksmanName",
+      "category": "classes.marksmanName",
+      "asset_name": "marksmanName",
+      "en": "Marksman"
+    },
+    {
+      "id": "classes.monkDescription",
+      "category": "classes.monkDescription",
+      "asset_name": "monkDescription",
+      "en": "Martial artist mixing stamina and focus for powerful spiritual strikes."
+    },
+    {
+      "id": "classes.monkName",
+      "category": "classes.monkName",
+      "asset_name": "monkName",
+      "en": "Monk"
+    },
+    {
+      "id": "classes.mysticDescription",
+      "category": "classes.mysticDescription",
+      "asset_name": "mysticDescription",
+      "en": "Mocked description for Mystic."
+    },
+    {
+      "id": "classes.necromancerDescription",
+      "category": "classes.necromancerDescription",
+      "asset_name": "necromancerDescription",
+      "en": "Mocked description for Necromancer."
+    },
+    {
+      "id": "classes.necromancerName",
+      "category": "classes.necromancerName",
+      "asset_name": "necromancerName",
+      "en": "Necromancer"
+    },
+    {
+      "id": "classes.noneDescription",
+      "category": "classes.noneDescription",
+      "asset_name": "noneDescription",
+      "en": "Mocked description for None."
+    },
+    {
+      "id": "classes.paladinDescription",
+      "category": "classes.paladinDescription",
+      "asset_name": "paladinDescription",
+      "en": "Holy hammer fighter/guardian."
+    },
+    {
+      "id": "classes.paladinName",
+      "category": "classes.paladinName",
+      "asset_name": "paladinName",
+      "en": "Paladin"
+    },
+    {
+      "id": "classes.pilgrimDescription",
+      "category": "classes.pilgrimDescription",
+      "asset_name": "pilgrimDescription",
+      "en": "Mocked description for Pilgrim."
+    },
+    {
+      "id": "classes.pilgrimName",
+      "category": "classes.pilgrimName",
+      "asset_name": "pilgrimName",
+      "en": "Pilgrim"
+    },
+    {
+      "id": "classes.plaguebearerDescription",
+      "category": "classes.plaguebearerDescription",
+      "asset_name": "plaguebearerDescription",
+      "en": "A diseased spellcaster spreading rot and plague across the battlefield."
+    },
+    {
+      "id": "classes.pyromancerDescription",
+      "category": "classes.pyromancerDescription",
+      "asset_name": "pyromancerDescription",
+      "en": "A mage class centered on fire—setting enemies ablaze, stacking burns, and causing explosions."
+    },
+    {
+      "id": "classes.pyromancerName",
+      "category": "classes.pyromancerName",
+      "asset_name": "pyromancerName",
+      "en": "Pyromancer"
+    },
+    {
+      "id": "classes.rogueDescription",
+      "category": "classes.rogueDescription",
+      "asset_name": "rogueDescription",
+      "en": "Fast, stamina-heavy dual-wielder that thrives on hit-and-run tactics."
+    },
+    {
+      "id": "classes.rogueName",
+      "category": "classes.rogueName",
+      "asset_name": "rogueName",
+      "en": "Rogue"
+    },
+    {
+      "id": "classes.sentinelDescription",
+      "category": "classes.sentinelDescription",
+      "asset_name": "sentinelDescription",
+      "en": "Polearm specialists who combine extended reach with dexterous sweeps to control the battlefield."
+    },
+    {
+      "id": "classes.sentinelName",
+      "category": "classes.sentinelName",
+      "asset_name": "sentinelName",
+      "en": "Sentinel"
+    },
+    {
+      "id": "classes.stormBringerDescription",
+      "category": "classes.stormBringerDescription",
+      "asset_name": "stormBringerDescription",
+      "en": "Lightning-focused mage—fast, volatile combat with chaining effects."
+    },
+    {
+      "id": "classes.stormBringerName",
+      "category": "classes.stormBringerName",
+      "asset_name": "stormBringerName",
+      "en": "Storm Bringer"
+    },
+    {
+      "id": "classes.templarDescription",
+      "category": "classes.templarDescription",
+      "asset_name": "templarDescription",
+      "en": "Mocked description for Templar."
+    },
+    {
+      "id": "classes.templarName",
+      "category": "classes.templarName",
+      "asset_name": "templarName",
+      "en": "Templar"
+    },
+    {
+      "id": "classes.tricksterDescription",
+      "category": "classes.tricksterDescription",
+      "asset_name": "tricksterDescription",
+      "en": "Mocked description for Trickster."
+    },
+    {
+      "id": "classes.tricksterName",
+      "category": "classes.tricksterName",
+      "asset_name": "tricksterName",
+      "en": "Trickster"
+    },
+    {
+      "id": "classes.viperDescription",
+      "category": "classes.viperDescription",
+      "asset_name": "viperDescription",
+      "en": "A holy exorcist controlling mid-range with whips to purge evil."
+    },
+    {
+      "id": "classes.viperName",
+      "category": "classes.viperName",
+      "asset_name": "viperName",
+      "en": "Viper"
+    },
+    {
+      "id": "classes.warlordDescription",
+      "category": "classes.warlordDescription",
+      "asset_name": "warlordDescription",
+      "en": "An honorable warrior wielding two-handed katanas with disciplined technique and mild arcane flair."
+    },
+    {
+      "id": "classes.warlordName",
+      "category": "classes.warlordName",
+      "asset_name": "warlordName",
+      "en": "Warlord"
+    },
+    {
+      "id": "classes.witchDescription",
+      "category": "classes.witchDescription",
+      "asset_name": "witchDescription",
+      "en": "Mocked description for Witch."
+    },
+    {
+      "id": "classes.witchName",
+      "category": "classes.witchName",
+      "asset_name": "witchName",
+      "en": "Witch"
+    },
+    {
+      "id": "classes.wraithDescription",
+      "category": "classes.wraithDescription",
+      "asset_name": "wraithDescription",
+      "en": "Swift shinobi using ninjutsu illusions and quick slashes."
+    },
+    {
+      "id": "classes.wraithName",
+      "category": "classes.wraithName",
+      "asset_name": "wraithName",
+      "en": "Wraith"
+    },
+    {
+      "id": "entities.npcs.enemies.bosses.keeperOfTheEmbrace.name",
+      "category": "entities.npcs",
+      "asset_name": "name",
+      "en": "Keeper of the Embrace"
+    },
+    {
+      "id": "entities.npcs.enemies.plaguedHeart.Name",
+      "category": "entities.npcs",
+      "asset_name": "Name",
+      "en": "Torn Retcher"
+    },
+    {
+      "id": "entities.npcs.enemies.tornFowl.Name",
+      "category": "entities.npcs",
+      "asset_name": "Name",
+      "en": "Torn Fowl"
+    },
+    {
+      "id": "entities.npcs.friendly.windowDressing.sacrament.randelCombatVeteran.name",
+      "category": "entities.npcs",
+      "asset_name": "name",
+      "en": "Randel"
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.bilgewaterCure.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Sailors swear by it. Everyone else just swears."
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.bilgewaterCure.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Bilgewater Cure"
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.dragonbarkBrew.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Resinous and sharp; clears the sinuses."
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.dragonbarkBrew.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Dragonbark Brew"
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.greenveinDraught.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Smells of deep forest and old rain."
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.greenveinDraught.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Greenvein Draught"
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.stoneleafTonic.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Tastes like licking a cave wall, but works."
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.stoneleafTonic.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Stoneleaf Tonic"
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.twilightSteep.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Best brewed after sundown; some say it dreams."
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.twilightSteep.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Twilight Steep"
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.wanderersTea.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Bitter enough to keep you awake on the road."
+    },
+    {
+      "id": "items.consumables.beverages.herbalBrews.wanderersTea.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Wanderer's Tea"
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.appleCider.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Cheap, sweet, and gets the job done."
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.appleCider.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Apple Cider"
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.cavernSweet.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Sticky-dark and cloying; an acquired taste."
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.cavernSweet.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Cavern Sweet"
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.emberDraught.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Warm going down; warmer coming back up."
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.emberDraught.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Ember Draught"
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.foragersBlue.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "A woodland vintage passed between wanderers."
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.foragersBlue.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Forager's Blue"
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.mudfootWine.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Cloudy but honest; tastes like the riverbank smells."
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.mudfootWine.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Mudfoot Wine"
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.rubyTonic.Description",
+      "category": "items.consumables",
+      "asset_name": "Description",
+      "en": "Jewel-red and bittersweet; once reserved for lords."
+    },
+    {
+      "id": "items.consumables.beverages.winesAndCiders.rubyTonic.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Ruby Tonic"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.bilgeSkewer.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Bilge Skewer"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.dockhandStew.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Dockhand Stew"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.goldenStew.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Golden Stew"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.loominOnion.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Loomin Onion"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.minersChowder.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Miner's Chowder"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.paleBeautyChowder.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Pale Beauty Chowder"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.pumpkinBowl.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Pumpkin Bowl"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.rootBake.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Root Bake"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.saltedEelMedley.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Salted Eel Medley"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.seafarersSkewer.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Seafarer's Skewer"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.smokedFishSkewer.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Smoked Fish Skewer"
+    },
+    {
+      "id": "items.consumables.cookedMeals.elegantPlatter.spicedCutlet.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Spiced Cutlet"
+    },
+    {
+      "id": "items.consumables.cookedMeals.succulentFeast.braisedTenderloin.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Braised Tenderloin"
+    },
+    {
+      "id": "items.consumables.cookedMeals.succulentFeast.breadedEscalope.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Breaded Escalope"
+    },
+    {
+      "id": "items.consumables.cookedMeals.succulentFeast.koiExplosion.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Koi Explosion"
+    },
+    {
+      "id": "items.consumables.cookedMeals.succulentFeast.marbledStew.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Marbled Stew"
+    },
+    {
+      "id": "items.consumables.cookedMeals.succulentFeast.pumpkinPearPie.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Pumpkin Pear Pie"
+    },
+    {
+      "id": "items.consumables.cookedMeals.succulentFeast.punchCake.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Punch Cake"
+    },
+    {
+      "id": "items.consumables.cookedMeals.succulentFeast.royalRagout.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Royal Ragout"
+    },
+    {
+      "id": "items.consumables.cookedMeals.succulentFeast.smokedFishPlatter.Name",
+      "category": "items.consumables",
+      "asset_name": "Name",
+      "en": "Smoked Fish Platter"
+    },
+    {
+      "id": "items.cookingIngredients.eggs.capercaillieEgg.Description",
+      "category": "items.cookingIngredients",
+      "asset_name": "Description",
+      "en": "A large, speckled egg from the elusive forest bird. It can be used as an ingredient in many <color=#F2E6BD>food recipes</color>."
+    },
+    {
+      "id": "items.cookingIngredients.eggs.capercaillieEgg.Name",
+      "category": "items.cookingIngredients",
+      "asset_name": "Name",
+      "en": "Capercaillie Egg"
+    },
+    {
+      "id": "items.cookingIngredients.eggs.chickenEgg.Description",
+      "category": "items.cookingIngredients",
+      "asset_name": "Description",
+      "en": "A staple of any kitchen, reliable and versatile. It can be used as an ingredient in many <color=#F2E6BD>food recipes</color>."
+    },
+    {
+      "id": "items.cookingIngredients.eggs.chickenEgg.Name",
+      "category": "items.cookingIngredients",
+      "asset_name": "Name",
+      "en": "Chicken Egg"
+    },
+    {
+      "id": "items.cookingIngredients.eggs.turkeyEgg.Description",
+      "category": "items.cookingIngredients",
+      "asset_name": "Description",
+      "en": "Larger than a chicken egg with a richer taste. It can be used as an ingredient in many <color=#F2E6BD>food recipes</color>."
+    },
+    {
+      "id": "items.cookingIngredients.eggs.turkeyEgg.Name",
+      "category": "items.cookingIngredients",
+      "asset_name": "Name",
+      "en": "Turkey Egg"
+    },
+    {
+      "id": "items.houseItems.baskets.seedPouch.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "Used to <color=#F2E6BD>store seeds</color> for planting and cultivation."
+    },
+    {
+      "id": "items.houseItems.baskets.seedPouch.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Seed Pouch"
+    },
+    {
+      "id": "items.houseItems.baskets.vegetableSack.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "Used to <color=#F2E6BD>store vegetables</color> for cooking and preservation."
+    },
+    {
+      "id": "items.houseItems.baskets.vegetableSack.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Vegetable Sack"
+    },
+    {
+      "id": "items.houseItems.baskets.woodenFoodBasket.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A small wooden basket with a fitted lid, used to store bread, produce, or other food items within the home."
+    },
+    {
+      "id": "items.houseItems.baskets.woodenFoodBasket.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Wooden Food Basket"
+    },
+    {
+      "id": "items.houseItems.baskets.woodenWaterBucket.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A sturdy wooden bucket bound with metal hoops, commonly used for carrying water and other household tasks."
+    },
+    {
+      "id": "items.houseItems.baskets.woodenWaterBucket.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Wooden Water Bucket"
+    },
+    {
+      "id": "items.houseItems.craftingTables.runeTables.apprenticeRuneTable.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "Used to <color=#F2E6BD>craft basic runes</color>.\nAllows the crafting of simple runes.\n\nMust be placed inside a <color=#F2E6BD>house</color>."
+    },
+    {
+      "id": "items.houseItems.craftingTables.runeTables.apprenticeRuneTable.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Apprentice Rune Table"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.carpets.avianPatternRug.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A finely woven rug decorated with mirrored bird motifs, its intricate design adding a touch of symbolism and artistry to the floor beneath."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.carpets.avianPatternRug.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Avian Pattern Rug"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.carpets.embroideredHearthRug.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A handwoven rectangular rug adorned with subtle embroidery and worn fringes, bringing warmth and quiet elegance to any room."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.carpets.embroideredHearthRug.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Embroidered Hearth Rug"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.carpets.featheredRoundRug.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A circular woven rug featuring a stylized feather motif, bordered by thick fringes that lend it a ceremonial yet welcoming presence."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.carpets.featheredRoundRug.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Feathered Round Rug"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.carpets.patchworkFloorMat.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A small mat stitched from layered scraps of fabric, offering a humble charm and a sense of lived-in comfort to tight spaces."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.carpets.patchworkFloorMat.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Patchwork Floor Mat"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.lights.candlelitBenchStand.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A long wooden stand fitted with multiple candle holders, casting a steady, flickering glow that brings warmth and solemn ambiance to the room."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.lights.candlelitBenchStand.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Candlelit Bench Stand"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.bloomingShrubPot.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A lush potted shrub crowned with small white blossoms, bringing height, greenery, and a sense of quiet growth to any space."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.bloomingShrubPot.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Blooming Shrub Pot"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.bloomingWindowBox.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A richly planted box overflowing with bright blossoms, lending life and cheer to even the quietest of spaces."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.bloomingWindowBox.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Blooming Window Box"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.crimsonBudVase.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A small ceramic vase holding a pair of crimson buds, offering a subtle touch of color and quiet charm to shelves and tables."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.crimsonBudVase.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Crimson Bud Vase"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.paleBlossomVase.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "An ornate vase filled with soft white blossoms, its gentle hues lending elegance and serenity to the space around it."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.paleBlossomVase.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Pale Blossom Vase"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.scarletBloomPot.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A compact potted plant bursting with vivid red flowers, adding a bold splash of color and life wherever it is placed."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.scarletBloomPot.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Scarlet Bloom Pot"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.scarletBloomVase.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A richly decorated vase overflowing with vibrant red flowers, adding warmth, life, and bold character to any interior."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.scarletBloomVase.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Scarlet Bloom Vase"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.sunblossomFlowerBed.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A low-growing flower bed bursting with warm orange blooms, casting a lively glow that brings color and warmth to gardens and courtyards."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.sunblossomFlowerBed.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Sunblossom Flower Bed"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.tulipWindowBox.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A sturdy planter bursting with vibrant red tulips, adding warmth, color, and a welcoming presence to your home."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.tulipWindowBox.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Tulip Window Box"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.violetSprigVase.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A slender vase displaying delicate violet blossoms, bringing a light, graceful accent inspired by wild garden growth."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.violetSprigVase.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Violet Sprig Vase"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.violetWildflowerPot.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A simple clay pot filled with delicate violet wildflowers, offering a gentle splash of color and a touch of untamed beauty."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.violetWildflowerPot.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Violet Wildflower Pot"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.whiteBlossomFlowerBed.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A low bed densely packed with pale blossoms, creating a soft blanket of flowers that brightens gardens, courtyards, and walkways."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.whiteBlossomFlowerBed.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "White Blossom Flower Bed"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.whiteWildflowerPot.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A modest pot of pale wildflowers, its soft blossoms lending a calm, natural charm to any corner of your home or garden."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.whiteWildflowerPot.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "White Wildflower Pot"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.wildflowerWindowBox.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A simple wooden planter filled with delicate white and violet blooms, bringing a soft touch of nature and calm to any wall or window."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.vases.wildflowerWindowBox.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Wildflower Window Box"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.weaponDisplays.ceremonialWeaponStand.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A tall floor-standing weapon stand adorned with carved detailing and a decorative sash, designed to present weapons as symbols of honor and distinction."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.weaponDisplays.ceremonialWeaponStand.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Ceremonial Weapon Stand"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.weaponDisplays.embellishedWeaponDisplay.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A reinforced weapon display featuring metal accents and decorative detailing, offering a balanced blend of function and craftsmanship."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.weaponDisplays.embellishedWeaponDisplay.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Embellished Weapon Display"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.weaponDisplays.ornateWeaponDisplay.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A finely crafted weapon display adorned with carved flourishes and polished fittings, designed to showcase prized arms with distinction."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.weaponDisplays.ornateWeaponDisplay.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Ornate Weapon Display"
+    },
+    {
+      "id": "items.houseItems.decorativeItems.weaponDisplays.reinforcedWeaponStand.Description",
+      "category": "items.houseItems",
+      "asset_name": "Description",
+      "en": "A sturdy floor-mounted weapon stand built with reinforced framing, capable of displaying weapons securely and prominently."
+    },
+    {
+      "id": "items.houseItems.decorativeItems.weaponDisplays.reinforcedWeaponStand.Name",
+      "category": "items.houseItems",
+      "asset_name": "Name",
+      "en": "Reinforced Weapon Stand"
+    }
+  ]
+}
