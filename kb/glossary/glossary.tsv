@@ -1,109 +1,163 @@
-﻿en	zh_cn	zh_cn_aliases	en_variants	domain	strict	notes
-Cerim	塞利姆		Cerims, Cerim's	lore	true	官方固定译名为“塞利姆”（非“赛利姆”）。
-Pestilence	灾疠		Pestilence's	lore	true	官方固定译名为“灾疠”（非“灾利”），注意与 Plague（瘟疫）严格区分。
-Plague	瘟疫	染疫	Plague's	lore	false	普通/伤害属性通常译为“瘟疫”，装备品质或状态形容词可作“染疫”。
-Plague Ichor	瘟疫脓液	瘟疫灵液		item	true	道具名与商人选项固定为“瘟疫脓液”（仅个别成就描述曾译作“瘟疫灵液”）。
-Cerim Crucible	塞利姆试炼		The Cerim Crucible	location	true	专有玩法区域名。
-Crucible	试炼	试炼场		location	false	区域或界面简称为“试炼”。
-Crucible Atrium	试炼中庭			location	true	
-Cerim Chamber	塞利姆密室			location	true	
-Whisper	低语	低语处	Whispers	mechanic	false	传送点/存档点统一称“低语”。
-Quiet One	无声者		Quiet Ones	lore	true	总管对主角/同族的称呼，官方译为“无声者”。
-Unspoken	不言者		The Unspoken	lore	true	注意与 Quiet One（无声者）区分：Unspoken 为“不言者”。
-Echo Knight	回声骑士		Echo Knights	lore	true	
-Sayer	出言者		Sayer's	lore	true	
-Madrigal Seline	牧歌主教塞琳			npc	true	单用 Madrigal 时译为“牧歌主教”，单用 Seline 时译为“塞琳”。
-Madrigal	牧歌主教		Madrigal's	lore	true	
-Seline	塞琳		Seline's	npc	true	
-Inquisition	宗教裁判所		The Inquisition	faction	true	
-Inquisitor	审判者		Inquisitors	faction	false	
-Bolein	波林			faction	true	家族/势力的音译名，如波林家、波林骑士。
-Keepers	守誓者		Keeper	faction	false	塞琳麾下卫队译为“守誓者”。
-The Risen	反抗军		Risen	faction	true	敌对人类阵营译为“反抗军”。
-Harvesters	收割者		Harvester	faction	true	
-Balak Taw	巴勒陶			faction	true	
-Boarskin	野猪皮	野猪皮氏族	Boarskins	faction	true	
-Knights of Tanth	坦斯骑士			faction	true	
-False Ones	伪装者			enemy	true	
-The Gloam	戈洛姆		Gloam	enemy	true	
-Nith	尼斯			enemy	false	
-The Torn	变异怪物	变异人类, 变异野兽, 变异	Torn	enemy	false	Torn Humans 译“变异人类”，Torn Beasts 译“变异野兽”，泛称“变异怪物”。
-Dasha	达沙	达沙人		lore	true	
-Isola Sacra	圣地岛			location	true	
-Sacrament	圣城		Sacrament's	location	true	
-The Shallows	浅滩		Shallows	location	true	
-Saltborn Tower	盐裔之塔			location	true	
-Mariner's Keep	水手寨			location	true	
-Orban Glades	欧尔班沼泽地			location	true	
-The Black Trench	黑沟渠		Black Trench	location	true	
-Nameless Pass	无名山口		The Nameless Pass	location	true	
-Lowland Meadows	低地草甸			location	true	
-Marin Woods	马林森林			location	true	
-Marin Village	马林村			location	true	
-Caylen	凯伦			location	true	
-Mountain Gate	山门		The Mountain Gate	location	true	
-Rookery	鸦巢			location	true	
-Phalen Cathedral	法伦教堂			location	true	
-Iona's Cavern	伊欧纳洞窟			location	true	
-Brine Vault	盐水地窖			location	true	
-Temple of Day and Night	日夜神殿			location	true	
-Sovann Circle	索万神殿			location	true	
-Weeping Sisters	哭泣姊妹之地	哭泣姊妹		location	false	地点为“哭泣姊妹之地”，任务线同名或指代时作“哭泣姊妹”。
-Bilsgard's Quarry	比尔斯加德的采石场			location	true	
-Odessa	奥德萨		Odessa's	npc	true	
-Ellsworth	艾斯沃斯		Ellsworth's	npc	true	
-Winnick	温尼克		Winnick's	npc	true	
-Captain Randolph	兰道夫队长	兰道夫		npc	true	
-Fillmore	菲尔莫		Fillmore's	npc	true	
-Danos	达诺斯	匠人达诺斯	Maker Danos, Danos'	npc	true	
-Grinnich	格林尼奇		Grinnich's	npc	true	
-Eleanor	埃莉诺		Eleanor's	npc	true	
-Whittacker	惠特克		Whittacker's	npc	true	
-Caroline	卡罗琳		Caroline's	npc	true	
-Finley	芬利		Finley's	npc	true	
-Gordon	戈登		Gordon's	npc	true	
-Ilaria	伊拉里亚		Ilaria's	npc	true	
-Markos	马科斯		Markos'	npc	true	
-Elsa	艾尔莎			npc	true	
-Roan	洛安		Roan's	npc	true	
-Irmgard	伊姆加德		Irmgard's	npc	true	
-Watcher	守望者		The Watcher	npc	false	
-Seneschal	总管		The Seneschal	npc	true	
-Rattigan	拉蒂根			npc	true	
-Captain Talvic	塔尔维克	船长塔尔维克	Talvic	npc	true	
-Cyvion	塞维昂	回声骑士塞维昂	Cyvion the Echo Knight	boss	true	
-Falstead Darak	颠覆者达拉克	颠覆者, 达拉克	Falstead	boss	true	Falstead 意译为“颠覆者”，Darak 音译“达拉克”。
-Darak	达拉克			boss	true	
-Warrick the Torn	变异者沃里克	沃里克	Warrick	boss	true	
-Riven Twins	裂隙双子	分裂双子	The Riven Twins	boss	true	成就名用“裂隙双子”，过场台词曾用“分裂双子”，建议优先统一为“裂隙双子”。
-Broken Vow	背誓人			boss	true	
-The Lost Huntress	失落女猎手		Lost Huntress	boss	true	
-The Caretaker	看守人			boss	false	
-The Winged Mother	飞翼母虫			boss	true	
-The Winged Brood	飞翼幼虫			boss	true	
-Fallen Ember	堕落余烬		Fallen Embers	item	true	
-Masterwork	匠器			item	true	普通装备 4 宝石孔全镶嵌后的状态称“匠器”。
-Realm	国度		Realms	system	false	存档世界/服务器实例在官方中译为“国度”。
-Rune	符文		Runes	system	false	
-Rune Attack	符文攻击			combat	true	
-Enchantment	附魔		Enchantments, Enchant	system	false	
-Infuse	镶嵌	注入	Infusion	system	false	宝石/符文界面动词作“镶嵌”，属性词条作“注入”（如流血注入）。
-Exalt	晋升	升华	Exaltation	system	false	UI 动词为“晋升”，总管工程/成就名多作“升华”。
-Focus	专注		Focus Points, Focus Gain	stat	false	
-Stamina	体力		Stamina Points	stat	false	
-Poise	韧性			stat	false	
-Equip Load	装备负重			stat	true	
-Weight Class	重量等级			stat	true	三档：轻型（快速撤步）、中型（翻滚）、重型（缓慢翻滚+肩撞）。
-Quickstep	快速撤步			combat	true	
-Shoulder barge	肩撞			combat	true	
-Stagger	硬直		Stagger Damage, Stagger Chance	combat	false	
-Parry	招架		Parrying	combat	false	
-Backstab	背刺		Backstabs	combat	true	
-Strength	力量			stat	false	
-Dexterity	敏捷			stat	false	
-Intelligence	智力			stat	false	
-Faith	信仰			stat	false	
-Fire Damage	火焰伤害			stat	true	注意：单独的恩赐分类 Fire 在 Boon 界面作“高温”，但属性面板作“火焰伤害/火焰抗性”。
-Ice Damage	寒冷伤害			stat	true	
-Lightning Damage	闪电伤害			stat	true	
-Plague Damage	瘟疫伤害			stat	true	
+﻿en	zh_cn	zh_cn_aliases	en_variants	domain	strict	source	notes
+Cerim	塞利姆		Cerims, Cerim's	lore	true	old_beta_official	官方固定译名为“塞利姆”（非“赛利姆”）。
+Pestilence	灾疠		Pestilence's	lore	true	old_beta_official	官方固定译名为“灾疠”（非“灾利”），注意与 Plague（瘟疫）严格区分。
+Plague	瘟疫	染疫	Plague's	lore	false	old_beta_official	普通/伤害属性通常译为“瘟疫”，装备品质或状态形容词可作“染疫”。
+Plague Ichor	瘟疫脓液	瘟疫灵液		item	true	old_beta_official	道具名与商人选项固定为“瘟疫脓液”（仅个别成就描述曾译作“瘟疫灵液”）。
+Cerim Crucible	塞利姆试炼		The Cerim Crucible	location	true	old_beta_official	专有玩法区域名。
+Crucible	试炼	试炼场		location	false	old_beta_official	区域或界面简称为“试炼”。
+Crucible Atrium	试炼中庭			location	true	old_beta_official	
+Cerim Chamber	塞利姆密室			location	true	old_beta_official	
+Whisper	低语	低语处	Whispers	mechanic	false	old_beta_official	传送点/存档点统一称“低语”。
+Quiet One	无声者		Quiet Ones	lore	true	old_beta_official	总管对主角/同族的称呼，官方译为“无声者”。
+Unspoken	不言者		The Unspoken	lore	true	old_beta_official	注意与 Quiet One（无声者）区分：Unspoken 为“不言者”。
+Echo Knight	回声骑士		Echo Knights	lore	true	old_beta_official	
+Sayer	出言者		Sayer's	lore	true	old_beta_official	
+Madrigal Seline	牧歌主教塞琳			npc	true	old_beta_official	单用 Madrigal 时译为“牧歌主教”，单用 Seline 时译为“塞琳”。
+Madrigal	牧歌主教		Madrigal's	lore	true	old_beta_official	
+Seline	塞琳		Seline's	npc	true	old_beta_official	
+Inquisition	宗教裁判所		The Inquisition	faction	true	old_beta_official	
+Inquisitor	审判者		Inquisitors	faction	false	old_beta_official	
+Bolein	波林			faction	true	old_beta_official	家族/势力的音译名，如波林家、波林骑士。
+Keepers	守誓者		Keeper	faction	false	old_beta_official	塞琳麾下卫队译为“守誓者”。
+The Risen	反抗军		Risen	faction	true	old_beta_official	敌对人类阵营译为“反抗军”。
+Harvesters	收割者		Harvester	faction	true	old_beta_official	
+Balak Taw	巴勒陶			faction	true	old_beta_official	
+Boarskin	野猪皮	野猪皮氏族	Boarskins	faction	true	old_beta_official	
+Knights of Tanth	坦斯骑士			faction	true	old_beta_official	
+False Ones	伪装者			enemy	true	old_beta_official	
+The Gloam	戈洛姆		Gloam	enemy	true	old_beta_official	
+Nith	尼斯			enemy	false	old_beta_official	
+The Torn	变异怪物	变异人类, 变异野兽, 变异	Torn	enemy	false	old_beta_official	Torn Humans 译“变异人类”，Torn Beasts 译“变异野兽”，泛称“变异怪物”。
+Dasha	达沙	达沙人		lore	true	old_beta_official	
+Isola Sacra	圣地岛			location	true	old_beta_official	
+Sacrament	圣城		Sacrament's	location	true	old_beta_official	
+The Shallows	浅滩		Shallows	location	true	old_beta_official	
+Saltborn Tower	盐裔之塔			location	true	old_beta_official	
+Mariner's Keep	水手寨			location	true	old_beta_official	
+Orban Glades	欧尔班沼泽地			location	true	old_beta_official	
+The Black Trench	黑沟渠		Black Trench	location	true	old_beta_official	
+Nameless Pass	无名山口		The Nameless Pass	location	true	old_beta_official	
+Lowland Meadows	低地草甸			location	true	old_beta_official	
+Marin Woods	马林森林			location	true	old_beta_official	
+Marin Village	马林村			location	true	old_beta_official	
+Caylen	凯伦			location	true	old_beta_official	
+Mountain Gate	山门		The Mountain Gate	location	true	old_beta_official	
+Rookery	鸦巢			location	true	old_beta_official	
+Phalen Cathedral	法伦教堂			location	true	old_beta_official	
+Iona's Cavern	伊欧纳洞窟			location	true	old_beta_official	
+Brine Vault	盐水地窖			location	true	old_beta_official	
+Temple of Day and Night	日夜神殿			location	true	old_beta_official	
+Sovann Circle	索万神殿			location	true	old_beta_official	
+Weeping Sisters	哭泣姊妹之地	哭泣姊妹		location	false	old_beta_official	地点为“哭泣姊妹之地”，任务线同名或指代时作“哭泣姊妹”。
+Bilsgard's Quarry	比尔斯加德的采石场			location	true	old_beta_official	
+Odessa	奥德萨		Odessa's	npc	true	old_beta_official	
+Ellsworth	艾斯沃斯		Ellsworth's	npc	true	old_beta_official	
+Winnick	温尼克		Winnick's	npc	true	old_beta_official	
+Captain Randolph	兰道夫队长	兰道夫		npc	true	old_beta_official	
+Fillmore	菲尔莫		Fillmore's	npc	true	old_beta_official	
+Danos	达诺斯	匠人达诺斯	Maker Danos, Danos'	npc	true	old_beta_official	
+Grinnich	格林尼奇		Grinnich's	npc	true	old_beta_official	
+Eleanor	埃莉诺		Eleanor's	npc	true	old_beta_official	
+Whittacker	惠特克		Whittacker's	npc	true	old_beta_official	
+Caroline	卡罗琳		Caroline's	npc	true	old_beta_official	
+Finley	芬利		Finley's	npc	true	old_beta_official	
+Gordon	戈登		Gordon's	npc	true	old_beta_official	
+Ilaria	伊拉里亚		Ilaria's	npc	true	old_beta_official	
+Markos	马科斯		Markos'	npc	true	old_beta_official	
+Elsa	艾尔莎			npc	true	old_beta_official	
+Roan	洛安		Roan's	npc	true	old_beta_official	
+Irmgard	伊姆加德		Irmgard's	npc	true	old_beta_official	
+Watcher	守望者		The Watcher	npc	false	old_beta_official	
+Seneschal	总管		The Seneschal	npc	true	old_beta_official	
+Rattigan	拉蒂根			npc	true	old_beta_official	
+Captain Talvic	塔尔维克	船长塔尔维克	Talvic	npc	true	old_beta_official	
+Cyvion	塞维昂	回声骑士塞维昂	Cyvion the Echo Knight	boss	true	old_beta_official	
+Falstead Darak	颠覆者达拉克	颠覆者, 达拉克	Falstead	boss	true	old_beta_official	Falstead 意译为“颠覆者”，Darak 音译“达拉克”。
+Darak	达拉克			boss	true	old_beta_official	
+Warrick the Torn	变异者沃里克	沃里克	Warrick	boss	true	old_beta_official	
+Riven Twins	裂隙双子	分裂双子	The Riven Twins	boss	true	old_beta_official	成就名用“裂隙双子”，过场台词曾用“分裂双子”，建议优先统一为“裂隙双子”。
+Broken Vow	背誓人			boss	true	old_beta_official	
+The Lost Huntress	失落女猎手		Lost Huntress	boss	true	old_beta_official	
+The Caretaker	看守人			boss	false	old_beta_official	
+The Winged Mother	飞翼母虫			boss	true	old_beta_official	
+The Winged Brood	飞翼幼虫			boss	true	old_beta_official	
+Fallen Ember	堕落余烬		Fallen Embers	item	true	old_beta_official	
+Masterwork	匠器			item	true	old_beta_official	普通装备 4 宝石孔全镶嵌后的状态称“匠器”。
+Realm	国度		Realms	system	false	old_beta_official	存档世界/服务器实例在官方中译为“国度”。
+Rune	符文		Runes	system	false	old_beta_official	
+Rune Attack	符文攻击			combat	true	old_beta_official	
+Enchantment	附魔		Enchantments, Enchant	system	false	old_beta_official	
+Infuse	镶嵌	注入	Infusion	system	false	old_beta_official	宝石/符文界面动词作“镶嵌”，属性词条作“注入”（如流血注入）。
+Exalt	晋升	升华	Exaltation	system	false	old_beta_official	UI 动词为“晋升”，总管工程/成就名多作“升华”。
+Focus	专注		Focus Points, Focus Gain	stat	false	old_beta_official	
+Stamina	体力		Stamina Points	stat	false	old_beta_official	
+Poise	韧性			stat	false	old_beta_official	
+Equip Load	装备负重			stat	true	old_beta_official	
+Weight Class	重量等级			stat	true	old_beta_official	三档：轻型（快速撤步）、中型（翻滚）、重型（缓慢翻滚+肩撞）。
+Quickstep	快速撤步			combat	true	old_beta_official	
+Shoulder barge	肩撞			combat	true	old_beta_official	
+Stagger	硬直		Stagger Damage, Stagger Chance	combat	false	old_beta_official	
+Parry	招架		Parrying	combat	false	old_beta_official	
+Backstab	背刺		Backstabs	combat	true	old_beta_official	
+Strength	力量			stat	false	old_beta_official	
+Dexterity	敏捷			stat	false	old_beta_official	
+Intelligence	智力			stat	false	old_beta_official	
+Faith	信仰			stat	false	old_beta_official	
+Fire Damage	火焰伤害			stat	true	old_beta_official	注意：单独的恩赐分类 Fire 在 Boon 界面作“高温”，但属性面板作“火焰伤害/火焰抗性”。
+Ice Damage	寒冷伤害			stat	true	old_beta_official	
+Lightning Damage	闪电伤害			stat	true	old_beta_official	
+Plague Damage	瘟疫伤害			stat	true	old_beta_official	
+Insight	洞察			class_system	false	open_beta_confirmed	Open Beta 职业系统固定译为「洞察」；注意旧公测 ui.common.insight 曾译为「详情」，职业/属性界面严禁沿用「详情」。
+Traits	特质		Trait	class_system	true	open_beta_confirmed	Open Beta 职业系统特质。
+Classes	职业		Class	class_system	false	open_beta_confirmed	角色职业系统；注意 Weight Class 固定译为「重量等级」。
+Berserker	狂战士			class	true	old_beta_official	旧公测 classes.berserkerName 官方译名。
+Brute	蛮兵			class	true	old_beta_official	旧公测 classes.bruteName 官方译名。
+Plaguebearer	瘟疫使者			class	true	old_beta_official	旧公测 classes.plaguebearerName 官方译名。
+Mystic	神秘	秘术师, 神秘学者		class	false	old_beta_official	旧公测 classes.mysticName 译作「神秘」，如 Open Beta 上线后职业定位明确可再微调为「秘术师/神秘学者」。
+One-Handed	单手用	单手, 单手武器	One-Handed Weapons	weapon_armor	false	old_beta_official	旧公测 items.type.oneHanded 作「单手用」，items.categories.oneHandedWeapon 作「单手武器」。
+Two-Handed	双手用	双手, 双手武器	Two-Handed Weapons	weapon_armor	false	old_beta_official	旧公测 items.type.twoHanded 作「双手用」，items.categories.twoHandedWeapon 作「双手武器」。
+Straight Sword	直剑		Straight Swords	weapon_armor	true	old_beta_official	
+Curved Sword	弯刀		Curved Swords	weapon_armor	true	old_beta_official	
+Great Sword	巨剑		Greatsword, Greatswords, Great Swords	weapon_armor	true	old_beta_official	
+Curved Great Sword	曲刃巨剑		Curved Greatsword, Curved Greatswords	weapon_armor	true	old_beta_official	
+Rapier	细剑		Rapiers	weapon_armor	true	old_beta_official	
+Katana	武士刀		Katanas	weapon_armor	true	old_beta_official	
+Wakizashi	胁差			weapon_armor	true	old_beta_official	
+Knife	匕首		Knives, Dagger, Daggers	weapon_armor	false	old_beta_official	
+Double Dagger	双匕		Double Daggers	weapon_armor	true	old_beta_official	
+Great Axe	巨斧		Greataxe, Greataxes, Great Axes	weapon_armor	true	old_beta_official	
+Club	棍棒		Clubs	weapon_armor	false	old_beta_official	
+Great Club	巨棒		Greatclub, Greatclubs, Great Clubs	weapon_armor	true	old_beta_official	
+Mace	钉头锤		Maces	weapon_armor	true	old_beta_official	
+Great Hammer	巨锤		Greathammer, Greathammers, Great Hammers	weapon_armor	true	old_beta_official	
+Spear	长矛		Spears	weapon_armor	false	old_beta_official	
+Halberd	长戟		Halberds	weapon_armor	true	old_beta_official	
+Scythe	镰刀		Scythes	weapon_armor	true	old_beta_official	
+Nunchaku	双节棍		Nunchucks	weapon_armor	true	old_beta_official	
+Whip	皮鞭	鞭	Whips	weapon_armor	false	old_beta_official	
+Crossbow	弩		Crossbows	weapon_armor	false	old_beta_official	
+Staff	长杖		Staves	weapon_armor	false	old_beta_official	
+Wand	魔杖		Wands	weapon_armor	true	old_beta_official	
+Scepter	权杖		Scepters	weapon_armor	true	old_beta_official	
+Tome	宝典		Tomes	weapon_armor	false	old_beta_official	
+Orb	宝珠		Orbs	weapon_armor	false	old_beta_official	
+Light Shield	轻型盾			weapon_armor	true	old_beta_official	
+Medium Shield	中型盾			weapon_armor	true	old_beta_official	
+Great Shield	巨盾		Greatshield, Greatshields	weapon_armor	true	old_beta_official	
+Plate	板甲			weapon_armor	false	old_beta_official	
+Mesh	锁甲			weapon_armor	false	old_beta_official	
+Garment	织物			weapon_armor	false	old_beta_official	
+Gauntlet	手甲		Gauntlets	weapon_armor	false	old_beta_official	
+Unarmed	赤手空拳	徒手		weapon_armor	false	old_beta_official	
+Item Facet	物品词缀			keyword	true	old_beta_official	
+Fatality	致命伤			keyword	false	old_beta_official	
+Indestructible	坚不可摧			keyword	false	old_beta_official	
+Flaming	炽焰			keyword	false	old_beta_official	
+Frigid	霜寒			keyword	false	old_beta_official	
+Voltaic	电涌			keyword	false	old_beta_official	
+Festering	腐化			keyword	false	old_beta_official	
+Frostwoven	霜织			keyword	true	old_beta_official	
+Ice Echo	寒冰回声			keyword	true	old_beta_official	
+Fire Echo	烈火回声			keyword	true	old_beta_official	
+Lightning Echo	闪电回声			keyword	true	old_beta_official	
+Plague Echo	瘟疫回声			keyword	true	old_beta_official	

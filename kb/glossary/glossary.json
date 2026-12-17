@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "source": "Extracted directly from live No Rest for the Wicked LocalizedMessage assets",
+  "version": "1.1",
+  "source": "Extracted directly from 旧公测 LocalizedMessage assets + confirmed Open Beta class terms",
   "terms": [
     {
       "en": "Cerim",
@@ -971,6 +971,495 @@
       "zh_cn": "瘟疫伤害",
       "zh_cn_aliases": [],
       "domain": "stat",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Insight",
+      "en_variants": [],
+      "zh_cn": "洞察",
+      "zh_cn_aliases": [],
+      "domain": "class_system",
+      "strict": false,
+      "source": "open_beta_confirmed",
+      "notes": "Open Beta 职业系统固定译为「洞察」；注意旧公测 ui.common.insight 曾译为「详情」，职业/属性界面严禁沿用「详情」。"
+    },
+    {
+      "en": "Traits",
+      "en_variants": ["Trait"],
+      "zh_cn": "特质",
+      "zh_cn_aliases": [],
+      "domain": "class_system",
+      "strict": true,
+      "source": "open_beta_confirmed",
+      "notes": "Open Beta 职业系统特质。"
+    },
+    {
+      "en": "Classes",
+      "en_variants": ["Class"],
+      "zh_cn": "职业",
+      "zh_cn_aliases": [],
+      "domain": "class_system",
+      "strict": false,
+      "source": "open_beta_confirmed",
+      "notes": "角色职业系统；注意 Weight Class 固定译为「重量等级」。"
+    },
+    {
+      "en": "Berserker",
+      "en_variants": [],
+      "zh_cn": "狂战士",
+      "zh_cn_aliases": [],
+      "domain": "class",
+      "strict": true,
+      "notes": "旧公测 classes.berserkerName 官方译名。"
+    },
+    {
+      "en": "Brute",
+      "en_variants": [],
+      "zh_cn": "蛮兵",
+      "zh_cn_aliases": [],
+      "domain": "class",
+      "strict": true,
+      "notes": "旧公测 classes.bruteName 官方译名。"
+    },
+    {
+      "en": "Plaguebearer",
+      "en_variants": [],
+      "zh_cn": "瘟疫使者",
+      "zh_cn_aliases": [],
+      "domain": "class",
+      "strict": true,
+      "notes": "旧公测 classes.plaguebearerName 官方译名。"
+    },
+    {
+      "en": "Mystic",
+      "en_variants": [],
+      "zh_cn": "神秘",
+      "zh_cn_aliases": ["秘术师", "神秘学者"],
+      "domain": "class",
+      "strict": false,
+      "notes": "旧公测 classes.mysticName 译作「神秘」，如 Open Beta 上线后职业定位明确可再微调为「秘术师/神秘学者」。"
+    },
+    {
+      "en": "One-Handed",
+      "en_variants": ["One-Handed Weapons"],
+      "zh_cn": "单手用",
+      "zh_cn_aliases": ["单手", "单手武器"],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": "旧公测 items.type.oneHanded 作「单手用」，items.categories.oneHandedWeapon 作「单手武器」。"
+    },
+    {
+      "en": "Two-Handed",
+      "en_variants": ["Two-Handed Weapons"],
+      "zh_cn": "双手用",
+      "zh_cn_aliases": ["双手", "双手武器"],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": "旧公测 items.type.twoHanded 作「双手用」，items.categories.twoHandedWeapon 作「双手武器」。"
+    },
+    {
+      "en": "Straight Sword",
+      "en_variants": ["Straight Swords"],
+      "zh_cn": "直剑",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Curved Sword",
+      "en_variants": ["Curved Swords"],
+      "zh_cn": "弯刀",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Great Sword",
+      "en_variants": ["Greatsword", "Greatswords", "Great Swords"],
+      "zh_cn": "巨剑",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Curved Great Sword",
+      "en_variants": ["Curved Greatsword", "Curved Greatswords"],
+      "zh_cn": "曲刃巨剑",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Rapier",
+      "en_variants": ["Rapiers"],
+      "zh_cn": "细剑",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Katana",
+      "en_variants": ["Katanas"],
+      "zh_cn": "武士刀",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Wakizashi",
+      "en_variants": [],
+      "zh_cn": "胁差",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Knife",
+      "en_variants": ["Knives", "Dagger", "Daggers"],
+      "zh_cn": "匕首",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Double Dagger",
+      "en_variants": ["Double Daggers"],
+      "zh_cn": "双匕",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Great Axe",
+      "en_variants": ["Greataxe", "Greataxes", "Great Axes"],
+      "zh_cn": "巨斧",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Club",
+      "en_variants": ["Clubs"],
+      "zh_cn": "棍棒",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Great Club",
+      "en_variants": ["Greatclub", "Greatclubs", "Great Clubs"],
+      "zh_cn": "巨棒",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Mace",
+      "en_variants": ["Maces"],
+      "zh_cn": "钉头锤",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Great Hammer",
+      "en_variants": ["Greathammer", "Greathammers", "Great Hammers"],
+      "zh_cn": "巨锤",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Spear",
+      "en_variants": ["Spears"],
+      "zh_cn": "长矛",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Halberd",
+      "en_variants": ["Halberds"],
+      "zh_cn": "长戟",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Scythe",
+      "en_variants": ["Scythes"],
+      "zh_cn": "镰刀",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Nunchaku",
+      "en_variants": ["Nunchucks"],
+      "zh_cn": "双节棍",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Whip",
+      "en_variants": ["Whips"],
+      "zh_cn": "皮鞭",
+      "zh_cn_aliases": ["鞭"],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Crossbow",
+      "en_variants": ["Crossbows"],
+      "zh_cn": "弩",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Staff",
+      "en_variants": ["Staves"],
+      "zh_cn": "长杖",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Wand",
+      "en_variants": ["Wands"],
+      "zh_cn": "魔杖",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Scepter",
+      "en_variants": ["Scepters"],
+      "zh_cn": "权杖",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Tome",
+      "en_variants": ["Tomes"],
+      "zh_cn": "宝典",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Orb",
+      "en_variants": ["Orbs"],
+      "zh_cn": "宝珠",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Light Shield",
+      "en_variants": [],
+      "zh_cn": "轻型盾",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Medium Shield",
+      "en_variants": [],
+      "zh_cn": "中型盾",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Great Shield",
+      "en_variants": ["Greatshield", "Greatshields"],
+      "zh_cn": "巨盾",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Plate",
+      "en_variants": [],
+      "zh_cn": "板甲",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Mesh",
+      "en_variants": [],
+      "zh_cn": "锁甲",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Garment",
+      "en_variants": [],
+      "zh_cn": "织物",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Gauntlet",
+      "en_variants": ["Gauntlets"],
+      "zh_cn": "手甲",
+      "zh_cn_aliases": [],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Unarmed",
+      "en_variants": [],
+      "zh_cn": "赤手空拳",
+      "zh_cn_aliases": ["徒手"],
+      "domain": "weapon_armor",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Item Facet",
+      "en_variants": [],
+      "zh_cn": "物品词缀",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Fatality",
+      "en_variants": [],
+      "zh_cn": "致命伤",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Indestructible",
+      "en_variants": [],
+      "zh_cn": "坚不可摧",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Flaming",
+      "en_variants": [],
+      "zh_cn": "炽焰",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Frigid",
+      "en_variants": [],
+      "zh_cn": "霜寒",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Voltaic",
+      "en_variants": [],
+      "zh_cn": "电涌",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Festering",
+      "en_variants": [],
+      "zh_cn": "腐化",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": false,
+      "notes": ""
+    },
+    {
+      "en": "Frostwoven",
+      "en_variants": [],
+      "zh_cn": "霜织",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Ice Echo",
+      "en_variants": [],
+      "zh_cn": "寒冰回声",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Fire Echo",
+      "en_variants": [],
+      "zh_cn": "烈火回声",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Lightning Echo",
+      "en_variants": [],
+      "zh_cn": "闪电回声",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
+      "strict": true,
+      "notes": ""
+    },
+    {
+      "en": "Plague Echo",
+      "en_variants": [],
+      "zh_cn": "瘟疫回声",
+      "zh_cn_aliases": [],
+      "domain": "keyword",
       "strict": true,
       "notes": ""
     }

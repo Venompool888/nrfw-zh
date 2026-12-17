@@ -8,7 +8,8 @@
 - **Quiet One(s)** -> **无声者**；**Unspoken** -> **不言者**；**Sayer** -> **出言者**。
 - **Sacrament** -> **圣城**；**Isola Sacra** -> **圣地岛**；**Cerim Crucible** -> **塞利姆试炼**。
 - **Whisper** -> **低语**；**Realm** -> **国度**；**Masterwork** -> **匠器**。
-- 其余 108 条官方词条均已录入 `glossary.json` / `glossary.tsv` / `glossary.md`，翻译前先查表，合并前由 `ValidatePatch.exe` 自动校验。
+- **Open Beta 职业系统新词**：**Insight** -> **洞察**（注意避开旧公测 `ui.common.insight` 的“详情”）、**Traits** -> **特质**、**Classes** -> **职业**；所有职业预埋草案见 [open_beta_class_draft.md](open_beta_class_draft.md)。
+- 其余官方词条与武器/护甲/关键词全集已录入 `glossary.json` / `glossary.tsv` / `glossary.md`，翻译前先查表，合并前由 `ValidatePatch.exe` 自动校验。
 
 ## 2. 性别代词与系统标签（必须原样保留）
 官方简体中文存在两种特殊标记，翻译时**绝对不可删改或译坏**：
