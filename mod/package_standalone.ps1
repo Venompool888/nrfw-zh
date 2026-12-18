@@ -68,23 +68,25 @@ $utf8Bom = New-Object System.Text.UTF8Encoding($true)
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 $readmeText = @"
-《恶意不息 (No Rest for the Wicked)》Open Beta 汉化优化补丁 $Version
-免 MelonLoader / 免联网 / 零运行库依赖，1 秒安装与卸载
+《恶意不息 (No Rest for the Wicked)》Open Beta 简繁双语汉化优化补丁 $Version
+免 MelonLoader / 免联网 / 零运行库依赖，1 秒安装与卸载（同一补丁包同时支持简体中文与繁体中文）
 
 安装步骤：
 1. 下载并解压 NRFW_OpenBeta_ZH_${Version}_Standalone.zip。
 2. 在 Steam 中右键游戏 《恶意不息》 -> 管理 -> 浏览本地文件，打开游戏根目录（能看到 NoRestForTheWicked.exe 的文件夹）。
 3. 把解压出来的 version.dll 和 runtime_patch_delta.json 两个文件复制进这个根目录即可。
-4. 从 Steam 正常启动游戏，在游戏设置里确保语言为 简体中文 即可自动生效。
+4. 从 Steam 正常启动游戏：在游戏设置中选择「简体中文」或「繁体中文」，补丁均会自动匹配并加载对应的精校译文；切换语言时界面会实时自动切换（切回英文等其他语言时也会自动还原）。
 
-游戏内快捷键：
-- F8：随时一键切换「官方原版简中 / 本优化补丁」并实时刷新界面，方便直接对比效果。
+游戏内快捷键（简体中文 / 繁体中文模式均适用）：
+- F8：随时一键切换「官方原版译文 / 本优化补丁」并实时刷新界面，方便直接对比效果。
+- F9：热重载修改后的 runtime_patch_delta.json 并立即刷新界面。
 
 卸载 / 还原原版：
 - 退出游戏后，删除游戏根目录下的 version.dll、runtime_patch_delta.json（以及运行后生成的 nrfw_zh_patch.log）即可 100% 恢复官方原版，不留任何残留。
 
 注意事项：
 - 仅适用于 64 位 Windows + Steam Open Beta 客户端，不要重命名 version.dll。
+- Steam Deck / Linux (Proton) 玩家同样只需复制上述两文件，并在 Steam 启动选项添加 WINEDLLOVERRIDES="version=n,b" %command% 即可。
 - 部分杀软或 Windows Defender 可能会拦截未签名的 DLL，若进游戏后没有效果，检查杀软是否把 version.dll 隔离并添加到信任区即可。
 "@
 
@@ -166,6 +168,29 @@ finally {
 Compress-Archive -Path (Join-Path $verBundleDir "*") -DestinationPath $verZipPath -CompressionLevel Optimal
 
 Write-Output ("Packaged OK: {0}" -f $verBundleDir)
+$newtonsoftDll = Join-Path $repoRoot "tools\bin\Newtonsoft.Json.dll"
+if (Test-Path $newtonsoftDll) {
+    Add-Type -Path $newtonsoftDll
+    function Get-PkgJsonObjectPropertyCount {
+        param([Newtonsoft.Json.Linq.JObject]$Obj, [string]$PropName)
+        if ($null -eq $Obj) { return 0 }
+        $child = $Obj[$PropName] -as [Newtonsoft.Json.Linq.JObject]
+        if ($null -eq $child) { return 0 }
+        return ($child.Properties() | Measure-Object | Select-Object -ExpandProperty Count)
+    }
+    $pkgPatchObj = [Newtonsoft.Json.Linq.JObject]::Parse([System.IO.File]::ReadAllText((Join-Path $verBundleDir "runtime_patch_delta.json"), $utf8NoBom))
+    $pkgTwObj = $pkgPatchObj["zh_tw"] -as [Newtonsoft.Json.Linq.JObject]
+    Write-Output ("Patch Counts [zh_cn]: by_id={0}, text_assets={1}, by_ui_text={2}, by_ui_named_text={3}" -f `
+        (Get-PkgJsonObjectPropertyCount $pkgPatchObj "by_id"), `
+        (Get-PkgJsonObjectPropertyCount $pkgPatchObj "text_assets"), `
+        (Get-PkgJsonObjectPropertyCount $pkgPatchObj "by_ui_text"), `
+        (Get-PkgJsonObjectPropertyCount $pkgPatchObj "by_ui_named_text"))
+    Write-Output ("Patch Counts [zh_tw]: by_id={0}, text_assets={1}, by_ui_text={2}, by_ui_named_text={3}" -f `
+        (Get-PkgJsonObjectPropertyCount $pkgTwObj "by_id"), `
+        (Get-PkgJsonObjectPropertyCount $pkgTwObj "text_assets"), `
+        (Get-PkgJsonObjectPropertyCount $pkgTwObj "by_ui_text"), `
+        (Get-PkgJsonObjectPropertyCount $pkgTwObj "by_ui_named_text"))
+}
 foreach ($item in (Get-ChildItem $verBundleDir | Sort-Object Name)) {
     Write-Output ("  - {0} ({1} bytes)" -f $item.Name, $item.Length)
 }

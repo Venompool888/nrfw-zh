@@ -4,27 +4,48 @@
   "terms": [
     {
       "en": "Cerim",
-      "en_variants": ["Cerims", "Cerim's"],
+      "en_variants": [
+        "Cerims",
+        "Cerim's"
+      ],
       "zh_cn": "塞利姆",
       "zh_cn_aliases": [],
+      "zh_tw": "塞里姆",
+      "zh_tw_aliases": [
+        "塞里姆人"
+      ],
       "domain": "lore",
       "strict": true,
       "notes": "官方固定译名为“塞利姆”（非“赛利姆”）。"
     },
     {
       "en": "Pestilence",
-      "en_variants": ["Pestilence's"],
+      "en_variants": [
+        "Pestilence's"
+      ],
       "zh_cn": "灾疠",
       "zh_cn_aliases": [],
+      "zh_tw": "瘟疫",
+      "zh_tw_aliases": [
+        "染疫"
+      ],
       "domain": "lore",
       "strict": true,
       "notes": "官方固定译名为“灾疠”（非“灾利”），注意与 Plague（瘟疫）严格区分。"
     },
     {
       "en": "Plague",
-      "en_variants": ["Plague's"],
+      "en_variants": [
+        "Plague's"
+      ],
       "zh_cn": "瘟疫",
-      "zh_cn_aliases": ["染疫"],
+      "zh_cn_aliases": [
+        "染疫"
+      ],
+      "zh_tw": "瘟疫",
+      "zh_tw_aliases": [
+        "染疫"
+      ],
       "domain": "lore",
       "strict": false,
       "notes": "普通/伤害属性通常译为“瘟疫”，装备品质或状态形容词可作“染疫”。"
@@ -33,16 +54,24 @@
       "en": "Plague Ichor",
       "en_variants": [],
       "zh_cn": "瘟疫脓液",
-      "zh_cn_aliases": ["瘟疫灵液"],
+      "zh_cn_aliases": [
+        "瘟疫灵液"
+      ],
+      "zh_tw": "瘟疫靈液",
+      "zh_tw_aliases": [],
       "domain": "item",
       "strict": true,
       "notes": "道具名与商人选项固定为“瘟疫脓液”（仅个别成就描述曾译作“瘟疫灵液”）。"
     },
     {
       "en": "Cerim Crucible",
-      "en_variants": ["The Cerim Crucible"],
+      "en_variants": [
+        "The Cerim Crucible"
+      ],
       "zh_cn": "塞利姆试炼",
       "zh_cn_aliases": [],
+      "zh_tw": "塞里姆考驗",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": "专有玩法区域名。"
@@ -51,7 +80,13 @@
       "en": "Crucible",
       "en_variants": [],
       "zh_cn": "试炼",
-      "zh_cn_aliases": ["试炼场"],
+      "zh_cn_aliases": [
+        "试炼场"
+      ],
+      "zh_tw": "考驗",
+      "zh_tw_aliases": [
+        "熔爐"
+      ],
       "domain": "location",
       "strict": false,
       "notes": "区域或界面简称为“试炼”。"
@@ -61,6 +96,8 @@
       "en_variants": [],
       "zh_cn": "试炼中庭",
       "zh_cn_aliases": [],
+      "zh_tw": "考驗中庭",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -70,51 +107,79 @@
       "en_variants": [],
       "zh_cn": "塞利姆密室",
       "zh_cn_aliases": [],
+      "zh_tw": "塞里姆密室",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Whisper",
-      "en_variants": ["Whispers"],
+      "en_variants": [
+        "Whispers"
+      ],
       "zh_cn": "低语",
-      "zh_cn_aliases": ["低语处"],
+      "zh_cn_aliases": [
+        "低语处"
+      ],
+      "zh_tw": "低語者",
+      "zh_tw_aliases": [
+        "低語"
+      ],
       "domain": "mechanic",
       "strict": false,
       "notes": "传送点/存档点统一称“低语”。"
     },
     {
       "en": "Quiet One",
-      "en_variants": ["Quiet Ones"],
+      "en_variants": [
+        "Quiet Ones"
+      ],
       "zh_cn": "无声者",
       "zh_cn_aliases": [],
+      "zh_tw": "沉默者",
+      "zh_tw_aliases": [],
       "domain": "lore",
       "strict": true,
       "notes": "总管对主角/同族的称呼，官方译为“无声者”。"
     },
     {
       "en": "Unspoken",
-      "en_variants": ["The Unspoken"],
+      "en_variants": [
+        "The Unspoken"
+      ],
       "zh_cn": "不言者",
       "zh_cn_aliases": [],
+      "zh_tw": "不言者",
+      "zh_tw_aliases": [
+        "無言"
+      ],
       "domain": "lore",
       "strict": true,
       "notes": "注意与 Quiet One（无声者）区分：Unspoken 为“不言者”。"
     },
     {
       "en": "Echo Knight",
-      "en_variants": ["Echo Knights"],
+      "en_variants": [
+        "Echo Knights"
+      ],
       "zh_cn": "回声骑士",
       "zh_cn_aliases": [],
+      "zh_tw": "回音騎士",
+      "zh_tw_aliases": [],
       "domain": "lore",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Sayer",
-      "en_variants": ["Sayer's"],
+      "en_variants": [
+        "Sayer's"
+      ],
       "zh_cn": "出言者",
       "zh_cn_aliases": [],
+      "zh_tw": "出言者",
+      "zh_tw_aliases": [],
       "domain": "lore",
       "strict": true,
       "notes": ""
@@ -124,42 +189,62 @@
       "en_variants": [],
       "zh_cn": "牧歌主教塞琳",
       "zh_cn_aliases": [],
+      "zh_tw": "牧歌主教瑟林",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": "单用 Madrigal 时译为“牧歌主教”，单用 Seline 时译为“塞琳”。"
     },
     {
       "en": "Madrigal",
-      "en_variants": ["Madrigal's"],
+      "en_variants": [
+        "Madrigal's"
+      ],
       "zh_cn": "牧歌主教",
       "zh_cn_aliases": [],
+      "zh_tw": "牧歌主教",
+      "zh_tw_aliases": [],
       "domain": "lore",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Seline",
-      "en_variants": ["Seline's"],
+      "en_variants": [
+        "Seline's"
+      ],
       "zh_cn": "塞琳",
       "zh_cn_aliases": [],
+      "zh_tw": "瑟林",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Inquisition",
-      "en_variants": ["The Inquisition"],
+      "en_variants": [
+        "The Inquisition"
+      ],
       "zh_cn": "宗教裁判所",
       "zh_cn_aliases": [],
+      "zh_tw": "審判團",
+      "zh_tw_aliases": [
+        "異端審判團"
+      ],
       "domain": "faction",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Inquisitor",
-      "en_variants": ["Inquisitors"],
+      "en_variants": [
+        "Inquisitors"
+      ],
       "zh_cn": "审判者",
       "zh_cn_aliases": [],
+      "zh_tw": "審判官",
+      "zh_tw_aliases": [],
       "domain": "faction",
       "strict": false,
       "notes": ""
@@ -169,33 +254,49 @@
       "en_variants": [],
       "zh_cn": "波林",
       "zh_cn_aliases": [],
+      "zh_tw": "波林",
+      "zh_tw_aliases": [
+        "博林"
+      ],
       "domain": "faction",
       "strict": true,
       "notes": "家族/势力的音译名，如波林家、波林骑士。"
     },
     {
       "en": "Keepers",
-      "en_variants": ["Keeper"],
+      "en_variants": [
+        "Keeper"
+      ],
       "zh_cn": "守誓者",
       "zh_cn_aliases": [],
+      "zh_tw": "看守人",
+      "zh_tw_aliases": [],
       "domain": "faction",
       "strict": false,
       "notes": "塞琳麾下卫队译为“守誓者”。"
     },
     {
       "en": "The Risen",
-      "en_variants": ["Risen"],
+      "en_variants": [
+        "Risen"
+      ],
       "zh_cn": "反抗军",
       "zh_cn_aliases": [],
+      "zh_tw": "起義軍",
+      "zh_tw_aliases": [],
       "domain": "faction",
       "strict": true,
       "notes": "敌对人类阵营译为“反抗军”。"
     },
     {
       "en": "Harvesters",
-      "en_variants": ["Harvester"],
+      "en_variants": [
+        "Harvester"
+      ],
       "zh_cn": "收割者",
       "zh_cn_aliases": [],
+      "zh_tw": "收割者",
+      "zh_tw_aliases": [],
       "domain": "faction",
       "strict": true,
       "notes": ""
@@ -205,15 +306,25 @@
       "en_variants": [],
       "zh_cn": "巴勒陶",
       "zh_cn_aliases": [],
+      "zh_tw": "巴拉克陶",
+      "zh_tw_aliases": [],
       "domain": "faction",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Boarskin",
-      "en_variants": ["Boarskins"],
+      "en_variants": [
+        "Boarskins"
+      ],
       "zh_cn": "野猪皮",
-      "zh_cn_aliases": ["野猪皮氏族"],
+      "zh_cn_aliases": [
+        "野猪皮氏族"
+      ],
+      "zh_tw": "豬革部族",
+      "zh_tw_aliases": [
+        "豬革"
+      ],
       "domain": "faction",
       "strict": true,
       "notes": ""
@@ -223,6 +334,8 @@
       "en_variants": [],
       "zh_cn": "坦斯骑士",
       "zh_cn_aliases": [],
+      "zh_tw": "壇斯騎士",
+      "zh_tw_aliases": [],
       "domain": "faction",
       "strict": true,
       "notes": ""
@@ -232,15 +345,21 @@
       "en_variants": [],
       "zh_cn": "伪装者",
       "zh_cn_aliases": [],
+      "zh_tw": "妄行者",
+      "zh_tw_aliases": [],
       "domain": "enemy",
       "strict": true,
       "notes": ""
     },
     {
       "en": "The Gloam",
-      "en_variants": ["Gloam"],
+      "en_variants": [
+        "Gloam"
+      ],
       "zh_cn": "戈洛姆",
       "zh_cn_aliases": [],
+      "zh_tw": "幽宵",
+      "zh_tw_aliases": [],
       "domain": "enemy",
       "strict": true,
       "notes": ""
@@ -250,15 +369,28 @@
       "en_variants": [],
       "zh_cn": "尼斯",
       "zh_cn_aliases": [],
+      "zh_tw": "尼斯",
+      "zh_tw_aliases": [],
       "domain": "enemy",
       "strict": false,
       "notes": ""
     },
     {
       "en": "The Torn",
-      "en_variants": ["Torn"],
+      "en_variants": [
+        "Torn"
+      ],
       "zh_cn": "变异怪物",
-      "zh_cn_aliases": ["变异人类", "变异野兽", "变异"],
+      "zh_cn_aliases": [
+        "变异人类",
+        "变异野兽",
+        "变异"
+      ],
+      "zh_tw": "裂變怪",
+      "zh_tw_aliases": [
+        "裂變",
+        "撕裂者"
+      ],
       "domain": "enemy",
       "strict": false,
       "notes": "Torn Humans 译“变异人类”，Torn Beasts 译“变异野兽”，泛称“变异怪物”。"
@@ -267,7 +399,13 @@
       "en": "Dasha",
       "en_variants": [],
       "zh_cn": "达沙",
-      "zh_cn_aliases": ["达沙人"],
+      "zh_cn_aliases": [
+        "达沙人"
+      ],
+      "zh_tw": "達莎",
+      "zh_tw_aliases": [
+        "達莎人"
+      ],
       "domain": "lore",
       "strict": true,
       "notes": ""
@@ -277,24 +415,38 @@
       "en_variants": [],
       "zh_cn": "圣地岛",
       "zh_cn_aliases": [],
+      "zh_tw": "聖禮島",
+      "zh_tw_aliases": [
+        "聖禮之島"
+      ],
       "domain": "location",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Sacrament",
-      "en_variants": ["Sacrament's"],
+      "en_variants": [
+        "Sacrament's"
+      ],
       "zh_cn": "圣城",
       "zh_cn_aliases": [],
+      "zh_tw": "聖禮",
+      "zh_tw_aliases": [
+        "聖禮城"
+      ],
       "domain": "location",
       "strict": true,
       "notes": ""
     },
     {
       "en": "The Shallows",
-      "en_variants": ["Shallows"],
+      "en_variants": [
+        "Shallows"
+      ],
       "zh_cn": "浅滩",
       "zh_cn_aliases": [],
+      "zh_tw": "淺灘",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -304,6 +456,8 @@
       "en_variants": [],
       "zh_cn": "盐裔之塔",
       "zh_cn_aliases": [],
+      "zh_tw": "索特伯恩塔",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -313,6 +467,8 @@
       "en_variants": [],
       "zh_cn": "水手寨",
       "zh_cn_aliases": [],
+      "zh_tw": "船夫堡壘",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -322,24 +478,36 @@
       "en_variants": [],
       "zh_cn": "欧尔班沼泽地",
       "zh_cn_aliases": [],
+      "zh_tw": "奧班沼澤地",
+      "zh_tw_aliases": [
+        "奧班沼澤"
+      ],
       "domain": "location",
       "strict": true,
       "notes": ""
     },
     {
       "en": "The Black Trench",
-      "en_variants": ["Black Trench"],
+      "en_variants": [
+        "Black Trench"
+      ],
       "zh_cn": "黑沟渠",
       "zh_cn_aliases": [],
+      "zh_tw": "黑水溝",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Nameless Pass",
-      "en_variants": ["The Nameless Pass"],
+      "en_variants": [
+        "The Nameless Pass"
+      ],
       "zh_cn": "无名山口",
       "zh_cn_aliases": [],
+      "zh_tw": "無名山隘",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -349,6 +517,8 @@
       "en_variants": [],
       "zh_cn": "低地草甸",
       "zh_cn_aliases": [],
+      "zh_tw": "低窪草地",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -358,6 +528,8 @@
       "en_variants": [],
       "zh_cn": "马林森林",
       "zh_cn_aliases": [],
+      "zh_tw": "瑪林森林",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -367,6 +539,8 @@
       "en_variants": [],
       "zh_cn": "马林村",
       "zh_cn_aliases": [],
+      "zh_tw": "瑪林村",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -376,15 +550,21 @@
       "en_variants": [],
       "zh_cn": "凯伦",
       "zh_cn_aliases": [],
+      "zh_tw": "開倫",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Mountain Gate",
-      "en_variants": ["The Mountain Gate"],
+      "en_variants": [
+        "The Mountain Gate"
+      ],
       "zh_cn": "山门",
       "zh_cn_aliases": [],
+      "zh_tw": "山脈大門",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -394,6 +574,8 @@
       "en_variants": [],
       "zh_cn": "鸦巢",
       "zh_cn_aliases": [],
+      "zh_tw": "貧民塔",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -403,6 +585,8 @@
       "en_variants": [],
       "zh_cn": "法伦教堂",
       "zh_cn_aliases": [],
+      "zh_tw": "費連大教堂",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -412,6 +596,8 @@
       "en_variants": [],
       "zh_cn": "伊欧纳洞窟",
       "zh_cn_aliases": [],
+      "zh_tw": "伊歐納洞穴",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -421,6 +607,8 @@
       "en_variants": [],
       "zh_cn": "盐水地窖",
       "zh_cn_aliases": [],
+      "zh_tw": "海水寶庫",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -430,6 +618,8 @@
       "en_variants": [],
       "zh_cn": "日夜神殿",
       "zh_cn_aliases": [],
+      "zh_tw": "晝夜神殿",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -439,6 +629,8 @@
       "en_variants": [],
       "zh_cn": "索万神殿",
       "zh_cn_aliases": [],
+      "zh_tw": "索凡之環",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
@@ -447,7 +639,11 @@
       "en": "Weeping Sisters",
       "en_variants": [],
       "zh_cn": "哭泣姊妹之地",
-      "zh_cn_aliases": ["哭泣姊妹"],
+      "zh_cn_aliases": [
+        "哭泣姊妹"
+      ],
+      "zh_tw": "悲泣姊妹",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": false,
       "notes": "地点为“哭泣姊妹之地”，任务线同名或指代时作“哭泣姊妹”。"
@@ -457,33 +653,47 @@
       "en_variants": [],
       "zh_cn": "比尔斯加德的采石场",
       "zh_cn_aliases": [],
+      "zh_tw": "比爾斯加德的採石場",
+      "zh_tw_aliases": [],
       "domain": "location",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Odessa",
-      "en_variants": ["Odessa's"],
+      "en_variants": [
+        "Odessa's"
+      ],
       "zh_cn": "奥德萨",
       "zh_cn_aliases": [],
+      "zh_tw": "歐德莎",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Ellsworth",
-      "en_variants": ["Ellsworth's"],
+      "en_variants": [
+        "Ellsworth's"
+      ],
       "zh_cn": "艾斯沃斯",
       "zh_cn_aliases": [],
+      "zh_tw": "艾爾斯沃",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Winnick",
-      "en_variants": ["Winnick's"],
+      "en_variants": [
+        "Winnick's"
+      ],
       "zh_cn": "温尼克",
       "zh_cn_aliases": [],
+      "zh_tw": "溫聶科",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
@@ -492,97 +702,146 @@
       "en": "Captain Randolph",
       "en_variants": [],
       "zh_cn": "兰道夫队长",
-      "zh_cn_aliases": ["兰道夫"],
+      "zh_cn_aliases": [
+        "兰道夫"
+      ],
+      "zh_tw": "藍道夫隊長",
+      "zh_tw_aliases": [
+        "藍道夫"
+      ],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Fillmore",
-      "en_variants": ["Fillmore's"],
+      "en_variants": [
+        "Fillmore's"
+      ],
       "zh_cn": "菲尔莫",
       "zh_cn_aliases": [],
+      "zh_tw": "費爾摩爾",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Danos",
-      "en_variants": ["Maker Danos", "Danos'"],
+      "en_variants": [
+        "Maker Danos",
+        "Danos'"
+      ],
       "zh_cn": "达诺斯",
-      "zh_cn_aliases": ["匠人达诺斯"],
+      "zh_cn_aliases": [
+        "匠人达诺斯"
+      ],
+      "zh_tw": "達諾斯",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Grinnich",
-      "en_variants": ["Grinnich's"],
+      "en_variants": [
+        "Grinnich's"
+      ],
       "zh_cn": "格林尼奇",
       "zh_cn_aliases": [],
+      "zh_tw": "格林尼屈",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Eleanor",
-      "en_variants": ["Eleanor's"],
+      "en_variants": [
+        "Eleanor's"
+      ],
       "zh_cn": "埃莉诺",
       "zh_cn_aliases": [],
+      "zh_tw": "愛蓮娜",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Whittacker",
-      "en_variants": ["Whittacker's"],
+      "en_variants": [
+        "Whittacker's"
+      ],
       "zh_cn": "惠特克",
       "zh_cn_aliases": [],
+      "zh_tw": "維塔克",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Caroline",
-      "en_variants": ["Caroline's"],
+      "en_variants": [
+        "Caroline's"
+      ],
       "zh_cn": "卡罗琳",
       "zh_cn_aliases": [],
+      "zh_tw": "卡洛琳",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Finley",
-      "en_variants": ["Finley's"],
+      "en_variants": [
+        "Finley's"
+      ],
       "zh_cn": "芬利",
       "zh_cn_aliases": [],
+      "zh_tw": "芬利",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Gordon",
-      "en_variants": ["Gordon's"],
+      "en_variants": [
+        "Gordon's"
+      ],
       "zh_cn": "戈登",
       "zh_cn_aliases": [],
+      "zh_tw": "戈登",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Ilaria",
-      "en_variants": ["Ilaria's"],
+      "en_variants": [
+        "Ilaria's"
+      ],
       "zh_cn": "伊拉里亚",
       "zh_cn_aliases": [],
+      "zh_tw": "伊拉里亞",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Markos",
-      "en_variants": ["Markos'"],
+      "en_variants": [
+        "Markos'"
+      ],
       "zh_cn": "马科斯",
       "zh_cn_aliases": [],
+      "zh_tw": "馬科斯",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
@@ -592,42 +851,62 @@
       "en_variants": [],
       "zh_cn": "艾尔莎",
       "zh_cn_aliases": [],
+      "zh_tw": "艾爾莎",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Roan",
-      "en_variants": ["Roan's"],
+      "en_variants": [
+        "Roan's"
+      ],
       "zh_cn": "洛安",
       "zh_cn_aliases": [],
+      "zh_tw": "羅恩",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Irmgard",
-      "en_variants": ["Irmgard's"],
+      "en_variants": [
+        "Irmgard's"
+      ],
       "zh_cn": "伊姆加德",
       "zh_cn_aliases": [],
+      "zh_tw": "恩加德",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Watcher",
-      "en_variants": ["The Watcher"],
+      "en_variants": [
+        "The Watcher"
+      ],
       "zh_cn": "守望者",
       "zh_cn_aliases": [],
+      "zh_tw": "監視者",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Seneschal",
-      "en_variants": ["The Seneschal"],
+      "en_variants": [
+        "The Seneschal"
+      ],
       "zh_cn": "总管",
       "zh_cn_aliases": [],
+      "zh_tw": "總管",
+      "zh_tw_aliases": [
+        "管家"
+      ],
       "domain": "npc",
       "strict": true,
       "notes": ""
@@ -637,33 +916,60 @@
       "en_variants": [],
       "zh_cn": "拉蒂根",
       "zh_cn_aliases": [],
+      "zh_tw": "拉蒂根",
+      "zh_tw_aliases": [],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Captain Talvic",
-      "en_variants": ["Talvic"],
+      "en_variants": [
+        "Talvic"
+      ],
       "zh_cn": "塔尔维克",
-      "zh_cn_aliases": ["船长塔尔维克"],
+      "zh_cn_aliases": [
+        "船长塔尔维克"
+      ],
+      "zh_tw": "塔爾維奇船長",
+      "zh_tw_aliases": [
+        "塔爾維奇"
+      ],
       "domain": "npc",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Cyvion",
-      "en_variants": ["Cyvion the Echo Knight"],
+      "en_variants": [
+        "Cyvion the Echo Knight"
+      ],
       "zh_cn": "塞维昂",
-      "zh_cn_aliases": ["回声骑士塞维昂"],
+      "zh_cn_aliases": [
+        "回声骑士塞维昂"
+      ],
+      "zh_tw": "西維恩",
+      "zh_tw_aliases": [],
       "domain": "boss",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Falstead Darak",
-      "en_variants": ["Falstead"],
+      "en_variants": [
+        "Falstead"
+      ],
       "zh_cn": "颠覆者达拉克",
-      "zh_cn_aliases": ["颠覆者", "达拉克"],
+      "zh_cn_aliases": [
+        "颠覆者",
+        "达拉克"
+      ],
+      "zh_tw": "福斯泰德達拉克",
+      "zh_tw_aliases": [
+        "福斯泰德·達拉克",
+        "福斯泰德",
+        "達拉克"
+      ],
       "domain": "boss",
       "strict": true,
       "notes": "Falstead 意译为“颠覆者”，Darak 音译“达拉克”。"
@@ -673,24 +979,41 @@
       "en_variants": [],
       "zh_cn": "达拉克",
       "zh_cn_aliases": [],
+      "zh_tw": "達拉克",
+      "zh_tw_aliases": [],
       "domain": "boss",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Warrick the Torn",
-      "en_variants": ["Warrick"],
+      "en_variants": [
+        "Warrick"
+      ],
       "zh_cn": "变异者沃里克",
-      "zh_cn_aliases": ["沃里克"],
+      "zh_cn_aliases": [
+        "沃里克"
+      ],
+      "zh_tw": "裂變者沃里克",
+      "zh_tw_aliases": [
+        "撕裂者沃里克",
+        "沃里克"
+      ],
       "domain": "boss",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Riven Twins",
-      "en_variants": ["The Riven Twins"],
+      "en_variants": [
+        "The Riven Twins"
+      ],
       "zh_cn": "裂隙双子",
-      "zh_cn_aliases": ["分裂双子"],
+      "zh_cn_aliases": [
+        "分裂双子"
+      ],
+      "zh_tw": "破碎雙子",
+      "zh_tw_aliases": [],
       "domain": "boss",
       "strict": true,
       "notes": "成就名用“裂隙双子”，过场台词曾用“分裂双子”，建议优先统一为“裂隙双子”。"
@@ -700,15 +1023,21 @@
       "en_variants": [],
       "zh_cn": "背誓人",
       "zh_cn_aliases": [],
+      "zh_tw": "破誓人",
+      "zh_tw_aliases": [],
       "domain": "boss",
       "strict": true,
       "notes": ""
     },
     {
       "en": "The Lost Huntress",
-      "en_variants": ["Lost Huntress"],
+      "en_variants": [
+        "Lost Huntress"
+      ],
       "zh_cn": "失落女猎手",
       "zh_cn_aliases": [],
+      "zh_tw": "失落女獵手",
+      "zh_tw_aliases": [],
       "domain": "boss",
       "strict": true,
       "notes": ""
@@ -718,6 +1047,8 @@
       "en_variants": [],
       "zh_cn": "看守人",
       "zh_cn_aliases": [],
+      "zh_tw": "關照者",
+      "zh_tw_aliases": [],
       "domain": "boss",
       "strict": false,
       "notes": ""
@@ -727,6 +1058,8 @@
       "en_variants": [],
       "zh_cn": "飞翼母虫",
       "zh_cn_aliases": [],
+      "zh_tw": "翼翅之母",
+      "zh_tw_aliases": [],
       "domain": "boss",
       "strict": true,
       "notes": ""
@@ -736,15 +1069,21 @@
       "en_variants": [],
       "zh_cn": "飞翼幼虫",
       "zh_cn_aliases": [],
+      "zh_tw": "翼翅幼雛",
+      "zh_tw_aliases": [],
       "domain": "boss",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Fallen Ember",
-      "en_variants": ["Fallen Embers"],
+      "en_variants": [
+        "Fallen Embers"
+      ],
       "zh_cn": "堕落余烬",
       "zh_cn_aliases": [],
+      "zh_tw": "殞落餘燼",
+      "zh_tw_aliases": [],
       "domain": "item",
       "strict": true,
       "notes": ""
@@ -754,24 +1093,36 @@
       "en_variants": [],
       "zh_cn": "匠器",
       "zh_cn_aliases": [],
+      "zh_tw": "傑作",
+      "zh_tw_aliases": [],
       "domain": "item",
       "strict": true,
       "notes": "普通装备 4 宝石孔全镶嵌后的状态称“匠器”。"
     },
     {
       "en": "Realm",
-      "en_variants": ["Realms"],
+      "en_variants": [
+        "Realms"
+      ],
       "zh_cn": "国度",
       "zh_cn_aliases": [],
+      "zh_tw": "國度",
+      "zh_tw_aliases": [
+        "領域"
+      ],
       "domain": "system",
       "strict": false,
       "notes": "存档世界/服务器实例在官方中译为“国度”。"
     },
     {
       "en": "Rune",
-      "en_variants": ["Runes"],
+      "en_variants": [
+        "Runes"
+      ],
       "zh_cn": "符文",
       "zh_cn_aliases": [],
+      "zh_tw": "符文",
+      "zh_tw_aliases": [],
       "domain": "system",
       "strict": false,
       "notes": ""
@@ -781,51 +1132,85 @@
       "en_variants": [],
       "zh_cn": "符文攻击",
       "zh_cn_aliases": [],
+      "zh_tw": "符文攻擊",
+      "zh_tw_aliases": [],
       "domain": "combat",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Enchantment",
-      "en_variants": ["Enchantments", "Enchant"],
+      "en_variants": [
+        "Enchantments",
+        "Enchant"
+      ],
       "zh_cn": "附魔",
       "zh_cn_aliases": [],
+      "zh_tw": "附魔",
+      "zh_tw_aliases": [],
       "domain": "system",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Infuse",
-      "en_variants": ["Infusion"],
+      "en_variants": [
+        "Infusion"
+      ],
       "zh_cn": "镶嵌",
-      "zh_cn_aliases": ["注入"],
+      "zh_cn_aliases": [
+        "注入"
+      ],
+      "zh_tw": "鑲嵌",
+      "zh_tw_aliases": [
+        "注入"
+      ],
       "domain": "system",
       "strict": false,
       "notes": "宝石/符文界面动词作“镶嵌”，属性词条作“注入”（如流血注入）。"
     },
     {
       "en": "Exalt",
-      "en_variants": ["Exaltation"],
+      "en_variants": [
+        "Exaltation"
+      ],
       "zh_cn": "晋升",
-      "zh_cn_aliases": ["升华"],
+      "zh_cn_aliases": [
+        "升华"
+      ],
+      "zh_tw": "晉升",
+      "zh_tw_aliases": [],
       "domain": "system",
       "strict": false,
       "notes": "UI 动词为“晋升”，总管工程/成就名多作“升华”。"
     },
     {
       "en": "Focus",
-      "en_variants": ["Focus Points", "Focus Gain"],
+      "en_variants": [
+        "Focus Points",
+        "Focus Gain"
+      ],
       "zh_cn": "专注",
       "zh_cn_aliases": [],
+      "zh_tw": "專注",
+      "zh_tw_aliases": [
+        "專注值"
+      ],
       "domain": "stat",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Stamina",
-      "en_variants": ["Stamina Points"],
+      "en_variants": [
+        "Stamina Points"
+      ],
       "zh_cn": "体力",
       "zh_cn_aliases": [],
+      "zh_tw": "體力",
+      "zh_tw_aliases": [
+        "體力值"
+      ],
       "domain": "stat",
       "strict": false,
       "notes": ""
@@ -835,6 +1220,8 @@
       "en_variants": [],
       "zh_cn": "韧性",
       "zh_cn_aliases": [],
+      "zh_tw": "韌性",
+      "zh_tw_aliases": [],
       "domain": "stat",
       "strict": false,
       "notes": ""
@@ -844,6 +1231,8 @@
       "en_variants": [],
       "zh_cn": "装备负重",
       "zh_cn_aliases": [],
+      "zh_tw": "裝備負重",
+      "zh_tw_aliases": [],
       "domain": "stat",
       "strict": true,
       "notes": ""
@@ -853,6 +1242,8 @@
       "en_variants": [],
       "zh_cn": "重量等级",
       "zh_cn_aliases": [],
+      "zh_tw": "重量類別",
+      "zh_tw_aliases": [],
       "domain": "stat",
       "strict": true,
       "notes": "三档：轻型（快速撤步）、中型（翻滚）、重型（缓慢翻滚+肩撞）。"
@@ -862,6 +1253,8 @@
       "en_variants": [],
       "zh_cn": "快速撤步",
       "zh_cn_aliases": [],
+      "zh_tw": "疾步",
+      "zh_tw_aliases": [],
       "domain": "combat",
       "strict": true,
       "notes": ""
@@ -871,33 +1264,50 @@
       "en_variants": [],
       "zh_cn": "肩撞",
       "zh_cn_aliases": [],
+      "zh_tw": "肩撞",
+      "zh_tw_aliases": [],
       "domain": "combat",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Stagger",
-      "en_variants": ["Stagger Damage", "Stagger Chance"],
+      "en_variants": [
+        "Stagger Damage",
+        "Stagger Chance"
+      ],
       "zh_cn": "硬直",
       "zh_cn_aliases": [],
+      "zh_tw": "擊暈",
+      "zh_tw_aliases": [
+        "暈眩"
+      ],
       "domain": "combat",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Parry",
-      "en_variants": ["Parrying"],
+      "en_variants": [
+        "Parrying"
+      ],
       "zh_cn": "招架",
       "zh_cn_aliases": [],
+      "zh_tw": "招架",
+      "zh_tw_aliases": [],
       "domain": "combat",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Backstab",
-      "en_variants": ["Backstabs"],
+      "en_variants": [
+        "Backstabs"
+      ],
       "zh_cn": "背刺",
       "zh_cn_aliases": [],
+      "zh_tw": "背刺",
+      "zh_tw_aliases": [],
       "domain": "combat",
       "strict": true,
       "notes": ""
@@ -907,6 +1317,8 @@
       "en_variants": [],
       "zh_cn": "力量",
       "zh_cn_aliases": [],
+      "zh_tw": "力量",
+      "zh_tw_aliases": [],
       "domain": "stat",
       "strict": false,
       "notes": ""
@@ -916,6 +1328,8 @@
       "en_variants": [],
       "zh_cn": "敏捷",
       "zh_cn_aliases": [],
+      "zh_tw": "敏捷",
+      "zh_tw_aliases": [],
       "domain": "stat",
       "strict": false,
       "notes": ""
@@ -925,6 +1339,8 @@
       "en_variants": [],
       "zh_cn": "智力",
       "zh_cn_aliases": [],
+      "zh_tw": "智力",
+      "zh_tw_aliases": [],
       "domain": "stat",
       "strict": false,
       "notes": ""
@@ -934,6 +1350,8 @@
       "en_variants": [],
       "zh_cn": "信仰",
       "zh_cn_aliases": [],
+      "zh_tw": "信仰",
+      "zh_tw_aliases": [],
       "domain": "stat",
       "strict": false,
       "notes": ""
@@ -943,6 +1361,12 @@
       "en_variants": [],
       "zh_cn": "火焰伤害",
       "zh_cn_aliases": [],
+      "zh_tw": "火屬性傷害",
+      "zh_tw_aliases": [
+        "火傷害",
+        "火焰傷害",
+        "火焰元素傷害"
+      ],
       "domain": "stat",
       "strict": true,
       "notes": "注意：单独的恩赐分类 Fire 在 Boon 界面作“高温”，但属性面板作“火焰伤害/火焰抗性”。"
@@ -952,6 +1376,14 @@
       "en_variants": [],
       "zh_cn": "寒冷伤害",
       "zh_cn_aliases": [],
+      "zh_tw": "冰屬性傷害",
+      "zh_tw_aliases": [
+        "冰傷害",
+        "冰霜傷害",
+        "冰凍傷害",
+        "寒冷傷害",
+        "冰霜元素傷害"
+      ],
       "domain": "stat",
       "strict": true,
       "notes": ""
@@ -961,6 +1393,12 @@
       "en_variants": [],
       "zh_cn": "闪电伤害",
       "zh_cn_aliases": [],
+      "zh_tw": "電屬性傷害",
+      "zh_tw_aliases": [
+        "閃電傷害",
+        "電擊傷害",
+        "閃電元素傷害"
+      ],
       "domain": "stat",
       "strict": true,
       "notes": ""
@@ -970,6 +1408,11 @@
       "en_variants": [],
       "zh_cn": "瘟疫伤害",
       "zh_cn_aliases": [],
+      "zh_tw": "瘟疫屬性傷害",
+      "zh_tw_aliases": [
+        "瘟疫傷害",
+        "瘟疫元素傷害"
+      ],
       "domain": "stat",
       "strict": true,
       "notes": ""
@@ -979,17 +1422,27 @@
       "en_variants": [],
       "zh_cn": "洞察",
       "zh_cn_aliases": [],
+      "zh_tw": "洞察",
+      "zh_tw_aliases": [
+        "洞察力",
+        "真知"
+      ],
       "domain": "class_system",
       "strict": true,
       "lock_exact": true,
+      "lock_exact_tw": true,
       "source": "open_beta_confirmed",
       "notes": "游戏专有名词，固定译为「洞察」。独立标签优先使用词典，含旧键 ui.common.insight，禁用旧译「详情」。"
     },
     {
       "en": "Traits",
-      "en_variants": ["Trait"],
+      "en_variants": [
+        "Trait"
+      ],
       "zh_cn": "特质",
       "zh_cn_aliases": [],
+      "zh_tw": "特性",
+      "zh_tw_aliases": [],
       "domain": "class_system",
       "strict": true,
       "source": "open_beta_confirmed",
@@ -997,9 +1450,13 @@
     },
     {
       "en": "Classes",
-      "en_variants": ["Class"],
+      "en_variants": [
+        "Class"
+      ],
       "zh_cn": "职业",
       "zh_cn_aliases": [],
+      "zh_tw": "職業",
+      "zh_tw_aliases": [],
       "domain": "class_system",
       "strict": false,
       "source": "open_beta_confirmed",
@@ -1010,6 +1467,8 @@
       "en_variants": [],
       "zh_cn": "狂战士",
       "zh_cn_aliases": [],
+      "zh_tw": "狂暴戰士",
+      "zh_tw_aliases": [],
       "domain": "class",
       "strict": true,
       "notes": "旧公测 classes.berserkerName 官方译名。"
@@ -1019,6 +1478,8 @@
       "en_variants": [],
       "zh_cn": "蛮兵",
       "zh_cn_aliases": [],
+      "zh_tw": "蠻獸",
+      "zh_tw_aliases": [],
       "domain": "class",
       "strict": true,
       "notes": "旧公测 classes.bruteName 官方译名。"
@@ -1028,6 +1489,8 @@
       "en_variants": [],
       "zh_cn": "瘟疫使者",
       "zh_cn_aliases": [],
+      "zh_tw": "瘟疫使者",
+      "zh_tw_aliases": [],
       "domain": "class",
       "strict": true,
       "notes": "旧公测 classes.plaguebearerName 官方译名。"
@@ -1036,79 +1499,131 @@
       "en": "Mystic",
       "en_variants": [],
       "zh_cn": "神秘",
-      "zh_cn_aliases": ["秘术师", "神秘学者"],
+      "zh_cn_aliases": [
+        "秘术师",
+        "神秘学者"
+      ],
+      "zh_tw": "神秘",
+      "zh_tw_aliases": [
+        "神秘法師"
+      ],
       "domain": "class",
       "strict": false,
       "notes": "旧公测 classes.mysticName 译作「神秘」，如 Open Beta 上线后职业定位明确可再微调为「秘术师/神秘学者」。"
     },
     {
       "en": "One-Handed",
-      "en_variants": ["One-Handed Weapons"],
+      "en_variants": [
+        "One-Handed Weapons"
+      ],
       "zh_cn": "单手用",
-      "zh_cn_aliases": ["单手", "单手武器"],
+      "zh_cn_aliases": [
+        "单手",
+        "单手武器"
+      ],
+      "zh_tw": "單手武器",
+      "zh_tw_aliases": [
+        "單手"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": "旧公测 items.type.oneHanded 作「单手用」，items.categories.oneHandedWeapon 作「单手武器」。"
     },
     {
       "en": "Two-Handed",
-      "en_variants": ["Two-Handed Weapons"],
+      "en_variants": [
+        "Two-Handed Weapons"
+      ],
       "zh_cn": "双手用",
-      "zh_cn_aliases": ["双手", "双手武器"],
+      "zh_cn_aliases": [
+        "双手",
+        "双手武器"
+      ],
+      "zh_tw": "雙手武器",
+      "zh_tw_aliases": [
+        "雙手"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": "旧公测 items.type.twoHanded 作「双手用」，items.categories.twoHandedWeapon 作「双手武器」。"
     },
     {
       "en": "Straight Sword",
-      "en_variants": ["Straight Swords"],
+      "en_variants": [
+        "Straight Swords"
+      ],
       "zh_cn": "直剑",
       "zh_cn_aliases": [],
+      "zh_tw": "直劍",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Curved Sword",
-      "en_variants": ["Curved Swords"],
+      "en_variants": [
+        "Curved Swords"
+      ],
       "zh_cn": "弯刀",
       "zh_cn_aliases": [],
+      "zh_tw": "彎刀",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Great Sword",
-      "en_variants": ["Greatsword", "Greatswords", "Great Swords"],
+      "en_variants": [
+        "Greatsword",
+        "Greatswords",
+        "Great Swords"
+      ],
       "zh_cn": "巨剑",
       "zh_cn_aliases": [],
+      "zh_tw": "巨劍",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Curved Great Sword",
-      "en_variants": ["Curved Greatsword", "Curved Greatswords"],
+      "en_variants": [
+        "Curved Greatsword",
+        "Curved Greatswords"
+      ],
       "zh_cn": "曲刃巨剑",
       "zh_cn_aliases": [],
+      "zh_tw": "弧形巨劍",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Rapier",
-      "en_variants": ["Rapiers"],
+      "en_variants": [
+        "Rapiers"
+      ],
       "zh_cn": "细剑",
       "zh_cn_aliases": [],
+      "zh_tw": "細劍",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Katana",
-      "en_variants": ["Katanas"],
+      "en_variants": [
+        "Katanas"
+      ],
       "zh_cn": "武士刀",
       "zh_cn_aliases": [],
+      "zh_tw": "武士刀",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
@@ -1118,168 +1633,267 @@
       "en_variants": [],
       "zh_cn": "胁差",
       "zh_cn_aliases": [],
+      "zh_tw": "脇差",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Knife",
-      "en_variants": ["Knives", "Dagger", "Daggers"],
+      "en_variants": [
+        "Knives",
+        "Dagger",
+        "Daggers"
+      ],
       "zh_cn": "匕首",
       "zh_cn_aliases": [],
+      "zh_tw": "小刀",
+      "zh_tw_aliases": [
+        "匕首"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Double Dagger",
-      "en_variants": ["Double Daggers"],
+      "en_variants": [
+        "Double Daggers"
+      ],
       "zh_cn": "双匕",
       "zh_cn_aliases": [],
+      "zh_tw": "雙刃匕首",
+      "zh_tw_aliases": [
+        "雙匕"
+      ],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Great Axe",
-      "en_variants": ["Greataxe", "Greataxes", "Great Axes"],
+      "en_variants": [
+        "Greataxe",
+        "Greataxes",
+        "Great Axes"
+      ],
       "zh_cn": "巨斧",
       "zh_cn_aliases": [],
+      "zh_tw": "巨斧",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Club",
-      "en_variants": ["Clubs"],
+      "en_variants": [
+        "Clubs"
+      ],
       "zh_cn": "棍棒",
       "zh_cn_aliases": [],
+      "zh_tw": "棍棒",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Great Club",
-      "en_variants": ["Greatclub", "Greatclubs", "Great Clubs"],
+      "en_variants": [
+        "Greatclub",
+        "Greatclubs",
+        "Great Clubs"
+      ],
       "zh_cn": "巨棒",
       "zh_cn_aliases": [],
+      "zh_tw": "巨棒",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Mace",
-      "en_variants": ["Maces"],
+      "en_variants": [
+        "Maces"
+      ],
       "zh_cn": "钉头锤",
       "zh_cn_aliases": [],
+      "zh_tw": "錘矛",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Great Hammer",
-      "en_variants": ["Greathammer", "Greathammers", "Great Hammers"],
+      "en_variants": [
+        "Greathammer",
+        "Greathammers",
+        "Great Hammers"
+      ],
       "zh_cn": "巨锤",
       "zh_cn_aliases": [],
+      "zh_tw": "巨鎚",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Spear",
-      "en_variants": ["Spears"],
+      "en_variants": [
+        "Spears"
+      ],
       "zh_cn": "长矛",
       "zh_cn_aliases": [],
+      "zh_tw": "矛",
+      "zh_tw_aliases": [
+        "長矛"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Halberd",
-      "en_variants": ["Halberds"],
+      "en_variants": [
+        "Halberds"
+      ],
       "zh_cn": "长戟",
       "zh_cn_aliases": [],
+      "zh_tw": "斧槍",
+      "zh_tw_aliases": [
+        "長戟"
+      ],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Scythe",
-      "en_variants": ["Scythes"],
+      "en_variants": [
+        "Scythes"
+      ],
       "zh_cn": "镰刀",
       "zh_cn_aliases": [],
+      "zh_tw": "鐮刀",
+      "zh_tw_aliases": [
+        "之鐮"
+      ],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Nunchaku",
-      "en_variants": ["Nunchucks"],
+      "en_variants": [
+        "Nunchucks"
+      ],
       "zh_cn": "双节棍",
       "zh_cn_aliases": [],
+      "zh_tw": "雙節棍",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Whip",
-      "en_variants": ["Whips"],
+      "en_variants": [
+        "Whips"
+      ],
       "zh_cn": "皮鞭",
-      "zh_cn_aliases": ["鞭"],
+      "zh_cn_aliases": [
+        "鞭"
+      ],
+      "zh_tw": "鞭",
+      "zh_tw_aliases": [
+        "長鞭",
+        "皮鞭"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Crossbow",
-      "en_variants": ["Crossbows"],
+      "en_variants": [
+        "Crossbows"
+      ],
       "zh_cn": "弩",
       "zh_cn_aliases": [],
+      "zh_tw": "十字弓",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Staff",
-      "en_variants": ["Staves"],
+      "en_variants": [
+        "Staves"
+      ],
       "zh_cn": "长杖",
       "zh_cn_aliases": [],
+      "zh_tw": "長杖",
+      "zh_tw_aliases": [
+        "法杖"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Wand",
-      "en_variants": ["Wands"],
+      "en_variants": [
+        "Wands"
+      ],
       "zh_cn": "魔杖",
       "zh_cn_aliases": [],
+      "zh_tw": "魔杖",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Scepter",
-      "en_variants": ["Scepters"],
+      "en_variants": [
+        "Scepters"
+      ],
       "zh_cn": "权杖",
       "zh_cn_aliases": [],
+      "zh_tw": "權杖",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Tome",
-      "en_variants": ["Tomes"],
+      "en_variants": [
+        "Tomes"
+      ],
       "zh_cn": "宝典",
       "zh_cn_aliases": [],
+      "zh_tw": "書卷",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Orb",
-      "en_variants": ["Orbs"],
+      "en_variants": [
+        "Orbs"
+      ],
       "zh_cn": "宝珠",
       "zh_cn_aliases": [],
+      "zh_tw": "寶珠",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
@@ -1289,6 +1903,10 @@
       "en_variants": [],
       "zh_cn": "轻型盾",
       "zh_cn_aliases": [],
+      "zh_tw": "輕型盾牌",
+      "zh_tw_aliases": [
+        "輕盾"
+      ],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
@@ -1298,15 +1916,26 @@
       "en_variants": [],
       "zh_cn": "中型盾",
       "zh_cn_aliases": [],
+      "zh_tw": "中型盾牌",
+      "zh_tw_aliases": [
+        "中盾"
+      ],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
     },
     {
       "en": "Great Shield",
-      "en_variants": ["Greatshield", "Greatshields"],
+      "en_variants": [
+        "Greatshield",
+        "Greatshields"
+      ],
       "zh_cn": "巨盾",
       "zh_cn_aliases": [],
+      "zh_tw": "巨盾",
+      "zh_tw_aliases": [
+        "大盾"
+      ],
       "domain": "weapon_armor",
       "strict": true,
       "notes": ""
@@ -1316,6 +1945,10 @@
       "en_variants": [],
       "zh_cn": "板甲",
       "zh_cn_aliases": [],
+      "zh_tw": "板甲",
+      "zh_tw_aliases": [
+        "金屬"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
@@ -1325,6 +1958,11 @@
       "en_variants": [],
       "zh_cn": "锁甲",
       "zh_cn_aliases": [],
+      "zh_tw": "鎖鏈",
+      "zh_tw_aliases": [
+        "護甲衣",
+        "鎖子甲"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
@@ -1334,15 +1972,24 @@
       "en_variants": [],
       "zh_cn": "织物",
       "zh_cn_aliases": [],
+      "zh_tw": "織物",
+      "zh_tw_aliases": [
+        "衣物",
+        "布"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
     },
     {
       "en": "Gauntlet",
-      "en_variants": ["Gauntlets"],
+      "en_variants": [
+        "Gauntlets"
+      ],
       "zh_cn": "手甲",
       "zh_cn_aliases": [],
+      "zh_tw": "護手",
+      "zh_tw_aliases": [],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
@@ -1351,7 +1998,13 @@
       "en": "Unarmed",
       "en_variants": [],
       "zh_cn": "赤手空拳",
-      "zh_cn_aliases": ["徒手"],
+      "zh_cn_aliases": [
+        "徒手"
+      ],
+      "zh_tw": "赤手空拳",
+      "zh_tw_aliases": [
+        "徒手"
+      ],
       "domain": "weapon_armor",
       "strict": false,
       "notes": ""
@@ -1361,6 +2014,8 @@
       "en_variants": [],
       "zh_cn": "物品词缀",
       "zh_cn_aliases": [],
+      "zh_tw": "物品詞綴",
+      "zh_tw_aliases": [],
       "domain": "keyword",
       "strict": true,
       "notes": ""
@@ -1370,6 +2025,8 @@
       "en_variants": [],
       "zh_cn": "致命伤",
       "zh_cn_aliases": [],
+      "zh_tw": "終結技",
+      "zh_tw_aliases": [],
       "domain": "keyword",
       "strict": false,
       "notes": ""
@@ -1379,6 +2036,8 @@
       "en_variants": [],
       "zh_cn": "坚不可摧",
       "zh_cn_aliases": [],
+      "zh_tw": "堅不可摧",
+      "zh_tw_aliases": [],
       "domain": "keyword",
       "strict": false,
       "notes": ""
@@ -1388,6 +2047,8 @@
       "en_variants": [],
       "zh_cn": "炽焰",
       "zh_cn_aliases": [],
+      "zh_tw": "烈焰",
+      "zh_tw_aliases": [],
       "domain": "keyword",
       "strict": false,
       "notes": ""
@@ -1397,6 +2058,8 @@
       "en_variants": [],
       "zh_cn": "霜寒",
       "zh_cn_aliases": [],
+      "zh_tw": "寒冰",
+      "zh_tw_aliases": [],
       "domain": "keyword",
       "strict": false,
       "notes": ""
@@ -1406,6 +2069,8 @@
       "en_variants": [],
       "zh_cn": "电涌",
       "zh_cn_aliases": [],
+      "zh_tw": "伏特",
+      "zh_tw_aliases": [],
       "domain": "keyword",
       "strict": false,
       "notes": ""
@@ -1415,6 +2080,8 @@
       "en_variants": [],
       "zh_cn": "腐化",
       "zh_cn_aliases": [],
+      "zh_tw": "潰爛",
+      "zh_tw_aliases": [],
       "domain": "keyword",
       "strict": false,
       "notes": ""
@@ -1424,6 +2091,8 @@
       "en_variants": [],
       "zh_cn": "霜织",
       "zh_cn_aliases": [],
+      "zh_tw": "霜織",
+      "zh_tw_aliases": [],
       "domain": "keyword",
       "strict": true,
       "notes": ""
@@ -1433,6 +2102,10 @@
       "en_variants": [],
       "zh_cn": "寒冰回声",
       "zh_cn_aliases": [],
+      "zh_tw": "冰凍回音",
+      "zh_tw_aliases": [
+        "寒冰回音"
+      ],
       "domain": "keyword",
       "strict": true,
       "notes": ""
@@ -1442,6 +2115,10 @@
       "en_variants": [],
       "zh_cn": "烈火回声",
       "zh_cn_aliases": [],
+      "zh_tw": "火焰回音",
+      "zh_tw_aliases": [
+        "烈火回音"
+      ],
       "domain": "keyword",
       "strict": true,
       "notes": ""
@@ -1451,6 +2128,8 @@
       "en_variants": [],
       "zh_cn": "闪电回声",
       "zh_cn_aliases": [],
+      "zh_tw": "閃電回音",
+      "zh_tw_aliases": [],
       "domain": "keyword",
       "strict": true,
       "notes": ""
@@ -1460,6 +2139,10 @@
       "en_variants": [],
       "zh_cn": "瘟疫回声",
       "zh_cn_aliases": [],
+      "zh_tw": "瘟疫回音",
+      "zh_tw_aliases": [
+        "瘟疫蔓延回音"
+      ],
       "domain": "keyword",
       "strict": true,
       "notes": ""

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>《恶意不息》职业公测汉化补丁 {{VERSION}} · 详细更新日志</title>
+<style>
+  @font-face {
+    font-family: 'NrfwNotoSerifSC';
+    src: url('{{FONT_REG_URI}}') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'NrfwNotoSerifSC';
+    src: url('{{FONT_BOLD_URI}}') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'NrfwArcon';
+    src: url('{{FONT_ARCON_URI}}') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @page {
+    size: 1120px 1584px;
+    margin: 34px 44px;
+    background: #0b0a0d;
+  }
+  @page :first {
+    margin: 0 44px 34px;
+    background: #0b0a0d;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1032px;
+    background: #0b0a0d;
+    color: #f4efe6;
+    font-family: 'NrfwArcon', 'NrfwNotoSerifSC', 'Microsoft YaHei UI', serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .hero {
+    position: relative;
+    width: 1120px;
+    margin-left: -44px;
+    padding: 32px 46px 24px;
+    background-color: #0b0a0d;
+    background-image: url('{{SACRAMENT_BG_URI}}');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .logo-img {
+    height: 48px;
+    width: auto;
+  }
+  .ver-badge {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: #302413;
+    border: 1px solid #917440;
+    color: #f8dfa9;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .hero-title {
+    font-family: 'NrfwNotoSerifSC', Georgia, serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #fff2d6;
+    letter-spacing: 1px;
+  }
+  .hero-quote {
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-left: 3px solid #e6be78;
+    background: #18161c;
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #f8dfa9;
+  }
+  .divider-line {
+    height: 1px;
+    margin: 4px 0 18px;
+    background: #4a3d25;
+  }
+
+  .sec-card {
+    background: #141218;
+    border: 1px solid #4a3d26;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+  }
+  .sec-h2 {
+    font-family: 'NrfwNotoSerifSC', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #e6be78;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #382e1d;
+  }
+  .sec-h3 {
+    font-family: 'NrfwNotoSerifSC', Georgia, serif;
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #f8dfa9;
+    margin: 14px 0 8px;
+  }
+  .sec-p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #e8e1d5;
+    margin-bottom: 10px;
+  }
+  .sec-ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .sec-ul li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14.2px;
+    line-height: 1.6;
+    color: #e2dbd0;
+  }
+  .sec-ul li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: #e6be78;
+    font-size: 10.5px;
+  }
+  .sec-ul li.nested {
+    margin-left: 20px;
+    color: #cfc8bc;
+  }
+  .sec-ul li.nested::before {
+    content: '▸';
+    color: #AEDED9;
+    font-size: 12px;
+  }
+  .mono {
+    font-family: 'Consolas', 'Segoe UI', 'NrfwNotoSerifSC', monospace;
+    color: #AEDED9;
+    background: #1d2b2b;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.93em;
+    font-weight: 700;
+  }
+  strong {
+    color: #fff2d6;
+  }
+  .log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 6px;
+  }
+  .log-table th {
+    text-align: left;
+    padding: 9px 12px;
+    background: #211e26;
+    color: #f8dfa9;
+    border-bottom: 1px solid #6b5632;
+  }
+  .log-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #26232c;
+    color: #eae3d6;
+    word-break: break-all;
+  }
+  .end-note {
+    text-align: center;
+    padding: 10px 0 4px;
+    font-size: 13px;
+    color: #948b7e;
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <img class="logo-img" src="{{LOGO_URI}}" alt="No Rest for the Wicked" />
+      <div class="ver-badge">{{VERSION}} · 官方更新日志</div>
+    </div>
+    <div class="hero-title">《恶意不息》职业公测汉化优化补丁 {{VERSION}} 更新日志</div>
+    {{CHANGELOG_QUOTE_HTML}}
+  </header>
+
+  <div class="divider-line"></div>
+
+  <main>
+    {{CHANGELOG_BODY_HTML}}
+  </main>
+
+  <div class="end-note">《恶意不息 (No Rest for the Wicked)》职业公测汉化优化补丁 · 永久链接同步更新</div>
+</body>
+</html>

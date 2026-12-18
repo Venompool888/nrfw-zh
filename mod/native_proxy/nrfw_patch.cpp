@@ -19,7 +19,7 @@
 
 namespace {
 
-constexpr const char* kProxyVersion = "v0.2.8-standalone";
+constexpr const char* kProxyVersion = "v0.3.0-standalone";
 
 constexpr uint32_t kMethodAttrStatic = 0x0010u;
 constexpr uint32_t kFieldAttrStatic = 0x0010u;
@@ -242,24 +242,35 @@ struct FlatU16Table {
         }
     }
 
-    void BuildSuffixSet(const nrfw::U16Map& namedMap) {
+    void BuildSuffixSetFromNamedMaps(const nrfw::U16Map* const* maps, size_t numMaps) {
         arena.clear();
         slots.clear();
         mask = 0;
         count = 0;
-        if (namedMap.empty()) {
+        size_t totalReserve = 0;
+        for (size_t i = 0; i < numMaps; ++i) {
+            if (maps[i]) {
+                totalReserve += maps[i]->size();
+            }
+        }
+        if (totalReserve == 0) {
             return;
         }
         nrfw::U16Set uniq;
-        uniq.reserve(namedMap.size());
+        uniq.reserve(totalReserve);
         size_t totalChars = 0;
-        for (const auto& kv : namedMap) {
-            size_t sep = kv.first.find(u'|');
-            if (sep != std::u16string::npos && sep + 1 < kv.first.size()) {
-                std::u16string suf = kv.first.substr(sep + 1);
-                auto ins = uniq.insert(std::move(suf));
-                if (ins.second) {
-                    totalChars += ins.first->size();
+        for (size_t i = 0; i < numMaps; ++i) {
+            if (!maps[i]) {
+                continue;
+            }
+            for (const auto& kv : *maps[i]) {
+                size_t sep = kv.first.find(u'|');
+                if (sep != std::u16string::npos && sep + 1 < kv.first.size()) {
+                    std::u16string suf = kv.first.substr(sep + 1);
+                    auto ins = uniq.insert(std::move(suf));
+                    if (ins.second) {
+                        totalChars += ins.first->size();
+                    }
                 }
             }
         }
@@ -288,14 +299,26 @@ struct FlatU16Table {
             slots[idx] = FlatSlot{h, kOff, kLen, 0, 0, nullptr};
         }
     }
+
+    void BuildSuffixSet(const nrfw::U16Map& namedMap) {
+        const nrfw::U16Map* ptr = &namedMap;
+        BuildSuffixSetFromNamedMaps(&ptr, 1);
+    }
 };
 
-struct PatchSnapshot {
+struct LocaleSnapshot {
     FlatU16Table byId;
     FlatU16Table textAssets;
     FlatU16Table byUiText;
     FlatU16Table byUiNamedText;
     FlatU16Table uiNamedSuffixes;
+    size_t totalEntries = 0;
+};
+
+struct PatchSnapshot {
+    LocaleSnapshot zhCn;
+    LocaleSnapshot zhTw;
+    FlatU16Table uiNamedSuffixesUnion;
     uint32_t minUiLen = 0;
     uint32_t maxUiLen = 0;
     bool uiAsciiOnly = true;
@@ -310,7 +333,7 @@ struct TrackedTmpEntry {
     uintptr_t weakHandle = 0;
     std::u16string origText;
     std::u16string objName;
-    std::u16string zhText;
+    std::u16string appliedText;
 };
 
 struct PatchRuntimeState {
@@ -366,7 +389,14 @@ Il2CppDomain* g_domain = nullptr;
 uintptr_t g_gaBase = 0;
 uintptr_t g_gaEnd = 0;
 
+enum class PatchLocale : uint8_t {
+    None = 0,
+    ZhCn = 1,
+    ZhTw = 2
+};
+
 int32_t g_zhCnLang = -1;
+int32_t g_zhTwLang = -1;
 Il2CppClass* g_stringClass = nullptr;
 Il2CppClass* g_localizedMsgClass = nullptr;
 bool g_msgIsValueType = false;
@@ -1008,17 +1038,31 @@ bool LoadFileBytes(const std::wstring& path, std::string& outBytes) {
     return true;
 }
 
+void BuildLocaleSnapshot(
+    LocaleSnapshot& out,
+    const nrfw::U16Map& byId,
+    const nrfw::U16Map& textAssets,
+    const nrfw::U16Map& byUiText,
+    const nrfw::U16Map& byUiNamedText) {
+    out.byId.BuildFromMap(byId);
+    out.textAssets.BuildFromMap(textAssets);
+    out.byUiText.BuildFromMap(byUiText);
+    out.byUiNamedText.BuildFromMap(byUiNamedText);
+    out.uiNamedSuffixes.BuildSuffixSet(byUiNamedText);
+    out.totalEntries = out.byId.count + out.textAssets.count +
+                       out.byUiText.count + out.byUiNamedText.count;
+}
+
 PatchSnapshot* BuildPatchSnapshot(const nrfw::PatchTables& parsed) {
     auto* snap = new (std::nothrow) PatchSnapshot();
     if (!snap) {
         return nullptr;
     }
 
-    snap->byId.BuildFromMap(parsed.byId);
-    snap->textAssets.BuildFromMap(parsed.textAssets);
-    snap->byUiText.BuildFromMap(parsed.byUiText);
-    snap->byUiNamedText.BuildFromMap(parsed.byUiNamedText);
-    snap->uiNamedSuffixes.BuildSuffixSet(parsed.byUiNamedText);
+    BuildLocaleSnapshot(snap->zhCn, parsed.byId, parsed.textAssets, parsed.byUiText, parsed.byUiNamedText);
+    BuildLocaleSnapshot(snap->zhTw, parsed.zhTw.byId, parsed.zhTw.textAssets, parsed.zhTw.byUiText, parsed.zhTw.byUiNamedText);
+    const nrfw::U16Map* namedMaps[2] = {&parsed.byUiNamedText, &parsed.zhTw.byUiNamedText};
+    snap->uiNamedSuffixesUnion.BuildSuffixSetFromNamedMaps(namedMaps, 2);
 
     size_t minUiLen = 0;
     size_t maxUiLen = 0;
@@ -1046,21 +1090,25 @@ PatchSnapshot* BuildPatchSnapshot(const nrfw::PatchTables& parsed) {
         }
     };
 
-    for (const auto& kv : parsed.byUiText) {
-        accountText(kv.first);
-    }
-    for (const auto& kv : parsed.byUiNamedText) {
-        size_t sep = kv.first.find(u'|');
-        if (sep != std::u16string::npos && sep + 1 < kv.first.size()) {
-            accountText(std::u16string_view(kv.first).substr(sep + 1));
+    auto accountUiMaps = [&](const nrfw::U16Map& byUiText, const nrfw::U16Map& byUiNamedText) {
+        for (const auto& kv : byUiText) {
+            accountText(kv.first);
         }
-    }
+        for (const auto& kv : byUiNamedText) {
+            size_t sep = kv.first.find(u'|');
+            if (sep != std::u16string::npos && sep + 1 < kv.first.size()) {
+                accountText(std::u16string_view(kv.first).substr(sep + 1));
+            }
+        }
+    };
+
+    accountUiMaps(parsed.byUiText, parsed.byUiNamedText);
+    accountUiMaps(parsed.zhTw.byUiText, parsed.zhTw.byUiNamedText);
 
     snap->minUiLen = static_cast<uint32_t>(minUiLen > 0xFFFFFFFFu ? 0xFFFFFFFFu : minUiLen);
     snap->maxUiLen = static_cast<uint32_t>(maxUiLen > 0xFFFFFFFFu ? 0xFFFFFFFFu : maxUiLen);
     snap->uiAsciiOnly = asciiOnly;
-    snap->totalEntries = snap->byId.count + snap->textAssets.count +
-                         snap->byUiText.count + snap->byUiNamedText.count;
+    snap->totalEntries = snap->zhCn.totalEntries + snap->zhTw.totalEntries;
     return snap;
 }
 
@@ -1107,9 +1155,14 @@ bool LoadPatchFromDisk(bool publishImmediately) {
         __atomic_store_n(&g_stagedSnapshot, snap, __ATOMIC_RELEASE);
     }
 
-    LogLineFlush("[Patch] Loaded %s: by_id=%zu, text_assets=%zu, by_ui_text=%zu, by_ui_named_text=%zu",
-                 usedLabel, snap->byId.count, snap->textAssets.count,
-                 snap->byUiText.count, snap->byUiNamedText.count);
+    LogLineFlush(
+        "[Patch] Loaded %s: zh_cn(by_id=%zu, text_assets=%zu, by_ui_text=%zu, by_ui_named_text=%zu) "
+        "zh_tw(by_id=%zu, text_assets=%zu, by_ui_text=%zu, by_ui_named_text=%zu)",
+        usedLabel,
+        snap->zhCn.byId.count, snap->zhCn.textAssets.count,
+        snap->zhCn.byUiText.count, snap->zhCn.byUiNamedText.count,
+        snap->zhTw.byId.count, snap->zhTw.textAssets.count,
+        snap->zhTw.byUiText.count, snap->zhTw.byUiNamedText.count);
     return true;
 }
 
@@ -1288,28 +1341,57 @@ int32_t QueryActiveLanguageNative() {
     return fn(sys, g_getActiveLanguageMethod);
 }
 
-bool IsCurrentLanguageZhCn() {
-    if (g_zhCnLang < 0) {
-        return true;
+inline PatchLocale LocaleForLang(int32_t lang) {
+    if (g_zhCnLang < 0 && g_zhTwLang < 0) {
+        return PatchLocale::ZhCn;
+    }
+    if (g_zhCnLang >= 0 && lang == g_zhCnLang) {
+        return PatchLocale::ZhCn;
+    }
+    if (g_zhTwLang >= 0 && lang == g_zhTwLang) {
+        return PatchLocale::ZhTw;
+    }
+    return PatchLocale::None;
+}
+
+PatchLocale QueryActivePatchLocale() {
+    if (g_zhCnLang < 0 && g_zhTwLang < 0) {
+        return PatchLocale::ZhCn;
     }
     int32_t langVal = QueryActiveLanguageNative();
     if (langVal < 0) {
         LONG obs = __atomic_load_n(&g_lastObservedLang, __ATOMIC_RELAXED);
-        return obs < 0 || obs == g_zhCnLang;
+        if (obs < 0) {
+            return PatchLocale::None;
+        }
+        return LocaleForLang(static_cast<int32_t>(obs));
     }
     InterlockedCompareExchange(&g_lastObservedLang, langVal, -1);
-    return langVal == g_zhCnLang;
+    return LocaleForLang(langVal);
 }
 
-bool IsZhCnActiveFast() {
-    if (g_zhCnLang < 0) {
-        return true;
+inline PatchLocale GetActivePatchLocaleFast() {
+    if (g_zhCnLang < 0 && g_zhTwLang < 0) {
+        return PatchLocale::ZhCn;
     }
     LONG obs = __atomic_load_n(&g_lastObservedLang, __ATOMIC_RELAXED);
     if (obs >= 0) {
-        return obs == g_zhCnLang;
+        return LocaleForLang(static_cast<int32_t>(obs));
     }
-    return IsCurrentLanguageZhCn();
+    return QueryActivePatchLocale();
+}
+
+inline LocaleSnapshot* SelectLocaleSnapshot(PatchSnapshot* snap, PatchLocale loc) {
+    if (!snap) {
+        return nullptr;
+    }
+    if (loc == PatchLocale::ZhCn) {
+        return &snap->zhCn;
+    }
+    if (loc == PatchLocale::ZhTw) {
+        return &snap->zhTw;
+    }
+    return nullptr;
 }
 
 bool Il2CppStrToU16(Il2CppString* s, std::u16string& out) {
@@ -1479,7 +1561,7 @@ void PruneDeadTmpEntriesIfNeeded() {
     }
 }
 
-void TrackTmpObject(void* self, std::u16string origText, std::u16string objName, std::u16string zhText) {
+void TrackTmpObject(void* self, std::u16string origText, std::u16string objName, std::u16string appliedText) {
     if (!g_state || !self || !g_il2cpp.gchandle_new_weakref || !g_il2cpp.gchandle_get_target || !g_il2cpp.gchandle_free) {
         return;
     }
@@ -1503,7 +1585,7 @@ void TrackTmpObject(void* self, std::u16string origText, std::u16string objName,
             if (it != g_state->trackedTmp.end() && it->second.weakHandle == existingHandle) {
                 it->second.origText = std::move(origText);
                 it->second.objName = std::move(objName);
-                it->second.zhText = std::move(zhText);
+                it->second.appliedText = std::move(appliedText);
                 ReleaseSRWLockExclusive(&g_tmpTrackLock);
                 return;
             }
@@ -1524,11 +1606,11 @@ void TrackTmpObject(void* self, std::u16string origText, std::u16string objName,
         it->second.weakHandle = newHandle;
         it->second.origText = std::move(origText);
         it->second.objName = std::move(objName);
-        it->second.zhText = std::move(zhText);
+        it->second.appliedText = std::move(appliedText);
     } else {
         g_state->trackedTmp.emplace(
             self,
-            TrackedTmpEntry{newHandle, std::move(origText), std::move(objName), std::move(zhText)});
+            TrackedTmpEntry{newHandle, std::move(origText), std::move(objName), std::move(appliedText)});
     }
     uint32_t h = TrackedTmpPtrHash(self);
     __atomic_fetch_or(&g_trackedTmpBloom[h >> 6], 1ULL << (h & 63u), __ATOMIC_RELEASE);
@@ -1578,15 +1660,15 @@ bool HandleNonCandidateTrackedTmp(void* self, std::u16string_view currentText) {
     }
     uintptr_t handle = 0;
     bool found = false;
-    bool zhMatched = false;
+    bool appliedMatched = false;
 
     AcquireSRWLockShared(&g_tmpTrackLock);
     auto it = g_state->trackedTmp.find(self);
     if (it != g_state->trackedTmp.end()) {
         found = true;
-        if (!currentText.empty() && it->second.zhText == currentText) {
+        if (!currentText.empty() && it->second.appliedText == currentText) {
             handle = it->second.weakHandle;
-            zhMatched = true;
+            appliedMatched = true;
         }
     }
     ReleaseSRWLockShared(&g_tmpTrackLock);
@@ -1594,7 +1676,7 @@ bool HandleNonCandidateTrackedTmp(void* self, std::u16string_view currentText) {
     if (!found) {
         return false;
     }
-    if (zhMatched && handle != 0 && g_il2cpp.gchandle_get_target &&
+    if (appliedMatched && handle != 0 && g_il2cpp.gchandle_get_target &&
         g_il2cpp.gchandle_get_target(handle) == self) {
         return true;
     }
@@ -1647,8 +1729,8 @@ Il2CppString* GetOrCreateCachedString(PatchSnapshot* snap, const FlatU16Table& t
     return s;
 }
 
-FlatSlot* FindNamedUiSlot(PatchSnapshot* snap, std::u16string_view objName, const char16_t* text, size_t textLen) {
-    if (!snap || objName.empty() || !text || textLen == 0 || snap->byUiNamedText.Empty()) {
+FlatSlot* FindNamedUiSlot(LocaleSnapshot* locSnap, std::u16string_view objName, const char16_t* text, size_t textLen) {
+    if (!locSnap || objName.empty() || !text || textLen == 0 || locSnap->byUiNamedText.Empty()) {
         return nullptr;
     }
     size_t needed = objName.size() + 1u + textLen;
@@ -1657,14 +1739,84 @@ FlatSlot* FindNamedUiSlot(PatchSnapshot* snap, std::u16string_view objName, cons
         memcpy(keyBuf, objName.data(), objName.size() * sizeof(char16_t));
         keyBuf[objName.size()] = u'|';
         memcpy(keyBuf + objName.size() + 1u, text, textLen * sizeof(char16_t));
-        return snap->byUiNamedText.Find(keyBuf, needed);
+        return locSnap->byUiNamedText.Find(keyBuf, needed);
     }
     std::u16string key;
     key.reserve(needed);
     key.append(objName);
     key.push_back(u'|');
     key.append(text, textLen);
-    return snap->byUiNamedText.Find(key.data(), key.size());
+    return locSnap->byUiNamedText.Find(key.data(), key.size());
+}
+
+bool LookupUiInLocale(
+    LocaleSnapshot* locSnap,
+    std::u16string_view objName,
+    const char16_t* text,
+    size_t textLen,
+    FlatSlot*& outSlot,
+    const FlatU16Table*& outTable) {
+    outSlot = nullptr;
+    outTable = nullptr;
+    if (!locSnap || !text || textLen == 0) {
+        return false;
+    }
+    if (!objName.empty()) {
+        outSlot = FindNamedUiSlot(locSnap, objName, text, textLen);
+        if (outSlot) {
+            outTable = &locSnap->byUiNamedText;
+            return true;
+        }
+    }
+    if (!locSnap->byUiText.Empty()) {
+        outSlot = locSnap->byUiText.Find(text, textLen);
+        if (outSlot) {
+            outTable = &locSnap->byUiText;
+            return true;
+        }
+    }
+    return false;
+}
+
+struct DualLocaleUiMatch {
+    std::u16string objName;
+    FlatSlot* cnSlot = nullptr;
+    const FlatU16Table* cnTable = nullptr;
+    FlatSlot* twSlot = nullptr;
+    const FlatU16Table* twTable = nullptr;
+};
+
+bool MatchUiCandidateAnyLocale(
+    void* self,
+    PatchSnapshot* snap,
+    const uint16_t* chars,
+    int32_t len,
+    DualLocaleUiMatch& out) {
+    if (FastRejectUiText(snap, chars, len)) {
+        return false;
+    }
+    const char16_t* u16 = reinterpret_cast<const char16_t*>(chars);
+    size_t u16Len = static_cast<size_t>(len);
+    bool needsObjName = snap->uiNamedSuffixesUnion.Contains(u16, u16Len);
+    FlatSlot* cnDirect = needsObjName ? nullptr : snap->zhCn.byUiText.Find(u16, u16Len);
+    FlatSlot* twDirect = needsObjName ? nullptr : snap->zhTw.byUiText.Find(u16, u16Len);
+    if (!needsObjName && !cnDirect && !twDirect) {
+        return false;
+    }
+    if (!IsTrackedTmpClass(self) || !IsUnityObjectAlive(self)) {
+        return false;
+    }
+    if (needsObjName) {
+        out.objName = GetUnityObjNameSafe(self);
+        LookupUiInLocale(&snap->zhCn, out.objName, u16, u16Len, out.cnSlot, out.cnTable);
+        LookupUiInLocale(&snap->zhTw, out.objName, u16, u16Len, out.twSlot, out.twTable);
+    } else {
+        out.cnSlot = cnDirect;
+        out.cnTable = cnDirect ? &snap->zhCn.byUiText : nullptr;
+        out.twSlot = twDirect;
+        out.twTable = twDirect ? &snap->zhTw.byUiText : nullptr;
+    }
+    return (out.cnSlot != nullptr || out.twSlot != nullptr);
 }
 
 void ApplyTmpTextCached(void* self, Il2CppString* targetStr) {
@@ -1717,29 +1869,34 @@ void RefreshTrackedTmpTexts(bool reLookup) {
         uintptr_t weakHandle;
         std::u16string origText;
         std::u16string objName;
-        std::u16string zhText;
+        std::u16string appliedText;
     };
     std::vector<SnapshotItem> items;
     AcquireSRWLockShared(&g_tmpTrackLock);
     items.reserve(g_state->trackedTmp.size());
     for (const auto& kv : g_state->trackedTmp) {
-        items.push_back({kv.first, kv.second.weakHandle, kv.second.origText, kv.second.objName, kv.second.zhText});
+        items.push_back({kv.first, kv.second.weakHandle, kv.second.origText, kv.second.objName, kv.second.appliedText});
     }
     ReleaseSRWLockShared(&g_tmpTrackLock);
 
     PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
-    bool wantZh = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) && IsZhCnActiveFast();
+    PatchLocale loc = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0)
+        ? GetActivePatchLocaleFast()
+        : PatchLocale::None;
+    LocaleSnapshot* locSnap = SelectLocaleSnapshot(snap, loc);
+    (void)reLookup;
+
     struct DeadEntry {
         void* ptr;
         uintptr_t weakHandle;
     };
-    struct ZhUpdateEntry {
+    struct AppliedUpdateEntry {
         void* ptr;
         uintptr_t weakHandle;
-        std::u16string newZh;
+        std::u16string newApplied;
     };
     std::vector<DeadEntry> deadItems;
-    std::vector<ZhUpdateEntry> zhUpdates;
+    std::vector<AppliedUpdateEntry> appliedUpdates;
     size_t updated = 0;
 
     for (const auto& item : items) {
@@ -1750,31 +1907,17 @@ void RefreshTrackedTmpTexts(bool reLookup) {
         }
         std::u16string_view desiredView = item.origText;
         Il2CppString* cachedStr = nullptr;
-        if (wantZh) {
-            FlatSlot* slot = nullptr;
-            const FlatU16Table* hitTable = nullptr;
-            if (snap) {
-                if (!item.objName.empty()) {
-                    slot = FindNamedUiSlot(snap, item.objName, item.origText.data(), item.origText.size());
-                    if (slot) {
-                        hitTable = &snap->byUiNamedText;
-                    }
-                }
-                if (!slot) {
-                    slot = snap->byUiText.Find(item.origText.data(), item.origText.size());
-                    if (slot) {
-                        hitTable = &snap->byUiText;
-                    }
-                }
+        FlatSlot* slot = nullptr;
+        const FlatU16Table* hitTable = nullptr;
+        if (locSnap && LookupUiInLocale(locSnap, item.objName, item.origText.data(), item.origText.size(), slot, hitTable)) {
+            desiredView = hitTable->ValView(*slot);
+            if (desiredView != item.appliedText) {
+                appliedUpdates.push_back({item.ptr, item.weakHandle, std::u16string(desiredView)});
             }
-            if (slot && hitTable) {
-                desiredView = hitTable->ValView(*slot);
-                if (reLookup && desiredView != item.zhText) {
-                    zhUpdates.push_back({item.ptr, item.weakHandle, std::u16string(desiredView)});
-                }
-                cachedStr = GetOrCreateCachedString(snap, *hitTable, slot);
-            } else if (!reLookup && !item.zhText.empty()) {
-                desiredView = item.zhText;
+            cachedStr = GetOrCreateCachedString(snap, *hitTable, slot);
+        } else {
+            if (!item.appliedText.empty()) {
+                appliedUpdates.push_back({item.ptr, item.weakHandle, std::u16string()});
             }
         }
         Il2CppString* curStr = ReadTmpTextFieldAssumeAlive(target);
@@ -1799,14 +1942,14 @@ void RefreshTrackedTmpTexts(bool reLookup) {
         }
     }
 
-    if (!deadItems.empty() || !zhUpdates.empty()) {
+    if (!deadItems.empty() || !appliedUpdates.empty()) {
         std::vector<uintptr_t> handlesToFree;
         handlesToFree.reserve(deadItems.size());
         AcquireSRWLockExclusive(&g_tmpTrackLock);
-        for (auto& u : zhUpdates) {
+        for (auto& u : appliedUpdates) {
             auto it = g_state->trackedTmp.find(u.ptr);
             if (it != g_state->trackedTmp.end() && it->second.weakHandle == u.weakHandle) {
-                it->second.zhText = std::move(u.newZh);
+                it->second.appliedText = std::move(u.newApplied);
             }
         }
         for (const auto& d : deadItems) {
@@ -1834,22 +1977,23 @@ void RefreshTrackedTmpTexts(bool reLookup) {
     double ms = qpcFreq.QuadPart > 0
         ? (static_cast<double>(qpcEnd.QuadPart - qpcStart.QuadPart) * 1000.0 / static_cast<double>(qpcFreq.QuadPart))
         : 0.0;
-    LogLine("[Refresh-TMP] tracked=%zu updated=%zu pruned=%zu wantZh=%d (%.2fms)",
-            items.size(), updated, deadItems.size(), wantZh ? 1 : 0, ms);
+    LogLine("[Refresh-TMP] tracked=%zu updated=%zu pruned=%zu loc=%u (%.2fms)",
+            items.size(), updated, deadItems.size(), static_cast<unsigned>(loc), ms);
 }
 
 // ----------------------------------------------------------------------------
 // Localization Lookup & Hooks
 // ----------------------------------------------------------------------------
 
-Il2CppString* TryTranslateById(Il2CppString* idStr, const char* sourceTag) {
-    if (!g_state || !idStr ||
+Il2CppString* TryTranslateById(Il2CppString* idStr, PatchLocale loc, const char* sourceTag) {
+    if (!g_state || !idStr || loc == PatchLocale::None ||
         __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
         __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0) {
         return nullptr;
     }
     PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
-    if (!snap) {
+    LocaleSnapshot* locSnap = SelectLocaleSnapshot(snap, loc);
+    if (!locSnap || locSnap->byId.Empty()) {
         return nullptr;
     }
     const uint16_t* chars = g_il2cpp.string_chars(idStr);
@@ -1858,21 +2002,22 @@ Il2CppString* TryTranslateById(Il2CppString* idStr, const char* sourceTag) {
         return nullptr;
     }
 
-    FlatSlot* slot = snap->byId.Find(
+    FlatSlot* slot = locSnap->byId.Find(
         reinterpret_cast<const char16_t*>(chars),
         static_cast<size_t>(len));
     if (slot) {
-        Il2CppString* result = GetOrCreateCachedString(snap, snap->byId, slot);
+        Il2CppString* result = GetOrCreateCachedString(snap, locSnap->byId, slot);
         if (result && __atomic_load_n(&g_hitLogCount, __ATOMIC_RELAXED) < 10) {
             LONG hitNum = InterlockedIncrement(&g_hitLogCount);
             if (hitNum <= 10) {
                 std::string keyUtf8 = Utf16ToUtf8Preview(chars, len, 64);
                 std::string valUtf8 = Utf16ToUtf8Preview(
-                    reinterpret_cast<const uint16_t*>(snap->byId.arena.data() + slot->valOff),
+                    reinterpret_cast<const uint16_t*>(locSnap->byId.arena.data() + slot->valOff),
                     static_cast<int32_t>(slot->valLen),
                     48);
-                LogLine("[Hook %s] HIT #%ld id=\"%s\" -> \"%s\"",
-                        sourceTag, hitNum, keyUtf8.c_str(), valUtf8.c_str());
+                LogLine("[Hook %s] HIT #%ld (%s) id=\"%s\" -> \"%s\"",
+                        sourceTag, hitNum, loc == PatchLocale::ZhTw ? "zh_tw" : "zh_cn",
+                        keyUtf8.c_str(), valUtf8.c_str());
             }
         }
         return result;
@@ -1882,21 +2027,24 @@ Il2CppString* TryTranslateById(Il2CppString* idStr, const char* sourceTag) {
         LONG misses = InterlockedIncrement(&g_missLogCount);
         if (misses <= 5) {
             std::string missUtf8 = Utf16ToUtf8Preview(chars, len, 64);
-            LogLine("[Hook %s] MISS #%ld id=\"%s\"", sourceTag, misses, missUtf8.c_str());
+            LogLine("[Hook %s] MISS #%ld (%s) id=\"%s\"",
+                    sourceTag, misses, loc == PatchLocale::ZhTw ? "zh_tw" : "zh_cn",
+                    missUtf8.c_str());
         }
     }
     return nullptr;
 }
 
-Il2CppString* TryTranslateTextAsset(void* asset, const char* sourceTag) {
-    if (!g_state ||
+Il2CppString* TryTranslateTextAsset(void* asset, PatchLocale loc, const char* sourceTag) {
+    if (!g_state || loc == PatchLocale::None ||
         __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
         __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0 ||
         !IsUnityObjectAlive(asset)) {
         return nullptr;
     }
     PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
-    if (!snap || snap->textAssets.Empty()) {
+    LocaleSnapshot* locSnap = SelectLocaleSnapshot(snap, loc);
+    if (!locSnap || locSnap->textAssets.Empty()) {
         return nullptr;
     }
     std::u16string assetName = GetUnityObjNameSafe(asset);
@@ -1904,11 +2052,11 @@ Il2CppString* TryTranslateTextAsset(void* asset, const char* sourceTag) {
         return nullptr;
     }
 
-    FlatSlot* slot = snap->textAssets.Find(assetName.data(), assetName.size());
+    FlatSlot* slot = locSnap->textAssets.Find(assetName.data(), assetName.size());
     if (!slot) {
         return nullptr;
     }
-    Il2CppString* res = GetOrCreateCachedString(snap, snap->textAssets, slot);
+    Il2CppString* res = GetOrCreateCachedString(snap, locSnap->textAssets, slot);
     if (res && __atomic_load_n(&g_hitLogCount, __ATOMIC_RELAXED) < 10) {
         LONG hitNum = InterlockedIncrement(&g_hitLogCount);
         if (hitNum <= 10) {
@@ -1916,8 +2064,9 @@ Il2CppString* TryTranslateTextAsset(void* asset, const char* sourceTag) {
                 reinterpret_cast<const uint16_t*>(assetName.data()),
                 static_cast<int32_t>(assetName.size()),
                 48);
-            LogLine("[Hook %s] HIT #%ld asset=\"%s\" len=%u",
-                    sourceTag, hitNum, nameUtf8.c_str(), slot->valLen);
+            LogLine("[Hook %s] HIT #%ld (%s) asset=\"%s\" len=%u",
+                    sourceTag, hitNum, loc == PatchLocale::ZhTw ? "zh_tw" : "zh_cn",
+                    nameUtf8.c_str(), slot->valLen);
         }
     }
     return res;
@@ -1954,11 +2103,14 @@ Il2CppString* ReadLocalizedMessageId(void* objOrStruct, bool fromInstanceMethod)
 
 Il2CppString* Hook_MsgGetRawText0(void* self, const MethodInfo* method) {
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
-        IsZhCnActiveFast()) {
-        Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(self, true), "LocalizedMessage::GetRawText()");
-        if (patched) {
-            return patched;
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+        PatchLocale loc = GetActivePatchLocaleFast();
+        if (loc != PatchLocale::None) {
+            Il2CppString* patched = TryTranslateById(
+                ReadLocalizedMessageId(self, true), loc, "LocalizedMessage::GetRawText()");
+            if (patched) {
+                return patched;
+            }
         }
     }
     return g_origMsgGetRawText0(self, method);
@@ -1966,11 +2118,14 @@ Il2CppString* Hook_MsgGetRawText0(void* self, const MethodInfo* method) {
 
 Il2CppString* Hook_MsgGetRawText1(void* self, int32_t lang, const MethodInfo* method) {
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
-        (g_zhCnLang < 0 || lang == g_zhCnLang)) {
-        Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(self, true), "LocalizedMessage::GetRawText(lang)");
-        if (patched) {
-            return patched;
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+        PatchLocale loc = LocaleForLang(lang);
+        if (loc != PatchLocale::None) {
+            Il2CppString* patched = TryTranslateById(
+                ReadLocalizedMessageId(self, true), loc, "LocalizedMessage::GetRawText(lang)");
+            if (patched) {
+                return patched;
+            }
         }
     }
     return g_origMsgGetRawText1(self, lang, method);
@@ -1978,11 +2133,14 @@ Il2CppString* Hook_MsgGetRawText1(void* self, int32_t lang, const MethodInfo* me
 
 Il2CppString* Hook_MsgGetRawTextStatic1(void* msg, const MethodInfo* method) {
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
-        IsZhCnActiveFast()) {
-        Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(msg, false), "LocalizedMessage::GetRawText(msg)");
-        if (patched) {
-            return patched;
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+        PatchLocale loc = GetActivePatchLocaleFast();
+        if (loc != PatchLocale::None) {
+            Il2CppString* patched = TryTranslateById(
+                ReadLocalizedMessageId(msg, false), loc, "LocalizedMessage::GetRawText(msg)");
+            if (patched) {
+                return patched;
+            }
         }
     }
     return g_origMsgGetRawTextStatic1(msg, method);
@@ -1990,13 +2148,16 @@ Il2CppString* Hook_MsgGetRawTextStatic1(void* msg, const MethodInfo* method) {
 
 Il2CppString* Hook_SysGetRawForCurrStatic(void* msg, const MethodInfo* method) {
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
-        IsZhCnActiveFast()) {
-        Il2CppString* patched = TryTranslateById(
-            ReadLocalizedMessageId(msg, false),
-            "LocalizationSystem::GetRawTextForCurrentLanguage(1)");
-        if (patched) {
-            return patched;
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+        PatchLocale loc = GetActivePatchLocaleFast();
+        if (loc != PatchLocale::None) {
+            Il2CppString* patched = TryTranslateById(
+                ReadLocalizedMessageId(msg, false),
+                loc,
+                "LocalizationSystem::GetRawTextForCurrentLanguage(1)");
+            if (patched) {
+                return patched;
+            }
         }
     }
     return g_origSysGetRawForCurrStatic(msg, method);
@@ -2004,13 +2165,16 @@ Il2CppString* Hook_SysGetRawForCurrStatic(void* msg, const MethodInfo* method) {
 
 Il2CppString* Hook_SysGetRawForCurrStatic2(void* msg, int32_t lang, const MethodInfo* method) {
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
-        (g_zhCnLang < 0 || lang == g_zhCnLang)) {
-        Il2CppString* patched = TryTranslateById(
-            ReadLocalizedMessageId(msg, false),
-            "LocalizationSystem::GetRawTextForCurrentLanguage(msg,lang)");
-        if (patched) {
-            return patched;
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+        PatchLocale loc = LocaleForLang(lang);
+        if (loc != PatchLocale::None) {
+            Il2CppString* patched = TryTranslateById(
+                ReadLocalizedMessageId(msg, false),
+                loc,
+                "LocalizationSystem::GetRawTextForCurrentLanguage(msg,lang)");
+            if (patched) {
+                return patched;
+            }
         }
     }
     return g_origSysGetRawForCurrStatic2(msg, lang, method);
@@ -2018,13 +2182,16 @@ Il2CppString* Hook_SysGetRawForCurrStatic2(void* msg, int32_t lang, const Method
 
 Il2CppString* Hook_SysGetRawForCurrInst(void* self, void* msg, const MethodInfo* method) {
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
-        IsZhCnActiveFast()) {
-        Il2CppString* patched = TryTranslateById(
-            ReadLocalizedMessageId(msg, false),
-            "LocalizationSystem::GetRawTextForCurrentLanguage(inst)");
-        if (patched) {
-            return patched;
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+        PatchLocale loc = GetActivePatchLocaleFast();
+        if (loc != PatchLocale::None) {
+            Il2CppString* patched = TryTranslateById(
+                ReadLocalizedMessageId(msg, false),
+                loc,
+                "LocalizationSystem::GetRawTextForCurrentLanguage(inst)");
+            if (patched) {
+                return patched;
+            }
         }
     }
     return g_origSysGetRawForCurrInst(self, msg, method);
@@ -2032,11 +2199,13 @@ Il2CppString* Hook_SysGetRawForCurrInst(void* self, void* msg, const MethodInfo*
 
 Il2CppString* Hook_TextAssetGetText0(void* self, const MethodInfo* method) {
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
-        IsZhCnActiveFast()) {
-        Il2CppString* patched = TryTranslateTextAsset(self, "LocalizedTextAsset::GetText()");
-        if (patched) {
-            return patched;
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+        PatchLocale loc = GetActivePatchLocaleFast();
+        if (loc != PatchLocale::None) {
+            Il2CppString* patched = TryTranslateTextAsset(self, loc, "LocalizedTextAsset::GetText()");
+            if (patched) {
+                return patched;
+            }
         }
     }
     return g_origTextAssetGetText0(self, method);
@@ -2044,11 +2213,13 @@ Il2CppString* Hook_TextAssetGetText0(void* self, const MethodInfo* method) {
 
 Il2CppString* Hook_TextAssetGetText2(void* self, int32_t lang, Il2CppString* fallbackText, const MethodInfo* method) {
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
-        (g_zhCnLang < 0 || lang == g_zhCnLang)) {
-        Il2CppString* patched = TryTranslateTextAsset(self, "LocalizedTextAsset::GetText(lang,str)");
-        if (patched) {
-            return patched;
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+        PatchLocale loc = LocaleForLang(lang);
+        if (loc != PatchLocale::None) {
+            Il2CppString* patched = TryTranslateTextAsset(self, loc, "LocalizedTextAsset::GetText(lang,str)");
+            if (patched) {
+                return patched;
+            }
         }
     }
     return g_origTextAssetGetText2(self, lang, fallbackText, method);
@@ -2063,9 +2234,9 @@ void Hook_SysSetActiveLang(void* self, int32_t value, const MethodInfo* method) 
     LogLine("[Lang] ActiveLanguage changed: %ld -> %d", prev, value);
     DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_ACQUIRE));
     if (mainTid != 0 && GetCurrentThreadId() == mainTid) {
-        RefreshTrackedTmpTexts(false);
+        RefreshTrackedTmpTexts(true);
     } else {
-        __atomic_fetch_or(&g_pendingRefresh, kPendingRefreshTmp, __ATOMIC_RELEASE);
+        __atomic_fetch_or(&g_pendingRefresh, kPendingRefreshTmp | kPendingRefreshTmpRelookup, __ATOMIC_RELEASE);
     }
 }
 
@@ -2085,63 +2256,49 @@ void Hook_TmpOnEnable(void* self, const MethodInfo* method) {
     }
     const uint16_t* chars = g_il2cpp.string_chars(rawText);
     int32_t len = g_il2cpp.string_length(rawText);
-    if (FastRejectUiText(snap, chars, len)) {
+    DualLocaleUiMatch match;
+    if (!MatchUiCandidateAnyLocale(self, snap, chars, len, match)) {
         return;
     }
 
-    const char16_t* u16 = reinterpret_cast<const char16_t*>(chars);
-    size_t u16Len = static_cast<size_t>(len);
-    bool needsObjName = snap->uiNamedSuffixes.Contains(u16, u16Len);
-    FlatSlot* directSlot = needsObjName ? nullptr : snap->byUiText.Find(u16, u16Len);
-    if (!needsObjName && !directSlot) {
-        return;
-    }
+    PatchLocale loc = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0)
+        ? GetActivePatchLocaleFast()
+        : PatchLocale::None;
+    FlatSlot* activeSlot = (loc == PatchLocale::ZhCn) ? match.cnSlot
+                         : (loc == PatchLocale::ZhTw) ? match.twSlot
+                                                      : nullptr;
+    const FlatU16Table* activeTable = (loc == PatchLocale::ZhCn) ? match.cnTable
+                                    : (loc == PatchLocale::ZhTw) ? match.twTable
+                                                                 : nullptr;
 
-    if (!IsTrackedTmpClass(self) || !IsUnityObjectAlive(self)) {
-        return;
+    std::u16string origCopy(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
+    std::u16string appliedCopy;
+    std::u16string_view trView;
+    if (activeSlot && activeTable) {
+        trView = activeTable->ValView(*activeSlot);
+        appliedCopy.assign(trView);
     }
+    TrackTmpObject(self, std::move(origCopy), match.objName, std::move(appliedCopy));
 
-    std::u16string objName;
-    FlatSlot* hitSlot = directSlot;
-    const FlatU16Table* hitTable = directSlot ? &snap->byUiText : nullptr;
-    if (needsObjName) {
-        objName = GetUnityObjNameSafe(self);
-        hitSlot = FindNamedUiSlot(snap, objName, u16, u16Len);
-        if (hitSlot) {
-            hitTable = &snap->byUiNamedText;
-        } else {
-            hitSlot = snap->byUiText.Find(u16, u16Len);
-            if (hitSlot) {
-                hitTable = &snap->byUiText;
+    if (activeSlot && activeTable) {
+        if (__atomic_load_n(&g_tmpHitLogCount, __ATOMIC_RELAXED) < 20) {
+            LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
+            if (hits <= 20) {
+                std::string n8 = Utf16ToUtf8Preview(
+                    reinterpret_cast<const uint16_t*>(match.objName.data()),
+                    static_cast<int32_t>(match.objName.size()), 32);
+                std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
+                std::string z8 = Utf16ToUtf8Preview(
+                    reinterpret_cast<const uint16_t*>(trView.data()),
+                    static_cast<int32_t>(trView.size()), 48);
+                LogLine("[UI-TMP OnEnable] HIT #%ld (%s) go=\"%s\" \"%s\" -> \"%s\"",
+                        hits, loc == PatchLocale::ZhTw ? "zh_tw" : "zh_cn",
+                        n8.c_str(), o8.c_str(), z8.c_str());
             }
         }
-    }
-
-    if (hitSlot && hitTable) {
-        std::u16string origCopy(u16, u16Len);
-        std::u16string_view zhView = hitTable->ValView(*hitSlot);
-        std::u16string zhCopy(zhView);
-        TrackTmpObject(self, std::move(origCopy), objName, std::move(zhCopy));
-
-        if (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 && IsZhCnActiveFast()) {
-            if (__atomic_load_n(&g_tmpHitLogCount, __ATOMIC_RELAXED) < 20) {
-                LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
-                if (hits <= 20) {
-                    std::string n8 = Utf16ToUtf8Preview(
-                        reinterpret_cast<const uint16_t*>(objName.data()),
-                        static_cast<int32_t>(objName.size()), 32);
-                    std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
-                    std::string z8 = Utf16ToUtf8Preview(
-                        reinterpret_cast<const uint16_t*>(zhView.data()),
-                        static_cast<int32_t>(zhView.size()), 48);
-                    LogLine("[UI-TMP OnEnable] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"",
-                            hits, n8.c_str(), o8.c_str(), z8.c_str());
-                }
-            }
-            Il2CppString* cachedStr = GetOrCreateCachedString(snap, *hitTable, hitSlot);
-            if (cachedStr) {
-                ApplyTmpTextCached(self, cachedStr);
-            }
+        Il2CppString* cachedStr = GetOrCreateCachedString(snap, *activeTable, activeSlot);
+        if (cachedStr) {
+            ApplyTmpTextCached(self, cachedStr);
         }
     }
 }
@@ -2163,60 +2320,53 @@ void Hook_TmpSetText(void* self, Il2CppString* value, const MethodInfo* method) 
         const uint16_t* chars = g_il2cpp.string_chars(value);
         int32_t len = g_il2cpp.string_length(value);
         if (chars && len > 0) {
-            const char16_t* u16 = reinterpret_cast<const char16_t*>(chars);
-            size_t u16Len = static_cast<size_t>(len);
-            curView = std::u16string_view(u16, u16Len);
-            if (!FastRejectUiText(snap, chars, len)) {
-                bool needsObjName = snap->uiNamedSuffixes.Contains(u16, u16Len);
-                FlatSlot* directSlot = needsObjName ? nullptr : snap->byUiText.Find(u16, u16Len);
-                if ((needsObjName || directSlot) && IsTrackedTmpClass(self) && IsUnityObjectAlive(self)) {
-                    std::u16string objName;
-                    FlatSlot* hitSlot = directSlot;
-                    const FlatU16Table* hitTable = directSlot ? &snap->byUiText : nullptr;
-                    if (needsObjName) {
-                        objName = GetUnityObjNameSafe(self);
-                        hitSlot = FindNamedUiSlot(snap, objName, u16, u16Len);
-                        if (hitSlot) {
-                            hitTable = &snap->byUiNamedText;
-                        } else {
-                            hitSlot = snap->byUiText.Find(u16, u16Len);
-                            if (hitSlot) {
-                                hitTable = &snap->byUiText;
-                            }
-                        }
-                    }
-                    if (hitSlot && hitTable) {
-                        std::u16string origCopy(curView);
-                        std::u16string_view zhView = hitTable->ValView(*hitSlot);
-                        std::u16string zhCopy(zhView);
-                        TrackTmpObject(self, std::move(origCopy), objName, std::move(zhCopy));
+            curView = std::u16string_view(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
+            DualLocaleUiMatch match;
+            if (MatchUiCandidateAnyLocale(self, snap, chars, len, match)) {
+                PatchLocale loc = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0)
+                    ? GetActivePatchLocaleFast()
+                    : PatchLocale::None;
+                FlatSlot* activeSlot = (loc == PatchLocale::ZhCn) ? match.cnSlot
+                                     : (loc == PatchLocale::ZhTw) ? match.twSlot
+                                                                  : nullptr;
+                const FlatU16Table* activeTable = (loc == PatchLocale::ZhCn) ? match.cnTable
+                                                : (loc == PatchLocale::ZhTw) ? match.twTable
+                                                                             : nullptr;
 
-                        if (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 && IsZhCnActiveFast()) {
-                            if (__atomic_load_n(&g_tmpHitLogCount, __ATOMIC_RELAXED) < 20) {
-                                LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
-                                if (hits <= 20) {
-                                    std::string n8 = Utf16ToUtf8Preview(
-                                        reinterpret_cast<const uint16_t*>(objName.data()),
-                                        static_cast<int32_t>(objName.size()), 32);
-                                    std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
-                                    std::string z8 = Utf16ToUtf8Preview(
-                                        reinterpret_cast<const uint16_t*>(zhView.data()),
-                                        static_cast<int32_t>(zhView.size()), 48);
-                                    LogLine("[UI-TMP set_text] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"",
-                                            hits, n8.c_str(), o8.c_str(), z8.c_str());
-                                }
-                            }
-                            Il2CppString* rep = GetOrCreateCachedString(snap, *hitTable, hitSlot);
-                            LONG tid = static_cast<LONG>(GetCurrentThreadId());
-                            __atomic_store_n(&g_applyTmpThreadId, tid, __ATOMIC_RELEASE);
-                            g_origTmpSetText(self, rep ? rep : value, method);
-                            __atomic_store_n(&g_applyTmpThreadId, 0, __ATOMIC_RELEASE);
-                            return;
-                        }
-                        g_origTmpSetText(self, value, method);
-                        return;
-                    }
+                std::u16string origCopy(curView);
+                std::u16string appliedCopy;
+                std::u16string_view trView;
+                if (activeSlot && activeTable) {
+                    trView = activeTable->ValView(*activeSlot);
+                    appliedCopy.assign(trView);
                 }
+                TrackTmpObject(self, std::move(origCopy), match.objName, std::move(appliedCopy));
+
+                if (activeSlot && activeTable) {
+                    if (__atomic_load_n(&g_tmpHitLogCount, __ATOMIC_RELAXED) < 20) {
+                        LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
+                        if (hits <= 20) {
+                            std::string n8 = Utf16ToUtf8Preview(
+                                reinterpret_cast<const uint16_t*>(match.objName.data()),
+                                static_cast<int32_t>(match.objName.size()), 32);
+                            std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
+                            std::string z8 = Utf16ToUtf8Preview(
+                                reinterpret_cast<const uint16_t*>(trView.data()),
+                                static_cast<int32_t>(trView.size()), 48);
+                            LogLine("[UI-TMP set_text] HIT #%ld (%s) go=\"%s\" \"%s\" -> \"%s\"",
+                                    hits, loc == PatchLocale::ZhTw ? "zh_tw" : "zh_cn",
+                                    n8.c_str(), o8.c_str(), z8.c_str());
+                        }
+                    }
+                    Il2CppString* rep = GetOrCreateCachedString(snap, *activeTable, activeSlot);
+                    LONG tid = static_cast<LONG>(GetCurrentThreadId());
+                    __atomic_store_n(&g_applyTmpThreadId, tid, __ATOMIC_RELEASE);
+                    g_origTmpSetText(self, rep ? rep : value, method);
+                    __atomic_store_n(&g_applyTmpThreadId, 0, __ATOMIC_RELEASE);
+                    return;
+                }
+                g_origTmpSetText(self, value, method);
+                return;
             }
         }
     }
@@ -2350,9 +2500,11 @@ void ResolveLanguageEnum(Il2CppClass* langCls) {
         LogLine("[Enum] Language::%s = %d", fname, val);
         if (strcmp(fname, "SimplifiedChinese") == 0) {
             g_zhCnLang = val;
+        } else if (strcmp(fname, "TraditionalChinese") == 0) {
+            g_zhTwLang = val;
         }
     }
-    LogLine("[Inspect] Resolved SimplifiedChinese = %d", g_zhCnLang);
+    LogLine("[Inspect] Resolved SimplifiedChinese = %d, TraditionalChinese = %d", g_zhCnLang, g_zhTwLang);
 }
 
 void InvokeRefreshBindings() {
@@ -3124,8 +3276,10 @@ void OnIl2CppInitializedOnMainThread() {
         InspectLocalizedMessageFields(msgCls);
     }
 
-    if (g_zhCnLang < 0) {
-        LogLineFlush("[Inspect] WARNING: Language.SimplifiedChinese not resolved");
+    if (g_zhCnLang < 0 && g_zhTwLang < 0) {
+        LogLineFlush("[Inspect] WARNING: Neither Language.SimplifiedChinese nor TraditionalChinese resolved");
+    } else if (g_zhCnLang < 0 || g_zhTwLang < 0) {
+        LogLineFlush("[Inspect] WARNING: Partial language enum resolution (zhCn=%d, zhTw=%d)", g_zhCnLang, g_zhTwLang);
     }
 
     MH_STATUS mhInit = MH_Initialize();
@@ -3275,7 +3429,7 @@ void OnIl2CppInitializedOnMainThread() {
 
     if (assetCls && g_unityObjCachedPtrOffset >= 0 && g_objGetNamePtr) {
         PatchSnapshot* initSnap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
-        bool hasTextAssets = (initSnap && !initSnap->textAssets.Empty());
+        bool hasTextAssets = (initSnap && (!initSnap->zhCn.textAssets.Empty() || !initSnap->zhTw.textAssets.Empty()));
 
         if (hasTextAssets) {
             void* iter = nullptr;
@@ -3409,7 +3563,7 @@ void OnIl2CppInitializedOnMainThread() {
             InstallUnityPlayerMessagePumpIatHooks(up);
         }
         RestoreLoaderIatHooks();
-        LogLineFlush("[Init] Ready on main thread. Press F8 to toggle vanilla/patched CN, F9 to hot-reload JSON.");
+        LogLineFlush("[Init] Ready on main thread. Press F8 to toggle vanilla/patched SC+TC, F9 to hot-reload JSON.");
     } else {
         LogLineFlush("[MinHook] WARNING: 0 hooks created! Dumping diagnostics:");
         if (!sysCls) {

@@ -27,11 +27,26 @@ struct U16TransparentEq {
 using U16Map = std::unordered_map<std::u16string, std::u16string, U16TransparentHash, U16TransparentEq>;
 using U16Set = std::unordered_set<std::u16string, U16TransparentHash, U16TransparentEq>;
 
+struct LocalePatchTables {
+    U16Map byId;
+    U16Map textAssets;
+    U16Map byUiText;
+    U16Map byUiNamedText;
+
+    void Clear() {
+        byId.clear();
+        textAssets.clear();
+        byUiText.clear();
+        byUiNamedText.clear();
+    }
+};
+
 struct PatchTables {
     U16Map byId;
     U16Map textAssets;
     U16Map byUiText;
     U16Map byUiNamedText;
+    LocalePatchTables zhTw;
 };
 
 namespace detail {
@@ -447,6 +462,56 @@ public:
         }
     }
 
+    bool ParseLocaleObject(LocalePatchTables& outLoc, int depth = 1) {
+        if (!Consume('{')) {
+            return false;
+        }
+        if (Peek() == '}') {
+            ++p_;
+            return true;
+        }
+        std::string key;
+        while (true) {
+            if (!ParseStringUtf8(key)) {
+                return false;
+            }
+            if (!Consume(':')) {
+                return false;
+            }
+            if (key == "by_id") {
+                if (!ParseStringMap(outLoc.byId, depth + 1)) {
+                    return false;
+                }
+            } else if (key == "text_assets") {
+                if (!ParseStringMap(outLoc.textAssets, depth + 1)) {
+                    return false;
+                }
+            } else if (key == "by_ui_text") {
+                if (!ParseStringMap(outLoc.byUiText, depth + 1)) {
+                    return false;
+                }
+            } else if (key == "by_ui_named_text") {
+                if (!ParseStringMap(outLoc.byUiNamedText, depth + 1)) {
+                    return false;
+                }
+            } else {
+                if (!SkipValue(depth + 1)) {
+                    return false;
+                }
+            }
+            char next = Peek();
+            if (next == ',') {
+                ++p_;
+                continue;
+            }
+            if (next == '}') {
+                ++p_;
+                return true;
+            }
+            return false;
+        }
+    }
+
 private:
     const char* p_;
     const char* end_;
@@ -459,6 +524,7 @@ inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& ou
     out.textAssets.clear();
     out.byUiText.clear();
     out.byUiNamedText.clear();
+    out.zhTw.Clear();
 
     if (!data || size == 0) {
         return false;
@@ -498,6 +564,10 @@ inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& ou
             }
         } else if (key == "by_ui_named_text") {
             if (!cur.ParseStringMap(out.byUiNamedText, 1)) {
+                return false;
+            }
+        } else if (key == "zh_tw") {
+            if (!cur.ParseLocaleObject(out.zhTw, 1)) {
                 return false;
             }
         } else {

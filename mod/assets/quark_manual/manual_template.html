@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>《恶意不息》职业公测汉化补丁 {{VERSION}} · 傻瓜式安装说明书</title>
+<style>
+  @font-face {
+    font-family: 'NrfwNotoSerifSC';
+    src: url('{{FONT_REG_URI}}') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'NrfwNotoSerifSC';
+    src: url('{{FONT_BOLD_URI}}') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'NrfwArcon';
+    src: url('{{FONT_ARCON_URI}}') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @page {
+    size: 1120px 1584px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1120px;
+    background: #0b0a0d;
+    color: #f4efe6;
+    font-family: 'NrfwArcon', 'NrfwNotoSerifSC', 'Microsoft YaHei UI', serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: 1120px;
+    height: 1582px;
+    overflow: hidden;
+    background: #0b0a0d;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page.last {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Hero Banners (pre-baked opaque JPEGs, zero CSS gradients/alpha) */
+  .hero {
+    position: relative;
+    height: 274px;
+    padding: 28px 46px 22px;
+    background-color: #0b0a0d;
+    background-image: url('{{LOADING_BG_URI}}');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hero-compact {
+    height: 168px;
+    padding: 24px 46px 18px;
+    background-color: #0b0a0d;
+    background-image: url('{{SACRAMENT_BG_URI}}');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .logo-img {
+    height: 54px;
+    width: auto;
+  }
+  .hero-compact .logo-img {
+    height: 44px;
+  }
+  .ver-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: #302413;
+    border: 1px solid #917440;
+    color: #f8dfa9;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .ver-dot {
+    width: 8px;
+    height: 8px;
+    background: #8cc486;
+    border-radius: 50%;
+  }
+  .hero-title {
+    font-family: 'NrfwNotoSerifSC', Georgia, serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff2d6;
+    letter-spacing: 1.5px;
+    line-height: 1.15;
+  }
+  .hero-compact .hero-title {
+    font-size: 33px;
+  }
+  .pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 9px;
+  }
+  .pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #18161c;
+    border: 1px solid #5c4b2d;
+    color: #e6be78;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .perma-banner {
+    margin-top: 10px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    background: #2b2113;
+    border: 1px solid #9e814b;
+    color: #f8dfa9;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .divider-line {
+    margin: 0 46px;
+    height: 1px;
+    background: #4a3d25;
+  }
+
+  /* Main Body */
+  .content {
+    flex: 1;
+    padding: 18px 46px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Cards */
+  .card {
+    background: #141218;
+    border: 1px solid #4a3d26;
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .diamond-badge {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background-color: #141218;
+    background-image: url('{{GOLD_DIAMOND_URI}}');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'NrfwNotoSerifSC', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff2d6;
+  }
+  .card-title {
+    font-family: 'NrfwNotoSerifSC', Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #e6be78;
+    letter-spacing: 0.4px;
+  }
+  .card-sub {
+    font-size: 14px;
+    color: #b7afa2;
+    margin-left: auto;
+  }
+
+  .folder-callout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: #0c0b0f;
+    border: 1px solid #4c7572;
+  }
+  .folder-name {
+    font-family: 'Consolas', 'Segoe UI', 'NrfwNotoSerifSC', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: #AEDED9;
+  }
+  .folder-hint {
+    font-size: 14px;
+    color: #b7afa2;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .sub-panel {
+    background: #1b1821;
+    border: 1px solid #2b2833;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .sub-panel.sage {
+    border-color: #4e734b;
+    background: #172119;
+  }
+  .sub-panel.gold {
+    border-color: #8a7042;
+    background: #211c14;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .tag-sage {
+    background: #1f301e;
+    color: #8cc486;
+    border: 1px solid #4e734b;
+  }
+  .tag-gold {
+    background: #2c2416;
+    color: #e6be78;
+    border: 1px solid #6b5632;
+  }
+  .sub-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #fff2d6;
+    margin-bottom: 6px;
+  }
+  .sub-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #dfd8cc;
+  }
+  .mono {
+    font-family: 'Consolas', 'Segoe UI', 'NrfwNotoSerifSC', monospace;
+    color: #AEDED9;
+    background: #1d2b2b;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.94em;
+    font-weight: 700;
+  }
+  .gold-em {
+    color: #f8dfa9;
+    font-weight: 700;
+  }
+
+  /* Step 3 grid */
+  .step3-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #ece6db;
+  }
+  .num-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #382b16;
+    border: 1px solid #e6be78;
+    color: #f8dfa9;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .guide-note {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #0c0b0f;
+    border: 1px dashed #6b5632;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d6cec2;
+  }
+  .shot-box {
+    background: #070609;
+    border: 1px solid #6b5632;
+    border-radius: 10px;
+    padding: 7px;
+  }
+  .shot-box img {
+    width: 100%;
+    height: auto;
+    max-height: 265px;
+    object-fit: contain;
+    border-radius: 6px;
+    display: block;
+  }
+  .shot-cap {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #e6be78;
+    font-weight: 700;
+  }
+
+  /* Bottom strip */
+  .strip-card {
+    background: #141218;
+    border: 1px solid #4a3d26;
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .strip-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #e6be78;
+    margin-bottom: 5px;
+  }
+  .strip-body {
+    font-size: 13.5px;
+    line-height: 1.52;
+    color: #dcd5c8;
+  }
+
+  /* Page 2 specifics */
+  .cmd-box {
+    margin-top: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #070609;
+    border: 1px solid #4c7572;
+    font-family: 'Consolas', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #AEDED9;
+    letter-spacing: 0.3px;
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .faq-card {
+    background: #1b1821;
+    border: 1px solid #4a3d26;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .faq-q {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8dfa9;
+    margin-bottom: 6px;
+  }
+  .faq-a {
+    font-size: 13.2px;
+    line-height: 1.55;
+    color: #d6cfc2;
+  }
+  .hl-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .hl-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #ece6db;
+  }
+  .hl-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: #e6be78;
+    font-size: 11px;
+  }
+  .sha-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .sha-table th {
+    text-align: left;
+    padding: 8px 10px;
+    background: #211e26;
+    color: #f8dfa9;
+    border-bottom: 1px solid #6b5632;
+    font-weight: 700;
+  }
+  .sha-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #26232c;
+    color: #eae3d6;
+  }
+  .sha-hash {
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    color: #AEDED9;
+  }
+
+  .footer {
+    height: 44px;
+    padding: 0 46px;
+    border-top: 1px solid #382e1d;
+    background: #070609;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #948b7e;
+  }
+  .footer strong {
+    color: #e6be78;
+  }
+</style>
+</head>
+<body>
+  <!-- PAGE 1 -->
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <img class="logo-img" src="{{LOGO_URI}}" alt="No Rest for the Wicked" />
+        <div class="ver-badge">
+          <span class="ver-dot"></span>
+          <span>当前最新 {{VERSION}} · 职业公测版 (BuildID 36789+)</span>
+        </div>
+      </div>
+      <div>
+        <div class="hero-title">《恶意不息》汉化优化补丁 · 傻瓜式安装说明书</div>
+        <div class="pills-row">
+          <span class="pill">免 MelonLoader</span>
+          <span class="pill">免联网 · 零运行库依赖</span>
+          <span class="pill">1 秒安装与卸载</span>
+          <span class="pill">支持 Windows &amp; Steam Deck</span>
+        </div>
+      </div>
+      <div class="perma-banner">
+        <span>★ 永久链接说明：本夸克分享链接【永久有效】！以后每次发新版都会直接替换成最新文件，收藏这一个链接即可，永远不用再找新链接。</span>
+      </div>
+    </header>
+
+    <div class="divider-line"></div>
+
+    <main class="content">
+      <!-- STEP 1 -->
+      <section class="card">
+        <div class="card-header">
+          <div class="diamond-badge">01</div>
+          <div class="card-title">第一步：返回网盘列表，点击旁边的唯一文件夹</div>
+          <div class="card-sub">看完说明关掉本页即可看到</div>
+        </div>
+        <div class="folder-callout">
+          <span class="folder-name">[目录] {{MAIN_FOLDER_NAME}}</span>
+          <span class="folder-hint">← 点进去就能拿最新版补丁文件</span>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="card">
+        <div class="card-header">
+          <div class="diamond-badge">02</div>
+          <div class="card-title">第二步：进去后，按你的情况拿走对应文件（绝不会下错）</div>
+        </div>
+        <div class="two-col">
+          <div class="sub-panel sage">
+            <span class="tag tag-sage">99% 新玩家首选</span>
+            <div class="sub-title">首次安装 / 重装完整包</div>
+            <div class="sub-text">
+              直接下载文件夹里唯一的压缩包：<br />
+              <span class="mono">{{ZIP_FILE_NAME}}</span><br />
+              压缩包内自带完整补丁与图文说明，下载解压即可用。
+            </div>
+          </div>
+          <div class="sub-panel gold">
+            <span class="tag tag-gold">老玩家免解压极速升级</span>
+            <div class="sub-title">点进「{{QUICK_FOLDER_NAME}}」</div>
+            <div class="sub-text">
+              {{UPGRADE_STEP_HTML}}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="card">
+        <div class="card-header">
+          <div class="diamond-badge">03</div>
+          <div class="card-title">第三步：10 秒放进游戏根目录（Windows）</div>
+          <div class="card-sub">仅需复制 2 个文件 · 切勿重命名</div>
+        </div>
+        <div class="step3-grid">
+          <div>
+            <ul class="step-list">
+              <li><span class="num-dot">1</span><span>把下载的 <span class="mono">{{ZIP_FILE_NAME}}</span> 解压出来。</span></li>
+              <li><span class="num-dot">2</span><span>在 Steam 中右键《恶意不息》→ <span class="gold-em">管理</span> → <span class="gold-em">浏览本地文件</span>，打开能看到 <span class="mono">NoRestForTheWicked.exe</span> 的文件夹。</span></li>
+              <li><span class="num-dot">3</span><span>把 <span class="mono">version.dll</span> 和 <span class="mono">runtime_patch_delta.json</span> 复制进去（若提示同名选「替换目标中的文件」）。</span></li>
+              <li><span class="num-dot">4</span><span>从 Steam 启动游戏，在游戏设置内确认语言为「<span class="gold-em">简体中文</span>」或「<span class="gold-em">繁體中文</span>」即自动生效。</span></li>
+            </ul>
+            <div class="guide-note">
+              <strong>不会找游戏目录 / 想看大图？</strong> 进子文件夹 <span class="mono">{{GUIDE_FOLDER_NAME}}</span>，手机/电脑点开即看 <strong>4K 一图流高清教程</strong> 与 <strong>完整图文 PDF</strong>。
+            </div>
+          </div>
+          <div class="shot-box">
+            <img src="{{EXAMPLE_IMG_URI}}" alt="游戏根目录放置示例图" />
+            <div class="shot-cap">▲ 放完之后游戏根目录正确样子（红框为本补丁 2 个文件）</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHORTCUTS & UNINSTALL -->
+      <div class="two-col">
+        <section class="strip-card">
+          <div class="strip-title">◆ 游戏内快捷键与自动联动</div>
+          <div class="strip-body">
+            • <span class="mono">F8</span>：随时一键切换「官方原版译文 / 汉化优化补丁」（简/繁均支持）并立即刷新界面对比。<br />
+            • <span class="mono">F9</span>：覆盖或修改 <span class="mono">runtime_patch_delta.json</span> 后直接热重载。<br />
+            • 切换英文等其他语言时，已拦截的硬编码 UI 会自动恢复原文。
+          </div>
+        </section>
+        <section class="strip-card">
+          <div class="strip-title">◆ 1 秒完全卸载 / 恢复官方原版</div>
+          <div class="strip-body">
+            1. 先完全退出游戏。<br />
+            2. 删除游戏根目录下的 <span class="mono">version.dll</span>、<span class="mono">runtime_patch_delta.json</span>（以及生成的 <span class="mono">nrfw_zh_patch.log</span>）即可 100% 恢复原版，零残留。<br />
+            • Steam Deck 用户请同步清空游戏启动选项。
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>《恶意不息 (No Rest for the Wicked)》职业公测汉化补丁 <strong>{{VERSION}}</strong></span>
+      <span><strong>第 1 / 2 页</strong> · 下一页：Steam Deck 设置 · 常见排查 · 更新亮点与 SHA-256 校验</span>
+    </footer>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page last">
+    <header class="hero hero-compact">
+      <div class="hero-top">
+        <img class="logo-img" src="{{LOGO_URI}}" alt="No Rest for the Wicked" />
+        <div class="ver-badge">
+          <span class="ver-dot"></span>
+          <span>{{VERSION}} · 进阶设置与版本档案</span>
+        </div>
+      </div>
+      <div>
+        <div class="hero-title">Steam Deck 设置 · 常见问题排查 · 校验档案</div>
+      </div>
+    </header>
+
+    <div class="divider-line"></div>
+
+    <main class="content">
+      <!-- STEAM DECK -->
+      <section class="card">
+        <div class="card-header">
+          <div class="diamond-badge">SD</div>
+          <div class="card-title">Steam Deck / Linux (Proton) 专属安装步骤</div>
+          <div class="card-sub">除多填一行启动选项外，其余与 Windows 一致</div>
+        </div>
+        <div class="sub-text">
+          1. 切换到桌面模式，打开 Steam → 右键《恶意不息》→ 管理 → 浏览本地文件，将 <span class="mono">version.dll</span> 与 <span class="mono">runtime_patch_delta.json</span> 放进 <span class="mono">NoRestForTheWicked.exe</span> 同级目录。<br />
+          2. 回到 Steam 右键游戏 → <span class="gold-em">属性</span> → <span class="gold-em">通用</span> → <span class="gold-em">启动选项</span>，完整填入下面这行指令（注意大小写与双引号）：
+        </div>
+        <div class="cmd-box">WINEDLLOVERRIDES="version=n,b" %command%</div>
+        <div class="sub-text" style="margin-top: 8px; color: #b7afa2;">
+          3. 正常启动游戏并确保游戏语言设为「简体中文」或「繁體中文」即生效；卸载时删除两个文件并清空上述启动选项即可。
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="card">
+        <div class="card-header">
+          <div class="diamond-badge">FAQ</div>
+          <div class="card-title">常见问题快速排查</div>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-card">
+            <div class="faq-q">Q1：放进去了怎么没效果？</div>
+            <div class="faq-a">
+              90% 是被 <span class="gold-em">Windows Defender</span> 或杀毒软件把未签名的 <span class="mono">version.dll</span> 隔离删掉了。<br />
+              请检查游戏根目录是否还有该文件；如被拦截，到安全中心「隔离区」恢复并加入信任白名单即可。
+            </div>
+          </div>
+          <div class="faq-card">
+            <div class="faq-q">Q2：怎么确认已加载成功？</div>
+            <div class="faq-a">
+              主菜单按 <span class="mono">F8</span> 看文字是否实时切换，且根目录会生成 <span class="mono">nrfw_zh_patch.log</span>。<br />
+              若无反应，核对：文件是否放在 exe 同级（勿多套一层文件夹）、<span class="mono">version.dll</span> 未改名、游戏语言为简体中文或繁體中文。
+            </div>
+          </div>
+          <div class="faq-card">
+            <div class="faq-q">Q3：联机安全与官方大更新？</div>
+            <div class="faq-a">
+              本补丁仅在本地内存替换显示文本与漏绑 UI 字符串，不修改游戏数值、联机协议和存档。<br />
+              若游戏后续大更导致冲突，删掉两个补丁文件即可原版继续游玩，回本永久链接下载适配新版。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIGHLIGHTS -->
+      <section class="card">
+        <div class="card-header">
+          <div class="diamond-badge">★</div>
+          <div class="card-title">当前版本 {{VERSION}} 核心更新亮点</div>
+          <div class="card-sub">详版更新日志：{{CHANGELOG_FILE_NAME}}</div>
+        </div>
+        <ul class="hl-list">
+          {{HIGHLIGHTS_HTML}}
+        </ul>
+        <div class="guide-note">
+          想查看完整条数统计、词条实机案例与全部修复明细，请进入 <span class="mono">{{MAIN_FOLDER_NAME}}/{{GUIDE_FOLDER_NAME}}</span> 阅读 <span class="mono">{{CHANGELOG_FILE_NAME}}</span>。
+        </div>
+      </section>
+
+      <!-- SHA256 -->
+      <section class="card">
+        <div class="card-header">
+          <div class="diamond-badge">✓</div>
+          <div class="card-title">官方发布文件完整性校验 (SHA-256)</div>
+          <div class="card-sub">用于核对文件未被篡改或下载残缺</div>
+        </div>
+        <table class="sha-table">
+          <thead>
+            <tr>
+              <th>文件名</th>
+              <th>字节大小</th>
+              <th>SHA-256 校验值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">{{ZIP_FILE_NAME}}</span></td>
+              <td>{{ZIP_SIZE}} 字节</td>
+              <td class="sha-hash">{{ZIP_SHA256}}</td>
+            </tr>
+            <tr>
+              <td><span class="mono">version.dll</span></td>
+              <td>{{DLL_SIZE}} 字节</td>
+              <td class="sha-hash">{{DLL_SHA256}}</td>
+            </tr>
+            <tr>
+              <td><span class="mono">runtime_patch_delta.json</span></td>
+              <td>{{JSON_SIZE}} 字节</td>
+              <td class="sha-hash">{{JSON_SHA256}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>仅适用于 Steam《恶意不息》职业公测版 (Open Beta BuildID 36789+)</span>
+      <span><strong>第 2 / 2 页</strong> · 永久分享链接持续原地更新</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -14,6 +14,7 @@ namespace NrfwTools
         [JsonProperty("id")] public string Id { get; set; }
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
+        [JsonProperty("zh_tw")] public string ZhTw { get; set; }
         [JsonProperty("tier")] public string Tier { get; set; }
     }
 
@@ -23,6 +24,7 @@ namespace NrfwTools
         [JsonProperty("id")] public string Id { get; set; }
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
+        [JsonProperty("zh_tw")] public string ZhTw { get; set; }
     }
 
     public class ToTranslateRow
@@ -46,6 +48,14 @@ namespace NrfwTools
         [JsonProperty("source_tier")] public string SourceTier { get; set; }
     }
 
+    public class MergedPatchTwRow
+    {
+        [JsonProperty("id")] public string Id { get; set; }
+        [JsonProperty("en")] public string En { get; set; }
+        [JsonProperty("zh_tw")] public string ZhTw { get; set; }
+        [JsonProperty("source_tier")] public string SourceTier { get; set; }
+    }
+
     public class StaleRejectedRow
     {
         [JsonProperty("id")] public string Id { get; set; }
@@ -53,7 +63,8 @@ namespace NrfwTools
         [JsonProperty("reason")] public string Reason { get; set; }
         [JsonProperty("stale_en")] public string StaleEn { get; set; }
         [JsonProperty("current_en")] public string CurrentEn { get; set; }
-        [JsonProperty("stale_zh_cn")] public string StaleZhCn { get; set; }
+        [JsonProperty("stale_zh_cn", NullValueHandling = NullValueHandling.Ignore)] public string StaleZhCn { get; set; }
+        [JsonProperty("stale_zh_tw", NullValueHandling = NullValueHandling.Ignore)] public string StaleZhTw { get; set; }
     }
 
     public class LocalizedTextAssetInput
@@ -61,6 +72,7 @@ namespace NrfwTools
         [JsonProperty("asset_name")] public string AssetName { get; set; }
         [JsonProperty("en")] public string En { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
+        [JsonProperty("zh_tw")] public string ZhTw { get; set; }
     }
 
     class Program
@@ -75,12 +87,14 @@ namespace NrfwTools
             string autoPath = null;
             string translatedPath = null;
             string overridesPath = null;
+            string overridesTwPath = null;
             string targetRawPath = null;
             string tmEnPath = null;
             string toTranslatePath = null;
             string oldTextAssetsPath = null;
             string targetTextAssetsPath = null;
             string outJsonl = null;
+            string outJsonlTw = null;
             string outRuntime = null;
             string outStale = null;
             bool deltaOnly = false;
@@ -90,12 +104,14 @@ namespace NrfwTools
                 if (args[i] == "--auto" && i + 1 < args.Length) autoPath = args[++i];
                 else if (args[i] == "--translated" && i + 1 < args.Length) translatedPath = args[++i];
                 else if (args[i] == "--overrides" && i + 1 < args.Length) overridesPath = args[++i];
+                else if (args[i] == "--overrides-tw" && i + 1 < args.Length) overridesTwPath = args[++i];
                 else if (args[i] == "--target-raw" && i + 1 < args.Length) targetRawPath = args[++i];
                 else if (args[i] == "--tm-en" && i + 1 < args.Length) tmEnPath = args[++i];
                 else if (args[i] == "--to-translate" && i + 1 < args.Length) toTranslatePath = args[++i];
                 else if ((args[i] == "--old-text-assets" || args[i] == "--text-assets") && i + 1 < args.Length) oldTextAssetsPath = args[++i];
                 else if (args[i] == "--target-text-assets" && i + 1 < args.Length) targetTextAssetsPath = args[++i];
                 else if (args[i] == "--out-jsonl" && i + 1 < args.Length) outJsonl = args[++i];
+                else if (args[i] == "--out-jsonl-tw" && i + 1 < args.Length) outJsonlTw = args[++i];
                 else if (args[i] == "--out-runtime" && i + 1 < args.Length) outRuntime = args[++i];
                 else if (args[i] == "--out-stale" && i + 1 < args.Length) outStale = args[++i];
                 else if (args[i] == "--delta-only") deltaOnly = true;
@@ -103,18 +119,20 @@ namespace NrfwTools
 
             if (string.IsNullOrEmpty(autoPath) || string.IsNullOrEmpty(outJsonl) || string.IsNullOrEmpty(outRuntime))
             {
-                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--target-raw <localized_messages_raw.jsonl>] [--tm-en <tm_by_en_exact.json>] [--to-translate <to_translate.jsonl>] [--old-text-assets <json>] [--target-text-assets <json>] [--delta-only] --out-jsonl <merged_patch.jsonl> --out-runtime <runtime_patch.json>");
+                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--overrides-tw <overrides_zh_tw.jsonl>] [--target-raw <localized_messages_raw.jsonl>] [--tm-en <tm_by_en_exact.json>] [--to-translate <to_translate.jsonl>] [--old-text-assets <json>] [--target-text-assets <json>] [--delta-only] --out-jsonl <merged_patch.jsonl> [--out-jsonl-tw <merged_patch_zh_tw.jsonl>] --out-runtime <runtime_patch.json>");
                 return 1;
             }
 
-            // 1. Load current target truth map (id -> en, id -> zh_cn) if provided
+            // 1. Load current target truth map (id -> en, id -> zh_cn, id -> zh_tw) if provided
             Dictionary<string, string> targetEnById = null;
             Dictionary<string, string> targetZhById = null;
+            Dictionary<string, string> targetTwById = null;
             if (!string.IsNullOrEmpty(targetRawPath) && File.Exists(targetRawPath))
             {
                 targetEnById = new Dictionary<string, string>(StringComparer.Ordinal);
                 targetZhById = new Dictionary<string, string>(StringComparer.Ordinal);
-                LoadTargetTruth(targetRawPath, targetEnById, targetZhById);
+                targetTwById = new Dictionary<string, string>(StringComparer.Ordinal);
+                LoadTargetTruth(targetRawPath, targetEnById, targetZhById, targetTwById);
             }
 
             var merged = new Dictionary<string, MergedPatchRow>(StringComparer.Ordinal);
@@ -249,25 +267,125 @@ namespace NrfwTools
             }
 
             // 3. LocalizedTextAsset safe reuse (only if target EN matches old EN when targetTextAssetsPath is supplied)
-            var textAssetsMap = BuildSafeTextAssetsMap(oldTextAssetsPath, targetTextAssetsPath);
+            var textAssetsMap = BuildSafeTextAssetsMap(oldTextAssetsPath, targetTextAssetsPath, false);
 
-            var runtimeObj = new
+            // 4. Optional Traditional Chinese (zh_tw) dual-locale merge (schema v3)
+            bool hasTwOverrides = !string.IsNullOrEmpty(overridesTwPath) && File.Exists(overridesTwPath);
+            Dictionary<string, string> twById = null;
+            Dictionary<string, string> twTextAssetsMap = null;
+            if (hasTwOverrides)
             {
-                schema_version = 2,
-                patch_mode = deltaOnly ? "delta_only" : "full",
-                generated_at_utc = DateTime.UtcNow.ToString("o"),
-                entry_count = ordered.Count,
-                by_id_count = byId.Count,
-                by_en_count = byEn.Count,
-                untranslated_id_count = untranslatedIds.Count,
-                skipped_ambiguous_en_count = skippedAmbiguousEn,
-                stale_rejected_count = staleRejected.Count,
-                text_asset_count = textAssetsMap.Count,
-                by_id = byId,
-                by_en = byEn,
-                untranslated_ids = untranslatedIds.OrderBy(s => s, StringComparer.Ordinal).ToList(),
-                text_assets = textAssetsMap
-            };
+                var twOverrides = LoadTwLayer(overridesTwPath, targetEnById, staleRejected);
+                var twQaRows = new Dictionary<string, MergedPatchTwRow>(twOverrides, StringComparer.Ordinal);
+                if (!deltaOnly && targetTwById != null)
+                {
+                    foreach (var kv in targetTwById)
+                    {
+                        if (string.IsNullOrWhiteSpace(kv.Key) ||
+                            kv.Key.StartsWith("__noid__:", StringComparison.Ordinal) ||
+                            string.IsNullOrWhiteSpace(kv.Value) ||
+                            twQaRows.ContainsKey(kv.Key))
+                        {
+                            continue;
+                        }
+                        string curEn = "";
+                        if (targetEnById != null) targetEnById.TryGetValue(kv.Key, out curEn);
+                        twQaRows[kv.Key] = new MergedPatchTwRow
+                        {
+                            Id = kv.Key,
+                            En = curEn ?? "",
+                            ZhTw = kv.Value,
+                            SourceTier = "auto_matched"
+                        };
+                    }
+                }
+
+                var twOrdered = twQaRows.Values
+                    .OrderBy(r => r.Id, StringComparer.Ordinal)
+                    .ToList();
+
+                if (!string.IsNullOrEmpty(outJsonlTw))
+                {
+                    string twJsonlDir = Path.GetDirectoryName(outJsonlTw);
+                    if (!string.IsNullOrEmpty(twJsonlDir)) Directory.CreateDirectory(twJsonlDir);
+                    using (var sw = new StreamWriter(outJsonlTw, false, Utf8NoBom))
+                    {
+                        foreach (var row in twOrdered)
+                        {
+                            sw.WriteLine(JsonConvert.SerializeObject(row));
+                        }
+                    }
+                }
+
+                twById = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var row in twOrdered)
+                {
+                    if (string.IsNullOrWhiteSpace(row.Id) || row.Id.StartsWith("__noid__:", StringComparison.Ordinal))
+                        continue;
+
+                    if (deltaOnly && targetTwById != null)
+                    {
+                        string tgtTw;
+                        if (!targetTwById.TryGetValue(row.Id, out tgtTw) || !string.Equals(tgtTw, row.ZhTw, StringComparison.Ordinal))
+                            twById[row.Id] = row.ZhTw;
+                    }
+                    else
+                    {
+                        twById[row.Id] = row.ZhTw;
+                    }
+                }
+
+                twTextAssetsMap = BuildSafeTextAssetsMap(oldTextAssetsPath, targetTextAssetsPath, true);
+            }
+
+            object runtimeObj;
+            if (hasTwOverrides)
+            {
+                runtimeObj = new
+                {
+                    schema_version = 3,
+                    patch_mode = deltaOnly ? "delta_only" : "full",
+                    generated_at_utc = DateTime.UtcNow.ToString("o"),
+                    entry_count = ordered.Count,
+                    by_id_count = byId.Count,
+                    by_en_count = byEn.Count,
+                    untranslated_id_count = untranslatedIds.Count,
+                    skipped_ambiguous_en_count = skippedAmbiguousEn,
+                    stale_rejected_count = staleRejected.Count,
+                    text_asset_count = textAssetsMap.Count,
+                    by_id = byId,
+                    by_en = byEn,
+                    untranslated_ids = untranslatedIds.OrderBy(s => s, StringComparer.Ordinal).ToList(),
+                    text_assets = textAssetsMap,
+                    zh_tw = new
+                    {
+                        by_id_count = twById.Count,
+                        text_asset_count = twTextAssetsMap.Count,
+                        by_id = twById,
+                        text_assets = twTextAssetsMap
+                    }
+                };
+            }
+            else
+            {
+                runtimeObj = new
+                {
+                    schema_version = 2,
+                    patch_mode = deltaOnly ? "delta_only" : "full",
+                    generated_at_utc = DateTime.UtcNow.ToString("o"),
+                    entry_count = ordered.Count,
+                    by_id_count = byId.Count,
+                    by_en_count = byEn.Count,
+                    untranslated_id_count = untranslatedIds.Count,
+                    skipped_ambiguous_en_count = skippedAmbiguousEn,
+                    stale_rejected_count = staleRejected.Count,
+                    text_asset_count = textAssetsMap.Count,
+                    by_id = byId,
+                    by_en = byEn,
+                    untranslated_ids = untranslatedIds.OrderBy(s => s, StringComparer.Ordinal).ToList(),
+                    text_assets = textAssetsMap
+                };
+            }
 
             string runtimeDir = Path.GetDirectoryName(outRuntime);
             if (!string.IsNullOrEmpty(runtimeDir)) Directory.CreateDirectory(runtimeDir);
@@ -284,9 +402,14 @@ namespace NrfwTools
                 }, Formatting.Indented), Utf8NoBom);
             }
 
-            Console.WriteLine(string.Format(
+            string summary = string.Format(
                 "Merge complete: total={0}, by_id={1}, by_en={2} (skipped ambiguous={3}), untranslated_ids={4}, stale_rejected={5}, text_assets={6}",
-                ordered.Count, byId.Count, byEn.Count, skippedAmbiguousEn, untranslatedIds.Count, staleRejected.Count, textAssetsMap.Count));
+                ordered.Count, byId.Count, byEn.Count, skippedAmbiguousEn, untranslatedIds.Count, staleRejected.Count, textAssetsMap.Count);
+            if (hasTwOverrides)
+            {
+                summary += string.Format(" | zh_tw: by_id={0}, text_assets={1}", twById.Count, twTextAssetsMap.Count);
+            }
+            Console.WriteLine(summary);
 
             return 0;
         }
@@ -294,7 +417,8 @@ namespace NrfwTools
         static void LoadTargetTruth(
             string targetRawPath,
             Dictionary<string, string> enMap,
-            Dictionary<string, string> zhMap)
+            Dictionary<string, string> zhMap,
+            Dictionary<string, string> twMap)
         {
             using (var sr = new StreamReader(targetRawPath, Utf8NoBom))
             {
@@ -306,6 +430,7 @@ namespace NrfwTools
                     if (raw == null) continue;
                     string en = raw.En ?? "";
                     string zh = raw.ZhCn ?? "";
+                    string tw = raw.ZhTw ?? "";
                     string key = !string.IsNullOrWhiteSpace(raw.Id)
                         ? raw.Id.Trim()
                         : string.Format("__noid__:{0}:{1}", raw.AssetName ?? "", ShortHash8(en));
@@ -313,15 +438,80 @@ namespace NrfwTools
                     {
                         enMap[key] = en;
                         zhMap[key] = zh;
+                        twMap[key] = tw;
                     }
                     else
                     {
                         string existingZh;
                         if (zhMap.TryGetValue(key, out existingZh) && string.IsNullOrWhiteSpace(existingZh) && !string.IsNullOrWhiteSpace(zh))
                             zhMap[key] = zh;
+                        string existingTw;
+                        if (twMap.TryGetValue(key, out existingTw) && string.IsNullOrWhiteSpace(existingTw) && !string.IsNullOrWhiteSpace(tw))
+                            twMap[key] = tw;
                     }
                 }
             }
+        }
+
+        static Dictionary<string, MergedPatchTwRow> LoadTwLayer(
+            string path,
+            Dictionary<string, string> targetEnById,
+            List<StaleRejectedRow> staleRejected)
+        {
+            var result = new Dictionary<string, MergedPatchTwRow>(StringComparer.Ordinal);
+            if (!File.Exists(path)) return result;
+            using (var sr = new StreamReader(path, Utf8NoBom))
+            {
+                string line;
+                while ((line = sr.ReadLine()) != null)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    var row = JsonConvert.DeserializeObject<PatchInputRow>(line);
+                    if (row == null || string.IsNullOrWhiteSpace(row.Id)) continue;
+                    if (string.IsNullOrWhiteSpace(row.ZhTw)) continue;
+
+                    string rowEn = row.En ?? "";
+                    if (targetEnById != null)
+                    {
+                        string curEn;
+                        if (!targetEnById.TryGetValue(row.Id, out curEn))
+                        {
+                            staleRejected.Add(new StaleRejectedRow
+                            {
+                                Id = row.Id,
+                                Layer = "override_tw",
+                                Reason = "id_not_in_target",
+                                StaleEn = rowEn,
+                                CurrentEn = "",
+                                StaleZhTw = row.ZhTw
+                            });
+                            continue;
+                        }
+                        if (!string.Equals(curEn, rowEn, StringComparison.Ordinal))
+                        {
+                            staleRejected.Add(new StaleRejectedRow
+                            {
+                                Id = row.Id,
+                                Layer = "override_tw",
+                                Reason = "en_mismatch_stale",
+                                StaleEn = rowEn,
+                                CurrentEn = curEn,
+                                StaleZhTw = row.ZhTw
+                            });
+                            continue;
+                        }
+                    }
+
+                    result[row.Id] = new MergedPatchTwRow
+                    {
+                        Id = row.Id,
+                        En = rowEn,
+                        ZhTw = row.ZhTw,
+                        SourceTier = "override_tw"
+                    };
+                }
+            }
+            return result;
         }
 
         static bool IsOfficialUntranslatedForDelta(string en, Dictionary<string, string> targetZhById, string id)
@@ -408,7 +598,12 @@ namespace NrfwTools
             }
         }
 
-        static Dictionary<string, string> BuildSafeTextAssetsMap(string oldPath, string targetPath)
+        static string GetTextAssetValue(LocalizedTextAssetInput item, bool useTw)
+        {
+            return useTw ? item.ZhTw : item.ZhCn;
+        }
+
+        static Dictionary<string, string> BuildSafeTextAssetsMap(string oldPath, string targetPath, bool useTw)
         {
             var map = new Dictionary<string, string>(StringComparer.Ordinal);
             if (string.IsNullOrEmpty(oldPath) || !File.Exists(oldPath)) return map;
@@ -431,21 +626,24 @@ namespace NrfwTools
                     foreach (var tgt in tgtList)
                     {
                         if (string.IsNullOrWhiteSpace(tgt.AssetName)) continue;
-                        if (!string.IsNullOrWhiteSpace(tgt.ZhCn))
+                        string tgtVal = GetTextAssetValue(tgt, useTw);
+                        if (!string.IsNullOrWhiteSpace(tgtVal))
                         {
-                            map[tgt.AssetName] = tgt.ZhCn;
+                            map[tgt.AssetName] = tgtVal;
                             continue;
                         }
                         LocalizedTextAssetInput oldItem;
-                        if (oldByName.TryGetValue(tgt.AssetName, out oldItem) &&
-                            !string.IsNullOrWhiteSpace(oldItem.ZhCn) &&
+                        string oldVal = oldByName.TryGetValue(tgt.AssetName, out oldItem) ? GetTextAssetValue(oldItem, useTw) : null;
+                        if (oldItem != null &&
+                            !string.IsNullOrWhiteSpace(oldVal) &&
                             NormalizeBom(tgt.En) == NormalizeBom(oldItem.En))
                         {
-                            map[tgt.AssetName] = oldItem.ZhCn;
+                            map[tgt.AssetName] = oldVal;
                         }
                         else
                         {
-                            Console.WriteLine("LocalizedTextAsset changed or missing in target, keeping EN: " + tgt.AssetName);
+                            Console.WriteLine(string.Format("LocalizedTextAsset ({0}) changed or missing in target, keeping EN: {1}",
+                                useTw ? "zh_tw" : "zh_cn", tgt.AssetName));
                         }
                     }
                 }
@@ -454,8 +652,9 @@ namespace NrfwTools
 
             foreach (var item in oldList)
             {
-                if (!string.IsNullOrWhiteSpace(item.AssetName) && !string.IsNullOrWhiteSpace(item.ZhCn))
-                    map[item.AssetName] = item.ZhCn;
+                string val = GetTextAssetValue(item, useTw);
+                if (!string.IsNullOrWhiteSpace(item.AssetName) && !string.IsNullOrWhiteSpace(val))
+                    map[item.AssetName] = val;
             }
             return map;
         }

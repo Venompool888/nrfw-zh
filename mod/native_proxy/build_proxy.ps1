@@ -107,13 +107,26 @@ if (-not (Test-Path $newtonsoftDll)) {
 }
 Add-Type -Path $newtonsoftDll
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+function Get-JsonObjectPropertyCount {
+    param([Newtonsoft.Json.Linq.JObject]$Obj, [string]$PropName)
+    if ($null -eq $Obj) { return 0 }
+    $child = $Obj[$PropName] -as [Newtonsoft.Json.Linq.JObject]
+    if ($null -eq $child) { return 0 }
+    return ($child.Properties() | Measure-Object | Select-Object -ExpandProperty Count)
+}
 $patchObj = [Newtonsoft.Json.Linq.JObject]::Parse([System.IO.File]::ReadAllText($patchJsonSrc, $utf8NoBom))
-$byIdCount = ([Newtonsoft.Json.Linq.JObject]$patchObj["by_id"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
-$uiTextCount = ([Newtonsoft.Json.Linq.JObject]$patchObj["by_ui_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
-$uiNamedCount = ([Newtonsoft.Json.Linq.JObject]$patchObj["by_ui_named_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
-$textAssetsCount = ([Newtonsoft.Json.Linq.JObject]$patchObj["text_assets"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
+$byIdCount = Get-JsonObjectPropertyCount $patchObj "by_id"
+$uiTextCount = Get-JsonObjectPropertyCount $patchObj "by_ui_text"
+$uiNamedCount = Get-JsonObjectPropertyCount $patchObj "by_ui_named_text"
+$textAssetsCount = Get-JsonObjectPropertyCount $patchObj "text_assets"
 $uiTotalCount = $uiTextCount + $uiNamedCount
 $byIdFormatted = $byIdCount.ToString("N0", [System.Globalization.CultureInfo]::InvariantCulture)
+
+$zhTwObj = $patchObj["zh_tw"] -as [Newtonsoft.Json.Linq.JObject]
+$twByIdCount = Get-JsonObjectPropertyCount $zhTwObj "by_id"
+$twUiTextCount = Get-JsonObjectPropertyCount $zhTwObj "by_ui_text"
+$twUiNamedCount = Get-JsonObjectPropertyCount $zhTwObj "by_ui_named_text"
+$twTextAssetsCount = Get-JsonObjectPropertyCount $zhTwObj "text_assets"
 
 Copy-Item -Force $outDll (Join-Path $bundleDir "version.dll")
 Copy-Item -Force $patchJsonSrc (Join-Path $bundleDir "runtime_patch_delta.json")
@@ -124,30 +137,33 @@ $ver = if ($verMatch.Success) { $verMatch.Groups[1].Value -replace '-standalone$
 if ($ver -notmatch '^v') { $ver = "v$ver" }
 
 $readme = @"
-《恶意不息 (No Rest for the Wicked)》Open Beta 汉化优化补丁 $ver
-免 MelonLoader / 免联网 / 零运行库依赖，1 秒安装与卸载
+《恶意不息 (No Rest for the Wicked)》Open Beta 简繁双语汉化优化补丁 $ver
+免 MelonLoader / 免联网 / 零运行库依赖，1 秒安装与卸载（同一补丁包同时支持简体中文与繁体中文）
 
 安装步骤：
 1. 下载并解压 NRFW_OpenBeta_ZH_${ver}_Standalone.zip。
 2. 在 Steam 中右键游戏 《恶意不息》 -> 管理 -> 浏览本地文件，打开游戏根目录（能看到 NoRestForTheWicked.exe 的文件夹）。
 3. 把解压出来的 version.dll 和 runtime_patch_delta.json 两个文件复制进这个根目录即可。
-4. 从 Steam 正常启动游戏，在游戏设置里确保语言为 简体中文 即可自动生效。
+4. 从 Steam 正常启动游戏：在游戏设置中选择「简体中文」或「繁体中文」，补丁均会自动匹配并加载对应的精校译文；切换语言时界面会实时自动切换（切回英文等其他语言时也会自动还原）。
 
-游戏内快捷键：
-- F8：随时一键切换「官方原版简中 / 本优化补丁」并实时刷新界面，方便直接对比效果。
+游戏内快捷键（简体中文 / 繁体中文模式均适用）：
+- F8：随时一键切换「官方原版译文 / 本优化补丁」并实时刷新界面，方便直接对比效果。
+- F9：热重载修改后的 runtime_patch_delta.json 并立即刷新界面。
 
 卸载 / 还原原版：
 - 退出游戏后，删除游戏根目录下的 version.dll、runtime_patch_delta.json（以及运行后生成的 nrfw_zh_patch.log）即可 100% 恢复官方原版，不留任何残留。
 
 注意事项：
 - 仅适用于 64 位 Windows + Steam Open Beta 客户端，不要重命名 version.dll。
+- Steam Deck / Linux (Proton) 玩家同样只需复制上述两文件，并在 Steam 启动选项添加 WINEDLLOVERRIDES="version=n,b" %command% 即可。
 - 部分杀软或 Windows Defender 可能会拦截未签名的 DLL，若进游戏后没有效果，检查杀软是否把 version.dll 隔离并添加到信任区即可。
 "@
 [System.IO.File]::WriteAllText((Join-Path $bundleDir "使用说明.txt"), $readme, (New-Object System.Text.UTF8Encoding($true)))
 
 $dllInfo = Get-Item $outDll
 Write-Output ("Built OK: {0} ({1} bytes)" -f $dllInfo.FullName, $dllInfo.Length)
-Write-Output ("Patch Counts: by_id={0}, text_assets={1}, by_ui_text={2}, by_ui_named_text={3}" -f $byIdCount, $textAssetsCount, $uiTextCount, $uiNamedCount)
+Write-Output ("Patch Counts [zh_cn]: by_id={0}, text_assets={1}, by_ui_text={2}, by_ui_named_text={3}" -f $byIdCount, $textAssetsCount, $uiTextCount, $uiNamedCount)
+Write-Output ("Patch Counts [zh_tw]: by_id={0}, text_assets={1}, by_ui_text={2}, by_ui_named_text={3}" -f $twByIdCount, $twTextAssetsCount, $twUiTextCount, $twUiNamedCount)
 Write-Output ("Bundle OK: {0}" -f $bundleDir)
 
 if (-not $SkipPackage) {

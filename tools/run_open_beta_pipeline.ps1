@@ -15,6 +15,7 @@ $extractedDir = Join-Path $patchDir "extracted"
 $workDir = Join-Path $patchDir "work"
 $batchesDir = Join-Path $workDir "batches"
 $overridesFile = Join-Path $patchDir "overrides\overrides.jsonl"
+$overridesTwFile = Join-Path $patchDir "overrides\overrides_zh_tw.jsonl"
 $outputDir = Join-Path $patchDir "output"
 
 if ([string]::IsNullOrWhiteSpace($OpenBetaDir)) {
@@ -116,9 +117,10 @@ $notebookTsv = Join-Path $patchDir "review_notebook.tsv"
     --out-tsv $notebookTsv
 if ($LASTEXITCODE -ne 0) { throw "UpdateNotebook.exe failed ($LASTEXITCODE)" }
 
-Write-Host "=== Step 4: Building Day-0 runtime patch (schema v2 with strict ID safety) ==="
+Write-Host "=== Step 4: Building Day-0 runtime patch (schema v2/v3 with strict ID safety) ==="
 $autoFile = Join-Path $workDir "auto_matched.jsonl"
 $mergedJsonl = Join-Path $outputDir "merged_patch.jsonl"
+$mergedTwJsonl = Join-Path $outputDir "merged_patch_zh_tw.jsonl"
 $runtimeJson = Join-Path $outputDir "runtime_patch.json"
 $pendingRuntime = Join-Path $outputDir "runtime_patch.pending.json"
 $staleJson = Join-Path $outputDir "stale_rejected.json"
@@ -135,6 +137,7 @@ $mergeArgs = @(
     "--out-stale", $staleJson
 )
 if (Test-Path $overridesFile) { $mergeArgs += @("--overrides", $overridesFile) }
+if (Test-Path $overridesTwFile) { $mergeArgs += @("--overrides-tw", $overridesTwFile, "--out-jsonl-tw", $mergedTwJsonl) }
 if (Test-Path $oldTextAssets) { $mergeArgs += @("--old-text-assets", $oldTextAssets) }
 if (Test-Path $tgtTextAssets) { $mergeArgs += @("--target-text-assets", $tgtTextAssets) }
 
@@ -151,6 +154,19 @@ if ($LASTEXITCODE -ne 0) {
     throw "ValidatePatch failed with blocking errors (exit code $LASTEXITCODE). Inspect: $qaReport"
 }
 
+$qaTwReport = Join-Path $outputDir "qa_report_zh_tw.json"
+if (Test-Path $overridesTwFile) {
+    Write-Host "=== Step 5a: Running blocking QA validation on merged_patch_zh_tw.jsonl ==="
+    & $validateExe `
+        --patch $mergedTwJsonl `
+        --glossary (Join-Path $kbDir "glossary\glossary.json") `
+        --locale zh_tw `
+        --out-report $qaTwReport
+    if ($LASTEXITCODE -ne 0) {
+        throw "ValidatePatch (zh_tw) failed with blocking errors (exit code $LASTEXITCODE). Inspect: $qaTwReport"
+    }
+}
+
 # Only publish the candidate after QA. Failed runs keep the last good deployment file.
 if (Test-Path -LiteralPath $runtimeJson) {
     [System.IO.File]::Replace($pendingRuntime, $runtimeJson, (Join-Path $outputDir "runtime_patch.previous.json"))
@@ -161,6 +177,7 @@ if (Test-Path -LiteralPath $runtimeJson) {
 $deltaRuntime = Join-Path $outputDir "runtime_patch_delta.json"
 $pendingDeltaRuntime = Join-Path $outputDir "runtime_patch_delta.pending.json"
 $mergedDeltaJsonl = Join-Path $outputDir "merged_patch_delta.jsonl"
+$mergedDeltaTwJsonl = Join-Path $outputDir "merged_patch_delta_zh_tw.jsonl"
 if (Test-Path $officialSnapshot) {
     Write-Host "=== Step 5b: Building delta-only companion patch (最小覆盖/纠错/精校补丁) ==="
     $deltaArgs = @(
@@ -173,6 +190,7 @@ if (Test-Path $officialSnapshot) {
         "--out-runtime", $pendingDeltaRuntime
     )
     if (Test-Path $overridesFile) { $deltaArgs += @("--overrides", $overridesFile) }
+    if (Test-Path $overridesTwFile) { $deltaArgs += @("--overrides-tw", $overridesTwFile, "--out-jsonl-tw", $mergedDeltaTwJsonl) }
     if (Test-Path $oldTextAssets) { $deltaArgs += @("--old-text-assets", $oldTextAssets) }
     if (Test-Path $tgtTextAssets) { $deltaArgs += @("--target-text-assets", $tgtTextAssets) }
     & $mergeExe @deltaArgs
@@ -183,6 +201,14 @@ if (Test-Path $officialSnapshot) {
     } else {
         [System.IO.File]::Move($pendingDeltaRuntime, $deltaRuntime)
     }
+}
+
+$injectScript = Join-Path $PSScriptRoot "inject_ui_hardcoded.ps1"
+if (Test-Path $injectScript) {
+    Write-Host "=== Step 5c: Injecting hardcoded UI overrides (SC + TC) ==="
+    $injectTargets = @($runtimeJson)
+    if (Test-Path $deltaRuntime) { $injectTargets += $deltaRuntime }
+    & $injectScript -TargetPatchJsonPaths $injectTargets
 }
 
 Write-Host ""
@@ -203,3 +229,6 @@ if (Test-Path $deltaRuntime) {
 }
 Write-Host "Stale rejected log   : $staleJson"
 Write-Host "QA report            : $qaReport"
+if (Test-Path $qaTwReport) {
+    Write-Host "QA report (zh_tw)    : $qaTwReport"
+}

@@ -700,7 +700,18 @@ int main(int argc, char** argv) {
     $rtUi = ([Newtonsoft.Json.Linq.JObject]$rtObj["by_ui_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
     $rtNamed = ([Newtonsoft.Json.Linq.JObject]$rtObj["by_ui_named_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
     if ($rtById -le 0 -or $rtUi -le 0 -or $rtNamed -le 0 -or $rtTa -le 0) {
-        throw "TEST 12 FAILED: Unexpected empty section in $bundleJson"
+        throw "TEST 12 FAILED: Unexpected empty SC section in $bundleJson"
+    }
+    $rtTwObj = $rtObj["zh_tw"] -as [Newtonsoft.Json.Linq.JObject]
+    if ($null -eq $rtTwObj) {
+        throw "TEST 12 FAILED: Missing zh_tw section in dual-locale bundle $bundleJson"
+    }
+    $twById = ([Newtonsoft.Json.Linq.JObject]$rtTwObj["by_id"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
+    $twTa = ([Newtonsoft.Json.Linq.JObject]$rtTwObj["text_assets"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
+    $twUi = ([Newtonsoft.Json.Linq.JObject]$rtTwObj["by_ui_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
+    $twNamed = ([Newtonsoft.Json.Linq.JObject]$rtTwObj["by_ui_named_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
+    if ($twById -le 0 -or $twUi -le 0 -or $twNamed -le 0 -or $twTa -le 0) {
+        throw "TEST 12 FAILED: Unexpected empty zh_tw section in $bundleJson"
     }
 
     if ($zigExe) {
@@ -783,14 +794,38 @@ int main(int argc, char** argv) {
     std::u16string u4 = nrfw::detail::Utf8ToUtf16(bad4);
     CHECK(u4 == u"\uFFFDA");
 
-    // 8. Real runtime_patch_delta.json parse
+    // 8. Legacy v2 single-locale JSON (empty zhTw)
+    const char* v2Json = "{\"schema_version\":2,\"by_id\":{\"k1\":\"sc1\"},\"text_assets\":{\"ta1\":\"t1\"},\"by_ui_text\":{\"u1\":\"ui1\"},\"by_ui_named_text\":{\"n1\":\"nm1\"}}";
+    CHECK(nrfw::ParseRuntimePatchJson(v2Json, std::strlen(v2Json), tbl));
+    CHECK(tbl.byId.size() == 1 && tbl.textAssets.size() == 1 && tbl.byUiText.size() == 1 && tbl.byUiNamedText.size() == 1);
+    CHECK(tbl.zhTw.byId.empty() && tbl.zhTw.textAssets.empty() && tbl.zhTw.byUiText.empty() && tbl.zhTw.byUiNamedText.empty());
+
+    // 9. Dual-locale v3 JSON + non-object zh_tw security rejection
+    const char* badTwArr = "{\"zh_tw\":[]}";
+    CHECK(!nrfw::ParseRuntimePatchJson(badTwArr, std::strlen(badTwArr), tbl));
+    const char* badTwStr = "{\"zh_tw\":\"bad\"}";
+    CHECK(!nrfw::ParseRuntimePatchJson(badTwStr, std::strlen(badTwStr), tbl));
+
+    const char* v3Json =
+        "{\"schema_version\":3,\"by_id\":{\"k1\":\"sc1\"},\"text_assets\":{\"ta1\":\"t1\"},"
+        "\"by_ui_text\":{\"u1\":\"ui1\"},\"by_ui_named_text\":{\"n1\":\"nm1\"},"
+        "\"zh_tw\":{\"by_id_count\":2,\"by_id\":{\"k1\":\"tc1\",\"k2\":\"tc2\"},"
+        "\"text_assets\":{\"ta1\":\"tw_t1\"},\"by_ui_text\":{\"u1\":\"tw_ui1\"},"
+        "\"by_ui_named_text\":{\"n1\":\"tw_nm1\"},\"extra_meta\":[1,2,3]}}";
+    CHECK(nrfw::ParseRuntimePatchJson(v3Json, std::strlen(v3Json), tbl));
+    CHECK(tbl.byId.size() == 1 && tbl.textAssets.size() == 1 && tbl.byUiText.size() == 1 && tbl.byUiNamedText.size() == 1);
+    CHECK(tbl.zhTw.byId.size() == 2 && tbl.zhTw.textAssets.size() == 1 && tbl.zhTw.byUiText.size() == 1 && tbl.zhTw.byUiNamedText.size() == 1);
+    CHECK(tbl.zhTw.byId[u"k1"] == u"tc1" && tbl.zhTw.byId[u"k2"] == u"tc2");
+
+    // 10. Real runtime_patch_delta.json parse
     if (argc >= 2) {
         std::ifstream f(argv[1], std::ios::binary);
         CHECK(f.good());
         std::string bytes((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
         CHECK(nrfw::ParseRuntimePatchJson(bytes.data(), bytes.size(), tbl));
-        printf("Parsed real JSON: by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu\n",
-               tbl.byId.size(), tbl.textAssets.size(), tbl.byUiText.size(), tbl.byUiNamedText.size());
+        printf("Parsed real JSON: by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu | zh_tw: by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu\n",
+               tbl.byId.size(), tbl.textAssets.size(), tbl.byUiText.size(), tbl.byUiNamedText.size(),
+               tbl.zhTw.byId.size(), tbl.zhTw.textAssets.size(), tbl.zhTw.byUiText.size(), tbl.zhTw.byUiNamedText.size());
     }
     return 0;
 }
@@ -801,11 +836,11 @@ int main(int argc, char** argv) {
         $t12Out = & $jsonTestExe $bundleJson
         if ($LASTEXITCODE -ne 0) { throw "TEST 12 FAILED: patch_json.hpp unit test failed" }
         Write-Host "    $t12Out"
-        if ($t12Out -notmatch "by_id=$rtById text_assets=$rtTa by_ui_text=$rtUi by_ui_named_text=$rtNamed") {
-            throw "TEST 12 FAILED: C++ parsed counts did not match Newtonsoft.Json ($rtById/$rtTa/$rtUi/$rtNamed)"
+        if ($t12Out -notmatch "by_id=$rtById text_assets=$rtTa by_ui_text=$rtUi by_ui_named_text=$rtNamed \| zh_tw: by_id=$twById text_assets=$twTa by_ui_text=$twUi by_ui_named_text=$twNamed") {
+            throw "TEST 12 FAILED: C++ parsed counts did not match Newtonsoft.Json (SC=$rtById/$rtTa/$rtUi/$rtNamed, TW=$twById/$twTa/$twUi/$twNamed)"
         }
     }
-    Write-Host "PASS: Test 12 (patch_json.hpp security/UTF-8 edge cases & real bundle JSON counts verified)"
+    Write-Host "PASS: Test 12 (patch_json.hpp v2/v3/security/UTF-8 edge cases & real bundle SC+TW JSON counts verified)"
 
     # ============================================================
     # TEST 13: deploy_standalone.ps1 Coexistence & Upgrade Safety Gates
@@ -1041,7 +1076,135 @@ int main(void) {
     }
     Write-Host "PASS: Test 15 (visual enhancements allowed; quoted/unknown/bad-case/nested/dropped/unclosed styles rejected, errors=$($rep15Bad.new_structural_error_count))"
 
-    Write-Host "`nALL 15 REGRESSION TESTS PASSED!"
+    # ============================================================
+    # TEST 16: Dual-Locale (SC + zh_tw) MergePatch, InjectUI & ValidatePatch --locale zh_tw
+    # ============================================================
+    Write-Host "`n=== TEST 16: Dual-locale MergePatch + inject_ui_hardcoded + ValidatePatch --locale zh_tw ==="
+    $t16Dir = Join-Path $testRoot "t16_dual_locale"
+    New-Item -ItemType Directory -Force -Path $t16Dir | Out-Null
+
+    $t16Auto = Join-Path $t16Dir "auto.jsonl"
+    [System.IO.File]::WriteAllLines($t16Auto, @(
+        '{"id":"ui.t16.same_tw","en":"Hello","zh_cn":"你好","tier":"auto_matched"}',
+        '{"id":"ui.t16.diff_tw","en":"Crucible","zh_cn":"试炼","tier":"auto_matched"}'
+    ), $utf8NoBom)
+
+    $t16TargetRaw = Join-Path $t16Dir "target_raw.jsonl"
+    [System.IO.File]::WriteAllLines($t16TargetRaw, @(
+        '{"asset_name":"sameTw","id":"ui.t16.same_tw","en":"Hello","zh_cn":"你好","zh_tw":"你好"}',
+        '{"asset_name":"diffTw","id":"ui.t16.diff_tw","en":"Crucible","zh_cn":"试炼","zh_tw":"舊考驗"}',
+        '{"asset_name":"newTw","id":"ui.t16.new_tw","en":"Unlock Trait","zh_cn":"解锁特质","zh_tw":""}',
+        '{"asset_name":"staleTw","id":"ui.t16.stale_tw","en":"Gain 30 stamina","zh_cn":"获得30点体力","zh_tw":"獲得30點體力"}'
+    ), $utf8NoBom)
+
+    $t16OvTw = Join-Path $t16Dir "overrides_zh_tw.jsonl"
+    [System.IO.File]::WriteAllLines($t16OvTw, @(
+        '{"id":"ui.t16.same_tw","en":"Hello","zh_tw":"你好"}',
+        '{"id":"ui.t16.diff_tw","en":"Crucible","zh_tw":"考驗"}',
+        '{"id":"ui.t16.new_tw","en":"Unlock Trait","zh_tw":"解鎖特質"}',
+        '{"id":"ui.t16.stale_tw","en":"Gain 10 stamina","zh_tw":"獲得10點體力"}',
+        '{"id":"ui.t16.missing_id","en":"Ghost","zh_tw":"幽靈"}'
+    ), $utf8NoBom)
+
+    $oldTextAssets = Get-Content (Join-Path $oldBeta "localized_text_assets.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+    $tos = $oldTextAssets | Where-Object { $_.asset_name -eq "termsOfService" } | Select-Object -First 1
+    $pp = $oldTextAssets | Where-Object { $_.asset_name -eq "privacyPolicy" } | Select-Object -First 1
+    $t16TgtTa = Join-Path $t16Dir "target_text_assets.json"
+    [System.IO.File]::WriteAllText($t16TgtTa, (@(
+        @{ asset_name = "termsOfService"; en = $tos.en; zh_cn = ""; zh_tw = "" },
+        @{ asset_name = "privacyPolicy"; en = ($pp.en + "`nChanged."); zh_cn = ""; zh_tw = "" }
+    ) | ConvertTo-Json -Depth 5), $utf8NoBom)
+
+    $t16MergedSc = Join-Path $t16Dir "merged_sc.jsonl"
+    $t16MergedTw = Join-Path $t16Dir "merged_tw.jsonl"
+    $t16Runtime = Join-Path $t16Dir "runtime_v3.json"
+    $t16Stale = Join-Path $t16Dir "stale.json"
+
+    & (Join-Path $bin "MergePatch.exe") `
+        --auto $t16Auto `
+        --overrides-tw $t16OvTw `
+        --target-raw $t16TargetRaw `
+        --old-text-assets (Join-Path $oldBeta "localized_text_assets.json") `
+        --target-text-assets $t16TgtTa `
+        --delta-only `
+        --out-jsonl $t16MergedSc `
+        --out-jsonl-tw $t16MergedTw `
+        --out-runtime $t16Runtime `
+        --out-stale $t16Stale
+    if ($LASTEXITCODE -ne 0) { throw "TEST 16 FAILED: MergePatch dual-locale failed" }
+
+    $rt16 = Get-Content $t16Runtime -Raw -Encoding UTF8 | ConvertFrom-Json
+    $stale16 = Get-Content $t16Stale -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($rt16.schema_version -ne 3) { throw "TEST 16 FAILED: Expected schema_version=3, got $($rt16.schema_version)" }
+    if ($stale16.stale_rejected_count -ne 2) { throw "TEST 16 FAILED: Expected 2 TW stale rejections, got $($stale16.stale_rejected_count)" }
+    foreach ($it in $stale16.items) {
+        if ($it.layer -ne "override_tw") { throw "TEST 16 FAILED: Expected layer=override_tw, got $($it.layer)" }
+    }
+    if ($null -ne $rt16.zh_tw.by_id."ui.t16.same_tw") { throw "TEST 16 FAILED: delta-only should omit unchanged zh_tw entry" }
+    if ($rt16.zh_tw.by_id."ui.t16.diff_tw" -ne "考驗" -or $rt16.zh_tw.by_id."ui.t16.new_tw" -ne "解鎖特質") {
+        throw "TEST 16 FAILED: zh_tw.by_id missing expected diff_tw or new_tw"
+    }
+    if ($null -ne $rt16.zh_tw.by_id."ui.t16.stale_tw") { throw "TEST 16 FAILED: stale TW entry leaked into zh_tw.by_id" }
+    if ($null -eq $rt16.zh_tw.text_assets.termsOfService -or $null -ne $rt16.zh_tw.text_assets.privacyPolicy) {
+        throw "TEST 16 FAILED: zh_tw.text_assets EN-change guard failed"
+    }
+
+    # Test inject_ui_hardcoded.ps1 dual-locale injection
+    $t16UiOv = Join-Path $t16Dir "ui_overrides.json"
+    [System.IO.File]::WriteAllText($t16UiOv, (@{
+        by_ui_text = @{ "Farming" = "农耕" }
+        by_ui_named_text = @{ "Prefix|HOLD" = "长按" }
+        zh_tw = @{
+            by_ui_text = @{ "Farming" = "農耕" }
+            by_ui_named_text = @{ "Prefix|HOLD" = "長按" }
+        }
+    } | ConvertTo-Json -Depth 5), $utf8NoBom)
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\inject_ui_hardcoded.ps1" -UiOverridesPath $t16UiOv -TargetPatchJsonPaths @($t16Runtime) | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 16 FAILED: inject_ui_hardcoded.ps1 failed" }
+    $rt16AfterUi = Get-Content $t16Runtime -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($rt16AfterUi.by_ui_text.Farming -ne "农耕" -or $rt16AfterUi.zh_tw.by_ui_text.Farming -ne "農耕" -or $rt16AfterUi.zh_tw.by_ui_named_text."Prefix|HOLD" -ne "長按") {
+        throw "TEST 16 FAILED: Dual-locale UI injection mismatch"
+    }
+
+    # Validate clean merged_tw.jsonl + trap detection with ValidatePatch --locale zh_tw
+    $t16Glossary = Join-Path $t16Dir "glossary_tw.json"
+    [System.IO.File]::WriteAllText($t16Glossary, (@{
+        terms = @(
+            @{ en = "Crucible"; zh_cn = "试炼"; zh_tw = "考驗"; zh_tw_aliases = @(); strict = $true; lock_exact_tw = $false },
+            @{ en = "Insight"; zh_cn = "洞察"; zh_tw = "洞察"; zh_tw_aliases = @(); strict = $true; lock_exact_tw = $true }
+        )
+    } | ConvertTo-Json -Depth 5), $utf8NoBom)
+
+    & (Join-Path $bin "ValidatePatch.exe") --patch $t16MergedTw --glossary $t16Glossary --locale zh_tw --out-report (Join-Path $t16Dir "good_tw_report.json")
+    if ($LASTEXITCODE -ne 0) { throw "TEST 16 FAILED: Clean merged_tw.jsonl failed ValidatePatch --locale zh_tw" }
+
+    $t16BadTw = Join-Path $t16Dir "bad_tw.jsonl"
+    $t16BadRep = Join-Path $t16Dir "bad_tw_report.json"
+    [System.IO.File]::WriteAllLines($t16BadTw, @(
+        '{"id":"t16.bad_ph","en":"Deal {0} damage.","zh_tw":"造成點傷害。","source_tier":"override_tw"}',
+        '{"id":"t16.bad_style","en":"Gain 10% damage.","zh_tw":"傷害提高<style=Bogus>10%</style>。","source_tier":"override_tw"}',
+        '{"id":"t16.bad_glossary","en":"Enter the Crucible.","zh_tw":"進入試煉。","source_tier":"override_tw"}',
+        '{"id":"t16.bad_locked","en":"Insight","zh_tw":"詳情","source_tier":"override_tw"}',
+        '{"id":"t16.bad_simp","en":"Test string.","zh_tw":"這是一條测试翻譯。","source_tier":"override_tw"}'
+    ), $utf8NoBom)
+
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    & (Join-Path $bin "ValidatePatch.exe") --patch $t16BadTw --glossary $t16Glossary --locale zh_tw --out-report $t16BadRep
+    $t16Code = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($t16Code -ne 2) { throw "TEST 16 FAILED: Expected exit code 2 on TW traps, got $t16Code" }
+    $rep16 = Get-Content $t16BadRep -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($rep16.new_structural_error_count -lt 2 -or $rep16.new_glossary_error_count -lt 2 -or $rep16.new_simplified_residue_error_count -lt 1) {
+        throw "TEST 16 FAILED: Missing expected TW error counts (struct=$($rep16.new_structural_error_count), gloss=$($rep16.new_glossary_error_count), simp=$($rep16.new_simplified_residue_error_count))"
+    }
+    foreach ($tid in @("t16.bad_ph", "t16.bad_style", "t16.bad_glossary", "t16.bad_locked", "t16.bad_simp")) {
+        $hit = $rep16.new_issues | Where-Object { $_.id -eq $tid -and $_.severity -eq "error" }
+        if (-not $hit) { throw "TEST 16 FAILED: Trap $tid was NOT caught!" }
+    }
+    Write-Host "PASS: Test 16 (dual-locale MergePatch stale/delta/text_assets, UI injection, ValidatePatch --locale zh_tw structural/style/glossary/simplified-residue)"
+
+    Write-Host "`nALL 16 REGRESSION TESTS PASSED!"
 }
 finally {
     if (Test-Path $testRoot) {
