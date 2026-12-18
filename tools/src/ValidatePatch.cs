@@ -63,8 +63,45 @@ namespace NrfwTools
         {
             "b", "i", "u", "s", "color", "style", "size", "sup", "sub", "mark",
             "align", "alpha", "noparse", "lowercase", "uppercase", "smallcaps",
-            "nobr", "mspace", "font", "link"
+            "nobr", "mspace", "font", "link", "indent", "margin", "voffset"
         };
+
+        // Complete verified TMP_StyleSheet style names extracted from resources.assets.
+        static readonly HashSet<string> ValidStyleNames = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Normal", "Body", "Heading", "HeadingMuted", "Highlight", "Muted", "Negative", "Positive", "Plagued",
+            "bpicon", "bpbody", "bp", "subtext", "Quote", "Link", "Title",
+            "Fire", "Ice", "Lightning", "Plague", "Physical", "Bleed", "Heavy",
+            "HealthIcon", "PowerIcon", "AmberColor", "Barrier", "Trait", "True",
+            "ClassOffensive", "ClassDefensive", "ClassUtility", "ClassAugment",
+            "Insight", "InsightLarge", "copperIcon", "silverIcon", "goldenIcon", "poiseDamageIcon",
+            "SimpleNumber", "NegativeNumber", "PositiveNumber", "DamageInstance",
+            "TraitTerm", "TraitCondition", "TraitStat", "TraitAction", "TraitDamage", "TraitLoss",
+            "TraitFire", "TraitIce", "TraitLightning", "TraitPlague", "TraitBleed", "TraitPhysical"
+        };
+
+        static readonly Dictionary<string, string> CanonicalStyleByLower =
+            ValidStyleNames.ToDictionary(s => s.ToLowerInvariant(), s => s, StringComparer.Ordinal);
+
+        // Verified visual styling styles allowed to be added/upgraded in zh_cn without failing richtext_tag_mismatch.
+        static readonly HashSet<string> VisualEnhancementStyles = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Positive", "Negative", "PositiveNumber", "NegativeNumber",
+            "TraitDamage", "TraitLoss", "SimpleNumber", "DamageInstance",
+            "Highlight", "Heavy", "TraitStat", "TraitAction",
+            "TraitTerm", "TraitCondition", "Trait", "Barrier",
+            "Muted", "Body", "Plagued"
+        };
+
+        // Visual styles that may be added in zh_cn, but must never be dropped if present in EN.
+        static readonly HashSet<string> ProtectedNoDropVisualStyles = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Heavy", "Plagued"
+        };
+
+        static readonly Regex HexColorValueRegex = new Regex(
+            @"^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+            RegexOptions.Compiled);
 
         static readonly HashSet<string> LegacyTiers = new HashSet<string>(StringComparer.Ordinal)
         {
@@ -286,15 +323,218 @@ namespace NrfwTools
             }
         }
 
+        class ParsedRichTag
+        {
+            public string Raw;
+            public bool IsClose;
+            public bool IsSelfClosing;
+            public string TagNameLower;
+            public string AttrValue;
+            public bool HasQuotes;
+            public string CanonicalStyle;
+        }
+
+        static List<ParsedRichTag> ParseRichTags(string s)
+        {
+            var list = new List<ParsedRichTag>();
+            foreach (Match m in RichTagRegex.Matches(s))
+            {
+                string raw = m.Value;
+                if (raw.StartsWith("<%g", StringComparison.Ordinal)) continue;
+
+                bool isSelfClosing = raw.EndsWith("/>", StringComparison.Ordinal);
+                int innerLen = raw.Length - 2 - (isSelfClosing ? 1 : 0);
+                string inner = innerLen > 0 ? raw.Substring(1, innerLen).Trim() : "";
+                if (string.IsNullOrEmpty(inner)) continue;
+
+                bool isClose = inner.StartsWith("/", StringComparison.Ordinal);
+                string body = isClose ? inner.Substring(1).Trim() : inner;
+
+                string tagName = body;
+                string attrValue = null;
+                bool hasQuotes = false;
+
+                int eqIdx = body.IndexOf('=');
+                int spIdx = body.IndexOf(' ');
+                if (eqIdx >= 0 && (spIdx < 0 || eqIdx < spIdx))
+                {
+                    tagName = body.Substring(0, eqIdx).Trim();
+                    attrValue = body.Substring(eqIdx + 1).Trim();
+                    hasQuotes = attrValue.IndexOf('"') >= 0 || attrValue.IndexOf('\'') >= 0;
+                }
+                else if (spIdx >= 0)
+                {
+                    tagName = body.Substring(0, spIdx).Trim();
+                    attrValue = body.Substring(spIdx + 1).Trim();
+                }
+
+                string tagNameLower = tagName.ToLowerInvariant();
+                string canonicalStyle = null;
+                if (!isClose && tagNameLower == "style" && !string.IsNullOrEmpty(attrValue))
+                {
+                    string unquoted = attrValue.Trim('"', '\'').Trim();
+                    CanonicalStyleByLower.TryGetValue(unquoted.ToLowerInvariant(), out canonicalStyle);
+                }
+
+                list.Add(new ParsedRichTag
+                {
+                    Raw = raw,
+                    IsClose = isClose,
+                    IsSelfClosing = isSelfClosing,
+                    TagNameLower = tagNameLower,
+                    AttrValue = attrValue,
+                    HasQuotes = hasQuotes,
+                    CanonicalStyle = canonicalStyle
+                });
+            }
+            return list;
+        }
+
+        static bool IsAllowedNestedStylePair(string outerStyle, string innerStyle)
+        {
+            if (outerStyle == "bp")
+            {
+                return innerStyle == "muted" || innerStyle == "Muted"
+                    || innerStyle == "plagued" || innerStyle == "Plagued"
+                    || innerStyle == "negative" || innerStyle == "Negative";
+            }
+            if (outerStyle == "Heading")
+            {
+                return innerStyle == "Muted" || innerStyle == "muted";
+            }
+            return false;
+        }
+
+        static void ClassifyStrictAndProtectedTags(
+            List<ParsedRichTag> tags,
+            Dictionary<string, int> strictCounts,
+            Dictionary<string, int> protectedVisualCounts)
+        {
+            foreach (var t in tags)
+            {
+                if (t.IsClose && (t.TagNameLower == "style" || t.TagNameLower == "color"))
+                    continue;
+
+                if (!t.IsClose && t.TagNameLower == "style")
+                {
+                    string styleKey = t.CanonicalStyle ?? (t.AttrValue != null ? t.AttrValue.Trim('"', '\'').Trim() : "");
+                    if (VisualEnhancementStyles.Contains(styleKey))
+                    {
+                        if (ProtectedNoDropVisualStyles.Contains(styleKey))
+                        {
+                            int pc;
+                            protectedVisualCounts.TryGetValue(styleKey, out pc);
+                            protectedVisualCounts[styleKey] = pc + 1;
+                        }
+                        continue;
+                    }
+
+                    string normTag = "<style=" + styleKey + ">";
+                    int sc;
+                    strictCounts.TryGetValue(normTag, out sc);
+                    strictCounts[normTag] = sc + 1;
+                    continue;
+                }
+
+                if (!t.IsClose && t.TagNameLower == "color" &&
+                    !string.IsNullOrEmpty(t.AttrValue) &&
+                    HexColorValueRegex.IsMatch(t.AttrValue))
+                {
+                    continue;
+                }
+
+                int c;
+                strictCounts.TryGetValue(t.Raw, out c);
+                strictCounts[t.Raw] = c + 1;
+            }
+        }
+
         static void CheckRichTags(string en, string zh, string id, string scope, string tier, List<ValidationIssue> issues)
         {
-            var enTags = ExtractRichTagsExcludingGender(en);
-            var zhTags = ExtractRichTagsExcludingGender(zh);
+            var enParsed = ParseRichTags(en);
+            var zhParsed = ParseRichTags(zh);
+            bool isLegacy = scope == "legacy_baseline";
+            var enRawSet = new HashSet<string>(enParsed.Select(t => t.Raw), StringComparer.Ordinal);
 
-            foreach (var kv in enTags)
+            // 1. Validate <style=...> and <color=...> syntax/whitelist in zh_cn
+            foreach (var t in zhParsed)
+            {
+                if (t.IsClose) continue;
+                if (t.TagNameLower == "style")
+                {
+                    if (string.IsNullOrEmpty(t.AttrValue))
+                    {
+                        AddIssue(issues, id, scope, tier, "error", "structural", "invalid_style_tag",
+                            string.Format("Malformed style tag '{0}' in zh_cn.", t.Raw), en, zh);
+                    }
+                    else if (t.HasQuotes)
+                    {
+                        if (!isLegacy || !enRawSet.Contains(t.Raw))
+                        {
+                            AddIssue(issues, id, scope, tier, "error", "structural", "invalid_style_tag",
+                                string.Format("Quoted style tag '{0}' is invalid in zh_cn; use unquoted canonical style name.", t.Raw),
+                                en, zh);
+                        }
+                    }
+                    else if (!ValidStyleNames.Contains(t.AttrValue))
+                    {
+                        if (t.CanonicalStyle != null)
+                        {
+                            if (!isLegacy || !enRawSet.Contains(t.Raw))
+                            {
+                                AddIssue(issues, id, scope, tier, "error", "structural", "invalid_style_tag",
+                                    string.Format("Non-canonical style casing '{0}' in zh_cn; use '<style={1}>'.", t.Raw, t.CanonicalStyle),
+                                    en, zh);
+                            }
+                        }
+                        else if (!isLegacy || !enRawSet.Contains(t.Raw))
+                        {
+                            AddIssue(issues, id, scope, tier, "error", "structural", "invalid_style_tag",
+                                string.Format("Unknown TMP_StyleSheet style '{0}' in zh_cn.", t.Raw), en, zh);
+                        }
+                    }
+                }
+                else if (t.TagNameLower == "color")
+                {
+                    if (string.IsNullOrEmpty(t.AttrValue))
+                    {
+                        AddIssue(issues, id, scope, tier, "error", "structural", "invalid_color_tag",
+                            string.Format("Malformed color tag '{0}' in zh_cn.", t.Raw), en, zh);
+                    }
+                    else if (!HexColorValueRegex.IsMatch(t.AttrValue) && !enRawSet.Contains(t.Raw))
+                    {
+                        AddIssue(issues, id, scope, tier, "error", "structural", "invalid_color_tag",
+                            string.Format("Invalid or unlisted color tag '{0}' in zh_cn (expected <color=#RRGGBB> or matching EN).", t.Raw),
+                            en, zh);
+                    }
+                }
+            }
+
+            // 2. Parity check for structural/functional/elemental tags + no-drop check for Heavy/Plagued
+            var enStrict = new Dictionary<string, int>(StringComparer.Ordinal);
+            var zhStrict = new Dictionary<string, int>(StringComparer.Ordinal);
+            var enProtected = new Dictionary<string, int>(StringComparer.Ordinal);
+            var zhProtected = new Dictionary<string, int>(StringComparer.Ordinal);
+
+            ClassifyStrictAndProtectedTags(enParsed, enStrict, enProtected);
+            ClassifyStrictAndProtectedTags(zhParsed, zhStrict, zhProtected);
+
+            foreach (var kv in enProtected)
             {
                 int zhCnt;
-                zhTags.TryGetValue(kv.Key, out zhCnt);
+                zhProtected.TryGetValue(kv.Key, out zhCnt);
+                if (zhCnt < kv.Value)
+                {
+                    AddIssue(issues, id, scope, tier, "error", "structural", "richtext_tag_mismatch",
+                        string.Format("Protected style '<style={0}>' appears {1}x in en vs {2}x in zh_cn.", kv.Key, kv.Value, zhCnt),
+                        en, zh);
+                }
+            }
+
+            foreach (var kv in enStrict)
+            {
+                int zhCnt;
+                zhStrict.TryGetValue(kv.Key, out zhCnt);
                 if (zhCnt != kv.Value)
                 {
                     AddIssue(issues, id, scope, tier, "error", "structural", "richtext_tag_mismatch",
@@ -302,9 +542,9 @@ namespace NrfwTools
                         en, zh);
                 }
             }
-            foreach (var kv in zhTags)
+            foreach (var kv in zhStrict)
             {
-                if (!enTags.ContainsKey(kv.Key))
+                if (!enStrict.ContainsKey(kv.Key))
                 {
                     AddIssue(issues, id, scope, tier, "error", "structural", "richtext_tag_mismatch",
                         string.Format("Unexpected tag '{0}' ({1}x) in zh_cn.", kv.Key, kv.Value),
@@ -312,102 +552,108 @@ namespace NrfwTools
                 }
             }
 
-            // If zh_cn mirrors the exact paired-tag sequence of en (e.g. upstream EN nesting quirks), allow it.
-            if (ExtractPairedTagSequence(en).SequenceEqual(ExtractPairedTagSequence(zh)))
+            // 3. If zh_cn mirrors the exact paired-tag sequence of en (e.g. upstream EN nesting quirks), allow it.
+            if (ExtractPairedTagSequence(enParsed).SequenceEqual(ExtractPairedTagSequence(zhParsed)))
                 return;
 
-            // Stack nesting validation on paired tags in zh_cn
+            // 4. Stack nesting validation on paired tags + nested <style=...> check in zh_cn
             var stack = new Stack<string>();
-            foreach (Match m in RichTagRegex.Matches(zh))
+            var styleStack = new Stack<string>();
+            foreach (var t in zhParsed)
             {
-                string raw = m.Value;
-                if (raw.StartsWith("<%g", StringComparison.Ordinal)) continue;
-                if (raw.EndsWith("/>", StringComparison.Ordinal)) continue;
+                if (t.IsSelfClosing) continue;
+                if (!PairedRichTags.Contains(t.TagNameLower)) continue;
 
-                string inner = raw.Substring(1, raw.Length - 2).Trim();
-                if (string.IsNullOrEmpty(inner)) continue;
-
-                bool isClose = inner.StartsWith("/", StringComparison.Ordinal);
-                string tagName = isClose ? inner.Substring(1).Trim() : inner;
-                int eqIdx = tagName.IndexOf('=');
-                if (eqIdx >= 0) tagName = tagName.Substring(0, eqIdx).Trim();
-                int spIdx = tagName.IndexOf(' ');
-                if (spIdx >= 0) tagName = tagName.Substring(0, spIdx).Trim();
-
-                if (!PairedRichTags.Contains(tagName)) continue;
-
-                if (!isClose)
+                if (!t.IsClose)
                 {
-                    stack.Push(tagName.ToLowerInvariant());
+                    if (t.TagNameLower == "style")
+                    {
+                        if (stack.Contains("color"))
+                        {
+                            AddIssue(issues, id, scope, tier, "error", "structural", "tag_nesting_error",
+                                string.Format("Nested '{0}' inside '<color>' is not allowed in zh_cn.", t.Raw), en, zh);
+                            return;
+                        }
+                        if (styleStack.Count > 0)
+                        {
+                            string outerStyle = styleStack.Peek();
+                            string innerStyle = t.AttrValue ?? "";
+                            if (styleStack.Count != 1 || !IsAllowedNestedStylePair(outerStyle, innerStyle))
+                            {
+                                AddIssue(issues, id, scope, tier, "error", "structural", "tag_nesting_error",
+                                    string.Format("Nested style '{0}' inside '<style={1}>' is not allowed in zh_cn.", t.Raw, outerStyle),
+                                    en, zh);
+                                return;
+                            }
+                        }
+                        styleStack.Push(t.AttrValue ?? "");
+                    }
+                    stack.Push(t.TagNameLower);
                 }
                 else
                 {
-                    string lower = tagName.ToLowerInvariant();
                     if (stack.Count == 0)
                     {
                         AddIssue(issues, id, scope, tier, "error", "structural", "tag_nesting_error",
-                            string.Format("Unexpected closing tag '</{0}>' in zh_cn.", tagName), en, zh);
+                            string.Format("Unexpected closing tag '</{0}>' in zh_cn.", t.TagNameLower), en, zh);
                         return;
                     }
                     string top = stack.Pop();
-                    if (top != lower)
+                    if (top != t.TagNameLower)
                     {
                         AddIssue(issues, id, scope, tier, "error", "structural", "tag_nesting_error",
-                            string.Format("Mismatched closing tag '</{0}>', expected '</{1}>' in zh_cn.", tagName, top), en, zh);
+                            string.Format("Mismatched closing tag '</{0}>', expected '</{1}>' in zh_cn.", t.TagNameLower, top), en, zh);
                         return;
+                    }
+                    if (top == "style" && styleStack.Count > 0)
+                    {
+                        styleStack.Pop();
                     }
                 }
             }
 
             if (stack.Count > 0)
             {
-                string unclosedTag = stack.Peek();
-                if (CountUnclosedTagInSource(en, unclosedTag) <= 0)
+                var unclosedCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+                foreach (var openTag in stack)
                 {
-                    AddIssue(issues, id, scope, tier, "error", "structural", "tag_nesting_error",
-                        string.Format("Unclosed rich-text tag '<{0}>' in zh_cn.", unclosedTag), en, zh);
+                    int c;
+                    unclosedCounts.TryGetValue(openTag, out c);
+                    unclosedCounts[openTag] = c + 1;
+                }
+                foreach (var kv in unclosedCounts)
+                {
+                    int enUnclosed = Math.Max(0, CountUnclosedTagInSource(enParsed, kv.Key));
+                    if (kv.Value > enUnclosed)
+                    {
+                        AddIssue(issues, id, scope, tier, "error", "structural", "tag_nesting_error",
+                            string.Format("Unclosed rich-text tag '<{0}>' in zh_cn.", kv.Key), en, zh);
+                        return;
+                    }
                 }
             }
         }
 
-        static List<string> ExtractPairedTagSequence(string s)
+        static List<string> ExtractPairedTagSequence(List<ParsedRichTag> tags)
         {
             var seq = new List<string>();
-            foreach (Match m in RichTagRegex.Matches(s))
+            foreach (var t in tags)
             {
-                string raw = m.Value;
-                if (raw.StartsWith("<%g", StringComparison.Ordinal) || raw.EndsWith("/>", StringComparison.Ordinal)) continue;
-                string inner = raw.Substring(1, raw.Length - 2).Trim();
-                if (string.IsNullOrEmpty(inner)) continue;
-                bool isClose = inner.StartsWith("/", StringComparison.Ordinal);
-                string tn = isClose ? inner.Substring(1).Trim() : inner;
-                int eqIdx = tn.IndexOf('=');
-                if (eqIdx >= 0) tn = tn.Substring(0, eqIdx).Trim();
-                int spIdx = tn.IndexOf(' ');
-                if (spIdx >= 0) tn = tn.Substring(0, spIdx).Trim();
-                if (PairedRichTags.Contains(tn))
-                    seq.Add((isClose ? "-" : "+") + tn.ToLowerInvariant());
+                if (t.IsSelfClosing) continue;
+                if (PairedRichTags.Contains(t.TagNameLower))
+                    seq.Add((t.IsClose ? "-" : "+") + t.TagNameLower);
             }
             return seq;
         }
 
-        static int CountUnclosedTagInSource(string s, string tagNameLower)
+        static int CountUnclosedTagInSource(List<ParsedRichTag> tags, string tagNameLower)
         {
             int balance = 0;
-            foreach (Match m in RichTagRegex.Matches(s))
+            foreach (var t in tags)
             {
-                string raw = m.Value;
-                if (raw.StartsWith("<%g", StringComparison.Ordinal) || raw.EndsWith("/>", StringComparison.Ordinal)) continue;
-                string inner = raw.Substring(1, raw.Length - 2).Trim();
-                if (string.IsNullOrEmpty(inner)) continue;
-                bool isClose = inner.StartsWith("/", StringComparison.Ordinal);
-                string tn = isClose ? inner.Substring(1).Trim() : inner;
-                int eqIdx = tn.IndexOf('=');
-                if (eqIdx >= 0) tn = tn.Substring(0, eqIdx).Trim();
-                int spIdx = tn.IndexOf(' ');
-                if (spIdx >= 0) tn = tn.Substring(0, spIdx).Trim();
-                if (tn.ToLowerInvariant() == tagNameLower)
-                    balance += isClose ? -1 : 1;
+                if (t.IsSelfClosing) continue;
+                if (t.TagNameLower == tagNameLower)
+                    balance += t.IsClose ? -1 : 1;
             }
             return balance;
         }
@@ -447,19 +693,6 @@ namespace NrfwTools
                 }
                 pos = closeIdx + 2;
             }
-        }
-
-        static Dictionary<string, int> ExtractRichTagsExcludingGender(string s)
-        {
-            var dict = new Dictionary<string, int>(StringComparer.Ordinal);
-            foreach (Match m in RichTagRegex.Matches(s))
-            {
-                if (m.Value.StartsWith("<%g", StringComparison.Ordinal)) continue;
-                int c;
-                dict.TryGetValue(m.Value, out c);
-                dict[m.Value] = c + 1;
-            }
-            return dict;
         }
 
         static void AddIssue(

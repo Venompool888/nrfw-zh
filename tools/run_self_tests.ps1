@@ -984,7 +984,64 @@ int main(void) {
         Write-Warning "SKIP: Test 14 (zig.exe not found)"
     }
 
-    Write-Host "`nALL 14 REGRESSION TESTS PASSED!"
+    # ============================================================
+    # TEST 15: ValidatePatch Visual Styling Enhancements & Strict Style/Nesting Gates
+    # ============================================================
+    Write-Host "`n=== TEST 15: ValidatePatch visual styling whitelist & nesting gates ==="
+    $t15Good = Join-Path $testRoot "t15_good.jsonl"
+    $t15GoodRep = Join-Path $testRoot "t15_good_report.json"
+    [System.IO.File]::WriteAllLines($t15Good, @(
+        '{"id":"t15.add_pos_neg","en":"Gain 10% damage, lose 5% health.","zh_cn":"伤害提高<style=Positive>10%</style>，生命值降低<style=Negative>5%</style>。","source_tier":"override"}',
+        '{"id":"t15.upgrade_simple_dmg","en":"Deal <style=DamageInstance>{0}</style> damage for <style=SimpleNumber>{1}</style> seconds.","zh_cn":"造成<style=TraitDamage>{0}</style>点伤害，持续<style=Positive>{1}</style>秒。","source_tier":"override"}',
+        '{"id":"t15.more_visual_tags","en":"Gain <style=Heavy>Brand</style> and <style=Plagued>Blight</style> for 4s.","zh_cn":"获得<style=Heavy>烙印</style>与<style=Plagued>染疫</style>，持续<style=PositiveNumber>4</style>秒（<style=TraitStat>效果</style><style=TraitAction>触发</style><style=TraitTerm>词条</style><style=TraitCondition>条件</style><style=Trait>特性</style><style=Barrier>护盾</style><style=Muted>说明</style><style=Body>正文</style><style=NegativeNumber>-1</style><style=TraitLoss>损失</style><color=#5B9968>绿字</color>）。","source_tier":"override"}',
+        '{"id":"t15.fix_quoted_highlight","en":"<style=\"Highlight\">Player</style> is helping.","zh_cn":"<style=Highlight>玩家</style>正在协助。","source_tier":"override"}',
+        '{"id":"t15.valid_nested_bp_heading","en":"<style=bp><style=muted>Common</style></style> <style=Heading>Title</style>","zh_cn":"<style=bp><style=Muted>普通</style></style> <style=Heading><style=Muted>标题</style></style>","source_tier":"override"}',
+        '{"id":"t15.legacy_mirrors_en","en":"<style=\"Highlight\">Old</style> <style=negative>bad</style>","zh_cn":"<style=\"Highlight\">旧</style> <style=negative>差</style>","source_tier":"EXACT_ID_AND_EN"}'
+    ), $utf8NoBom)
+
+    & (Join-Path $bin "ValidatePatch.exe") --patch $t15Good --glossary $glossary --out-report $t15GoodRep
+    if ($LASTEXITCODE -ne 0) {
+        throw "TEST 15 FAILED: Valid visual enhancements were rejected (exit=$LASTEXITCODE)"
+    }
+    $rep15Good = Get-Content $t15GoodRep -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($rep15Good.new_translation_error_count -ne 0 -or $rep15Good.legacy_baseline_error_count -ne 0) {
+        throw "TEST 15 FAILED: Expected 0 errors on valid visual enhancements, got new=$($rep15Good.new_translation_error_count), legacy=$($rep15Good.legacy_baseline_error_count)"
+    }
+
+    $t15Bad = Join-Path $testRoot "t15_bad.jsonl"
+    $t15BadRep = Join-Path $testRoot "t15_bad_report.json"
+    [System.IO.File]::WriteAllLines($t15Bad, @(
+        '{"id":"t15.bad_quoted_style","en":"<style=\"Highlight\">Player</style>","zh_cn":"<style=\"Highlight\">玩家</style>","source_tier":"override"}',
+        '{"id":"t15.bad_unknown_style","en":"Gain 10% damage.","zh_cn":"伤害提高<style=Bogus>10%</style>。","source_tier":"override"}',
+        '{"id":"t15.bad_case_style","en":"Lose 5% health.","zh_cn":"生命值降低<style=negative>5%</style>。","source_tier":"override"}',
+        '{"id":"t15.bad_nested_style","en":"Deal <style=TraitFire>10% Fire</style> damage.","zh_cn":"造成<style=TraitFire><style=Positive>10%</style>火焰</style>伤害。","source_tier":"override"}',
+        '{"id":"t15.bad_nested_color","en":"Gain 10% damage.","zh_cn":"<color=#F2E6BD>获得<style=Positive>10%</style>伤害</color>。","source_tier":"override"}',
+        '{"id":"t15.bad_drop_elemental","en":"Deal <style=TraitFire>10%</style> Fire damage.","zh_cn":"造成<style=Positive>10%</style>火焰伤害。","source_tier":"override"}',
+        '{"id":"t15.bad_drop_heavy","en":"Gain <style=Heavy>Brand</style>.","zh_cn":"获得<style=Highlight>烙印</style>。","source_tier":"override"}',
+        '{"id":"t15.bad_drop_link","en":"Click <link=\"a\">here</link> <sprite=0>.","zh_cn":"点击此处。","source_tier":"override"}',
+        '{"id":"t15.bad_unclosed_visual","en":"Gain 10% damage.","zh_cn":"伤害提高<style=Positive>10%。","source_tier":"override"}'
+    ), $utf8NoBom)
+
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    & (Join-Path $bin "ValidatePatch.exe") --patch $t15Bad --glossary $glossary --out-report $t15BadRep
+    $t15BadCode = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($t15BadCode -ne 2) {
+        throw "TEST 15 FAILED: Expected exit code 2 on invalid styles/nesting/drops, got $t15BadCode"
+    }
+    $rep15Bad = Get-Content $t15BadRep -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($tid in @(
+        "t15.bad_quoted_style", "t15.bad_unknown_style", "t15.bad_case_style",
+        "t15.bad_nested_style", "t15.bad_nested_color", "t15.bad_drop_elemental",
+        "t15.bad_drop_heavy", "t15.bad_drop_link", "t15.bad_unclosed_visual"
+    )) {
+        $hit = $rep15Bad.new_issues | Where-Object { $_.id -eq $tid -and $_.severity -eq "error" }
+        if (-not $hit) { throw "TEST 15 FAILED: Trap $tid was NOT caught!" }
+    }
+    Write-Host "PASS: Test 15 (visual enhancements allowed; quoted/unknown/bad-case/nested/dropped/unclosed styles rejected, errors=$($rep15Bad.new_structural_error_count))"
+
+    Write-Host "`nALL 15 REGRESSION TESTS PASSED!"
 }
 finally {
     if (Test-Path $testRoot) {
