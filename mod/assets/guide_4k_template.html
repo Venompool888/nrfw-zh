@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>恶意不息 · Open Beta 汉化优化补丁 {{VERSION}}</title>
+<style>
+  @font-face {
+    font-family: 'NotoSerifSC';
+    src: url('{{FONT_REG_URI}}') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'NotoSerifSC';
+    src: url('{{FONT_BOLD_URI}}') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 3840px;
+    height: 2160px;
+    overflow: hidden;
+    background: #070B11;
+  }
+  .canvas {
+    position: relative;
+    width: 3840px;
+    height: 2160px;
+    background-image: url('{{BG_URI}}');
+    background-size: 3840px 2160px;
+    background-repeat: no-repeat;
+  }
+  .top-ver {
+    position: absolute;
+    left: 1690px;
+    top: 150px;
+    font-family: 'NotoSerifSC', 'Noto Serif CJK SC', Georgia, serif;
+    font-weight: 400;
+    font-size: 54px;
+    line-height: 1;
+    color: #F3D698;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+  }
+  .step1-zip {
+    position: absolute;
+    left: 344px;
+    top: 1024px;
+    font-family: 'Segoe UI', 'Microsoft YaHei UI', 'NotoSerifSC', sans-serif;
+    font-weight: 600;
+    font-size: 56px;
+    line-height: 1;
+    color: #AEDED9;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-ver">{{VERSION}}</div>
+    <div class="step1-zip">NRFW_OpenBeta_ZH_{{VERSION}}_Standalone.zip</div>
+  </div>
+</body>
+</html>

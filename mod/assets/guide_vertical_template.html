@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>恶意不息 · Open Beta 汉化优化补丁 {{VERSION}} · 安装指南</title>
+<style>
+  @font-face {
+    font-family: 'NotoSerifSC';
+    src: url('{{FONT_REG_URI}}') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'NotoSerifSC';
+    src: url('{{FONT_BOLD_URI}}') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @page {
+    size: 1120px 1584px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1120px;
+    height: 1584px;
+    overflow: hidden;
+    background: #0C1217;
+    font-family: 'NotoSerifSC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: 1120px;
+    height: 1584px;
+    background-color: #0C1217;
+    background-image: url('{{BG_URI}}');
+    background-size: 1120px 1584px;
+    background-repeat: no-repeat;
+  }
+  .row {
+    position: absolute;
+    display: flex;
+    align-items: baseline;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .eyebrow {
+    left: 73px;
+    top: 137px;
+    font-size: 26px;
+    color: #F3D698;
+    letter-spacing: 0.4px;
+  }
+  .eyebrow .en-caps {
+    font-family: Georgia, 'Times New Roman', 'NotoSerifSC', serif;
+    letter-spacing: 1px;
+  }
+  .title {
+    left: 67px;
+    top: 192px;
+    font-size: 86px;
+    font-weight: 700;
+    color: #FFF2D6;
+    letter-spacing: 2px;
+  }
+  .subtitle {
+    left: 74px;
+    top: 306px;
+    font-size: 25px;
+    color: #FFF0D0;
+    letter-spacing: 0.5px;
+  }
+  .sec-header {
+    left: 72px;
+    font-size: 39px;
+    font-weight: 700;
+    color: #F0D198;
+    letter-spacing: 1px;
+  }
+  .sec-install { top: 401px; }
+  .sec-install-sub {
+    left: 310px;
+    top: 408px;
+    font-size: 23.5px;
+    color: #E3DFCE;
+  }
+  .step-num {
+    position: absolute;
+    left: 64px;
+    width: 72px;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', 'NotoSerifSC', serif;
+    font-size: 35px;
+    color: #F6D794;
+    line-height: 1;
+  }
+  .step-title {
+    left: 161px;
+    font-size: 31px;
+    font-weight: 700;
+    color: #FFF2D6;
+  }
+  .step-body {
+    left: 161px;
+    font-size: 25.6px;
+    color: #EEE7D7;
+  }
+  .code {
+    font-family: 'Segoe UI', 'Microsoft YaHei UI', 'NotoSerifSC', sans-serif;
+    font-weight: 500;
+    color: #AEDED9;
+    font-size: 1.04em;
+    letter-spacing: 0.1px;
+  }
+  .en-ui {
+    font-family: Georgia, 'Times New Roman', 'NotoSerifSC', serif;
+  }
+  .strong-gold {
+    font-weight: 700;
+    color: #FFF2D6;
+  }
+
+  /* Step 1 */
+  .s1-num { top: 486px; }
+  .s1-title { top: 483px; }
+  .s1-zip { left: 161px; top: 530px; font-size: 27.2px; }
+
+  /* Step 2 */
+  .s2-num { top: 614px; }
+  .s2-title { top: 611px; }
+  .s2-l1 { top: 660px; }
+  .s2-l2 { top: 703px; }
+
+  /* Step 3 */
+  .s3-num { top: 781px; }
+  .s3-title { top: 778px; }
+  .s3-l1 { top: 827px; }
+
+  /* Step 4 */
+  .s4-num { top: 910px; }
+  .s4-title { top: 907px; }
+  .s4-l1 { top: 956px; }
+
+  /* F8 Bar */
+  .f8-title {
+    left: 184px;
+    top: 1063px;
+    font-size: 33px;
+    font-weight: 700;
+    color: #F0D198;
+  }
+  .f8-desc {
+    left: 424px;
+    top: 1066px;
+    font-size: 25.5px;
+    color: #EEE7D7;
+  }
+
+  /* Uninstall */
+  .sec-uninstall { top: 1178px; }
+  .un-l1 { left: 73px; top: 1234px; font-size: 25.5px; color: #EEE7D7; }
+  .un-l2 { left: 73px; top: 1277px; font-size: 25.5px; color: #EEE7D7; }
+
+  /* Notes */
+  .sec-notes { top: 1352px; }
+  .nt-l1 { left: 73px; top: 1408px; font-size: 24.5px; color: #EEE7D7; }
+  .nt-l2 { left: 73px; top: 1448px; font-size: 24.5px; color: #EEE7D7; }
+  .nt-l3 { left: 73px; top: 1490px; font-size: 24.5px; color: #EEE7D7; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="row eyebrow">恶意不息&nbsp;·&nbsp;<span class="en-caps">OPEN BETA</span>&nbsp;·&nbsp;{{VERSION}}</div>
+    <div class="row title">汉化优化补丁</div>
+    <div class="row subtitle">免&nbsp;<span class="en-ui">MelonLoader</span>&nbsp;·&nbsp;可离线使用&nbsp;·&nbsp;无需额外运行库</div>
+
+    <div class="row sec-header sec-install">安装步骤</div>
+    <div class="row sec-install-sub"><span class="en-ui">64</span>&nbsp;位&nbsp;<span class="en-ui">Windows</span>&nbsp;·&nbsp;仅限&nbsp;<span class="en-ui">Steam</span>&nbsp;公测版</div>
+
+    <div class="step-num s1-num">1</div>
+    <div class="row step-title s1-title">下载并解压补丁包</div>
+    <div class="row s1-zip"><span class="code">NRFW_OpenBeta_ZH_{{VERSION}}_Standalone.zip</span></div>
+
+    <div class="step-num s2-num">2</div>
+    <div class="row step-title s2-title">打开游戏根目录</div>
+    <div class="row step-body s2-l1">在&nbsp;<span class="en-ui">Steam</span>&nbsp;中右键《恶意不息》，选「管理」→「浏览本地文件」。</div>
+    <div class="row step-body s2-l2">确认文件夹中有&nbsp;<span class="code">NoRestForTheWicked.exe</span>。</div>
+
+    <div class="step-num s3-num">3</div>
+    <div class="row step-title s3-title">复制两个补丁文件</div>
+    <div class="row step-body s3-l1">将&nbsp;<span class="code">version.dll</span>&nbsp;和&nbsp;<span class="code">runtime_patch_delta.json</span>&nbsp;复制到根目录。</div>
+
+    <div class="step-num s4-num">4</div>
+    <div class="row step-title s4-title">启用简体中文</div>
+    <div class="row step-body s4-l1">从&nbsp;<span class="en-ui">Steam</span>&nbsp;启动游戏，在设置中选择「<span class="strong-gold">简体中文</span>」即可生效。</div>
+
+    <div class="row f8-title">切换译文</div>
+    <div class="row f8-desc">按&nbsp;<span class="en-ui">F8</span>&nbsp;切换官方简中和优化译文，界面即时刷新。</div>
+
+    <div class="row sec-header sec-uninstall">卸载与还原</div>
+    <div class="row un-l1">退出游戏后，删除根目录中的&nbsp;<span class="code">version.dll</span>&nbsp;和&nbsp;<span class="code">runtime_patch_delta.json</span>。</div>
+    <div class="row un-l2">如已生成&nbsp;<span class="code">nrfw_zh_patch.log</span>，请一并删除。若有备份，请还原原文件。</div>
+
+    <div class="row sec-header sec-notes">注意事项</div>
+    <div class="row nt-l1">请勿重命名&nbsp;<span class="code">version.dll</span>。若根目录已有同名文件，请先备份。</div>
+    <div class="row nt-l2">若补丁未生效，请检查&nbsp;<span class="en-ui">Windows Defender</span>&nbsp;或其他安全软件的隔离记录。</div>
+    <div class="row nt-l3">未签名的&nbsp;<span class="en-ui">DLL</span>&nbsp;可能被拦截，请先核实补丁来源与文件完整性。</div>
+  </div>
+</body>
+</html>
