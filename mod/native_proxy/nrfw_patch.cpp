@@ -19,7 +19,7 @@
 
 namespace {
 
-constexpr const char* kProxyVersion = "v0.2.7-standalone";
+constexpr const char* kProxyVersion = "v0.2.8-standalone";
 
 constexpr uint32_t kMethodAttrStatic = 0x0010u;
 constexpr uint32_t kFieldAttrStatic = 0x0010u;
@@ -71,6 +71,7 @@ using FnRuntimeInvoke = Il2CppObject* (*)(const MethodInfo*, void*, void**, Il2C
 using FnObjectGetClass = Il2CppClass* (*)(Il2CppObject*);
 using FnObjectUnbox = void* (*)(Il2CppObject*);
 using FnGcIsIncremental = bool (*)();
+using FnGcHandleNew = uintptr_t (*)(Il2CppObject*, bool);
 using FnGcHandleNewWeakref = uintptr_t (*)(Il2CppObject*, bool);
 using FnGcHandleGetTarget = Il2CppObject* (*)(uintptr_t);
 using FnGcHandleFree = void (*)(uintptr_t);
@@ -106,6 +107,7 @@ struct Il2CppApi {
     FnObjectGetClass object_get_class = nullptr;
     FnObjectUnbox object_unbox = nullptr;
     FnGcIsIncremental gc_is_incremental = nullptr;
+    FnGcHandleNew gchandle_new = nullptr;
     FnGcHandleNewWeakref gchandle_new_weakref = nullptr;
     FnGcHandleGetTarget gchandle_get_target = nullptr;
     FnGcHandleFree gchandle_free = nullptr;
@@ -129,6 +131,181 @@ struct User32Api {
     FnDefWindowProcW def_window_proc_w = nullptr;
 };
 
+struct FlatSlot {
+    uint64_t hash = 0;  // 0 = empty; real hashes always |= 1
+    uint32_t keyOff = 0;
+    uint32_t keyLen = 0;
+    uint32_t valOff = 0;
+    uint32_t valLen = 0;
+    Il2CppString* volatile cached = nullptr;
+};
+
+struct FlatU16Table {
+    std::vector<char16_t> arena;
+    std::vector<FlatSlot> slots;
+    uint32_t mask = 0;
+    size_t count = 0;
+
+    static inline uint64_t HashU16(const char16_t* data, size_t len) noexcept {
+        uint64_t h = 14695981039346656037ULL;
+        for (size_t i = 0; i < len; ++i) {
+            h ^= static_cast<uint64_t>(data[i]);
+            h *= 1099511628211ULL;
+        }
+        h ^= h >> 33;
+        return h | 1ULL;
+    }
+
+    bool Empty() const noexcept {
+        return count == 0 || slots.empty();
+    }
+
+    std::u16string_view ValView(const FlatSlot& s) const noexcept {
+        if (s.valLen == 0) {
+            return std::u16string_view();
+        }
+        return std::u16string_view(arena.data() + s.valOff, s.valLen);
+    }
+
+    FlatSlot* Find(const char16_t* key, size_t len) noexcept {
+        if (count == 0 || slots.empty() || !key || len == 0) {
+            return nullptr;
+        }
+        uint64_t h = HashU16(key, len);
+        uint32_t idx = static_cast<uint32_t>(h) & mask;
+        for (;;) {
+            FlatSlot& s = slots[idx];
+            if (s.hash == 0) {
+                return nullptr;
+            }
+            if (s.hash == h && s.keyLen == len &&
+                memcmp(arena.data() + s.keyOff, key, len * sizeof(char16_t)) == 0) {
+                return &s;
+            }
+            idx = (idx + 1u) & mask;
+        }
+    }
+
+    const FlatSlot* Find(const char16_t* key, size_t len) const noexcept {
+        return const_cast<FlatU16Table*>(this)->Find(key, len);
+    }
+
+    bool Contains(const char16_t* key, size_t len) const noexcept {
+        return Find(key, len) != nullptr;
+    }
+
+    void BuildFromMap(const nrfw::U16Map& src) {
+        arena.clear();
+        slots.clear();
+        mask = 0;
+        count = 0;
+        if (src.empty()) {
+            return;
+        }
+        size_t totalChars = 0;
+        size_t validCount = 0;
+        for (const auto& kv : src) {
+            if (!kv.first.empty() && !kv.second.empty()) {
+                totalChars += kv.first.size() + kv.second.size();
+                ++validCount;
+            }
+        }
+        if (validCount == 0) {
+            return;
+        }
+        size_t cap = 16;
+        while (cap < validCount * 2) {
+            cap <<= 1;
+        }
+        arena.reserve(totalChars);
+        slots.assign(cap, FlatSlot{});
+        mask = static_cast<uint32_t>(cap - 1);
+        count = validCount;
+
+        for (const auto& kv : src) {
+            if (kv.first.empty() || kv.second.empty()) {
+                continue;
+            }
+            uint32_t kOff = static_cast<uint32_t>(arena.size());
+            uint32_t kLen = static_cast<uint32_t>(kv.first.size());
+            arena.insert(arena.end(), kv.first.begin(), kv.first.end());
+            uint32_t vOff = static_cast<uint32_t>(arena.size());
+            uint32_t vLen = static_cast<uint32_t>(kv.second.size());
+            arena.insert(arena.end(), kv.second.begin(), kv.second.end());
+
+            uint64_t h = HashU16(kv.first.data(), kLen);
+            uint32_t idx = static_cast<uint32_t>(h) & mask;
+            while (slots[idx].hash != 0) {
+                idx = (idx + 1u) & mask;
+            }
+            slots[idx] = FlatSlot{h, kOff, kLen, vOff, vLen, nullptr};
+        }
+    }
+
+    void BuildSuffixSet(const nrfw::U16Map& namedMap) {
+        arena.clear();
+        slots.clear();
+        mask = 0;
+        count = 0;
+        if (namedMap.empty()) {
+            return;
+        }
+        nrfw::U16Set uniq;
+        uniq.reserve(namedMap.size());
+        size_t totalChars = 0;
+        for (const auto& kv : namedMap) {
+            size_t sep = kv.first.find(u'|');
+            if (sep != std::u16string::npos && sep + 1 < kv.first.size()) {
+                std::u16string suf = kv.first.substr(sep + 1);
+                auto ins = uniq.insert(std::move(suf));
+                if (ins.second) {
+                    totalChars += ins.first->size();
+                }
+            }
+        }
+        if (uniq.empty()) {
+            return;
+        }
+        size_t cap = 16;
+        while (cap < uniq.size() * 2) {
+            cap <<= 1;
+        }
+        arena.reserve(totalChars);
+        slots.assign(cap, FlatSlot{});
+        mask = static_cast<uint32_t>(cap - 1);
+        count = uniq.size();
+
+        for (const auto& s : uniq) {
+            uint32_t kOff = static_cast<uint32_t>(arena.size());
+            uint32_t kLen = static_cast<uint32_t>(s.size());
+            arena.insert(arena.end(), s.begin(), s.end());
+
+            uint64_t h = HashU16(s.data(), kLen);
+            uint32_t idx = static_cast<uint32_t>(h) & mask;
+            while (slots[idx].hash != 0) {
+                idx = (idx + 1u) & mask;
+            }
+            slots[idx] = FlatSlot{h, kOff, kLen, 0, 0, nullptr};
+        }
+    }
+};
+
+struct PatchSnapshot {
+    FlatU16Table byId;
+    FlatU16Table textAssets;
+    FlatU16Table byUiText;
+    FlatU16Table byUiNamedText;
+    FlatU16Table uiNamedSuffixes;
+    uint32_t minUiLen = 0;
+    uint32_t maxUiLen = 0;
+    bool uiAsciiOnly = true;
+    uint64_t uiFirstCharMask[2] = {0, 0};
+    uint64_t uiLenMask[2] = {0, 0};
+    size_t totalEntries = 0;
+    // Mutated ONLY on the Unity main thread for the currently active snapshot.
+    std::vector<uintptr_t> cachedGcHandles;
+};
+
 struct TrackedTmpEntry {
     uintptr_t weakHandle = 0;
     std::u16string origText;
@@ -140,8 +317,7 @@ struct PatchRuntimeState {
     std::wstring baseDir;
     std::wstring logPath;
     std::wstring processPath;
-    nrfw::PatchTables tables;
-    nrfw::U16Set uiNamedTextValues;
+    std::vector<PatchSnapshot*> allSnapshots;
     std::unordered_map<void*, TrackedTmpEntry> trackedTmp;
 };
 
@@ -177,9 +353,9 @@ HMODULE g_gameAssemblyModule = nullptr;
 HANDLE g_logFile = INVALID_HANDLE_VALUE;
 SRWLOCK g_logLock = SRWLOCK_INIT;
 
-SRWLOCK g_tableLock = SRWLOCK_INIT;
-// Packed filter metadata: bits [0..30]=minUiLen, [31..61]=maxUiLen, bit 62=asciiOnly
-volatile LONG64 g_uiFastFilterPacked = (1LL << 62);
+SRWLOCK g_snapshotListLock = SRWLOCK_INIT;
+PatchSnapshot* volatile g_activeSnapshot = nullptr;
+PatchSnapshot* volatile g_stagedSnapshot = nullptr;
 volatile LONG g_patchEntryTotal = 0;
 volatile LONG g_enabled = 1;
 volatile LONG g_reloadInFlight = 0;
@@ -236,10 +412,16 @@ FnTmpOnDestroy g_origTmpOnDestroy = nullptr;
 FnSysSetActiveLang g_origSysSetActiveLang = nullptr;
 
 SRWLOCK g_tmpTrackLock = SRWLOCK_INIT;
+alignas(64) uint64_t g_trackedTmpBloom[4] = {0, 0, 0, 0};
 volatile LONG g_trackedTmpCount = 0;
 volatile LONG g_trackedTmpInsertOps = 0;
 volatile LONG g_tmpHitLogCount = 0;
 volatile LONG g_applyTmpThreadId = 0;
+
+constexpr LONG kPendingRefreshBindings = 1;
+constexpr LONG kPendingRefreshTmp = 2;
+constexpr LONG kPendingRefreshTmpRelookup = 4;
+constexpr LONG kPendingRefreshSwapSnapshot = 8;
 
 HWND g_gameHwnd = nullptr;
 WNDPROC g_origWndProc = nullptr;
@@ -637,6 +819,9 @@ LONG CALLBACK VectoredCrashLogger(EXCEPTION_POINTERS* ep) {
         return EXCEPTION_CONTINUE_SEARCH;
     }
 
+    if (__atomic_load_n(&g_vehLogCount, __ATOMIC_RELAXED) >= 16) {
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
     LONG hit = InterlockedIncrement(&g_vehLogCount);
     if (hit > 16) {
         return EXCEPTION_CONTINUE_SEARCH;
@@ -823,7 +1008,63 @@ bool LoadFileBytes(const std::wstring& path, std::string& outBytes) {
     return true;
 }
 
-bool LoadPatchFromDisk() {
+PatchSnapshot* BuildPatchSnapshot(const nrfw::PatchTables& parsed) {
+    auto* snap = new (std::nothrow) PatchSnapshot();
+    if (!snap) {
+        return nullptr;
+    }
+
+    snap->byId.BuildFromMap(parsed.byId);
+    snap->textAssets.BuildFromMap(parsed.textAssets);
+    snap->byUiText.BuildFromMap(parsed.byUiText);
+    snap->byUiNamedText.BuildFromMap(parsed.byUiNamedText);
+    snap->uiNamedSuffixes.BuildSuffixSet(parsed.byUiNamedText);
+
+    size_t minUiLen = 0;
+    size_t maxUiLen = 0;
+    bool asciiOnly = true;
+
+    auto accountText = [&](std::u16string_view sv) {
+        if (sv.empty()) {
+            return;
+        }
+        if (minUiLen == 0 || sv.size() < minUiLen) {
+            minUiLen = sv.size();
+        }
+        if (sv.size() > maxUiLen) {
+            maxUiLen = sv.size();
+        }
+        if (sv.size() < 128u) {
+            snap->uiLenMask[sv.size() >> 6] |= (1ULL << (sv.size() & 63u));
+        }
+        char16_t c0 = sv[0];
+        if (c0 < 0x80u) {
+            snap->uiFirstCharMask[c0 >> 6] |= (1ULL << (c0 & 63u));
+        }
+        if (c0 >= 0x80u || (c0 >= u'0' && c0 <= u'9')) {
+            asciiOnly = false;
+        }
+    };
+
+    for (const auto& kv : parsed.byUiText) {
+        accountText(kv.first);
+    }
+    for (const auto& kv : parsed.byUiNamedText) {
+        size_t sep = kv.first.find(u'|');
+        if (sep != std::u16string::npos && sep + 1 < kv.first.size()) {
+            accountText(std::u16string_view(kv.first).substr(sep + 1));
+        }
+    }
+
+    snap->minUiLen = static_cast<uint32_t>(minUiLen > 0xFFFFFFFFu ? 0xFFFFFFFFu : minUiLen);
+    snap->maxUiLen = static_cast<uint32_t>(maxUiLen > 0xFFFFFFFFu ? 0xFFFFFFFFu : maxUiLen);
+    snap->uiAsciiOnly = asciiOnly;
+    snap->totalEntries = snap->byId.count + snap->textAssets.count +
+                         snap->byUiText.count + snap->byUiNamedText.count;
+    return snap;
+}
+
+bool LoadPatchFromDisk(bool publishImmediately) {
     if (!g_state || g_state->baseDir.empty()) {
         return false;
     }
@@ -846,62 +1087,29 @@ bool LoadPatchFromDisk() {
         return false;
     }
 
-    size_t byIdCount = parsed.byId.size();
-    size_t taCount = parsed.textAssets.size();
-    size_t uiTextCount = parsed.byUiText.size();
-    size_t uiNamedCount = parsed.byUiNamedText.size();
-    size_t totalEntries = byIdCount + taCount + uiTextCount + uiNamedCount;
-
-    nrfw::U16Set namedValues;
-    namedValues.reserve(uiNamedCount);
-    size_t minUiLen = 0;
-    size_t maxUiLen = 0;
-    uint64_t asciiOnly = 1;
-
-    auto accountText = [&](std::u16string_view sv) {
-        if (sv.empty()) {
-            return;
-        }
-        if (minUiLen == 0 || sv.size() < minUiLen) {
-            minUiLen = sv.size();
-        }
-        if (sv.size() > maxUiLen) {
-            maxUiLen = sv.size();
-        }
-        char16_t c0 = sv[0];
-        if (c0 >= 0x80u || (c0 >= u'0' && c0 <= u'9')) {
-            asciiOnly = 0;
-        }
-    };
-
-    for (const auto& kv : parsed.byUiText) {
-        accountText(kv.first);
-    }
-    for (const auto& kv : parsed.byUiNamedText) {
-        size_t sep = kv.first.find(u'|');
-        if (sep != std::u16string::npos && sep + 1 < kv.first.size()) {
-            std::u16string suffix = kv.first.substr(sep + 1);
-            accountText(suffix);
-            namedValues.insert(std::move(suffix));
-        }
+    PatchSnapshot* snap = BuildPatchSnapshot(parsed);
+    if (!snap) {
+        LogLineFlush("[Patch] WARNING: Out of memory building PatchSnapshot");
+        return false;
     }
 
-    uint64_t minField = static_cast<uint64_t>(minUiLen > 0x7FFFFFFFull ? 0x7FFFFFFFull : minUiLen);
-    uint64_t maxField = static_cast<uint64_t>(maxUiLen > 0x7FFFFFFFull ? 0x7FFFFFFFull : maxUiLen);
-    LONG64 packed = static_cast<LONG64>(minField | (maxField << 31) | (asciiOnly << 62));
+    AcquireSRWLockExclusive(&g_snapshotListLock);
+    g_state->allSnapshots.push_back(snap);
+    ReleaseSRWLockExclusive(&g_snapshotListLock);
 
-    AcquireSRWLockExclusive(&g_tableLock);
-    g_state->tables.byId.swap(parsed.byId);
-    g_state->tables.textAssets.swap(parsed.textAssets);
-    g_state->tables.byUiText.swap(parsed.byUiText);
-    g_state->tables.byUiNamedText.swap(parsed.byUiNamedText);
-    g_state->uiNamedTextValues.swap(namedValues);
-    InterlockedExchange64(&g_uiFastFilterPacked, packed);
-    InterlockedExchange(&g_patchEntryTotal, static_cast<LONG>(totalEntries > 0x7FFFFFFFull ? 0x7FFFFFFFull : totalEntries));
-    ReleaseSRWLockExclusive(&g_tableLock);
+    if (publishImmediately) {
+        __atomic_store_n(&g_activeSnapshot, snap, __ATOMIC_RELEASE);
+        __atomic_store_n(
+            &g_patchEntryTotal,
+            static_cast<LONG>(snap->totalEntries > 0x7FFFFFFFull ? 0x7FFFFFFFull : snap->totalEntries),
+            __ATOMIC_RELEASE);
+    } else {
+        __atomic_store_n(&g_stagedSnapshot, snap, __ATOMIC_RELEASE);
+    }
 
     LogLineFlush("[Patch] Loaded %s: by_id=%zu, text_assets=%zu, by_ui_text=%zu, by_ui_named_text=%zu",
-                 usedLabel, byIdCount, taCount, uiTextCount, uiNamedCount);
+                 usedLabel, snap->byId.count, snap->textAssets.count,
+                 snap->byUiText.count, snap->byUiNamedText.count);
     return true;
 }
 
@@ -909,7 +1117,7 @@ DWORD WINAPI JsonLoaderThread(LPVOID) {
     InitPaths(g_selfModule);
     OpenLogFile();
     LogStartupMetadata();
-    LoadPatchFromDisk();
+    LoadPatchFromDisk(true);
     if (g_patchReadyEvent) {
         SetEvent(g_patchReadyEvent);
     }
@@ -917,12 +1125,16 @@ DWORD WINAPI JsonLoaderThread(LPVOID) {
 }
 
 DWORD WINAPI ReloadJsonWorkerThread(LPVOID) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0) {
-        if (LoadPatchFromDisk()) {
-            InterlockedExchange(&g_pendingRefresh, 1);
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
+        if (LoadPatchFromDisk(false)) {
+            __atomic_fetch_or(
+                &g_pendingRefresh,
+                kPendingRefreshSwapSnapshot | kPendingRefreshBindings |
+                    kPendingRefreshTmp | kPendingRefreshTmpRelookup,
+                __ATOMIC_RELEASE);
         }
     }
-    InterlockedExchange(&g_reloadInFlight, 0);
+    __atomic_store_n(&g_reloadInFlight, 0, __ATOMIC_RELEASE);
     return 0;
 }
 
@@ -930,6 +1142,7 @@ DWORD WINAPI ReloadJsonWorkerThread(LPVOID) {
 // IL2CPP API & Safety Helpers
 // ----------------------------------------------------------------------------
 
+// Cold-path only: startup metadata/method pointer inspection.
 bool IsReadableAddress(const void* ptr, size_t bytes) {
     uintptr_t addr = reinterpret_cast<uintptr_t>(ptr);
     if (addr < 0x10000ULL || bytes == 0) {
@@ -956,11 +1169,14 @@ bool IsReadableAddress(const void* ptr, size_t bytes) {
     return reqEnd >= addr && reqEnd <= regEnd;
 }
 
+// Hot-path pointer sanity check without VirtualQuery kernel syscalls.
+inline bool IsLikelyUserPtr(const void* ptr) {
+    uintptr_t a = reinterpret_cast<uintptr_t>(ptr);
+    return a >= 0x10000ULL && a < 0x0000800000000000ULL;
+}
+
 bool IsValidIl2CppString(Il2CppString* s) {
-    if (!s || !g_stringClass || !g_il2cpp.object_get_class) {
-        return false;
-    }
-    if (!IsReadableAddress(s, sizeof(void*) * 3)) {
+    if (!IsLikelyUserPtr(s) || !g_stringClass || !g_il2cpp.object_get_class) {
         return false;
     }
     return g_il2cpp.object_get_class(reinterpret_cast<Il2CppObject*>(s)) == g_stringClass;
@@ -1011,6 +1227,7 @@ bool ResolveIl2CppApi(HMODULE ga) {
     g_il2cpp.runtime_invoke = reinterpret_cast<FnRuntimeInvoke>(GetProcAddress(ga, "il2cpp_runtime_invoke"));
     g_il2cpp.object_unbox = reinterpret_cast<FnObjectUnbox>(GetProcAddress(ga, "il2cpp_object_unbox"));
     g_il2cpp.gc_is_incremental = reinterpret_cast<FnGcIsIncremental>(GetProcAddress(ga, "il2cpp_gc_is_incremental"));
+    g_il2cpp.gchandle_new = reinterpret_cast<FnGcHandleNew>(GetProcAddress(ga, "il2cpp_gchandle_new"));
 
     uint32_t coffTs = 0;
     if (!GetModulePeRange(ga, g_gaBase, g_gaEnd, &coffTs)) {
@@ -1077,7 +1294,7 @@ bool IsCurrentLanguageZhCn() {
     }
     int32_t langVal = QueryActiveLanguageNative();
     if (langVal < 0) {
-        LONG obs = InterlockedCompareExchange(&g_lastObservedLang, 0, 0);
+        LONG obs = __atomic_load_n(&g_lastObservedLang, __ATOMIC_RELAXED);
         return obs < 0 || obs == g_zhCnLang;
     }
     InterlockedCompareExchange(&g_lastObservedLang, langVal, -1);
@@ -1088,7 +1305,7 @@ bool IsZhCnActiveFast() {
     if (g_zhCnLang < 0) {
         return true;
     }
-    LONG obs = InterlockedCompareExchange(&g_lastObservedLang, 0, 0);
+    LONG obs = __atomic_load_n(&g_lastObservedLang, __ATOMIC_RELAXED);
     if (obs >= 0) {
         return obs == g_zhCnLang;
     }
@@ -1109,10 +1326,7 @@ bool Il2CppStrToU16(Il2CppString* s, std::u16string& out) {
 }
 
 bool IsUnityObjectAlive(void* obj) {
-    if (!obj || g_unityObjCachedPtrOffset < 0) {
-        return false;
-    }
-    if (!IsReadableAddress(obj, static_cast<size_t>(g_unityObjCachedPtrOffset) + sizeof(void*))) {
+    if (!IsLikelyUserPtr(obj) || g_unityObjCachedPtrOffset < 0) {
         return false;
     }
     void* cachedPtr = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(obj) + g_unityObjCachedPtrOffset);
@@ -1120,10 +1334,7 @@ bool IsUnityObjectAlive(void* obj) {
 }
 
 bool IsTrackedTmpClass(void* obj) {
-    if (!obj || !g_tmpUguiClass) {
-        return false;
-    }
-    if (!IsReadableAddress(obj, sizeof(void*))) {
+    if (!IsLikelyUserPtr(obj) || !g_tmpUguiClass) {
         return false;
     }
     Il2CppClass* cls = g_il2cpp.object_get_class(reinterpret_cast<Il2CppObject*>(obj));
@@ -1140,36 +1351,74 @@ std::u16string GetUnityObjNameSafe(void* obj) {
     return res;
 }
 
-bool FastRejectUiText(const uint16_t* chars, int32_t len) {
-    LONG64 packed = InterlockedCompareExchange64(&g_uiFastFilterPacked, 0, 0);
-    int64_t minL = packed & 0x7FFFFFFFLL;
-    int64_t maxL = (packed >> 31) & 0x7FFFFFFFLL;
-    bool asciiOnly = ((packed >> 62) & 1LL) != 0;
-    if (!chars || len <= 0 || maxL <= 0) {
+bool FastRejectUiText(const PatchSnapshot* snap, const uint16_t* chars, int32_t len) {
+    if (!snap || !chars || len <= 0 || snap->maxUiLen == 0) {
         return true;
     }
-    if (len < minL || len > maxL) {
+    uint32_t ulen = static_cast<uint32_t>(len);
+    if (ulen < snap->minUiLen || ulen > snap->maxUiLen) {
         return true;
     }
-    if (asciiOnly) {
-        uint16_t c0 = chars[0];
-        if (c0 >= 0x80u || (c0 >= u'0' && c0 <= u'9')) {
+    if (ulen < 128u) {
+        if ((snap->uiLenMask[ulen >> 6] & (1ULL << (ulen & 63u))) == 0) {
             return true;
         }
+    }
+    uint16_t c0 = chars[0];
+    if (c0 < 0x80u) {
+        if ((snap->uiFirstCharMask[c0 >> 6] & (1ULL << (c0 & 63u))) == 0) {
+            return true;
+        }
+    } else if (snap->uiAsciiOnly) {
+        return true;
     }
     return false;
 }
 
-Il2CppString* ReadTmpTextFieldSafe(void* obj) {
-    if (!obj || g_tmpTextFieldOffset < 0 || !IsUnityObjectAlive(obj)) {
-        return nullptr;
-    }
-    if (!IsReadableAddress(obj, static_cast<size_t>(g_tmpTextFieldOffset) + sizeof(void*))) {
+Il2CppString* ReadTmpTextFieldAssumeAlive(void* obj) {
+    if (!IsLikelyUserPtr(obj) || g_tmpTextFieldOffset < 0) {
         return nullptr;
     }
     Il2CppString* s = *reinterpret_cast<Il2CppString* const*>(
         reinterpret_cast<const uint8_t*>(obj) + g_tmpTextFieldOffset);
     return IsValidIl2CppString(s) ? s : nullptr;
+}
+
+Il2CppString* ReadTmpTextFieldSafe(void* obj) {
+    if (!IsUnityObjectAlive(obj)) {
+        return nullptr;
+    }
+    return ReadTmpTextFieldAssumeAlive(obj);
+}
+
+inline uint32_t TrackedTmpPtrHash(const void* p) {
+    uint64_t x = reinterpret_cast<uintptr_t>(p);
+    x ^= x >> 33;
+    x *= 0xff51afd7ed558ccdULL;
+    x ^= x >> 33;
+    return static_cast<uint32_t>(x & 0xFFu);
+}
+
+inline bool MaybeTrackedTmp(const void* p) {
+    if (!p || __atomic_load_n(&g_trackedTmpCount, __ATOMIC_ACQUIRE) == 0) {
+        return false;
+    }
+    uint32_t h = TrackedTmpPtrHash(p);
+    uint64_t word = __atomic_load_n(&g_trackedTmpBloom[h >> 6], __ATOMIC_ACQUIRE);
+    return (word & (1ULL << (h & 63u))) != 0;
+}
+
+void RebuildTrackedTmpBloomLocked() {
+    uint64_t bits[4] = {0, 0, 0, 0};
+    if (g_state) {
+        for (const auto& kv : g_state->trackedTmp) {
+            uint32_t h = TrackedTmpPtrHash(kv.first);
+            bits[h >> 6] |= (1ULL << (h & 63u));
+        }
+    }
+    for (int i = 0; i < 4; ++i) {
+        __atomic_store_n(&g_trackedTmpBloom[i], bits[i], __ATOMIC_RELEASE);
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -1221,7 +1470,8 @@ void PruneDeadTmpEntriesIfNeeded() {
             g_state->trackedTmp.erase(it);
         }
     }
-    InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()));
+    RebuildTrackedTmpBloomLocked();
+    __atomic_store_n(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()), __ATOMIC_RELEASE);
     ReleaseSRWLockExclusive(&g_tmpTrackLock);
 
     for (uintptr_t h : handlesToFree) {
@@ -1280,7 +1530,9 @@ void TrackTmpObject(void* self, std::u16string origText, std::u16string objName,
             self,
             TrackedTmpEntry{newHandle, std::move(origText), std::move(objName), std::move(zhText)});
     }
-    InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()));
+    uint32_t h = TrackedTmpPtrHash(self);
+    __atomic_fetch_or(&g_trackedTmpBloom[h >> 6], 1ULL << (h & 63u), __ATOMIC_RELEASE);
+    __atomic_store_n(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()), __ATOMIC_RELEASE);
     ReleaseSRWLockExclusive(&g_tmpTrackLock);
 
     if (oldHandleToFree != 0) {
@@ -1293,7 +1545,7 @@ void TrackTmpObject(void* self, std::u16string origText, std::u16string objName,
 }
 
 void UntrackTmpIfPresent(void* self) {
-    if (!g_state || !self || InterlockedCompareExchange(&g_trackedTmpCount, 0, 0) == 0) {
+    if (!g_state || !MaybeTrackedTmp(self)) {
         return;
     }
     bool wasTracked = false;
@@ -1310,7 +1562,8 @@ void UntrackTmpIfPresent(void* self) {
     if (it != g_state->trackedTmp.end()) {
         handleToFree = it->second.weakHandle;
         g_state->trackedTmp.erase(it);
-        InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()));
+        RebuildTrackedTmpBloomLocked();
+        __atomic_store_n(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()), __ATOMIC_RELEASE);
     }
     ReleaseSRWLockExclusive(&g_tmpTrackLock);
 
@@ -1319,72 +1572,113 @@ void UntrackTmpIfPresent(void* self) {
     }
 }
 
-bool IsTrackedTmpSameZh(void* self, std::u16string_view currentText) {
-    if (!g_state || !self || currentText.empty() ||
-        InterlockedCompareExchange(&g_trackedTmpCount, 0, 0) == 0) {
+bool HandleNonCandidateTrackedTmp(void* self, std::u16string_view currentText) {
+    if (!g_state || !MaybeTrackedTmp(self)) {
         return false;
     }
     uintptr_t handle = 0;
+    bool found = false;
     bool zhMatched = false;
+
     AcquireSRWLockShared(&g_tmpTrackLock);
     auto it = g_state->trackedTmp.find(self);
-    if (it != g_state->trackedTmp.end() && it->second.zhText == currentText) {
-        handle = it->second.weakHandle;
-        zhMatched = true;
+    if (it != g_state->trackedTmp.end()) {
+        found = true;
+        if (!currentText.empty() && it->second.zhText == currentText) {
+            handle = it->second.weakHandle;
+            zhMatched = true;
+        }
     }
     ReleaseSRWLockShared(&g_tmpTrackLock);
 
-    if (!zhMatched || handle == 0 || !g_il2cpp.gchandle_get_target) {
+    if (!found) {
         return false;
     }
-    return g_il2cpp.gchandle_get_target(handle) == self;
+    if (zhMatched && handle != 0 && g_il2cpp.gchandle_get_target &&
+        g_il2cpp.gchandle_get_target(handle) == self) {
+        return true;
+    }
+
+    uintptr_t handleToFree = 0;
+    AcquireSRWLockExclusive(&g_tmpTrackLock);
+    auto itEx = g_state->trackedTmp.find(self);
+    if (itEx != g_state->trackedTmp.end()) {
+        handleToFree = itEx->second.weakHandle;
+        g_state->trackedTmp.erase(itEx);
+        RebuildTrackedTmpBloomLocked();
+        __atomic_store_n(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()), __ATOMIC_RELEASE);
+    }
+    ReleaseSRWLockExclusive(&g_tmpTrackLock);
+
+    if (handleToFree != 0 && g_il2cpp.gchandle_free) {
+        g_il2cpp.gchandle_free(handleToFree);
+    }
+    return false;
 }
 
-bool IsCandidateUiText(std::u16string_view text, bool& needsObjName) {
-    needsObjName = false;
-    if (!g_state || text.empty()) {
-        return false;
+Il2CppString* GetOrCreateCachedString(PatchSnapshot* snap, const FlatU16Table& table, FlatSlot* slot) {
+    if (!slot || slot->valLen == 0) {
+        return nullptr;
     }
-    AcquireSRWLockShared(&g_tableLock);
-    needsObjName = (!g_state->uiNamedTextValues.empty() &&
-                    g_state->uiNamedTextValues.find(text) != g_state->uiNamedTextValues.end());
-    bool directHit = (!g_state->tables.byUiText.empty() &&
-                      g_state->tables.byUiText.find(text) != g_state->tables.byUiText.end());
-    ReleaseSRWLockShared(&g_tableLock);
-    return needsObjName || directHit;
-}
-
-bool LookupUiTextTranslation(std::u16string_view text, std::u16string_view objName, std::u16string& outZh) {
-    outZh.clear();
-    if (!g_state || text.empty()) {
-        return false;
+    Il2CppString* cached = __atomic_load_n(&slot->cached, __ATOMIC_ACQUIRE);
+    if (cached) {
+        return cached;
     }
-    bool found = false;
-    AcquireSRWLockShared(&g_tableLock);
-    if (!objName.empty() && !g_state->tables.byUiNamedText.empty()) {
-        std::u16string namedKey;
-        namedKey.reserve(objName.size() + 1 + text.size());
-        namedKey.append(objName);
-        namedKey.push_back(u'|');
-        namedKey.append(text);
-        auto itNamed = g_state->tables.byUiNamedText.find(namedKey);
-        if (itNamed != g_state->tables.byUiNamedText.end()) {
-            outZh = itNamed->second;
-            found = true;
+    if (slot->valLen > static_cast<uint32_t>(INT32_MAX)) {
+        return nullptr;
+    }
+    Il2CppString* s = g_il2cpp.string_new_utf16(
+        reinterpret_cast<const uint16_t*>(table.arena.data() + slot->valOff),
+        static_cast<int32_t>(slot->valLen));
+    if (!s) {
+        return nullptr;
+    }
+    if (g_il2cpp.gchandle_new) {
+        DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_RELAXED));
+        if (mainTid != 0 && GetCurrentThreadId() == mainTid &&
+            __atomic_load_n(&g_activeSnapshot, __ATOMIC_RELAXED) == snap) {
+            uintptr_t h = g_il2cpp.gchandle_new(reinterpret_cast<Il2CppObject*>(s), false);
+            if (h != 0) {
+                snap->cachedGcHandles.push_back(h);
+                __atomic_store_n(&slot->cached, s, __ATOMIC_RELEASE);
+            }
         }
     }
-    if (!found && !g_state->tables.byUiText.empty()) {
-        auto itText = g_state->tables.byUiText.find(text);
-        if (itText != g_state->tables.byUiText.end()) {
-            outZh = itText->second;
-            found = true;
-        }
-    }
-    ReleaseSRWLockShared(&g_tableLock);
-    return found && !outZh.empty();
+    return s;
 }
 
-void ApplyTmpTextDirect(void* self, const std::u16string& targetText) {
+FlatSlot* FindNamedUiSlot(PatchSnapshot* snap, std::u16string_view objName, const char16_t* text, size_t textLen) {
+    if (!snap || objName.empty() || !text || textLen == 0 || snap->byUiNamedText.Empty()) {
+        return nullptr;
+    }
+    size_t needed = objName.size() + 1u + textLen;
+    if (needed <= 256u) {
+        char16_t keyBuf[256];
+        memcpy(keyBuf, objName.data(), objName.size() * sizeof(char16_t));
+        keyBuf[objName.size()] = u'|';
+        memcpy(keyBuf + objName.size() + 1u, text, textLen * sizeof(char16_t));
+        return snap->byUiNamedText.Find(keyBuf, needed);
+    }
+    std::u16string key;
+    key.reserve(needed);
+    key.append(objName);
+    key.push_back(u'|');
+    key.append(text, textLen);
+    return snap->byUiNamedText.Find(key.data(), key.size());
+}
+
+void ApplyTmpTextCached(void* self, Il2CppString* targetStr) {
+    if (!targetStr || !g_origTmpSetText || !g_tmpSetTextMethod ||
+        !IsTrackedTmpClass(self) || !IsUnityObjectAlive(self)) {
+        return;
+    }
+    LONG tid = static_cast<LONG>(GetCurrentThreadId());
+    __atomic_store_n(&g_applyTmpThreadId, tid, __ATOMIC_RELEASE);
+    g_origTmpSetText(self, targetStr, g_tmpSetTextMethod);
+    __atomic_store_n(&g_applyTmpThreadId, 0, __ATOMIC_RELEASE);
+}
+
+void ApplyTmpTextUtf16(void* self, std::u16string_view targetText) {
     if (!g_origTmpSetText || !g_tmpSetTextMethod ||
         !IsTrackedTmpClass(self) || !IsUnityObjectAlive(self) ||
         targetText.size() > static_cast<size_t>(INT32_MAX)) {
@@ -1397,44 +1691,55 @@ void ApplyTmpTextDirect(void* self, const std::u16string& targetText) {
         return;
     }
     LONG tid = static_cast<LONG>(GetCurrentThreadId());
-    InterlockedExchange(&g_applyTmpThreadId, tid);
+    __atomic_store_n(&g_applyTmpThreadId, tid, __ATOMIC_RELEASE);
     g_origTmpSetText(self, s, g_tmpSetTextMethod);
-    InterlockedExchange(&g_applyTmpThreadId, 0);
+    __atomic_store_n(&g_applyTmpThreadId, 0, __ATOMIC_RELEASE);
 }
 
-void RefreshTrackedTmpTexts() {
+void RefreshTrackedTmpTexts(bool reLookup) {
     if (!g_state || !g_domain || !g_origTmpSetText ||
         !g_il2cpp.gchandle_get_target || !g_il2cpp.gchandle_free) {
         return;
     }
     DWORD curTid = GetCurrentThreadId();
-    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_ACQUIRE));
     if (mainTid != 0 && curTid != mainTid) {
-        LogLineFlush("[Refresh-TMP] WARNING: Ignored off-thread call (tid=%lu main=%lu)",
-                     static_cast<unsigned long>(curTid), static_cast<unsigned long>(mainTid));
+        LogLine("[Refresh-TMP] WARNING: Ignored off-thread call (tid=%lu main=%lu)",
+                static_cast<unsigned long>(curTid), static_cast<unsigned long>(mainTid));
         return;
     }
+
+    LARGE_INTEGER qpcStart{}, qpcEnd{}, qpcFreq{};
+    QueryPerformanceCounter(&qpcStart);
 
     struct SnapshotItem {
         void* ptr;
         uintptr_t weakHandle;
         std::u16string origText;
         std::u16string objName;
+        std::u16string zhText;
     };
     std::vector<SnapshotItem> items;
     AcquireSRWLockShared(&g_tmpTrackLock);
     items.reserve(g_state->trackedTmp.size());
     for (const auto& kv : g_state->trackedTmp) {
-        items.push_back({kv.first, kv.second.weakHandle, kv.second.origText, kv.second.objName});
+        items.push_back({kv.first, kv.second.weakHandle, kv.second.origText, kv.second.objName, kv.second.zhText});
     }
     ReleaseSRWLockShared(&g_tmpTrackLock);
 
-    bool wantZh = (InterlockedCompareExchange(&g_enabled, 0, 0) != 0) && IsZhCnActiveFast();
+    PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
+    bool wantZh = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) && IsZhCnActiveFast();
     struct DeadEntry {
         void* ptr;
         uintptr_t weakHandle;
     };
+    struct ZhUpdateEntry {
+        void* ptr;
+        uintptr_t weakHandle;
+        std::u16string newZh;
+    };
     std::vector<DeadEntry> deadItems;
+    std::vector<ZhUpdateEntry> zhUpdates;
     size_t updated = 0;
 
     for (const auto& item : items) {
@@ -1443,24 +1748,67 @@ void RefreshTrackedTmpTexts() {
             deadItems.push_back({item.ptr, item.weakHandle});
             continue;
         }
-        std::u16string desired = item.origText;
+        std::u16string_view desiredView = item.origText;
+        Il2CppString* cachedStr = nullptr;
         if (wantZh) {
-            std::u16string zh;
-            if (LookupUiTextTranslation(item.origText, item.objName, zh)) {
-                desired.swap(zh);
+            FlatSlot* slot = nullptr;
+            const FlatU16Table* hitTable = nullptr;
+            if (snap) {
+                if (!item.objName.empty()) {
+                    slot = FindNamedUiSlot(snap, item.objName, item.origText.data(), item.origText.size());
+                    if (slot) {
+                        hitTable = &snap->byUiNamedText;
+                    }
+                }
+                if (!slot) {
+                    slot = snap->byUiText.Find(item.origText.data(), item.origText.size());
+                    if (slot) {
+                        hitTable = &snap->byUiText;
+                    }
+                }
+            }
+            if (slot && hitTable) {
+                desiredView = hitTable->ValView(*slot);
+                if (reLookup && desiredView != item.zhText) {
+                    zhUpdates.push_back({item.ptr, item.weakHandle, std::u16string(desiredView)});
+                }
+                cachedStr = GetOrCreateCachedString(snap, *hitTable, slot);
+            } else if (!reLookup && !item.zhText.empty()) {
+                desiredView = item.zhText;
             }
         }
-        std::u16string current;
-        if (!Il2CppStrToU16(ReadTmpTextFieldSafe(target), current) || current != desired) {
-            ApplyTmpTextDirect(target, desired);
+        Il2CppString* curStr = ReadTmpTextFieldAssumeAlive(target);
+        bool matches = false;
+        if (curStr) {
+            const uint16_t* curChars = g_il2cpp.string_chars(curStr);
+            int32_t curLen = g_il2cpp.string_length(curStr);
+            if (curChars && curLen > 0) {
+                std::u16string_view curView(
+                    reinterpret_cast<const char16_t*>(curChars),
+                    static_cast<size_t>(curLen));
+                matches = (curView == desiredView);
+            }
+        }
+        if (!matches) {
+            if (cachedStr) {
+                ApplyTmpTextCached(target, cachedStr);
+            } else {
+                ApplyTmpTextUtf16(target, desiredView);
+            }
             ++updated;
         }
     }
 
-    if (!deadItems.empty()) {
+    if (!deadItems.empty() || !zhUpdates.empty()) {
         std::vector<uintptr_t> handlesToFree;
         handlesToFree.reserve(deadItems.size());
         AcquireSRWLockExclusive(&g_tmpTrackLock);
+        for (auto& u : zhUpdates) {
+            auto it = g_state->trackedTmp.find(u.ptr);
+            if (it != g_state->trackedTmp.end() && it->second.weakHandle == u.weakHandle) {
+                it->second.zhText = std::move(u.newZh);
+            }
+        }
         for (const auto& d : deadItems) {
             auto it = g_state->trackedTmp.find(d.ptr);
             if (it != g_state->trackedTmp.end() && it->second.weakHandle == d.weakHandle) {
@@ -1470,15 +1818,24 @@ void RefreshTrackedTmpTexts() {
                 g_state->trackedTmp.erase(it);
             }
         }
-        InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()));
+        if (!deadItems.empty()) {
+            RebuildTrackedTmpBloomLocked();
+            __atomic_store_n(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()), __ATOMIC_RELEASE);
+        }
         ReleaseSRWLockExclusive(&g_tmpTrackLock);
 
         for (uintptr_t h : handlesToFree) {
             g_il2cpp.gchandle_free(h);
         }
     }
-    LogLineFlush("[Refresh-TMP] tracked=%zu updated=%zu pruned=%zu wantZh=%d",
-                 items.size(), updated, deadItems.size(), wantZh ? 1 : 0);
+
+    QueryPerformanceCounter(&qpcEnd);
+    QueryPerformanceFrequency(&qpcFreq);
+    double ms = qpcFreq.QuadPart > 0
+        ? (static_cast<double>(qpcEnd.QuadPart - qpcStart.QuadPart) * 1000.0 / static_cast<double>(qpcFreq.QuadPart))
+        : 0.0;
+    LogLine("[Refresh-TMP] tracked=%zu updated=%zu pruned=%zu wantZh=%d (%.2fms)",
+            items.size(), updated, deadItems.size(), wantZh ? 1 : 0, ms);
 }
 
 // ----------------------------------------------------------------------------
@@ -1486,9 +1843,13 @@ void RefreshTrackedTmpTexts() {
 // ----------------------------------------------------------------------------
 
 Il2CppString* TryTranslateById(Il2CppString* idStr, const char* sourceTag) {
-    if (!g_state || !IsValidIl2CppString(idStr) ||
-        InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0 ||
-        InterlockedCompareExchange(&g_enabled, 0, 0) == 0) {
+    if (!g_state || !idStr ||
+        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0) {
+        return nullptr;
+    }
+    PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
+    if (!snap) {
         return nullptr;
     }
     const uint16_t* chars = g_il2cpp.string_chars(idStr);
@@ -1497,52 +1858,45 @@ Il2CppString* TryTranslateById(Il2CppString* idStr, const char* sourceTag) {
         return nullptr;
     }
 
-    std::u16string_view keyView(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
-    std::u16string matchedVal;
-
-    AcquireSRWLockShared(&g_tableLock);
-    auto it = g_state->tables.byId.find(keyView);
-    if (it != g_state->tables.byId.end() && !it->second.empty()) {
-        matchedVal = it->second;
-    }
-    ReleaseSRWLockShared(&g_tableLock);
-
-    if (!matchedVal.empty()) {
-        if (matchedVal.size() > static_cast<size_t>(INT32_MAX)) {
-            return nullptr;
-        }
-        Il2CppString* result = g_il2cpp.string_new_utf16(
-            reinterpret_cast<const uint16_t*>(matchedVal.data()),
-            static_cast<int32_t>(matchedVal.size()));
-        if (result) {
+    FlatSlot* slot = snap->byId.Find(
+        reinterpret_cast<const char16_t*>(chars),
+        static_cast<size_t>(len));
+    if (slot) {
+        Il2CppString* result = GetOrCreateCachedString(snap, snap->byId, slot);
+        if (result && __atomic_load_n(&g_hitLogCount, __ATOMIC_RELAXED) < 10) {
             LONG hitNum = InterlockedIncrement(&g_hitLogCount);
             if (hitNum <= 10) {
                 std::string keyUtf8 = Utf16ToUtf8Preview(chars, len, 64);
                 std::string valUtf8 = Utf16ToUtf8Preview(
-                    reinterpret_cast<const uint16_t*>(matchedVal.data()),
-                    static_cast<int32_t>(matchedVal.size()),
+                    reinterpret_cast<const uint16_t*>(snap->byId.arena.data() + slot->valOff),
+                    static_cast<int32_t>(slot->valLen),
                     48);
                 LogLine("[Hook %s] HIT #%ld id=\"%s\" -> \"%s\"",
                         sourceTag, hitNum, keyUtf8.c_str(), valUtf8.c_str());
             }
-            return result;
         }
-        return nullptr;
+        return result;
     }
 
-    LONG misses = InterlockedIncrement(&g_missLogCount);
-    if (misses <= 5) {
-        std::string missUtf8 = Utf16ToUtf8Preview(chars, len, 64);
-        LogLine("[Hook %s] MISS #%ld id=\"%s\"", sourceTag, misses, missUtf8.c_str());
+    if (__atomic_load_n(&g_missLogCount, __ATOMIC_RELAXED) < 5) {
+        LONG misses = InterlockedIncrement(&g_missLogCount);
+        if (misses <= 5) {
+            std::string missUtf8 = Utf16ToUtf8Preview(chars, len, 64);
+            LogLine("[Hook %s] MISS #%ld id=\"%s\"", sourceTag, misses, missUtf8.c_str());
+        }
     }
     return nullptr;
 }
 
 Il2CppString* TryTranslateTextAsset(void* asset, const char* sourceTag) {
     if (!g_state ||
-        InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0 ||
-        InterlockedCompareExchange(&g_enabled, 0, 0) == 0 ||
+        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0 ||
         !IsUnityObjectAlive(asset)) {
+        return nullptr;
+    }
+    PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
+    if (!snap || snap->textAssets.Empty()) {
         return nullptr;
     }
     std::u16string assetName = GetUnityObjNameSafe(asset);
@@ -1550,38 +1904,27 @@ Il2CppString* TryTranslateTextAsset(void* asset, const char* sourceTag) {
         return nullptr;
     }
 
-    std::u16string matchedVal;
-    AcquireSRWLockShared(&g_tableLock);
-    if (!g_state->tables.textAssets.empty()) {
-        auto it = g_state->tables.textAssets.find(assetName);
-        if (it != g_state->tables.textAssets.end() && !it->second.empty()) {
-            matchedVal = it->second;
-        }
-    }
-    ReleaseSRWLockShared(&g_tableLock);
-
-    if (matchedVal.empty() || matchedVal.size() > static_cast<size_t>(INT32_MAX)) {
+    FlatSlot* slot = snap->textAssets.Find(assetName.data(), assetName.size());
+    if (!slot) {
         return nullptr;
     }
-    Il2CppString* res = g_il2cpp.string_new_utf16(
-        reinterpret_cast<const uint16_t*>(matchedVal.data()),
-        static_cast<int32_t>(matchedVal.size()));
-    if (res) {
+    Il2CppString* res = GetOrCreateCachedString(snap, snap->textAssets, slot);
+    if (res && __atomic_load_n(&g_hitLogCount, __ATOMIC_RELAXED) < 10) {
         LONG hitNum = InterlockedIncrement(&g_hitLogCount);
         if (hitNum <= 10) {
             std::string nameUtf8 = Utf16ToUtf8Preview(
                 reinterpret_cast<const uint16_t*>(assetName.data()),
                 static_cast<int32_t>(assetName.size()),
                 48);
-            LogLine("[Hook %s] HIT #%ld asset=\"%s\" len=%zu",
-                    sourceTag, hitNum, nameUtf8.c_str(), matchedVal.size());
+            LogLine("[Hook %s] HIT #%ld asset=\"%s\" len=%u",
+                    sourceTag, hitNum, nameUtf8.c_str(), slot->valLen);
         }
     }
     return res;
 }
 
 Il2CppString* ReadLocalizedMessageId(void* objOrStruct, bool fromInstanceMethod) {
-    if (!objOrStruct || g_msgIdOffsetBoxed < 0) {
+    if (!IsLikelyUserPtr(objOrStruct) || g_msgIdOffsetBoxed < 0) {
         return nullptr;
     }
     int32_t offset = -1;
@@ -1605,17 +1948,14 @@ Il2CppString* ReadLocalizedMessageId(void* objOrStruct, bool fromInstanceMethod)
         return nullptr;
     }
     const void* fieldAddr = reinterpret_cast<const uint8_t*>(objOrStruct) + offset;
-    if (!IsReadableAddress(fieldAddr, sizeof(void*))) {
-        return nullptr;
-    }
     Il2CppString* candidate = *reinterpret_cast<Il2CppString* const*>(fieldAddr);
     return IsValidIl2CppString(candidate) ? candidate : nullptr;
 }
 
 Il2CppString* Hook_MsgGetRawText0(void* self, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
-        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
-        IsCurrentLanguageZhCn()) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
+        IsZhCnActiveFast()) {
         Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(self, true), "LocalizedMessage::GetRawText()");
         if (patched) {
             return patched;
@@ -1625,8 +1965,8 @@ Il2CppString* Hook_MsgGetRawText0(void* self, const MethodInfo* method) {
 }
 
 Il2CppString* Hook_MsgGetRawText1(void* self, int32_t lang, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
-        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
         (g_zhCnLang < 0 || lang == g_zhCnLang)) {
         Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(self, true), "LocalizedMessage::GetRawText(lang)");
         if (patched) {
@@ -1637,9 +1977,9 @@ Il2CppString* Hook_MsgGetRawText1(void* self, int32_t lang, const MethodInfo* me
 }
 
 Il2CppString* Hook_MsgGetRawTextStatic1(void* msg, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
-        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
-        IsCurrentLanguageZhCn()) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
+        IsZhCnActiveFast()) {
         Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(msg, false), "LocalizedMessage::GetRawText(msg)");
         if (patched) {
             return patched;
@@ -1649,9 +1989,9 @@ Il2CppString* Hook_MsgGetRawTextStatic1(void* msg, const MethodInfo* method) {
 }
 
 Il2CppString* Hook_SysGetRawForCurrStatic(void* msg, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
-        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
-        IsCurrentLanguageZhCn()) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
+        IsZhCnActiveFast()) {
         Il2CppString* patched = TryTranslateById(
             ReadLocalizedMessageId(msg, false),
             "LocalizationSystem::GetRawTextForCurrentLanguage(1)");
@@ -1663,8 +2003,8 @@ Il2CppString* Hook_SysGetRawForCurrStatic(void* msg, const MethodInfo* method) {
 }
 
 Il2CppString* Hook_SysGetRawForCurrStatic2(void* msg, int32_t lang, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
-        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
         (g_zhCnLang < 0 || lang == g_zhCnLang)) {
         Il2CppString* patched = TryTranslateById(
             ReadLocalizedMessageId(msg, false),
@@ -1677,9 +2017,9 @@ Il2CppString* Hook_SysGetRawForCurrStatic2(void* msg, int32_t lang, const Method
 }
 
 Il2CppString* Hook_SysGetRawForCurrInst(void* self, void* msg, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
-        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
-        IsCurrentLanguageZhCn()) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
+        IsZhCnActiveFast()) {
         Il2CppString* patched = TryTranslateById(
             ReadLocalizedMessageId(msg, false),
             "LocalizationSystem::GetRawTextForCurrentLanguage(inst)");
@@ -1691,9 +2031,9 @@ Il2CppString* Hook_SysGetRawForCurrInst(void* self, void* msg, const MethodInfo*
 }
 
 Il2CppString* Hook_TextAssetGetText0(void* self, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
-        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
-        IsCurrentLanguageZhCn()) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
+        IsZhCnActiveFast()) {
         Il2CppString* patched = TryTranslateTextAsset(self, "LocalizedTextAsset::GetText()");
         if (patched) {
             return patched;
@@ -1703,8 +2043,8 @@ Il2CppString* Hook_TextAssetGetText0(void* self, const MethodInfo* method) {
 }
 
 Il2CppString* Hook_TextAssetGetText2(void* self, int32_t lang, Il2CppString* fallbackText, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
-        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 &&
         (g_zhCnLang < 0 || lang == g_zhCnLang)) {
         Il2CppString* patched = TryTranslateTextAsset(self, "LocalizedTextAsset::GetText(lang,str)");
         if (patched) {
@@ -1717,130 +2057,180 @@ Il2CppString* Hook_TextAssetGetText2(void* self, int32_t lang, Il2CppString* fal
 void Hook_SysSetActiveLang(void* self, int32_t value, const MethodInfo* method) {
     LONG prev = InterlockedExchange(&g_lastObservedLang, value);
     g_origSysSetActiveLang(self, value, method);
-    if (prev == value || InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0) {
+    if (prev == value || __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0) {
         return;
     }
-    LogLineFlush("[Lang] ActiveLanguage changed: %ld -> %d", prev, value);
-    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    LogLine("[Lang] ActiveLanguage changed: %ld -> %d", prev, value);
+    DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_ACQUIRE));
     if (mainTid != 0 && GetCurrentThreadId() == mainTid) {
-        RefreshTrackedTmpTexts();
+        RefreshTrackedTmpTexts(false);
     } else {
-        InterlockedExchange(&g_pendingRefresh, 1);
+        __atomic_fetch_or(&g_pendingRefresh, kPendingRefreshTmp, __ATOMIC_RELEASE);
     }
 }
 
 void Hook_TmpOnEnable(void* self, const MethodInfo* method) {
     g_origTmpOnEnable(self, method);
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0 ||
-        !IsTrackedTmpClass(self) || !IsUnityObjectAlive(self)) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0) {
+        return;
+    }
+    PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
+    if (!snap) {
         return;
     }
 
-    Il2CppString* rawText = ReadTmpTextFieldSafe(self);
+    Il2CppString* rawText = ReadTmpTextFieldAssumeAlive(self);
     if (!rawText) {
         return;
     }
     const uint16_t* chars = g_il2cpp.string_chars(rawText);
     int32_t len = g_il2cpp.string_length(rawText);
-    if (FastRejectUiText(chars, len)) {
+    if (FastRejectUiText(snap, chars, len)) {
         return;
     }
 
-    std::u16string_view curView(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
-    bool needsObjName = false;
-    if (!IsCandidateUiText(curView, needsObjName)) {
+    const char16_t* u16 = reinterpret_cast<const char16_t*>(chars);
+    size_t u16Len = static_cast<size_t>(len);
+    bool needsObjName = snap->uiNamedSuffixes.Contains(u16, u16Len);
+    FlatSlot* directSlot = needsObjName ? nullptr : snap->byUiText.Find(u16, u16Len);
+    if (!needsObjName && !directSlot) {
         return;
     }
 
-    std::u16string objName = needsObjName ? GetUnityObjNameSafe(self) : std::u16string();
-    std::u16string zhText;
-    if (LookupUiTextTranslation(curView, objName, zhText)) {
-        std::u16string origCopy(curView);
-        std::u16string zhCopy = zhText;
+    if (!IsTrackedTmpClass(self) || !IsUnityObjectAlive(self)) {
+        return;
+    }
+
+    std::u16string objName;
+    FlatSlot* hitSlot = directSlot;
+    const FlatU16Table* hitTable = directSlot ? &snap->byUiText : nullptr;
+    if (needsObjName) {
+        objName = GetUnityObjNameSafe(self);
+        hitSlot = FindNamedUiSlot(snap, objName, u16, u16Len);
+        if (hitSlot) {
+            hitTable = &snap->byUiNamedText;
+        } else {
+            hitSlot = snap->byUiText.Find(u16, u16Len);
+            if (hitSlot) {
+                hitTable = &snap->byUiText;
+            }
+        }
+    }
+
+    if (hitSlot && hitTable) {
+        std::u16string origCopy(u16, u16Len);
+        std::u16string_view zhView = hitTable->ValView(*hitSlot);
+        std::u16string zhCopy(zhView);
         TrackTmpObject(self, std::move(origCopy), objName, std::move(zhCopy));
 
-        if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 && IsZhCnActiveFast()) {
-            LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
-            if (hits <= 20) {
-                std::string n8 = Utf16ToUtf8Preview(
-                    reinterpret_cast<const uint16_t*>(objName.data()),
-                    static_cast<int32_t>(objName.size()), 32);
-                std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
-                std::string z8 = Utf16ToUtf8Preview(
-                    reinterpret_cast<const uint16_t*>(zhText.data()),
-                    static_cast<int32_t>(zhText.size()), 48);
-                LogLine("[UI-TMP OnEnable] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"",
-                        hits, n8.c_str(), o8.c_str(), z8.c_str());
+        if (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 && IsZhCnActiveFast()) {
+            if (__atomic_load_n(&g_tmpHitLogCount, __ATOMIC_RELAXED) < 20) {
+                LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
+                if (hits <= 20) {
+                    std::string n8 = Utf16ToUtf8Preview(
+                        reinterpret_cast<const uint16_t*>(objName.data()),
+                        static_cast<int32_t>(objName.size()), 32);
+                    std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
+                    std::string z8 = Utf16ToUtf8Preview(
+                        reinterpret_cast<const uint16_t*>(zhView.data()),
+                        static_cast<int32_t>(zhView.size()), 48);
+                    LogLine("[UI-TMP OnEnable] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"",
+                            hits, n8.c_str(), o8.c_str(), z8.c_str());
+                }
             }
-            ApplyTmpTextDirect(self, zhText);
+            Il2CppString* cachedStr = GetOrCreateCachedString(snap, *hitTable, hitSlot);
+            if (cachedStr) {
+                ApplyTmpTextCached(self, cachedStr);
+            }
         }
     }
 }
 
 void Hook_TmpSetText(void* self, Il2CppString* value, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0 ||
-        InterlockedCompareExchange(&g_applyTmpThreadId, 0, 0) == static_cast<LONG>(GetCurrentThreadId()) ||
-        !IsTrackedTmpClass(self) || !IsUnityObjectAlive(self)) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0) {
+        g_origTmpSetText(self, value, method);
+        return;
+    }
+    LONG applyTid = __atomic_load_n(&g_applyTmpThreadId, __ATOMIC_ACQUIRE);
+    if (applyTid != 0 && applyTid == static_cast<LONG>(GetCurrentThreadId())) {
         g_origTmpSetText(self, value, method);
         return;
     }
 
-    if (IsValidIl2CppString(value)) {
+    PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
+    std::u16string_view curView;
+    if (snap && IsValidIl2CppString(value)) {
         const uint16_t* chars = g_il2cpp.string_chars(value);
         int32_t len = g_il2cpp.string_length(value);
         if (chars && len > 0) {
-            std::u16string_view curView(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
-            if (!FastRejectUiText(chars, len)) {
-                bool needsObjName = false;
-                if (IsCandidateUiText(curView, needsObjName)) {
-                    std::u16string objName = needsObjName ? GetUnityObjNameSafe(self) : std::u16string();
-                    std::u16string zhText;
-                    if (LookupUiTextTranslation(curView, objName, zhText)) {
+            const char16_t* u16 = reinterpret_cast<const char16_t*>(chars);
+            size_t u16Len = static_cast<size_t>(len);
+            curView = std::u16string_view(u16, u16Len);
+            if (!FastRejectUiText(snap, chars, len)) {
+                bool needsObjName = snap->uiNamedSuffixes.Contains(u16, u16Len);
+                FlatSlot* directSlot = needsObjName ? nullptr : snap->byUiText.Find(u16, u16Len);
+                if ((needsObjName || directSlot) && IsTrackedTmpClass(self) && IsUnityObjectAlive(self)) {
+                    std::u16string objName;
+                    FlatSlot* hitSlot = directSlot;
+                    const FlatU16Table* hitTable = directSlot ? &snap->byUiText : nullptr;
+                    if (needsObjName) {
+                        objName = GetUnityObjNameSafe(self);
+                        hitSlot = FindNamedUiSlot(snap, objName, u16, u16Len);
+                        if (hitSlot) {
+                            hitTable = &snap->byUiNamedText;
+                        } else {
+                            hitSlot = snap->byUiText.Find(u16, u16Len);
+                            if (hitSlot) {
+                                hitTable = &snap->byUiText;
+                            }
+                        }
+                    }
+                    if (hitSlot && hitTable) {
                         std::u16string origCopy(curView);
-                        std::u16string zhCopy = zhText;
+                        std::u16string_view zhView = hitTable->ValView(*hitSlot);
+                        std::u16string zhCopy(zhView);
                         TrackTmpObject(self, std::move(origCopy), objName, std::move(zhCopy));
 
-                        if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
-                            IsZhCnActiveFast() &&
-                            zhText.size() <= static_cast<size_t>(INT32_MAX)) {
-                            LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
-                            if (hits <= 20) {
-                                std::string n8 = Utf16ToUtf8Preview(
-                                    reinterpret_cast<const uint16_t*>(objName.data()),
-                                    static_cast<int32_t>(objName.size()), 32);
-                                std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
-                                std::string z8 = Utf16ToUtf8Preview(
-                                    reinterpret_cast<const uint16_t*>(zhText.data()),
-                                    static_cast<int32_t>(zhText.size()), 48);
-                                LogLine("[UI-TMP set_text] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"",
-                                        hits, n8.c_str(), o8.c_str(), z8.c_str());
+                        if (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0 && IsZhCnActiveFast()) {
+                            if (__atomic_load_n(&g_tmpHitLogCount, __ATOMIC_RELAXED) < 20) {
+                                LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
+                                if (hits <= 20) {
+                                    std::string n8 = Utf16ToUtf8Preview(
+                                        reinterpret_cast<const uint16_t*>(objName.data()),
+                                        static_cast<int32_t>(objName.size()), 32);
+                                    std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
+                                    std::string z8 = Utf16ToUtf8Preview(
+                                        reinterpret_cast<const uint16_t*>(zhView.data()),
+                                        static_cast<int32_t>(zhView.size()), 48);
+                                    LogLine("[UI-TMP set_text] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"",
+                                            hits, n8.c_str(), o8.c_str(), z8.c_str());
+                                }
                             }
-                            Il2CppString* rep = g_il2cpp.string_new_utf16(
-                                reinterpret_cast<const uint16_t*>(zhText.data()),
-                                static_cast<int32_t>(zhText.size()));
+                            Il2CppString* rep = GetOrCreateCachedString(snap, *hitTable, hitSlot);
                             LONG tid = static_cast<LONG>(GetCurrentThreadId());
-                            InterlockedExchange(&g_applyTmpThreadId, tid);
+                            __atomic_store_n(&g_applyTmpThreadId, tid, __ATOMIC_RELEASE);
                             g_origTmpSetText(self, rep ? rep : value, method);
-                            InterlockedExchange(&g_applyTmpThreadId, 0);
+                            __atomic_store_n(&g_applyTmpThreadId, 0, __ATOMIC_RELEASE);
                             return;
                         }
                         g_origTmpSetText(self, value, method);
                         return;
                     }
                 }
-            } else if (IsTrackedTmpSameZh(self, curView)) {
-                g_origTmpSetText(self, value, method);
-                return;
             }
         }
     }
 
-    UntrackTmpIfPresent(self);
+    if (MaybeTrackedTmp(self)) {
+        HandleNonCandidateTrackedTmp(self, curView);
+    }
     g_origTmpSetText(self, value, method);
 }
 
 void Hook_TmpOnDestroy(void* self, const MethodInfo* method) {
-    UntrackTmpIfPresent(self);
+    if (MaybeTrackedTmp(self)) {
+        UntrackTmpIfPresent(self);
+    }
     g_origTmpOnDestroy(self, method);
 }
 
@@ -1970,7 +2360,7 @@ void InvokeRefreshBindings() {
         return;
     }
     DWORD curTid = GetCurrentThreadId();
-    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_ACQUIRE));
     if (mainTid != 0 && curTid != mainTid) {
         return;
     }
@@ -1989,10 +2379,17 @@ void InvokeRefreshBindings() {
             return;
         }
     }
+    LARGE_INTEGER qpcStart{}, qpcEnd{}, qpcFreq{};
+    QueryPerformanceCounter(&qpcStart);
     Il2CppObject* exc = nullptr;
     g_il2cpp.runtime_invoke(target, isStatic ? nullptr : sys, nullptr, &exc);
-    LogLineFlush("[Refresh] Invoked %s (static=%d, inst=%p), exc=%p",
-                 g_il2cpp.method_get_name(target), isStatic ? 1 : 0, sys, exc);
+    QueryPerformanceCounter(&qpcEnd);
+    QueryPerformanceFrequency(&qpcFreq);
+    double ms = qpcFreq.QuadPart > 0
+        ? (static_cast<double>(qpcEnd.QuadPart - qpcStart.QuadPart) * 1000.0 / static_cast<double>(qpcFreq.QuadPart))
+        : 0.0;
+    LogLine("[Refresh] Invoked %s (static=%d, inst=%p), exc=%p (%.2fms)",
+            g_il2cpp.method_get_name(target), isStatic ? 1 : 0, sys, exc, ms);
 }
 
 // ----------------------------------------------------------------------------
@@ -2028,11 +2425,11 @@ bool EnsureUser32Api() {
 
 LRESULT CALLBACK HookedWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     if (msg == WM_KEYDOWN && (lParam & (1LL << 30)) == 0 &&
-        InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0) {
+        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
         if (wParam == VK_F8) {
             LONG next = InterlockedXor(&g_enabled, 1) ^ 1;
-            InterlockedExchange(&g_pendingF8Log, next + 1);
-            InterlockedExchange(&g_pendingRefresh, 1);
+            __atomic_store_n(&g_pendingF8Log, next + 1, __ATOMIC_RELEASE);
+            __atomic_fetch_or(&g_pendingRefresh, kPendingRefreshBindings | kPendingRefreshTmp, __ATOMIC_RELEASE);
         } else if (wParam == VK_F9) {
             if (InterlockedCompareExchange(&g_reloadInFlight, 1, 0) == 0) {
                 HANDLE hThread = CreateThread(nullptr, 0, ReloadJsonWorkerThread, nullptr, 0, nullptr);
@@ -2043,7 +2440,7 @@ LRESULT CALLBACK HookedWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam
                         CloseHandle(prev);
                     }
                 } else {
-                    InterlockedExchange(&g_reloadInFlight, 0);
+                    __atomic_store_n(&g_reloadInFlight, 0, __ATOMIC_RELEASE);
                 }
             }
         }
@@ -2083,26 +2480,27 @@ BOOL CALLBACK EnumThreadWinProc(HWND hwnd, LPARAM lParam) {
 }
 
 void TryAttachWindowHotkeyHookOnMainThread() {
-    if (InterlockedCompareExchange(&g_wndProcAttached, 0, 0) != 0) {
+    if (__atomic_load_n(&g_wndProcAttached, __ATOMIC_RELAXED) != 0) {
         return;
     }
-    LONG attempts = InterlockedCompareExchange(&g_wndProbeAttempts, 0, 0);
+    LONG attempts = __atomic_load_n(&g_wndProbeAttempts, __ATOMIC_RELAXED);
     if (attempts >= 120) {
+        __atomic_store_n(&g_wndProcAttached, 2, __ATOMIC_RELEASE);
         return;
     }
     ULONGLONG now = GetTickCount64();
-    LONG64 lastTick = InterlockedCompareExchange64(&g_lastWndProbeTick, 0, 0);
+    LONG64 lastTick = __atomic_load_n(&g_lastWndProbeTick, __ATOMIC_RELAXED);
     if (lastTick != 0 && now >= static_cast<ULONGLONG>(lastTick) &&
         (now - static_cast<ULONGLONG>(lastTick)) < 250ULL) {
         return;
     }
-    InterlockedExchange64(&g_lastWndProbeTick, static_cast<LONG64>(now));
+    __atomic_store_n(&g_lastWndProbeTick, static_cast<LONG64>(now), __ATOMIC_RELAXED);
     attempts = InterlockedIncrement(&g_wndProbeAttempts);
 
     if (!EnsureUser32Api()) {
         return;
     }
-    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_ACQUIRE));
     if (mainTid == 0) {
         return;
     }
@@ -2111,6 +2509,7 @@ void TryAttachWindowHotkeyHookOnMainThread() {
     HWND hwnd = ctx.unityWnd;
     if (!hwnd) {
         if (attempts == 120) {
+            __atomic_store_n(&g_wndProcAttached, 2, __ATOMIC_RELEASE);
             LogLineFlush("[Window] Warning: UnityWndClass not found on main thread; hotkeys unavailable");
         }
         return;
@@ -2118,7 +2517,7 @@ void TryAttachWindowHotkeyHookOnMainThread() {
 
     LONG_PTR currentProc = g_user32.get_window_long_ptr_w(hwnd, GWLP_WNDPROC);
     if (currentProc == reinterpret_cast<LONG_PTR>(HookedWndProc)) {
-        InterlockedExchange(&g_wndProcAttached, 1);
+        __atomic_store_n(&g_wndProcAttached, 1, __ATOMIC_RELEASE);
         return;
     }
 
@@ -2135,7 +2534,7 @@ void TryAttachWindowHotkeyHookOnMainThread() {
         InterlockedExchangePointer(
             reinterpret_cast<PVOID volatile*>(&g_gameHwnd),
             reinterpret_cast<PVOID>(hwnd));
-        InterlockedExchange(&g_wndProcAttached, 1);
+        __atomic_store_n(&g_wndProcAttached, 1, __ATOMIC_RELEASE);
         LogLineFlush("[Window] Subclassed UnityWndClass HWND=%p on main thread for F8/F9 hotkeys", hwnd);
     }
 }
@@ -2145,25 +2544,37 @@ void DrainPendingMainThreadActions() {
         return;
     }
 
-    LONG f8Log = InterlockedExchange(&g_pendingF8Log, 0);
+    LONG f8Log = __atomic_exchange_n(&g_pendingF8Log, 0, __ATOMIC_ACQ_REL);
     if (f8Log != 0) {
-        LogLineFlush("[Hotkey F8] Patch enabled = %ld", f8Log - 1);
+        LogLine("[Hotkey F8] Patch enabled = %ld", f8Log - 1);
     }
 
-    if (InterlockedCompareExchange(&g_pendingRefresh, 0, 1) == 1) {
+    LONG refreshFlags = __atomic_exchange_n(&g_pendingRefresh, 0, __ATOMIC_ACQ_REL);
+    if (refreshFlags & kPendingRefreshSwapSnapshot) {
+        PatchSnapshot* staged = __atomic_exchange_n(&g_stagedSnapshot, nullptr, __ATOMIC_ACQ_REL);
+        if (staged) {
+            __atomic_store_n(&g_activeSnapshot, staged, __ATOMIC_RELEASE);
+            __atomic_store_n(
+                &g_patchEntryTotal,
+                static_cast<LONG>(staged->totalEntries > 0x7FFFFFFFull ? 0x7FFFFFFFull : staged->totalEntries),
+                __ATOMIC_RELEASE);
+        }
+    }
+    if (refreshFlags & kPendingRefreshBindings) {
         InvokeRefreshBindings();
-        RefreshTrackedTmpTexts();
-        FlushLogFile();
+    }
+    if (refreshFlags & kPendingRefreshTmp) {
+        RefreshTrackedTmpTexts((refreshFlags & kPendingRefreshTmpRelookup) != 0);
     }
 
-    InterlockedExchange(&g_inMainDrain, 0);
+    __atomic_store_n(&g_inMainDrain, 0, __ATOMIC_RELEASE);
 }
 
 void OnMainThreadMessagePumpTick() {
-    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0) {
         return;
     }
-    if (InterlockedCompareExchange(&g_il2cppInitDone, 0, 0) == 0) {
+    if (__atomic_load_n(&g_il2cppInitDone, __ATOMIC_ACQUIRE) == 0) {
         HMODULE ga = GetModuleHandleW(L"GameAssembly.dll");
         if (ga) {
             auto domGet = reinterpret_cast<FnDomainGet>(GetProcAddress(ga, "il2cpp_domain_get"));
@@ -2175,8 +2586,13 @@ void OnMainThreadMessagePumpTick() {
         }
         return;
     }
-    TryAttachWindowHotkeyHookOnMainThread();
-    DrainPendingMainThreadActions();
+    if (__atomic_load_n(&g_wndProcAttached, __ATOMIC_RELAXED) == 0) {
+        TryAttachWindowHotkeyHookOnMainThread();
+    }
+    if ((__atomic_load_n(&g_pendingF8Log, __ATOMIC_RELAXED) |
+         __atomic_load_n(&g_pendingRefresh, __ATOMIC_RELAXED)) != 0) {
+        DrainPendingMainThreadActions();
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -2187,7 +2603,7 @@ BOOL WINAPI Hook_PeekMessageW(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT w
     FnPeekMessageW orig = reinterpret_cast<FnPeekMessageW>(
         __atomic_load_n(&g_origPeekMessageW, __ATOMIC_ACQUIRE));
     BOOL res = orig ? orig(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg) : FALSE;
-    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_RELAXED));
     if (mainTid == 0 || GetCurrentThreadId() == mainTid) {
         OnMainThreadMessagePumpTick();
     }
@@ -2198,7 +2614,7 @@ BOOL WINAPI Hook_PeekMessageA(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT w
     FnPeekMessageA orig = reinterpret_cast<FnPeekMessageA>(
         __atomic_load_n(&g_origPeekMessageA, __ATOMIC_ACQUIRE));
     BOOL res = orig ? orig(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg) : FALSE;
-    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_RELAXED));
     if (mainTid == 0 || GetCurrentThreadId() == mainTid) {
         OnMainThreadMessagePumpTick();
     }
@@ -2209,7 +2625,7 @@ BOOL WINAPI Hook_GetMessageW(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wM
     FnGetMessageW orig = reinterpret_cast<FnGetMessageW>(
         __atomic_load_n(&g_origGetMessageW, __ATOMIC_ACQUIRE));
     BOOL res = orig ? orig(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax) : FALSE;
-    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_RELAXED));
     if (mainTid == 0 || GetCurrentThreadId() == mainTid) {
         OnMainThreadMessagePumpTick();
     }
@@ -2563,7 +2979,7 @@ void InstallBootstrapIatHooks() {
     }
 }
 
-void RestoreAllIatHooks() {
+void RestoreLoaderIatHooks() {
     IatPatchEntry loaderEntries[] = {
         {"LoadLibraryW", reinterpret_cast<PVOID>(&Hook_LoadLibraryW), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryW), false},
         {"LoadLibraryExW", reinterpret_cast<PVOID>(&Hook_LoadLibraryExW), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryExW), false},
@@ -2571,18 +2987,24 @@ void RestoreAllIatHooks() {
         {"LoadLibraryExA", reinterpret_cast<PVOID>(&Hook_LoadLibraryExA), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryExA), false},
         {"GetProcAddress", reinterpret_cast<PVOID>(&Hook_GetProcAddress), reinterpret_cast<PVOID volatile*>(&g_origGetProcAddress), false},
     };
+    if (HMODULE up = GetModuleHandleW(L"UnityPlayer.dll")) {
+        RestoreModuleIat(up, IsLoaderDllName, loaderEntries, sizeof(loaderEntries) / sizeof(loaderEntries[0]));
+    }
+    if (HMODULE exe = GetModuleHandleW(nullptr)) {
+        RestoreModuleIat(exe, IsLoaderDllName, loaderEntries, sizeof(loaderEntries) / sizeof(loaderEntries[0]));
+    }
+}
+
+void RestoreAllIatHooks() {
     IatPatchEntry msgEntries[] = {
         {"PeekMessageW", reinterpret_cast<PVOID>(&Hook_PeekMessageW), reinterpret_cast<PVOID volatile*>(&g_origPeekMessageW), false},
         {"PeekMessageA", reinterpret_cast<PVOID>(&Hook_PeekMessageA), reinterpret_cast<PVOID volatile*>(&g_origPeekMessageA), false},
         {"GetMessageW", reinterpret_cast<PVOID>(&Hook_GetMessageW), reinterpret_cast<PVOID volatile*>(&g_origGetMessageW), false},
     };
 
+    RestoreLoaderIatHooks();
     if (HMODULE up = GetModuleHandleW(L"UnityPlayer.dll")) {
-        RestoreModuleIat(up, IsLoaderDllName, loaderEntries, sizeof(loaderEntries) / sizeof(loaderEntries[0]));
         RestoreModuleIat(up, IsUser32DllName, msgEntries, sizeof(msgEntries) / sizeof(msgEntries[0]));
-    }
-    if (HMODULE exe = GetModuleHandleW(nullptr)) {
-        RestoreModuleIat(exe, IsLoaderDllName, loaderEntries, sizeof(loaderEntries) / sizeof(loaderEntries[0]));
     }
 }
 
@@ -2642,9 +3064,10 @@ void OnIl2CppInitializedOnMainThread() {
     LogLine("[Init] MainThread=%lu Domain=%p GCIncremental=%d",
             static_cast<unsigned long>(GetCurrentThreadId()), g_domain, incGc);
 
-    LONG entryCount = InterlockedCompareExchange(&g_patchEntryTotal, 0, 0);
+    LONG entryCount = __atomic_load_n(&g_patchEntryTotal, __ATOMIC_ACQUIRE);
     if (entryCount <= 0) {
         LogLineFlush("[Init] WARNING: 0 patch entries loaded (missing or corrupt JSON); skipping game hooks (mod inactive)");
+        RestoreLoaderIatHooks();
         return;
     }
 
@@ -2851,10 +3274,8 @@ void OnIl2CppInitializedOnMainThread() {
     }
 
     if (assetCls && g_unityObjCachedPtrOffset >= 0 && g_objGetNamePtr) {
-        bool hasTextAssets = false;
-        AcquireSRWLockShared(&g_tableLock);
-        hasTextAssets = (g_state && !g_state->tables.textAssets.empty());
-        ReleaseSRWLockShared(&g_tableLock);
+        PatchSnapshot* initSnap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
+        bool hasTextAssets = (initSnap && !initSnap->textAssets.Empty());
 
         if (hasTextAssets) {
             void* iter = nullptr;
@@ -2987,6 +3408,7 @@ void OnIl2CppInitializedOnMainThread() {
         if (HMODULE up = GetModuleHandleW(L"UnityPlayer.dll")) {
             InstallUnityPlayerMessagePumpIatHooks(up);
         }
+        RestoreLoaderIatHooks();
         LogLineFlush("[Init] Ready on main thread. Press F8 to toggle vanilla/patched CN, F9 to hot-reload JSON.");
     } else {
         LogLineFlush("[MinHook] WARNING: 0 hooks created! Dumping diagnostics:");
@@ -2996,6 +3418,7 @@ void OnIl2CppInitializedOnMainThread() {
         InspectAndLogClassMethods(msgCls, "LocalizedMessage");
         InspectAndLogClassMethods(sysCls, "LocalizationSystem");
         InspectAndLogClassMethods(assetCls, "LocalizedTextAsset");
+        RestoreLoaderIatHooks();
         FlushLogFile();
     }
 }
@@ -3062,16 +3485,39 @@ extern "C" void NrfwPatchStop(BOOL processTerminating) {
         g_vehHandle = nullptr;
     }
 
-    if (g_state && g_il2cpp.gchandle_free) {
-        AcquireSRWLockExclusive(&g_tmpTrackLock);
-        for (const auto& kv : g_state->trackedTmp) {
-            if (kv.second.weakHandle) {
-                g_il2cpp.gchandle_free(kv.second.weakHandle);
+    if (g_state) {
+        __atomic_store_n(&g_activeSnapshot, nullptr, __ATOMIC_RELEASE);
+        __atomic_store_n(&g_stagedSnapshot, nullptr, __ATOMIC_RELEASE);
+
+        if (g_il2cpp.gchandle_free) {
+            AcquireSRWLockExclusive(&g_tmpTrackLock);
+            for (const auto& kv : g_state->trackedTmp) {
+                if (kv.second.weakHandle) {
+                    g_il2cpp.gchandle_free(kv.second.weakHandle);
+                }
+            }
+            g_state->trackedTmp.clear();
+            RebuildTrackedTmpBloomLocked();
+            __atomic_store_n(&g_trackedTmpCount, 0, __ATOMIC_RELEASE);
+            ReleaseSRWLockExclusive(&g_tmpTrackLock);
+        }
+
+        AcquireSRWLockExclusive(&g_snapshotListLock);
+        for (PatchSnapshot* snap : g_state->allSnapshots) {
+            if (snap) {
+                if (g_il2cpp.gchandle_free) {
+                    for (uintptr_t h : snap->cachedGcHandles) {
+                        if (h) {
+                            g_il2cpp.gchandle_free(h);
+                        }
+                    }
+                }
+                snap->cachedGcHandles.clear();
+                delete snap;
             }
         }
-        g_state->trackedTmp.clear();
-        InterlockedExchange(&g_trackedTmpCount, 0);
-        ReleaseSRWLockExclusive(&g_tmpTrackLock);
+        g_state->allSnapshots.clear();
+        ReleaseSRWLockExclusive(&g_snapshotListLock);
     }
 
     AcquireSRWLockExclusive(&g_logLock);

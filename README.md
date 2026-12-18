@@ -6,13 +6,13 @@
 > - **旧公测 (`kb/old_beta`)**：当前已安装的老测试/抢先体验客户端（`D:\SteamLibrary\steamapps\common\NoRestForTheWicked`），所有读取严格只读。
 > - **Open Beta (`kb/patches/open_beta`)**：18 号上线的新独立测试客户端，两者在 Steam 中并存。
 
-## v0.2.7 独立汉化补丁（免 MelonLoader / 零依赖 · 支持 Steam Deck / Proton）
+## v0.2.8 独立汉化补丁（免 MelonLoader / 零依赖 · 支持 Steam Deck / Proton）
 
 面向普通玩家提供纯原生 `version.dll` 代理方案，**无需安装 MelonLoader、不联网下载任何运行库**（仅适用于 Steam **Open Beta 联机公测版 BuildID 36789+**）：
 
 - **覆盖范围**：收录针对 Open Beta 的 **`1,985` 条精选 `LocalizedMessage` 纠错与补全**（含试炼波次 `Wave → 波次` 等）、**`2` 项长文本资源 (`LocalizedTextAsset`)**，并额外修复 **`65` 处官方 UI 预制体漏绑多语言组件的硬编码英文**（`50` 条通用文本 + `15` 条控件名精确限定规则，覆盖 `FARMING → 农耕`、`Filter: → 筛选：全部`、`CLAIM → 领取`、塞利姆核心、试炼、交易与主菜单等）。
-- **底层稳定性与零开销热路径**：主线程 `il2cpp_init[_utf16]` 同步初始化消除启动 `Fatal error in GC` 崩溃、64 位 `Il2CppGCHandle` 弱引用与 `VirtualQuery` 防野指针保护、无锁 `KernelBase` + 系统目录 `version.dll` 转发与自递归保护、C++20 `u16string_view` 透明查找、`FastRejectUiText` 前置过滤与 `set_ActiveLanguage` 去重，并内置 Wine/Proton 与错版启动诊断日志。
-- **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.2.7_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到游戏根目录（`NoRestForTheWicked.exe` 同级目录），游戏内语言选择**简体中文**即可生效。
+- **无锁底层架构与零开销热路径**：采用无锁不可变扁平表 (`PatchSnapshot` + `FlatU16Table`) 与 `il2cpp_gchandle_new` 强引用 `Il2CppString*` 槽位缓存，热路径零 `VirtualQuery`、零 `SRWLOCK`、零重复 GC 分配、零主线程 `FlushFileBuffers`；值优先 TMP 位图快筛 + 256 位无锁 Bloom 过滤；主线程 `il2cpp_init[_utf16]` 同步初始化消除启动 `Fatal error in GC` 崩溃，并在 `il2cpp_init` 后还原加载器 IAT 钩子；完整保留无锁 `KernelBase` + 系统目录 `version.dll` 转发与自递归保护，以及 Wine/Proton 与错版启动诊断日志。
+- **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.2.8_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到游戏根目录（`NoRestForTheWicked.exe` 同级目录），游戏内语言选择**简体中文**即可生效。
 - **Steam Deck / Linux (Proton)**：同样将上述两文件复制到 Open Beta 游戏根目录，并在 Steam **属性 -> 通用 -> 启动选项** 中填入 `WINEDLLOVERRIDES="version=n,b" %command%`（仅适用于 Open Beta BuildID 36789+）。
 - **游戏内快捷键与切语言联动**：
   - **`F8`**：实时切换「官方原版简中 / 优化汉化补丁」并立即刷新界面（含硬编码 UI 双向同步切换）。
