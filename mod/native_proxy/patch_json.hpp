@@ -6,6 +6,7 @@
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 
 namespace nrfw {
 
@@ -36,20 +37,22 @@ struct PatchTables {
 namespace detail {
 
 inline void AppendUtf8CodepointToUtf16(uint32_t cp, std::u16string& out) {
-    if (cp <= 0xFFFFu) {
+    if ((cp >= 0xD800u && cp <= 0xDFFFu) || cp > 0x10FFFFu) {
+        out.push_back(static_cast<char16_t>(0xFFFDu));
+    } else if (cp <= 0xFFFFu) {
         out.push_back(static_cast<char16_t>(cp));
-    } else if (cp <= 0x10FFFFu) {
+    } else {
         cp -= 0x10000u;
         out.push_back(static_cast<char16_t>(0xD800u + (cp >> 10)));
         out.push_back(static_cast<char16_t>(0xDC00u + (cp & 0x3FFu)));
-    } else {
-        out.push_back(static_cast<char16_t>(0xFFFDu));
     }
 }
 
-inline std::u16string Utf8ToUtf16(const std::string& utf8) {
-    std::u16string out;
-    out.reserve(utf8.size());
+inline void Utf8ToUtf16(std::string_view utf8, std::u16string& out) {
+    out.clear();
+    if (out.capacity() < utf8.size()) {
+        out.reserve(utf8.size());
+    }
     const size_t n = utf8.size();
     size_t i = 0;
     while (i < n) {
@@ -57,22 +60,103 @@ inline std::u16string Utf8ToUtf16(const std::string& utf8) {
         if (c0 < 0x80u) {
             out.push_back(static_cast<char16_t>(c0));
             ++i;
-        } else if ((c0 & 0xE0u) == 0xC0u && i + 1 < n) {
+        } else if (c0 >= 0xC2u && c0 <= 0xDFu) {
+            if (i + 1 >= n) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                ++i;
+                break;
+            }
             uint8_t c1 = static_cast<uint8_t>(utf8[i + 1]);
-            uint32_t cp = ((c0 & 0x1Fu) << 6) | (c1 & 0x3Fu);
+            if ((c1 & 0xC0u) != 0x80u) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                ++i;
+                continue;
+            }
+            uint32_t cp = (static_cast<uint32_t>(c0 & 0x1Fu) << 6) | static_cast<uint32_t>(c1 & 0x3Fu);
             AppendUtf8CodepointToUtf16(cp, out);
             i += 2;
-        } else if ((c0 & 0xF0u) == 0xE0u && i + 2 < n) {
+        } else if (c0 >= 0xE0u && c0 <= 0xEFu) {
+            if (i + 1 >= n) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                ++i;
+                break;
+            }
             uint8_t c1 = static_cast<uint8_t>(utf8[i + 1]);
+            bool c1Valid = false;
+            if (c0 == 0xE0u) {
+                c1Valid = (c1 >= 0xA0u && c1 <= 0xBFu);
+            } else if (c0 == 0xEDu) {
+                c1Valid = (c1 >= 0x80u && c1 <= 0x9Fu);
+            } else {
+                c1Valid = (c1 >= 0x80u && c1 <= 0xBFu);
+            }
+            if (!c1Valid) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                ++i;
+                continue;
+            }
+            if (i + 2 >= n) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                i += 2;
+                break;
+            }
             uint8_t c2 = static_cast<uint8_t>(utf8[i + 2]);
-            uint32_t cp = ((c0 & 0x0Fu) << 12) | ((c1 & 0x3Fu) << 6) | (c2 & 0x3Fu);
+            if ((c2 & 0xC0u) != 0x80u) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                i += 2;
+                continue;
+            }
+            uint32_t cp = (static_cast<uint32_t>(c0 & 0x0Fu) << 12) |
+                          (static_cast<uint32_t>(c1 & 0x3Fu) << 6) |
+                          static_cast<uint32_t>(c2 & 0x3Fu);
             AppendUtf8CodepointToUtf16(cp, out);
             i += 3;
-        } else if ((c0 & 0xF8u) == 0xF0u && i + 3 < n) {
+        } else if (c0 >= 0xF0u && c0 <= 0xF4u) {
+            if (i + 1 >= n) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                ++i;
+                break;
+            }
             uint8_t c1 = static_cast<uint8_t>(utf8[i + 1]);
+            bool c1Valid = false;
+            if (c0 == 0xF0u) {
+                c1Valid = (c1 >= 0x90u && c1 <= 0xBFu);
+            } else if (c0 == 0xF4u) {
+                c1Valid = (c1 >= 0x80u && c1 <= 0x8Fu);
+            } else {
+                c1Valid = (c1 >= 0x80u && c1 <= 0xBFu);
+            }
+            if (!c1Valid) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                ++i;
+                continue;
+            }
+            if (i + 2 >= n) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                i += 2;
+                break;
+            }
             uint8_t c2 = static_cast<uint8_t>(utf8[i + 2]);
+            if ((c2 & 0xC0u) != 0x80u) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                i += 2;
+                continue;
+            }
+            if (i + 3 >= n) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                i += 3;
+                break;
+            }
             uint8_t c3 = static_cast<uint8_t>(utf8[i + 3]);
-            uint32_t cp = ((c0 & 0x07u) << 18) | ((c1 & 0x3Fu) << 12) | ((c2 & 0x3Fu) << 6) | (c3 & 0x3Fu);
+            if ((c3 & 0xC0u) != 0x80u) {
+                out.push_back(static_cast<char16_t>(0xFFFDu));
+                i += 3;
+                continue;
+            }
+            uint32_t cp = (static_cast<uint32_t>(c0 & 0x07u) << 18) |
+                          (static_cast<uint32_t>(c1 & 0x3Fu) << 12) |
+                          (static_cast<uint32_t>(c2 & 0x3Fu) << 6) |
+                          static_cast<uint32_t>(c3 & 0x3Fu);
             AppendUtf8CodepointToUtf16(cp, out);
             i += 4;
         } else {
@@ -80,16 +164,29 @@ inline std::u16string Utf8ToUtf16(const std::string& utf8) {
             ++i;
         }
     }
+}
+
+inline std::u16string Utf8ToUtf16(const std::string& utf8) {
+    std::u16string out;
+    Utf8ToUtf16(std::string_view(utf8), out);
     return out;
 }
 
 class JsonCursor {
 public:
-    JsonCursor(const char* data, size_t size) : p_(data), end_(data + size) {
-        if (size >= 3 && static_cast<uint8_t>(p_[0]) == 0xEF &&
+    static constexpr int kMaxDepth = 256;
+
+    JsonCursor(const char* data, size_t size)
+        : p_(data && size > 0 ? data : nullptr),
+          end_(data && size > 0 ? data + size : nullptr) {
+        if (p_ && size >= 3 && static_cast<uint8_t>(p_[0]) == 0xEF &&
             static_cast<uint8_t>(p_[1]) == 0xBB && static_cast<uint8_t>(p_[2]) == 0xBF) {
             p_ += 3;
         }
+    }
+
+    bool AtEnd() const {
+        return p_ == end_;
     }
 
     void SkipWs() {
@@ -171,6 +268,9 @@ public:
             if (c == '"') {
                 return true;
             }
+            if (static_cast<uint8_t>(c) < 0x20u) {
+                return false;
+            }
             if (c == '\\') {
                 if (p_ >= end_) {
                     return false;
@@ -190,17 +290,20 @@ public:
                         if (!ParseHex4(u1)) {
                             return false;
                         }
-                        if (u1 >= 0xD800u && u1 <= 0xDBFFu && p_ + 6 <= end_ && p_[0] == '\\' && p_[1] == 'u') {
-                            const char* saved = p_;
+                        if (u1 >= 0xDC00u && u1 <= 0xDFFFu) {
+                            return false;
+                        }
+                        if (u1 >= 0xD800u && u1 <= 0xDBFFu) {
+                            if (p_ + 6 > end_ || p_[0] != '\\' || p_[1] != 'u') {
+                                return false;
+                            }
                             p_ += 2;
                             uint16_t u2 = 0;
-                            if (ParseHex4(u2) && u2 >= 0xDC00u && u2 <= 0xDFFFu) {
-                                uint32_t cp = 0x10000u + (((u1 - 0xD800u) << 10) | (u2 - 0xDC00u));
-                                AppendCodepointUtf8(cp, out);
-                            } else {
-                                p_ = saved;
-                                AppendCodepointUtf8(u1, out);
+                            if (!ParseHex4(u2) || u2 < 0xDC00u || u2 > 0xDFFFu) {
+                                return false;
                             }
+                            uint32_t cp = 0x10000u + (((u1 - 0xD800u) << 10) | (u2 - 0xDC00u));
+                            AppendCodepointUtf8(cp, out);
                         } else {
                             AppendCodepointUtf8(u1, out);
                         }
@@ -216,7 +319,10 @@ public:
         return false;
     }
 
-    bool SkipValue() {
+    bool SkipValue(int depth = 0) {
+        if (depth >= kMaxDepth) {
+            return false;
+        }
         SkipWs();
         if (p_ >= end_) {
             return false;
@@ -236,7 +342,7 @@ public:
             while (true) {
                 if (!ParseStringUtf8(key)) return false;
                 if (!Consume(':')) return false;
-                if (!SkipValue()) return false;
+                if (!SkipValue(depth + 1)) return false;
                 char next = Peek();
                 if (next == ',') {
                     ++p_;
@@ -256,7 +362,7 @@ public:
                 return true;
             }
             while (true) {
-                if (!SkipValue()) return false;
+                if (!SkipValue(depth + 1)) return false;
                 char next = Peek();
                 if (next == ',') {
                     ++p_;
@@ -301,7 +407,7 @@ public:
         return false;
     }
 
-    bool ParseStringMap(U16Map& outMap) {
+    bool ParseStringMap(U16Map& outMap, int depth = 1) {
         if (!Consume('{')) {
             return false;
         }
@@ -311,16 +417,22 @@ public:
         }
         std::string keyUtf8;
         std::string valUtf8;
+        std::u16string keyU16;
+        std::u16string valU16;
         while (true) {
             if (!ParseStringUtf8(keyUtf8)) return false;
             if (!Consume(':')) return false;
             if (Peek() == '"') {
                 if (!ParseStringUtf8(valUtf8)) return false;
                 if (!keyUtf8.empty() && !valUtf8.empty()) {
-                    outMap[Utf8ToUtf16(keyUtf8)] = Utf8ToUtf16(valUtf8);
+                    Utf8ToUtf16(keyUtf8, keyU16);
+                    Utf8ToUtf16(valUtf8, valU16);
+                    if (!keyU16.empty() && !valU16.empty()) {
+                        outMap.insert_or_assign(std::move(keyU16), std::move(valU16));
+                    }
                 }
             } else {
-                if (!SkipValue()) return false;
+                if (!SkipValue(depth + 1)) return false;
             }
             char next = Peek();
             if (next == ',') {
@@ -348,12 +460,20 @@ inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& ou
     out.byUiText.clear();
     out.byUiNamedText.clear();
 
+    if (!data || size == 0) {
+        return false;
+    }
+
     detail::JsonCursor cur(data, size);
     if (!cur.Consume('{')) {
         return false;
     }
     if (cur.Peek() == '}') {
-        return true;
+        if (!cur.Consume('}')) {
+            return false;
+        }
+        cur.SkipWs();
+        return cur.AtEnd();
     }
 
     std::string key;
@@ -365,23 +485,23 @@ inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& ou
             return false;
         }
         if (key == "by_id") {
-            if (!cur.ParseStringMap(out.byId)) {
+            if (!cur.ParseStringMap(out.byId, 1)) {
                 return false;
             }
         } else if (key == "text_assets") {
-            if (!cur.ParseStringMap(out.textAssets)) {
+            if (!cur.ParseStringMap(out.textAssets, 1)) {
                 return false;
             }
         } else if (key == "by_ui_text") {
-            if (!cur.ParseStringMap(out.byUiText)) {
+            if (!cur.ParseStringMap(out.byUiText, 1)) {
                 return false;
             }
         } else if (key == "by_ui_named_text") {
-            if (!cur.ParseStringMap(out.byUiNamedText)) {
+            if (!cur.ParseStringMap(out.byUiNamedText, 1)) {
                 return false;
             }
         } else {
-            if (!cur.SkipValue()) {
+            if (!cur.SkipValue(1)) {
                 return false;
             }
         }
@@ -391,7 +511,11 @@ inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& ou
             continue;
         }
         if (next == '}') {
-            return true;
+            if (!cur.Consume('}')) {
+                return false;
+            }
+            cur.SkipWs();
+            return cur.AtEnd();
         }
         return false;
     }

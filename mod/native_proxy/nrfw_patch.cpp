@@ -4,17 +4,31 @@
 #include <cstdarg>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include <new>
 #include <string>
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 #include "MinHook.h"
 #include "patch_json.hpp"
 
 namespace {
+
+constexpr const char* kProxyVersion = "v0.2.7-standalone";
+
+constexpr uint32_t kMethodAttrStatic = 0x0010u;
+constexpr uint32_t kFieldAttrStatic = 0x0010u;
+constexpr uint32_t kFieldAttrLiteral = 0x0040u;
+constexpr int kIl2CppTypeString = 0x0E;
+
+#ifndef LOAD_LIBRARY_SEARCH_SYSTEM32
+#define LOAD_LIBRARY_SEARCH_SYSTEM32 0x00000800
+#endif
 
 // Opaque IL2CPP handles
 struct Il2CppDomain;
@@ -23,6 +37,7 @@ struct Il2CppImage;
 struct Il2CppClass;
 struct Il2CppObject;
 struct Il2CppString;
+struct Il2CppType;
 struct MethodInfo;
 struct FieldInfo;
 
@@ -31,24 +46,34 @@ using FnDomainGetAssemblies = const Il2CppAssembly** (*)(const Il2CppDomain*, si
 using FnAssemblyGetImage = const Il2CppImage* (*)(const Il2CppAssembly*);
 using FnImageGetName = const char* (*)(const Il2CppImage*);
 using FnClassFromName = Il2CppClass* (*)(const Il2CppImage*, const char*, const char*);
+using FnClassGetParent = Il2CppClass* (*)(Il2CppClass*);
 using FnClassGetMethods = const MethodInfo* (*)(Il2CppClass*, void**);
 using FnClassGetFields = FieldInfo* (*)(Il2CppClass*, void**);
 using FnClassGetFieldFromName = FieldInfo* (*)(Il2CppClass*, const char*);
 using FnClassIsValuetype = bool (*)(const Il2CppClass*);
+using FnClassValueSize = int32_t (*)(Il2CppClass*, uint32_t*);
 using FnFieldGetName = const char* (*)(FieldInfo*);
 using FnFieldGetOffset = size_t (*)(FieldInfo*);
+using FnFieldGetFlags = int32_t (*)(FieldInfo*);
+using FnFieldGetType = const Il2CppType* (*)(FieldInfo*);
 using FnFieldStaticGetValue = void (*)(FieldInfo*, void*);
+using FnTypeGetType = int (*)(const Il2CppType*);
 using FnMethodGetName = const char* (*)(const MethodInfo*);
 using FnMethodGetFlags = uint32_t (*)(const MethodInfo*, uint32_t*);
 using FnMethodGetParamCount = uint32_t (*)(const MethodInfo*);
+using FnMethodGetParam = const Il2CppType* (*)(const MethodInfo*, uint32_t);
 using FnMethodGetParamName = const char* (*)(const MethodInfo*, uint32_t);
+using FnMethodGetReturnType = const Il2CppType* (*)(const MethodInfo*);
 using FnStringChars = const uint16_t* (*)(Il2CppString*);
 using FnStringLength = int32_t (*)(Il2CppString*);
 using FnStringNewUtf16 = Il2CppString* (*)(const uint16_t*, int32_t);
-using FnThreadAttach = void* (*)(Il2CppDomain*);
 using FnRuntimeInvoke = Il2CppObject* (*)(const MethodInfo*, void*, void**, Il2CppObject**);
 using FnObjectGetClass = Il2CppClass* (*)(Il2CppObject*);
 using FnObjectUnbox = void* (*)(Il2CppObject*);
+using FnGcIsIncremental = bool (*)();
+using FnGcHandleNewWeakref = uintptr_t (*)(Il2CppObject*, bool);
+using FnGcHandleGetTarget = Il2CppObject* (*)(uintptr_t);
+using FnGcHandleFree = void (*)(uintptr_t);
 
 struct Il2CppApi {
     FnDomainGet domain_get = nullptr;
@@ -56,60 +81,133 @@ struct Il2CppApi {
     FnAssemblyGetImage assembly_get_image = nullptr;
     FnImageGetName image_get_name = nullptr;
     FnClassFromName class_from_name = nullptr;
+    FnClassGetParent class_get_parent = nullptr;
     FnClassGetMethods class_get_methods = nullptr;
     FnClassGetFields class_get_fields = nullptr;
     FnClassGetFieldFromName class_get_field_from_name = nullptr;
     FnClassIsValuetype class_is_valuetype = nullptr;
+    FnClassValueSize class_value_size = nullptr;
     FnFieldGetName field_get_name = nullptr;
     FnFieldGetOffset field_get_offset = nullptr;
+    FnFieldGetFlags field_get_flags = nullptr;
+    FnFieldGetType field_get_type = nullptr;
     FnFieldStaticGetValue field_static_get_value = nullptr;
+    FnTypeGetType type_get_type = nullptr;
     FnMethodGetName method_get_name = nullptr;
     FnMethodGetFlags method_get_flags = nullptr;
     FnMethodGetParamCount method_get_param_count = nullptr;
+    FnMethodGetParam method_get_param = nullptr;
     FnMethodGetParamName method_get_param_name = nullptr;
+    FnMethodGetReturnType method_get_return_type = nullptr;
     FnStringChars string_chars = nullptr;
     FnStringLength string_length = nullptr;
     FnStringNewUtf16 string_new_utf16 = nullptr;
-    FnThreadAttach thread_attach = nullptr;
     FnRuntimeInvoke runtime_invoke = nullptr;
     FnObjectGetClass object_get_class = nullptr;
     FnObjectUnbox object_unbox = nullptr;
+    FnGcIsIncremental gc_is_incremental = nullptr;
+    FnGcHandleNewWeakref gchandle_new_weakref = nullptr;
+    FnGcHandleGetTarget gchandle_get_target = nullptr;
+    FnGcHandleFree gchandle_free = nullptr;
 };
 
-constexpr uint32_t kMethodAttrStatic = 0x0010u;
+using FnEnumThreadWindows = BOOL(WINAPI*)(DWORD, WNDENUMPROC, LPARAM);
+using FnGetClassNameW = int(WINAPI*)(HWND, LPWSTR, int);
+using FnGetWindowThreadProcessId = DWORD(WINAPI*)(HWND, LPDWORD);
+using FnGetWindowLongPtrW = LONG_PTR(WINAPI*)(HWND, int);
+using FnSetWindowLongPtrW = LONG_PTR(WINAPI*)(HWND, int, LONG_PTR);
+using FnCallWindowProcW = LRESULT(WINAPI*)(WNDPROC, HWND, UINT, WPARAM, LPARAM);
+using FnDefWindowProcW = LRESULT(WINAPI*)(HWND, UINT, WPARAM, LPARAM);
+
+struct User32Api {
+    FnEnumThreadWindows enum_thread_windows = nullptr;
+    FnGetClassNameW get_class_name_w = nullptr;
+    FnGetWindowThreadProcessId get_window_thread_process_id = nullptr;
+    FnGetWindowLongPtrW get_window_long_ptr_w = nullptr;
+    FnSetWindowLongPtrW set_window_long_ptr_w = nullptr;
+    FnCallWindowProcW call_window_proc_w = nullptr;
+    FnDefWindowProcW def_window_proc_w = nullptr;
+};
+
+struct TrackedTmpEntry {
+    uintptr_t weakHandle = 0;
+    std::u16string origText;
+    std::u16string objName;
+    std::u16string zhText;
+};
+
+struct PatchRuntimeState {
+    std::wstring baseDir;
+    std::wstring logPath;
+    std::wstring processPath;
+    nrfw::PatchTables tables;
+    nrfw::U16Set uiNamedTextValues;
+    std::unordered_map<void*, TrackedTmpEntry> trackedTmp;
+};
+
+struct MinimalFixedFileInfo {
+    DWORD dwSignature;
+    DWORD dwStrucVersion;
+    DWORD dwFileVersionMS;
+    DWORD dwFileVersionLS;
+};
+
+// All globals MUST be trivial/POD (zero static C++ constructors/destructors, zero thread_local).
+PatchRuntimeState* g_state = nullptr;
 
 HMODULE g_selfModule = nullptr;
-HANDLE g_workerThread = nullptr;
-volatile LONG g_stopRequested = 0;
+uintptr_t g_selfBase = 0;
+uintptr_t g_selfEnd = 0;
 
-WCHAR g_baseDir[MAX_PATH] = {};
-WCHAR g_logPath[MAX_PATH] = {};
+HANDLE g_loaderThread = nullptr;
+HANDLE g_reloadThread = nullptr;
+HANDLE g_patchReadyEvent = nullptr;
+PVOID g_vehHandle = nullptr;
+volatile LONG g_vehLogCount = 0;
+
+volatile LONG g_stopRequested = 0;
+volatile LONG g_mhInitialized = 0;
+volatile LONG g_il2cppInitDone = 0;
+volatile LONG g_mainThreadId = 0;
+volatile LONG g_unityPlayerIatPatched = 0;
+volatile LONG g_msgPumpIatPatched = 0;
+
+HMODULE g_gameAssemblyModule = nullptr;
+
 HANDLE g_logFile = INVALID_HANDLE_VALUE;
 SRWLOCK g_logLock = SRWLOCK_INIT;
 
 SRWLOCK g_tableLock = SRWLOCK_INIT;
-nrfw::PatchTables g_tables;
-nrfw::U16Set g_uiNamedTextValues;
-volatile LONG g_minUiTextLen = 1;
-volatile LONG g_maxUiTextLen = 0;
-volatile LONG g_uiFastAsciiOnly = 1;
+// Packed filter metadata: bits [0..30]=minUiLen, [31..61]=maxUiLen, bit 62=asciiOnly
+volatile LONG64 g_uiFastFilterPacked = (1LL << 62);
+volatile LONG g_patchEntryTotal = 0;
 volatile LONG g_enabled = 1;
+volatile LONG g_reloadInFlight = 0;
 
-Il2CppApi g_il2cpp;
+Il2CppApi g_il2cpp = {};
+User32Api g_user32 = {};
 Il2CppDomain* g_domain = nullptr;
 uintptr_t g_gaBase = 0;
 uintptr_t g_gaEnd = 0;
 
 int32_t g_zhCnLang = -1;
+Il2CppClass* g_stringClass = nullptr;
 Il2CppClass* g_localizedMsgClass = nullptr;
 bool g_msgIsValueType = false;
+int32_t g_msgValueSize = 0;
 int32_t g_msgIdOffsetBoxed = -1;
 int32_t g_msgIdOffsetUnboxed = -1;
-int32_t g_msgMaxFieldOffsetBoxed = 0;
 
 const MethodInfo* g_sysGetMethod = nullptr;
+using FnSysGet = Il2CppObject* (*)(const MethodInfo*);
+FnSysGet g_sysGetPtr = nullptr;
+
 const MethodInfo* g_getActiveLanguageMethod = nullptr;
 bool g_getActiveLangIsStatic = false;
+void* g_getActiveLangRawPtr = nullptr;
+using FnGetActiveLangStatic = int32_t (*)(const MethodInfo*);
+using FnGetActiveLangInst = int32_t (*)(void*, const MethodInfo*);
+
 const MethodInfo* g_clearCachesMethod = nullptr;
 bool g_clearCachesIsStatic = false;
 const MethodInfo* g_refreshBindingsMethod = nullptr;
@@ -117,7 +215,7 @@ bool g_refreshBindingsIsStatic = false;
 
 volatile LONG g_lastObservedLang = -1;
 
-// Unity.CoreModule / TextMeshPro state
+// UnityEngine.Object / TextMeshPro state
 Il2CppClass* g_tmpTextClass = nullptr;
 Il2CppClass* g_tmpUguiClass = nullptr;
 int32_t g_unityObjCachedPtrOffset = -1;
@@ -137,29 +235,57 @@ FnTmpOnEnable g_origTmpOnEnable = nullptr;
 FnTmpOnDestroy g_origTmpOnDestroy = nullptr;
 FnSysSetActiveLang g_origSysSetActiveLang = nullptr;
 
-struct TrackedTmpEntry {
-    std::u16string origText;
-    std::u16string objName;
-};
-
 SRWLOCK g_tmpTrackLock = SRWLOCK_INIT;
-std::unordered_map<void*, TrackedTmpEntry> g_trackedTmp;
 volatile LONG g_trackedTmpCount = 0;
+volatile LONG g_trackedTmpInsertOps = 0;
 volatile LONG g_tmpHitLogCount = 0;
+volatile LONG g_applyTmpThreadId = 0;
 
 HWND g_gameHwnd = nullptr;
 WNDPROC g_origWndProc = nullptr;
+volatile LONG g_wndProcAttached = 0;
+volatile LONG g_wndProbeAttempts = 0;
+volatile LONG64 g_lastWndProbeTick = 0;
+volatile LONG g_pendingRefresh = 0;
+volatile LONG g_pendingF8Log = 0;
+volatile LONG g_inMainDrain = 0;
 
 volatile LONG g_hitLogCount = 0;
 volatile LONG g_missLogCount = 0;
 
-// Hook originals
+// Bootstrap IAT hook originals
+using FnLoadLibraryW = HMODULE(WINAPI*)(LPCWSTR);
+using FnLoadLibraryExW = HMODULE(WINAPI*)(LPCWSTR, HANDLE, DWORD);
+using FnLoadLibraryA = HMODULE(WINAPI*)(LPCSTR);
+using FnLoadLibraryExA = HMODULE(WINAPI*)(LPCSTR, HANDLE, DWORD);
+using FnGetProcAddress = FARPROC(WINAPI*)(HMODULE, LPCSTR);
+using FnPeekMessageW = BOOL(WINAPI*)(LPMSG, HWND, UINT, UINT, UINT);
+using FnPeekMessageA = BOOL(WINAPI*)(LPMSG, HWND, UINT, UINT, UINT);
+using FnGetMessageW = BOOL(WINAPI*)(LPMSG, HWND, UINT, UINT);
+
+FnLoadLibraryW g_origLoadLibraryW = nullptr;
+FnLoadLibraryExW g_origLoadLibraryExW = nullptr;
+FnLoadLibraryA g_origLoadLibraryA = nullptr;
+FnLoadLibraryExA g_origLoadLibraryExA = nullptr;
+FnGetProcAddress g_origGetProcAddress = nullptr;
+FnPeekMessageW g_origPeekMessageW = nullptr;
+FnPeekMessageA g_origPeekMessageA = nullptr;
+FnGetMessageW g_origGetMessageW = nullptr;
+
+using FnIl2CppInit = uintptr_t (*)(const char*);
+using FnIl2CppInitUtf16 = uintptr_t (*)(const uint16_t*);
+FnIl2CppInit g_origIl2CppInit = nullptr;
+FnIl2CppInitUtf16 g_origIl2CppInitUtf16 = nullptr;
+
+// Game hook originals
 using FnMsgGetRawText0 = Il2CppString* (*)(void*, const MethodInfo*);
 using FnMsgGetRawText1 = Il2CppString* (*)(void*, int32_t, const MethodInfo*);
 using FnMsgGetRawTextStatic1 = Il2CppString* (*)(void*, const MethodInfo*);
 using FnSysGetRawForCurrStatic = Il2CppString* (*)(void*, const MethodInfo*);
 using FnSysGetRawForCurrStatic2 = Il2CppString* (*)(void*, int32_t, const MethodInfo*);
 using FnSysGetRawForCurrInst = Il2CppString* (*)(void*, void*, const MethodInfo*);
+using FnTextAssetGetText0 = Il2CppString* (*)(void*, const MethodInfo*);
+using FnTextAssetGetText2 = Il2CppString* (*)(void*, int32_t, Il2CppString*, const MethodInfo*);
 
 FnMsgGetRawText0 g_origMsgGetRawText0 = nullptr;
 FnMsgGetRawText1 g_origMsgGetRawText1 = nullptr;
@@ -167,42 +293,227 @@ FnMsgGetRawTextStatic1 g_origMsgGetRawTextStatic1 = nullptr;
 FnSysGetRawForCurrStatic g_origSysGetRawForCurrStatic = nullptr;
 FnSysGetRawForCurrStatic2 g_origSysGetRawForCurrStatic2 = nullptr;
 FnSysGetRawForCurrInst g_origSysGetRawForCurrInst = nullptr;
+FnTextAssetGetText0 g_origTextAssetGetText0 = nullptr;
+FnTextAssetGetText2 g_origTextAssetGetText2 = nullptr;
+
+// Forward declarations
+void OnIl2CppInitializedOnMainThread();
+bool InstallUnityPlayerMessagePumpIatHooks(HMODULE unityPlayerMod);
+bool LoadFileBytes(const std::wstring& path, std::string& outBytes);
+
+// ----------------------------------------------------------------------------
+// Dynamic Path, String, & Logging Helpers
+// ----------------------------------------------------------------------------
+
+std::wstring GetModulePathDynamic(HMODULE mod) {
+    DWORD cap = 512;
+    std::wstring buf;
+    for (;;) {
+        buf.resize(cap);
+        SetLastError(0);
+        DWORD len = GetModuleFileNameW(mod, &buf[0], cap);
+        if (len == 0) {
+            return L"";
+        }
+        if (len < cap && GetLastError() != ERROR_INSUFFICIENT_BUFFER) {
+            buf.resize(len);
+            return buf;
+        }
+        if (cap >= 32768u) {
+            return L"";
+        }
+        cap *= 2u;
+        if (cap > 32768u) {
+            cap = 32768u;
+        }
+    }
+}
+
+std::wstring GetEnvVarDynamic(const WCHAR* name) {
+    DWORD needed = GetEnvironmentVariableW(name, nullptr, 0);
+    if (needed == 0) {
+        return L"";
+    }
+    std::wstring out(needed, L'\0');
+    DWORD len = GetEnvironmentVariableW(name, &out[0], needed);
+    if (len == 0 || len >= needed) {
+        return L"";
+    }
+    out.resize(len);
+    return out;
+}
+
+std::wstring GetTempDirDynamic() {
+    DWORD needed = GetTempPathW(0, nullptr);
+    if (needed == 0) {
+        return L"";
+    }
+    std::wstring out(needed, L'\0');
+    DWORD len = GetTempPathW(needed, &out[0]);
+    if (len == 0 || len >= needed) {
+        return L"";
+    }
+    out.resize(len);
+    while (!out.empty() && (out.back() == L'\\' || out.back() == L'/')) {
+        out.pop_back();
+    }
+    return out;
+}
+
+std::wstring ToWin32LongPath(const std::wstring& path) {
+    if (path.size() < MAX_PATH) {
+        return path;
+    }
+    if (path.rfind(L"\\\\?\\", 0) == 0 || path.rfind(L"\\\\.\\", 0) == 0) {
+        return path;
+    }
+    if (path.size() >= 2 && path[0] == L'\\' && path[1] == L'\\') {
+        return L"\\\\?\\UNC\\" + path.substr(2);
+    }
+    if (path.size() >= 2 && path[1] == L':') {
+        return L"\\\\?\\" + path;
+    }
+    return path;
+}
+
+std::wstring DirNameOf(const std::wstring& path) {
+    size_t pos = path.find_last_of(L"\\/");
+    if (pos == std::wstring::npos) {
+        return L"";
+    }
+    return path.substr(0, pos);
+}
+
+std::string WideToUtf8(std::wstring_view ws) {
+    if (ws.empty()) {
+        return "";
+    }
+    int needed = WideCharToMultiByte(
+        CP_UTF8, 0, ws.data(), static_cast<int>(ws.size()), nullptr, 0, nullptr, nullptr);
+    if (needed <= 0) {
+        return "";
+    }
+    std::string out(static_cast<size_t>(needed), '\0');
+    WideCharToMultiByte(
+        CP_UTF8, 0, ws.data(), static_cast<int>(ws.size()), &out[0], needed, nullptr, nullptr);
+    return out;
+}
+
+std::string Utf16ToUtf8Preview(const uint16_t* chars, int32_t len, int32_t maxChars = 48) {
+    if (!chars || len <= 0) {
+        return "";
+    }
+    int32_t take = len < maxChars ? len : maxChars;
+    int needed = WideCharToMultiByte(
+        CP_UTF8, 0, reinterpret_cast<const wchar_t*>(chars), take, nullptr, 0, nullptr, nullptr);
+    if (needed <= 0) {
+        return "";
+    }
+    std::string out(static_cast<size_t>(needed), '\0');
+    WideCharToMultiByte(
+        CP_UTF8, 0, reinterpret_cast<const wchar_t*>(chars), take, &out[0], needed, nullptr, nullptr);
+    for (char& ch : out) {
+        if (ch == '\r' || ch == '\n') {
+            ch = ' ';
+        }
+    }
+    return out;
+}
 
 void InitPaths(HMODULE selfModule) {
-    DWORD n = GetModuleFileNameW(selfModule, g_baseDir, MAX_PATH);
-    if (n == 0 || n >= MAX_PATH) {
-        GetCurrentDirectoryW(MAX_PATH, g_baseDir);
-    } else {
-        for (int i = static_cast<int>(n) - 1; i >= 0; --i) {
-            if (g_baseDir[i] == L'\\' || g_baseDir[i] == L'/') {
-                g_baseDir[i] = L'\0';
-                break;
+    if (!g_state) {
+        return;
+    }
+    std::wstring selfPath = GetModulePathDynamic(selfModule);
+    g_state->baseDir = DirNameOf(selfPath);
+    if (g_state->baseDir.empty()) {
+        DWORD needed = GetCurrentDirectoryW(0, nullptr);
+        if (needed > 0) {
+            std::wstring cwd(needed, L'\0');
+            DWORD len = GetCurrentDirectoryW(needed, &cwd[0]);
+            if (len > 0 && len < needed) {
+                cwd.resize(len);
+                g_state->baseDir = std::move(cwd);
             }
         }
     }
-    _snwprintf_s(g_logPath, MAX_PATH, _TRUNCATE, L"%s\\nrfw_zh_patch.log", g_baseDir);
+    g_state->processPath = GetModulePathDynamic(nullptr);
 }
 
-void OpenLogFile() {
-    AcquireSRWLockExclusive(&g_logLock);
-    g_logFile = CreateFileW(
-        g_logPath,
+HANDLE TryCreateLogAt(const std::wstring& path) {
+    if (path.empty()) {
+        return INVALID_HANDLE_VALUE;
+    }
+    return CreateFileW(
+        ToWin32LongPath(path).c_str(),
         GENERIC_WRITE,
         FILE_SHARE_READ | FILE_SHARE_WRITE,
         nullptr,
         CREATE_ALWAYS,
         FILE_ATTRIBUTE_NORMAL,
         nullptr);
+}
+
+void OpenLogFile() {
+    if (!g_state) {
+        return;
+    }
+    std::wstring chosen;
+    HANDLE h = INVALID_HANDLE_VALUE;
+
+    if (!g_state->baseDir.empty()) {
+        std::wstring primary = g_state->baseDir + L"\\nrfw_zh_patch.log";
+        h = TryCreateLogAt(primary);
+        if (h != INVALID_HANDLE_VALUE) {
+            chosen = primary;
+        }
+    }
+
+    if (h == INVALID_HANDLE_VALUE) {
+        std::wstring localAppData = GetEnvVarDynamic(L"LOCALAPPDATA");
+        if (!localAppData.empty()) {
+            std::wstring subDir = localAppData + L"\\NRFWChinesePatch";
+            CreateDirectoryW(ToWin32LongPath(subDir).c_str(), nullptr);
+            std::wstring fb1 = subDir + L"\\nrfw_zh_patch.log";
+            h = TryCreateLogAt(fb1);
+            if (h != INVALID_HANDLE_VALUE) {
+                chosen = fb1;
+            }
+        }
+    }
+
+    if (h == INVALID_HANDLE_VALUE) {
+        std::wstring tempDir = GetTempDirDynamic();
+        if (!tempDir.empty()) {
+            std::wstring fb2 = tempDir + L"\\nrfw_zh_patch.log";
+            h = TryCreateLogAt(fb2);
+            if (h != INVALID_HANDLE_VALUE) {
+                chosen = fb2;
+            }
+        }
+    }
+
+    AcquireSRWLockExclusive(&g_logLock);
+    g_state->logPath = std::move(chosen);
+    __atomic_store_n(&g_logFile, h, __ATOMIC_RELEASE);
     ReleaseSRWLockExclusive(&g_logLock);
 }
 
-void LogLine(const char* fmt, ...) {
+void FlushLogFile() {
+    AcquireSRWLockExclusive(&g_logLock);
+    if (g_logFile != INVALID_HANDLE_VALUE) {
+        FlushFileBuffers(g_logFile);
+    }
+    ReleaseSRWLockExclusive(&g_logLock);
+}
+
+void LogLineInternal(bool flush, const char* fmt, va_list args) {
     char msg[1800];
-    va_list args;
-    va_start(args, fmt);
     int mlen = vsnprintf(msg, sizeof(msg), fmt, args);
-    va_end(args);
-    if (mlen < 0) return;
+    if (mlen < 0) {
+        return;
+    }
+    msg[sizeof(msg) - 1] = '\0';
 
     SYSTEMTIME st{};
     GetLocalTime(&st);
@@ -216,28 +527,50 @@ void LogLine(const char* fmt, ...) {
         st.wSecond,
         st.wMilliseconds,
         msg);
-    if (llen <= 0) return;
+    if (llen <= 0) {
+        return;
+    }
+    if (llen >= static_cast<int>(sizeof(line))) {
+        llen = static_cast<int>(sizeof(line)) - 1;
+    }
 
     AcquireSRWLockExclusive(&g_logLock);
     if (g_logFile != INVALID_HANDLE_VALUE) {
         DWORD written = 0;
         WriteFile(g_logFile, line, static_cast<DWORD>(llen), &written, nullptr);
-        FlushFileBuffers(g_logFile);
+        if (flush) {
+            FlushFileBuffers(g_logFile);
+        }
     }
     ReleaseSRWLockExclusive(&g_logLock);
 }
 
-bool StrIEquals(const char* a, const char* b) {
-    if (!a || !b) return false;
-    return _stricmp(a, b) == 0;
+void LogLine(const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    LogLineInternal(false, fmt, args);
+    va_end(args);
+}
+
+void LogLineFlush(const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    LogLineInternal(true, fmt, args);
+    va_end(args);
 }
 
 bool StrIContains(const char* haystack, const char* needle) {
-    if (!haystack || !needle) return false;
+    if (!haystack || !needle) {
+        return false;
+    }
     size_t hlen = strlen(haystack);
     size_t nlen = strlen(needle);
-    if (nlen == 0) return true;
-    if (hlen < nlen) return false;
+    if (nlen == 0) {
+        return true;
+    }
+    if (hlen < nlen) {
+        return false;
+    }
     for (size_t i = 0; i <= hlen - nlen; ++i) {
         if (_strnicmp(haystack + i, needle, nlen) == 0) {
             return true;
@@ -246,26 +579,232 @@ bool StrIContains(const char* haystack, const char* needle) {
     return false;
 }
 
-std::string Utf16ToUtf8Preview(const uint16_t* chars, int32_t len, int32_t maxChars = 48) {
-    if (!chars || len <= 0) return "";
-    int32_t take = len < maxChars ? len : maxChars;
-    int needed = WideCharToMultiByte(CP_UTF8, 0, reinterpret_cast<const wchar_t*>(chars), take, nullptr, 0, nullptr, nullptr);
-    if (needed <= 0) return "";
-    std::string out(static_cast<size_t>(needed), '\0');
-    WideCharToMultiByte(CP_UTF8, 0, reinterpret_cast<const wchar_t*>(chars), take, &out[0], needed, nullptr, nullptr);
-    for (char& ch : out) {
-        if (ch == '\r' || ch == '\n') ch = ' ';
+bool GetModulePeRange(HMODULE mod, uintptr_t& outBase, uintptr_t& outEnd, uint32_t* outTimestamp = nullptr) {
+    if (!mod) {
+        return false;
     }
-    return out;
+    const auto* base = reinterpret_cast<const uint8_t*>(mod);
+    const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+    if (dos->e_magic != IMAGE_DOS_SIGNATURE || dos->e_lfanew <= 0 || dos->e_lfanew > 0x10000) {
+        return false;
+    }
+    const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + dos->e_lfanew);
+    if (nt->Signature != IMAGE_NT_SIGNATURE ||
+        nt->OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR64_MAGIC) {
+        return false;
+    }
+    outBase = reinterpret_cast<uintptr_t>(mod);
+    outEnd = outBase + nt->OptionalHeader.SizeOfImage;
+    if (outTimestamp) {
+        *outTimestamp = nt->FileHeader.TimeDateStamp;
+    }
+    return true;
 }
 
-bool LoadFileBytes(const WCHAR* path, std::string& outBytes) {
-    HANDLE f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+// ----------------------------------------------------------------------------
+// Non-intrusive VEH Breadcrumb Logger (Hardware Faults Only)
+// ----------------------------------------------------------------------------
+
+void VehAppendStr(char* buf, size_t cap, size_t& pos, const char* s) {
+    while (*s && pos + 1 < cap) {
+        buf[pos++] = *s++;
+    }
+}
+
+void VehAppendHex64(char* buf, size_t cap, size_t& pos, uint64_t v) {
+    static const char kHex[] = "0123456789ABCDEF";
+    char tmp[16];
+    int n = 0;
+    do {
+        tmp[n++] = kHex[v & 0xFu];
+        v >>= 4;
+    } while (v != 0 && n < 16);
+    VehAppendStr(buf, cap, pos, "0x");
+    while (n > 0 && pos + 1 < cap) {
+        buf[pos++] = tmp[--n];
+    }
+}
+
+LONG CALLBACK VectoredCrashLogger(EXCEPTION_POINTERS* ep) {
+    if (!ep || !ep->ExceptionRecord) {
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+    DWORD code = ep->ExceptionRecord->ExceptionCode;
+    if (code != STATUS_ACCESS_VIOLATION &&
+        code != STATUS_ILLEGAL_INSTRUCTION &&
+        code != STATUS_STACK_OVERFLOW &&
+        code != STATUS_INTEGER_DIVIDE_BY_ZERO) {
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+
+    LONG hit = InterlockedIncrement(&g_vehLogCount);
+    if (hit > 16) {
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+
+    HANDLE hLog = __atomic_load_n(&g_logFile, __ATOMIC_ACQUIRE);
+    if (hLog == INVALID_HANDLE_VALUE) {
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+
+    uintptr_t excAddr = reinterpret_cast<uintptr_t>(ep->ExceptionRecord->ExceptionAddress);
+    uintptr_t rip = ep->ContextRecord ? static_cast<uintptr_t>(ep->ContextRecord->Rip) : 0;
+    uintptr_t rsp = ep->ContextRecord ? static_cast<uintptr_t>(ep->ContextRecord->Rsp) : 0;
+    int inSelf = (g_selfBase != 0 && excAddr >= g_selfBase && excAddr < g_selfEnd) ? 1 : 0;
+    int inGa = (g_gaBase != 0 && excAddr >= g_gaBase && excAddr < g_gaEnd) ? 1 : 0;
+
+    char buf[320];
+    size_t pos = 0;
+    VehAppendStr(buf, sizeof(buf), pos, "[VEH] code=");
+    VehAppendHex64(buf, sizeof(buf), pos, code);
+    VehAppendStr(buf, sizeof(buf), pos, " addr=");
+    VehAppendHex64(buf, sizeof(buf), pos, excAddr);
+    VehAppendStr(buf, sizeof(buf), pos, " rip=");
+    VehAppendHex64(buf, sizeof(buf), pos, rip);
+    VehAppendStr(buf, sizeof(buf), pos, " rsp=");
+    VehAppendHex64(buf, sizeof(buf), pos, rsp);
+    VehAppendStr(buf, sizeof(buf), pos, " tid=");
+    VehAppendHex64(buf, sizeof(buf), pos, GetCurrentThreadId());
+    VehAppendStr(buf, sizeof(buf), pos, inSelf ? " inSelf=1" : " inSelf=0");
+    VehAppendStr(buf, sizeof(buf), pos, inGa ? " inGA=1\r\n" : " inGA=0\r\n");
+
+    DWORD written = 0;
+    WriteFile(hLog, buf, static_cast<DWORD>(pos), &written, nullptr);
+    FlushFileBuffers(hLog);
+    return EXCEPTION_CONTINUE_SEARCH;
+}
+
+// ----------------------------------------------------------------------------
+// Startup Diagnostics & JSON Patch Loader (Pure Win32)
+// ----------------------------------------------------------------------------
+
+void LogStartupMetadata() {
+    if (!g_state) {
+        return;
+    }
+    DWORD pid = GetCurrentProcessId();
+    std::string procUtf8 = WideToUtf8(g_state->processPath);
+    std::string logUtf8 = WideToUtf8(g_state->logPath);
+    LogLineFlush("=== NRFW Open Beta Standalone ZH Proxy (%s) ===", kProxyVersion);
+    LogLine("[Env] PID=%lu Process=\"%s\" Log=\"%s\"",
+            static_cast<unsigned long>(pid),
+            procUtf8.c_str(),
+            logUtf8.c_str());
+
+    HMODULE ntdll = GetModuleHandleW(L"ntdll.dll");
+    if (ntdll) {
+        using FnWineGetVersion = const char* (*)(void);
+        auto wineGetVer = reinterpret_cast<FnWineGetVersion>(GetProcAddress(ntdll, "wine_get_version"));
+        if (wineGetVer) {
+            const char* wv = wineGetVer();
+            std::wstring sdEnv = GetEnvVarDynamic(L"SteamDeck");
+            std::wstring compatEnv = GetEnvVarDynamic(L"STEAM_COMPAT_DATA_PATH");
+            std::string sdUtf8 = WideToUtf8(sdEnv);
+            LogLine("[Env] Wine/Proton detected: version=\"%s\" SteamDeck=\"%s\" hasCompatPath=%d",
+                    wv ? wv : "?",
+                    sdUtf8.empty() ? "" : sdUtf8.c_str(),
+                    compatEnv.empty() ? 0 : 1);
+        } else {
+            LogLine("[Env] Runtime: Native Windows");
+        }
+
+        using FnRtlGetVersion = LONG(WINAPI*)(OSVERSIONINFOW*);
+        auto rtlGetVersion = reinterpret_cast<FnRtlGetVersion>(GetProcAddress(ntdll, "RtlGetVersion"));
+        if (rtlGetVersion) {
+            OSVERSIONINFOW ovi{};
+            ovi.dwOSVersionInfoSize = sizeof(ovi);
+            if (rtlGetVersion(&ovi) == 0) {
+                LogLine("[Env] Windows %lu.%lu Build %lu",
+                        static_cast<unsigned long>(ovi.dwMajorVersion),
+                        static_cast<unsigned long>(ovi.dwMinorVersion),
+                        static_cast<unsigned long>(ovi.dwBuildNumber));
+            }
+        }
+    }
+
+    if (!g_state->baseDir.empty()) {
+        std::string bvBytes;
+        if (LoadFileBytes(g_state->baseDir + L"\\build_version.json", bvBytes) &&
+            !bvBytes.empty() && bvBytes.size() <= 4096) {
+            std::string preview;
+            preview.reserve(bvBytes.size() < 240 ? bvBytes.size() : 240);
+            bool prevSpace = false;
+            for (char c : bvBytes) {
+                char outCh = (c == '\r' || c == '\n' || c == '\t') ? ' ' : c;
+                if (outCh == ' ') {
+                    if (prevSpace) {
+                        continue;
+                    }
+                    prevSpace = true;
+                } else {
+                    prevSpace = false;
+                }
+                preview.push_back(outCh);
+                if (preview.size() >= 240) {
+                    break;
+                }
+            }
+            LogLine("[Env] build_version.json: %s", preview.c_str());
+        }
+    }
+
+    HMODULE up = GetModuleHandleW(L"UnityPlayer.dll");
+    if (up) {
+        std::wstring upPath = GetModulePathDynamic(up);
+        if (!upPath.empty()) {
+            using FnGetVerSizeW = DWORD(WINAPI*)(LPCWSTR, LPDWORD);
+            using FnGetVerW = BOOL(WINAPI*)(LPCWSTR, DWORD, DWORD, LPVOID);
+            using FnVerQueryW = BOOL(WINAPI*)(LPCVOID, LPCWSTR, LPVOID*, PUINT);
+
+            FnGetVerSizeW pGetSize = nullptr;
+            FnGetVerW pGetInfo = nullptr;
+            FnVerQueryW pQuery = nullptr;
+            if (g_selfModule) {
+                pGetSize = reinterpret_cast<FnGetVerSizeW>(GetProcAddress(g_selfModule, "GetFileVersionInfoSizeW"));
+                pGetInfo = reinterpret_cast<FnGetVerW>(GetProcAddress(g_selfModule, "GetFileVersionInfoW"));
+                pQuery = reinterpret_cast<FnVerQueryW>(GetProcAddress(g_selfModule, "VerQueryValueW"));
+            }
+            if (pGetSize && pGetInfo && pQuery) {
+                DWORD dummy = 0;
+                DWORD sz = pGetSize(upPath.c_str(), &dummy);
+                if (sz > 0 && sz <= 1024u * 1024u) {
+                    std::vector<uint8_t> buf(sz);
+                    if (pGetInfo(upPath.c_str(), 0, sz, buf.data())) {
+                        void* val = nullptr;
+                        UINT valLen = 0;
+                        if (pQuery(buf.data(), L"\\", &val, &valLen) &&
+                            val && valLen >= sizeof(MinimalFixedFileInfo)) {
+                            const auto* ffi = reinterpret_cast<const MinimalFixedFileInfo*>(val);
+                            if (ffi->dwSignature == 0xFEEF04BDu) {
+                                LogLine("[Env] UnityPlayer.dll FileVersion=%u.%u.%u.%u",
+                                        static_cast<unsigned>(HIWORD(ffi->dwFileVersionMS)),
+                                        static_cast<unsigned>(LOWORD(ffi->dwFileVersionMS)),
+                                        static_cast<unsigned>(HIWORD(ffi->dwFileVersionLS)),
+                                        static_cast<unsigned>(LOWORD(ffi->dwFileVersionLS)));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    FlushLogFile();
+}
+
+bool LoadFileBytes(const std::wstring& path, std::string& outBytes) {
+    HANDLE f = CreateFileW(
+        ToWin32LongPath(path).c_str(),
+        GENERIC_READ,
+        FILE_SHARE_READ | FILE_SHARE_WRITE,
+        nullptr,
+        OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL,
+        nullptr);
     if (f == INVALID_HANDLE_VALUE) {
         return false;
     }
     LARGE_INTEGER sz{};
-    if (!GetFileSizeEx(f, &sz) || sz.QuadPart <= 0 || sz.QuadPart > 128 * 1024 * 1024) {
+    if (!GetFileSizeEx(f, &sz) || sz.QuadPart <= 0 || sz.QuadPart > 128LL * 1024LL * 1024LL) {
         CloseHandle(f);
         return false;
     }
@@ -285,24 +824,25 @@ bool LoadFileBytes(const WCHAR* path, std::string& outBytes) {
 }
 
 bool LoadPatchFromDisk() {
-    WCHAR deltaPath[MAX_PATH] = {};
-    WCHAR fullPath[MAX_PATH] = {};
-    _snwprintf_s(deltaPath, MAX_PATH, _TRUNCATE, L"%s\\runtime_patch_delta.json", g_baseDir);
-    _snwprintf_s(fullPath, MAX_PATH, _TRUNCATE, L"%s\\runtime_patch.json", g_baseDir);
+    if (!g_state || g_state->baseDir.empty()) {
+        return false;
+    }
+    std::wstring deltaPath = g_state->baseDir + L"\\runtime_patch_delta.json";
+    std::wstring fullPath = g_state->baseDir + L"\\runtime_patch.json";
 
     std::string jsonBytes;
     const char* usedLabel = "runtime_patch_delta.json";
     if (!LoadFileBytes(deltaPath, jsonBytes)) {
         usedLabel = "runtime_patch.json";
         if (!LoadFileBytes(fullPath, jsonBytes)) {
-            LogLine("[Patch] Failed to read runtime_patch_delta.json or runtime_patch.json beside version.dll");
+            LogLineFlush("[Patch] WARNING: Failed to read runtime_patch_delta.json or runtime_patch.json beside version.dll");
             return false;
         }
     }
 
     nrfw::PatchTables parsed;
     if (!nrfw::ParseRuntimePatchJson(jsonBytes.data(), jsonBytes.size(), parsed)) {
-        LogLine("[Patch] Failed to parse JSON from %s (size=%zu)", usedLabel, jsonBytes.size());
+        LogLineFlush("[Patch] WARNING: Failed to parse JSON from %s (size=%zu)", usedLabel, jsonBytes.size());
         return false;
     }
 
@@ -310,17 +850,24 @@ bool LoadPatchFromDisk() {
     size_t taCount = parsed.textAssets.size();
     size_t uiTextCount = parsed.byUiText.size();
     size_t uiNamedCount = parsed.byUiNamedText.size();
+    size_t totalEntries = byIdCount + taCount + uiTextCount + uiNamedCount;
 
     nrfw::U16Set namedValues;
     namedValues.reserve(uiNamedCount);
     size_t minUiLen = 0;
     size_t maxUiLen = 0;
-    LONG asciiOnly = 1;
+    uint64_t asciiOnly = 1;
 
     auto accountText = [&](std::u16string_view sv) {
-        if (sv.empty()) return;
-        if (minUiLen == 0 || sv.size() < minUiLen) minUiLen = sv.size();
-        if (sv.size() > maxUiLen) maxUiLen = sv.size();
+        if (sv.empty()) {
+            return;
+        }
+        if (minUiLen == 0 || sv.size() < minUiLen) {
+            minUiLen = sv.size();
+        }
+        if (sv.size() > maxUiLen) {
+            maxUiLen = sv.size();
+        }
         char16_t c0 = sv[0];
         if (c0 >= 0x80u || (c0 >= u'0' && c0 <= u'9')) {
             asciiOnly = 0;
@@ -339,27 +886,91 @@ bool LoadPatchFromDisk() {
         }
     }
 
+    uint64_t minField = static_cast<uint64_t>(minUiLen > 0x7FFFFFFFull ? 0x7FFFFFFFull : minUiLen);
+    uint64_t maxField = static_cast<uint64_t>(maxUiLen > 0x7FFFFFFFull ? 0x7FFFFFFFull : maxUiLen);
+    LONG64 packed = static_cast<LONG64>(minField | (maxField << 31) | (asciiOnly << 62));
+
     AcquireSRWLockExclusive(&g_tableLock);
-    g_tables.byId.swap(parsed.byId);
-    g_tables.textAssets.swap(parsed.textAssets);
-    g_tables.byUiText.swap(parsed.byUiText);
-    g_tables.byUiNamedText.swap(parsed.byUiNamedText);
-    g_uiNamedTextValues.swap(namedValues);
-    InterlockedExchange(&g_minUiTextLen, static_cast<LONG>(minUiLen));
-    InterlockedExchange(&g_maxUiTextLen, static_cast<LONG>(maxUiLen));
-    InterlockedExchange(&g_uiFastAsciiOnly, asciiOnly);
+    g_state->tables.byId.swap(parsed.byId);
+    g_state->tables.textAssets.swap(parsed.textAssets);
+    g_state->tables.byUiText.swap(parsed.byUiText);
+    g_state->tables.byUiNamedText.swap(parsed.byUiNamedText);
+    g_state->uiNamedTextValues.swap(namedValues);
+    InterlockedExchange64(&g_uiFastFilterPacked, packed);
+    InterlockedExchange(&g_patchEntryTotal, static_cast<LONG>(totalEntries > 0x7FFFFFFFull ? 0x7FFFFFFFull : totalEntries));
     ReleaseSRWLockExclusive(&g_tableLock);
 
-    LogLine("[Patch] Loaded %s: by_id=%zu, text_assets=%zu, by_ui_text=%zu, by_ui_named_text=%zu",
-            usedLabel, byIdCount, taCount, uiTextCount, uiNamedCount);
+    LogLineFlush("[Patch] Loaded %s: by_id=%zu, text_assets=%zu, by_ui_text=%zu, by_ui_named_text=%zu",
+                 usedLabel, byIdCount, taCount, uiTextCount, uiNamedCount);
     return true;
+}
+
+DWORD WINAPI JsonLoaderThread(LPVOID) {
+    InitPaths(g_selfModule);
+    OpenLogFile();
+    LogStartupMetadata();
+    LoadPatchFromDisk();
+    if (g_patchReadyEvent) {
+        SetEvent(g_patchReadyEvent);
+    }
+    return 0;
+}
+
+DWORD WINAPI ReloadJsonWorkerThread(LPVOID) {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0) {
+        if (LoadPatchFromDisk()) {
+            InterlockedExchange(&g_pendingRefresh, 1);
+        }
+    }
+    InterlockedExchange(&g_reloadInFlight, 0);
+    return 0;
+}
+
+// ----------------------------------------------------------------------------
+// IL2CPP API & Safety Helpers
+// ----------------------------------------------------------------------------
+
+bool IsReadableAddress(const void* ptr, size_t bytes) {
+    uintptr_t addr = reinterpret_cast<uintptr_t>(ptr);
+    if (addr < 0x10000ULL || bytes == 0) {
+        return false;
+    }
+    MEMORY_BASIC_INFORMATION mbi{};
+    if (VirtualQuery(ptr, &mbi, sizeof(mbi)) != sizeof(mbi)) {
+        return false;
+    }
+    if (mbi.State != MEM_COMMIT) {
+        return false;
+    }
+    if (mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD)) {
+        return false;
+    }
+    constexpr DWORD kReadableMask =
+        PAGE_READONLY | PAGE_READWRITE | PAGE_WRITECOPY |
+        PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+    if ((mbi.Protect & kReadableMask) == 0) {
+        return false;
+    }
+    uintptr_t regEnd = reinterpret_cast<uintptr_t>(mbi.BaseAddress) + mbi.RegionSize;
+    uintptr_t reqEnd = addr + bytes;
+    return reqEnd >= addr && reqEnd <= regEnd;
+}
+
+bool IsValidIl2CppString(Il2CppString* s) {
+    if (!s || !g_stringClass || !g_il2cpp.object_get_class) {
+        return false;
+    }
+    if (!IsReadableAddress(s, sizeof(void*) * 3)) {
+        return false;
+    }
+    return g_il2cpp.object_get_class(reinterpret_cast<Il2CppObject*>(s)) == g_stringClass;
 }
 
 bool ResolveIl2CppApi(HMODULE ga) {
     auto getProc = [&](auto& dst, const char* name) -> bool {
         dst = reinterpret_cast<std::remove_reference_t<decltype(dst)>>(GetProcAddress(ga, name));
         if (!dst) {
-            LogLine("[IL2CPP] Missing required export: %s", name);
+            LogLineFlush("[IL2CPP] Missing required export: %s", name);
             return false;
         }
         return true;
@@ -371,37 +982,64 @@ bool ResolveIl2CppApi(HMODULE ga) {
     ok &= getProc(g_il2cpp.assembly_get_image, "il2cpp_assembly_get_image");
     ok &= getProc(g_il2cpp.image_get_name, "il2cpp_image_get_name");
     ok &= getProc(g_il2cpp.class_from_name, "il2cpp_class_from_name");
+    ok &= getProc(g_il2cpp.class_get_parent, "il2cpp_class_get_parent");
     ok &= getProc(g_il2cpp.class_get_methods, "il2cpp_class_get_methods");
     ok &= getProc(g_il2cpp.class_get_fields, "il2cpp_class_get_fields");
     ok &= getProc(g_il2cpp.class_get_field_from_name, "il2cpp_class_get_field_from_name");
     ok &= getProc(g_il2cpp.class_is_valuetype, "il2cpp_class_is_valuetype");
+    ok &= getProc(g_il2cpp.class_value_size, "il2cpp_class_value_size");
     ok &= getProc(g_il2cpp.field_get_name, "il2cpp_field_get_name");
     ok &= getProc(g_il2cpp.field_get_offset, "il2cpp_field_get_offset");
+    ok &= getProc(g_il2cpp.field_get_flags, "il2cpp_field_get_flags");
+    ok &= getProc(g_il2cpp.field_get_type, "il2cpp_field_get_type");
     ok &= getProc(g_il2cpp.field_static_get_value, "il2cpp_field_static_get_value");
+    ok &= getProc(g_il2cpp.type_get_type, "il2cpp_type_get_type");
     ok &= getProc(g_il2cpp.method_get_name, "il2cpp_method_get_name");
     ok &= getProc(g_il2cpp.method_get_flags, "il2cpp_method_get_flags");
     ok &= getProc(g_il2cpp.method_get_param_count, "il2cpp_method_get_param_count");
+    ok &= getProc(g_il2cpp.method_get_param, "il2cpp_method_get_param");
     ok &= getProc(g_il2cpp.method_get_param_name, "il2cpp_method_get_param_name");
     ok &= getProc(g_il2cpp.string_chars, "il2cpp_string_chars");
     ok &= getProc(g_il2cpp.string_length, "il2cpp_string_length");
     ok &= getProc(g_il2cpp.string_new_utf16, "il2cpp_string_new_utf16");
-    ok &= getProc(g_il2cpp.thread_attach, "il2cpp_thread_attach");
-    ok &= getProc(g_il2cpp.runtime_invoke, "il2cpp_runtime_invoke");
     ok &= getProc(g_il2cpp.object_get_class, "il2cpp_object_get_class");
-    g_il2cpp.object_unbox = reinterpret_cast<FnObjectUnbox>(GetProcAddress(ga, "il2cpp_object_unbox"));
+    ok &= getProc(g_il2cpp.gchandle_new_weakref, "il2cpp_gchandle_new_weakref");
+    ok &= getProc(g_il2cpp.gchandle_get_target, "il2cpp_gchandle_get_target");
+    ok &= getProc(g_il2cpp.gchandle_free, "il2cpp_gchandle_free");
 
-    auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(ga);
-    auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(reinterpret_cast<const uint8_t*>(ga) + dos->e_lfanew);
-    g_gaBase = reinterpret_cast<uintptr_t>(ga);
-    g_gaEnd = g_gaBase + nt->OptionalHeader.SizeOfImage;
-    LogLine("[IL2CPP] GameAssembly.dll range: 0x%llX .. 0x%llX",
+    g_il2cpp.method_get_return_type = reinterpret_cast<FnMethodGetReturnType>(GetProcAddress(ga, "il2cpp_method_get_return_type"));
+    g_il2cpp.runtime_invoke = reinterpret_cast<FnRuntimeInvoke>(GetProcAddress(ga, "il2cpp_runtime_invoke"));
+    g_il2cpp.object_unbox = reinterpret_cast<FnObjectUnbox>(GetProcAddress(ga, "il2cpp_object_unbox"));
+    g_il2cpp.gc_is_incremental = reinterpret_cast<FnGcIsIncremental>(GetProcAddress(ga, "il2cpp_gc_is_incremental"));
+
+    uint32_t coffTs = 0;
+    if (!GetModulePeRange(ga, g_gaBase, g_gaEnd, &coffTs)) {
+        LogLineFlush("[IL2CPP] Invalid GameAssembly.dll PE header");
+        return false;
+    }
+
+    uint64_t diskSize = 0;
+    std::wstring gaPath = GetModulePathDynamic(ga);
+    if (!gaPath.empty()) {
+        WIN32_FILE_ATTRIBUTE_DATA fad{};
+        if (GetFileAttributesExW(ToWin32LongPath(gaPath).c_str(), GetFileExInfoStandard, &fad)) {
+            diskSize = (static_cast<uint64_t>(fad.nFileSizeHigh) << 32) | fad.nFileSizeLow;
+        }
+    }
+
+    LogLine("[IL2CPP] GameAssembly.dll range=0x%llX..0x%llX SizeOfImage=0x%llX FileSize=%llu TimeDateStamp=0x%08X",
             static_cast<unsigned long long>(g_gaBase),
-            static_cast<unsigned long long>(g_gaEnd));
+            static_cast<unsigned long long>(g_gaEnd),
+            static_cast<unsigned long long>(g_gaEnd - g_gaBase),
+            static_cast<unsigned long long>(diskSize),
+            static_cast<unsigned>(coffTs));
     return ok;
 }
 
 void* GetMethodPointerChecked(const MethodInfo* m) {
-    if (!m) return nullptr;
+    if (!m || !IsReadableAddress(m, sizeof(void*))) {
+        return nullptr;
+    }
     void* ptr = *reinterpret_cast<void* const*>(m);
     uintptr_t addr = reinterpret_cast<uintptr_t>(ptr);
     if (addr >= g_gaBase && addr < g_gaEnd) {
@@ -411,41 +1049,45 @@ void* GetMethodPointerChecked(const MethodInfo* m) {
 }
 
 Il2CppObject* GetLocalizationSystemInstance() {
-    if (!g_sysGetMethod) return nullptr;
-    Il2CppObject* exc = nullptr;
-    Il2CppObject* inst = g_il2cpp.runtime_invoke(g_sysGetMethod, nullptr, nullptr, &exc);
-    if (exc) {
-        LogLine("[IL2CPP] LocalizationSystem::Get() threw exc=%p", exc);
+    if (!g_sysGetPtr || !g_sysGetMethod) {
         return nullptr;
     }
-    return inst;
+    return g_sysGetPtr(g_sysGetMethod);
+}
+
+int32_t QueryActiveLanguageNative() {
+    if (!g_getActiveLangRawPtr || !g_getActiveLanguageMethod) {
+        return -1;
+    }
+    if (g_getActiveLangIsStatic) {
+        auto fn = reinterpret_cast<FnGetActiveLangStatic>(g_getActiveLangRawPtr);
+        return fn(g_getActiveLanguageMethod);
+    }
+    Il2CppObject* sys = GetLocalizationSystemInstance();
+    if (!sys) {
+        return -1;
+    }
+    auto fn = reinterpret_cast<FnGetActiveLangInst>(g_getActiveLangRawPtr);
+    return fn(sys, g_getActiveLanguageMethod);
 }
 
 bool IsCurrentLanguageZhCn() {
-    if (g_zhCnLang < 0 || !g_getActiveLanguageMethod) {
+    if (g_zhCnLang < 0) {
         return true;
     }
-    void* thisObj = nullptr;
-    if (!g_getActiveLangIsStatic) {
-        thisObj = GetLocalizationSystemInstance();
-        if (!thisObj) return true;
+    int32_t langVal = QueryActiveLanguageNative();
+    if (langVal < 0) {
+        LONG obs = InterlockedCompareExchange(&g_lastObservedLang, 0, 0);
+        return obs < 0 || obs == g_zhCnLang;
     }
-    Il2CppObject* exc = nullptr;
-    Il2CppObject* res = g_il2cpp.runtime_invoke(g_getActiveLanguageMethod, thisObj, nullptr, &exc);
-    if (exc || !res) {
-        return true;
-    }
-    int32_t langVal = -1;
-    if (g_il2cpp.object_unbox) {
-        langVal = *reinterpret_cast<int32_t*>(g_il2cpp.object_unbox(res));
-    } else {
-        langVal = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(res) + sizeof(void*) * 2);
-    }
+    InterlockedCompareExchange(&g_lastObservedLang, langVal, -1);
     return langVal == g_zhCnLang;
 }
 
 bool IsZhCnActiveFast() {
-    if (g_zhCnLang < 0) return true;
+    if (g_zhCnLang < 0) {
+        return true;
+    }
     LONG obs = InterlockedCompareExchange(&g_lastObservedLang, 0, 0);
     if (obs >= 0) {
         return obs == g_zhCnLang;
@@ -454,105 +1096,286 @@ bool IsZhCnActiveFast() {
 }
 
 bool Il2CppStrToU16(Il2CppString* s, std::u16string& out) {
-    if (!s) return false;
+    if (!IsValidIl2CppString(s)) {
+        return false;
+    }
     const uint16_t* chars = g_il2cpp.string_chars(s);
     int32_t len = g_il2cpp.string_length(s);
-    if (!chars || len <= 0) return false;
+    if (!chars || len <= 0) {
+        return false;
+    }
     out.assign(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
     return true;
 }
 
 bool IsUnityObjectAlive(void* obj) {
-    if (!obj || g_unityObjCachedPtrOffset < 0) return false;
-    MEMORY_BASIC_INFORMATION mbi{};
-    if (VirtualQuery(obj, &mbi, sizeof(mbi)) != sizeof(mbi)) return false;
-    if (mbi.State != MEM_COMMIT) return false;
+    if (!obj || g_unityObjCachedPtrOffset < 0) {
+        return false;
+    }
+    if (!IsReadableAddress(obj, static_cast<size_t>(g_unityObjCachedPtrOffset) + sizeof(void*))) {
+        return false;
+    }
     void* cachedPtr = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(obj) + g_unityObjCachedPtrOffset);
     return cachedPtr != nullptr;
 }
 
 bool IsTrackedTmpClass(void* obj) {
-    if (!obj) return false;
-    if (!g_tmpUguiClass) return true;
+    if (!obj || !g_tmpUguiClass) {
+        return false;
+    }
+    if (!IsReadableAddress(obj, sizeof(void*))) {
+        return false;
+    }
     Il2CppClass* cls = g_il2cpp.object_get_class(reinterpret_cast<Il2CppObject*>(obj));
     return cls == g_tmpUguiClass;
 }
 
 std::u16string GetUnityObjNameSafe(void* obj) {
     std::u16string res;
-    if (!g_objGetNamePtr || !IsUnityObjectAlive(obj)) return res;
+    if (!g_objGetNamePtr || !IsUnityObjectAlive(obj)) {
+        return res;
+    }
     Il2CppString* n = g_objGetNamePtr(obj, g_objGetNameMethod);
     Il2CppStrToU16(n, res);
     return res;
 }
 
 bool FastRejectUiText(const uint16_t* chars, int32_t len) {
-    LONG maxL = g_maxUiTextLen;
-    if (!chars || len <= 0 || maxL <= 0) return true;
-    LONG minL = g_minUiTextLen;
-    if (len < minL || len > maxL) return true;
-    if (g_uiFastAsciiOnly != 0) {
+    LONG64 packed = InterlockedCompareExchange64(&g_uiFastFilterPacked, 0, 0);
+    int64_t minL = packed & 0x7FFFFFFFLL;
+    int64_t maxL = (packed >> 31) & 0x7FFFFFFFLL;
+    bool asciiOnly = ((packed >> 62) & 1LL) != 0;
+    if (!chars || len <= 0 || maxL <= 0) {
+        return true;
+    }
+    if (len < minL || len > maxL) {
+        return true;
+    }
+    if (asciiOnly) {
         uint16_t c0 = chars[0];
-        if (c0 >= 0x80u || (c0 >= u'0' && c0 <= u'9')) return true;
+        if (c0 >= 0x80u || (c0 >= u'0' && c0 <= u'9')) {
+            return true;
+        }
     }
     return false;
 }
 
-Il2CppString* ReadTmpTextFieldDirect(void* obj) {
-    if (!obj || g_tmpTextFieldOffset < 0) return nullptr;
-    return *reinterpret_cast<Il2CppString* const*>(reinterpret_cast<const uint8_t*>(obj) + g_tmpTextFieldOffset);
+Il2CppString* ReadTmpTextFieldSafe(void* obj) {
+    if (!obj || g_tmpTextFieldOffset < 0 || !IsUnityObjectAlive(obj)) {
+        return nullptr;
+    }
+    if (!IsReadableAddress(obj, static_cast<size_t>(g_tmpTextFieldOffset) + sizeof(void*))) {
+        return nullptr;
+    }
+    Il2CppString* s = *reinterpret_cast<Il2CppString* const*>(
+        reinterpret_cast<const uint8_t*>(obj) + g_tmpTextFieldOffset);
+    return IsValidIl2CppString(s) ? s : nullptr;
 }
 
-Il2CppString* ReadTmpTextFieldSafe(void* obj) {
-    if (!obj || g_tmpTextFieldOffset < 0 || !IsUnityObjectAlive(obj)) return nullptr;
-    return *reinterpret_cast<Il2CppString* const*>(reinterpret_cast<const uint8_t*>(obj) + g_tmpTextFieldOffset);
+// ----------------------------------------------------------------------------
+// Tracked TMP Weak-Handle Registry (Lock-Free GC Handle Operations)
+// ----------------------------------------------------------------------------
+
+void PruneDeadTmpEntriesIfNeeded() {
+    if (!g_state || !g_il2cpp.gchandle_get_target || !g_il2cpp.gchandle_free) {
+        return;
+    }
+    struct ProbeItem {
+        void* ptr;
+        uintptr_t weakHandle;
+    };
+    std::vector<ProbeItem> probes;
+    AcquireSRWLockShared(&g_tmpTrackLock);
+    if (g_state->trackedTmp.size() > 512) {
+        probes.reserve(g_state->trackedTmp.size());
+        for (const auto& kv : g_state->trackedTmp) {
+            probes.push_back({kv.first, kv.second.weakHandle});
+        }
+    }
+    ReleaseSRWLockShared(&g_tmpTrackLock);
+
+    if (probes.empty()) {
+        return;
+    }
+
+    std::vector<ProbeItem> dead;
+    for (const auto& p : probes) {
+        Il2CppObject* target = p.weakHandle ? g_il2cpp.gchandle_get_target(p.weakHandle) : nullptr;
+        if (!target || target != p.ptr || !IsTrackedTmpClass(target) || !IsUnityObjectAlive(target)) {
+            dead.push_back(p);
+        }
+    }
+    if (dead.empty()) {
+        return;
+    }
+
+    std::vector<uintptr_t> handlesToFree;
+    handlesToFree.reserve(dead.size());
+    AcquireSRWLockExclusive(&g_tmpTrackLock);
+    for (const auto& d : dead) {
+        auto it = g_state->trackedTmp.find(d.ptr);
+        if (it != g_state->trackedTmp.end() && it->second.weakHandle == d.weakHandle) {
+            if (it->second.weakHandle) {
+                handlesToFree.push_back(it->second.weakHandle);
+            }
+            g_state->trackedTmp.erase(it);
+        }
+    }
+    InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()));
+    ReleaseSRWLockExclusive(&g_tmpTrackLock);
+
+    for (uintptr_t h : handlesToFree) {
+        g_il2cpp.gchandle_free(h);
+    }
+}
+
+void TrackTmpObject(void* self, std::u16string origText, std::u16string objName, std::u16string zhText) {
+    if (!g_state || !self || !g_il2cpp.gchandle_new_weakref || !g_il2cpp.gchandle_get_target || !g_il2cpp.gchandle_free) {
+        return;
+    }
+    if (!IsTrackedTmpClass(self) || !IsUnityObjectAlive(self)) {
+        return;
+    }
+
+    uintptr_t existingHandle = 0;
+    AcquireSRWLockShared(&g_tmpTrackLock);
+    auto itFound = g_state->trackedTmp.find(self);
+    if (itFound != g_state->trackedTmp.end()) {
+        existingHandle = itFound->second.weakHandle;
+    }
+    ReleaseSRWLockShared(&g_tmpTrackLock);
+
+    if (existingHandle != 0) {
+        Il2CppObject* target = g_il2cpp.gchandle_get_target(existingHandle);
+        if (target == self) {
+            AcquireSRWLockExclusive(&g_tmpTrackLock);
+            auto it = g_state->trackedTmp.find(self);
+            if (it != g_state->trackedTmp.end() && it->second.weakHandle == existingHandle) {
+                it->second.origText = std::move(origText);
+                it->second.objName = std::move(objName);
+                it->second.zhText = std::move(zhText);
+                ReleaseSRWLockExclusive(&g_tmpTrackLock);
+                return;
+            }
+            ReleaseSRWLockExclusive(&g_tmpTrackLock);
+        }
+    }
+
+    uintptr_t newHandle = g_il2cpp.gchandle_new_weakref(reinterpret_cast<Il2CppObject*>(self), false);
+    if (newHandle == 0) {
+        return;
+    }
+
+    uintptr_t oldHandleToFree = 0;
+    AcquireSRWLockExclusive(&g_tmpTrackLock);
+    auto it = g_state->trackedTmp.find(self);
+    if (it != g_state->trackedTmp.end()) {
+        oldHandleToFree = it->second.weakHandle;
+        it->second.weakHandle = newHandle;
+        it->second.origText = std::move(origText);
+        it->second.objName = std::move(objName);
+        it->second.zhText = std::move(zhText);
+    } else {
+        g_state->trackedTmp.emplace(
+            self,
+            TrackedTmpEntry{newHandle, std::move(origText), std::move(objName), std::move(zhText)});
+    }
+    InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()));
+    ReleaseSRWLockExclusive(&g_tmpTrackLock);
+
+    if (oldHandleToFree != 0) {
+        g_il2cpp.gchandle_free(oldHandleToFree);
+    }
+
+    if ((InterlockedIncrement(&g_trackedTmpInsertOps) & 127) == 0) {
+        PruneDeadTmpEntriesIfNeeded();
+    }
 }
 
 void UntrackTmpIfPresent(void* self) {
-    if (!self || InterlockedCompareExchange(&g_trackedTmpCount, 0, 0) == 0) {
+    if (!g_state || !self || InterlockedCompareExchange(&g_trackedTmpCount, 0, 0) == 0) {
         return;
     }
     bool wasTracked = false;
     AcquireSRWLockShared(&g_tmpTrackLock);
-    wasTracked = (g_trackedTmp.find(self) != g_trackedTmp.end());
+    wasTracked = (g_state->trackedTmp.find(self) != g_state->trackedTmp.end());
     ReleaseSRWLockShared(&g_tmpTrackLock);
-    if (wasTracked) {
-        AcquireSRWLockExclusive(&g_tmpTrackLock);
-        g_trackedTmp.erase(self);
-        InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_trackedTmp.size()));
-        ReleaseSRWLockExclusive(&g_tmpTrackLock);
+    if (!wasTracked) {
+        return;
     }
+
+    uintptr_t handleToFree = 0;
+    AcquireSRWLockExclusive(&g_tmpTrackLock);
+    auto it = g_state->trackedTmp.find(self);
+    if (it != g_state->trackedTmp.end()) {
+        handleToFree = it->second.weakHandle;
+        g_state->trackedTmp.erase(it);
+        InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()));
+    }
+    ReleaseSRWLockExclusive(&g_tmpTrackLock);
+
+    if (handleToFree != 0 && g_il2cpp.gchandle_free) {
+        g_il2cpp.gchandle_free(handleToFree);
+    }
+}
+
+bool IsTrackedTmpSameZh(void* self, std::u16string_view currentText) {
+    if (!g_state || !self || currentText.empty() ||
+        InterlockedCompareExchange(&g_trackedTmpCount, 0, 0) == 0) {
+        return false;
+    }
+    uintptr_t handle = 0;
+    bool zhMatched = false;
+    AcquireSRWLockShared(&g_tmpTrackLock);
+    auto it = g_state->trackedTmp.find(self);
+    if (it != g_state->trackedTmp.end() && it->second.zhText == currentText) {
+        handle = it->second.weakHandle;
+        zhMatched = true;
+    }
+    ReleaseSRWLockShared(&g_tmpTrackLock);
+
+    if (!zhMatched || handle == 0 || !g_il2cpp.gchandle_get_target) {
+        return false;
+    }
+    return g_il2cpp.gchandle_get_target(handle) == self;
 }
 
 bool IsCandidateUiText(std::u16string_view text, bool& needsObjName) {
     needsObjName = false;
-    if (text.empty()) return false;
+    if (!g_state || text.empty()) {
+        return false;
+    }
     AcquireSRWLockShared(&g_tableLock);
-    needsObjName = (!g_uiNamedTextValues.empty() && g_uiNamedTextValues.find(text) != g_uiNamedTextValues.end());
-    bool directHit = (!g_tables.byUiText.empty() && g_tables.byUiText.find(text) != g_tables.byUiText.end());
+    needsObjName = (!g_state->uiNamedTextValues.empty() &&
+                    g_state->uiNamedTextValues.find(text) != g_state->uiNamedTextValues.end());
+    bool directHit = (!g_state->tables.byUiText.empty() &&
+                      g_state->tables.byUiText.find(text) != g_state->tables.byUiText.end());
     ReleaseSRWLockShared(&g_tableLock);
     return needsObjName || directHit;
 }
 
 bool LookupUiTextTranslation(std::u16string_view text, std::u16string_view objName, std::u16string& outZh) {
-    if (text.empty()) return false;
+    outZh.clear();
+    if (!g_state || text.empty()) {
+        return false;
+    }
     bool found = false;
     AcquireSRWLockShared(&g_tableLock);
-    if (!objName.empty() && !g_tables.byUiNamedText.empty()) {
+    if (!objName.empty() && !g_state->tables.byUiNamedText.empty()) {
         std::u16string namedKey;
         namedKey.reserve(objName.size() + 1 + text.size());
         namedKey.append(objName);
         namedKey.push_back(u'|');
         namedKey.append(text);
-        auto itNamed = g_tables.byUiNamedText.find(namedKey);
-        if (itNamed != g_tables.byUiNamedText.end()) {
+        auto itNamed = g_state->tables.byUiNamedText.find(namedKey);
+        if (itNamed != g_state->tables.byUiNamedText.end()) {
             outZh = itNamed->second;
             found = true;
         }
     }
-    if (!found && !g_tables.byUiText.empty()) {
-        auto itText = g_tables.byUiText.find(text);
-        if (itText != g_tables.byUiText.end()) {
+    if (!found && !g_state->tables.byUiText.empty()) {
+        auto itText = g_state->tables.byUiText.find(text);
+        if (itText != g_state->tables.byUiText.end()) {
             outZh = itText->second;
             found = true;
         }
@@ -562,68 +1385,110 @@ bool LookupUiTextTranslation(std::u16string_view text, std::u16string_view objNa
 }
 
 void ApplyTmpTextDirect(void* self, const std::u16string& targetText) {
-    if (!g_origTmpSetText || !g_tmpSetTextMethod || !IsUnityObjectAlive(self)) return;
+    if (!g_origTmpSetText || !g_tmpSetTextMethod ||
+        !IsTrackedTmpClass(self) || !IsUnityObjectAlive(self) ||
+        targetText.size() > static_cast<size_t>(INT32_MAX)) {
+        return;
+    }
     Il2CppString* s = g_il2cpp.string_new_utf16(
         reinterpret_cast<const uint16_t*>(targetText.data()),
         static_cast<int32_t>(targetText.size()));
-    if (s) {
-        g_origTmpSetText(self, s, g_tmpSetTextMethod);
+    if (!s) {
+        return;
     }
+    LONG tid = static_cast<LONG>(GetCurrentThreadId());
+    InterlockedExchange(&g_applyTmpThreadId, tid);
+    g_origTmpSetText(self, s, g_tmpSetTextMethod);
+    InterlockedExchange(&g_applyTmpThreadId, 0);
 }
 
 void RefreshTrackedTmpTexts() {
-    if (!g_domain || !g_origTmpSetText) return;
-    g_il2cpp.thread_attach(g_domain);
+    if (!g_state || !g_domain || !g_origTmpSetText ||
+        !g_il2cpp.gchandle_get_target || !g_il2cpp.gchandle_free) {
+        return;
+    }
+    DWORD curTid = GetCurrentThreadId();
+    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    if (mainTid != 0 && curTid != mainTid) {
+        LogLineFlush("[Refresh-TMP] WARNING: Ignored off-thread call (tid=%lu main=%lu)",
+                     static_cast<unsigned long>(curTid), static_cast<unsigned long>(mainTid));
+        return;
+    }
 
     struct SnapshotItem {
         void* ptr;
-        TrackedTmpEntry entry;
+        uintptr_t weakHandle;
+        std::u16string origText;
+        std::u16string objName;
     };
     std::vector<SnapshotItem> items;
     AcquireSRWLockShared(&g_tmpTrackLock);
-    items.reserve(g_trackedTmp.size());
-    for (const auto& kv : g_trackedTmp) {
-        items.push_back({kv.first, kv.second});
+    items.reserve(g_state->trackedTmp.size());
+    for (const auto& kv : g_state->trackedTmp) {
+        items.push_back({kv.first, kv.second.weakHandle, kv.second.origText, kv.second.objName});
     }
     ReleaseSRWLockShared(&g_tmpTrackLock);
 
     bool wantZh = (InterlockedCompareExchange(&g_enabled, 0, 0) != 0) && IsZhCnActiveFast();
-    std::vector<void*> deadPtrs;
+    struct DeadEntry {
+        void* ptr;
+        uintptr_t weakHandle;
+    };
+    std::vector<DeadEntry> deadItems;
     size_t updated = 0;
 
     for (const auto& item : items) {
-        if (!IsUnityObjectAlive(item.ptr)) {
-            deadPtrs.push_back(item.ptr);
+        Il2CppObject* target = item.weakHandle ? g_il2cpp.gchandle_get_target(item.weakHandle) : nullptr;
+        if (!target || target != item.ptr || !IsTrackedTmpClass(target) || !IsUnityObjectAlive(target)) {
+            deadItems.push_back({item.ptr, item.weakHandle});
             continue;
         }
-        std::u16string desired = item.entry.origText;
+        std::u16string desired = item.origText;
         if (wantZh) {
             std::u16string zh;
-            if (LookupUiTextTranslation(item.entry.origText, item.entry.objName, zh)) {
+            if (LookupUiTextTranslation(item.origText, item.objName, zh)) {
                 desired.swap(zh);
             }
         }
         std::u16string current;
-        if (!Il2CppStrToU16(ReadTmpTextFieldSafe(item.ptr), current) || current != desired) {
-            ApplyTmpTextDirect(item.ptr, desired);
+        if (!Il2CppStrToU16(ReadTmpTextFieldSafe(target), current) || current != desired) {
+            ApplyTmpTextDirect(target, desired);
             ++updated;
         }
     }
 
-    if (!deadPtrs.empty()) {
+    if (!deadItems.empty()) {
+        std::vector<uintptr_t> handlesToFree;
+        handlesToFree.reserve(deadItems.size());
         AcquireSRWLockExclusive(&g_tmpTrackLock);
-        for (void* p : deadPtrs) {
-            g_trackedTmp.erase(p);
+        for (const auto& d : deadItems) {
+            auto it = g_state->trackedTmp.find(d.ptr);
+            if (it != g_state->trackedTmp.end() && it->second.weakHandle == d.weakHandle) {
+                if (it->second.weakHandle) {
+                    handlesToFree.push_back(it->second.weakHandle);
+                }
+                g_state->trackedTmp.erase(it);
+            }
         }
-        InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_trackedTmp.size()));
+        InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_state->trackedTmp.size()));
         ReleaseSRWLockExclusive(&g_tmpTrackLock);
+
+        for (uintptr_t h : handlesToFree) {
+            g_il2cpp.gchandle_free(h);
+        }
     }
-    LogLine("[Refresh-TMP] tracked=%zu updated=%zu pruned=%zu wantZh=%d",
-            items.size(), updated, deadPtrs.size(), wantZh ? 1 : 0);
+    LogLineFlush("[Refresh-TMP] tracked=%zu updated=%zu pruned=%zu wantZh=%d",
+                 items.size(), updated, deadItems.size(), wantZh ? 1 : 0);
 }
 
+// ----------------------------------------------------------------------------
+// Localization Lookup & Hooks
+// ----------------------------------------------------------------------------
+
 Il2CppString* TryTranslateById(Il2CppString* idStr, const char* sourceTag) {
-    if (!idStr || InterlockedCompareExchange(&g_enabled, 0, 0) == 0) {
+    if (!g_state || !IsValidIl2CppString(idStr) ||
+        InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0 ||
+        InterlockedCompareExchange(&g_enabled, 0, 0) == 0) {
         return nullptr;
     }
     const uint16_t* chars = g_il2cpp.string_chars(idStr);
@@ -633,35 +1498,36 @@ Il2CppString* TryTranslateById(Il2CppString* idStr, const char* sourceTag) {
     }
 
     std::u16string_view keyView(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
-    Il2CppString* result = nullptr;
-    bool logHit = false;
-    LONG hitNum = 0;
-    std::string keyUtf8;
-    std::string valUtf8;
+    std::u16string matchedVal;
 
     AcquireSRWLockShared(&g_tableLock);
-    auto it = g_tables.byId.find(keyView);
-    if (it != g_tables.byId.end() && !it->second.empty()) {
-        result = g_il2cpp.string_new_utf16(
-            reinterpret_cast<const uint16_t*>(it->second.data()),
-            static_cast<int32_t>(it->second.size()));
-        hitNum = InterlockedIncrement(&g_hitLogCount);
-        if (hitNum <= 10) {
-            logHit = true;
-            keyUtf8 = Utf16ToUtf8Preview(chars, len, 64);
-            valUtf8 = Utf16ToUtf8Preview(
-                reinterpret_cast<const uint16_t*>(it->second.data()),
-                static_cast<int32_t>(it->second.size()),
-                48);
-        }
+    auto it = g_state->tables.byId.find(keyView);
+    if (it != g_state->tables.byId.end() && !it->second.empty()) {
+        matchedVal = it->second;
     }
     ReleaseSRWLockShared(&g_tableLock);
 
-    if (result) {
-        if (logHit) {
-            LogLine("[Hook %s] HIT #%ld id=\"%s\" -> \"%s\"", sourceTag, hitNum, keyUtf8.c_str(), valUtf8.c_str());
+    if (!matchedVal.empty()) {
+        if (matchedVal.size() > static_cast<size_t>(INT32_MAX)) {
+            return nullptr;
         }
-        return result;
+        Il2CppString* result = g_il2cpp.string_new_utf16(
+            reinterpret_cast<const uint16_t*>(matchedVal.data()),
+            static_cast<int32_t>(matchedVal.size()));
+        if (result) {
+            LONG hitNum = InterlockedIncrement(&g_hitLogCount);
+            if (hitNum <= 10) {
+                std::string keyUtf8 = Utf16ToUtf8Preview(chars, len, 64);
+                std::string valUtf8 = Utf16ToUtf8Preview(
+                    reinterpret_cast<const uint16_t*>(matchedVal.data()),
+                    static_cast<int32_t>(matchedVal.size()),
+                    48);
+                LogLine("[Hook %s] HIT #%ld id=\"%s\" -> \"%s\"",
+                        sourceTag, hitNum, keyUtf8.c_str(), valUtf8.c_str());
+            }
+            return result;
+        }
+        return nullptr;
     }
 
     LONG misses = InterlockedIncrement(&g_missLogCount);
@@ -672,112 +1538,239 @@ Il2CppString* TryTranslateById(Il2CppString* idStr, const char* sourceTag) {
     return nullptr;
 }
 
+Il2CppString* TryTranslateTextAsset(void* asset, const char* sourceTag) {
+    if (!g_state ||
+        InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0 ||
+        InterlockedCompareExchange(&g_enabled, 0, 0) == 0 ||
+        !IsUnityObjectAlive(asset)) {
+        return nullptr;
+    }
+    std::u16string assetName = GetUnityObjNameSafe(asset);
+    if (assetName.empty()) {
+        return nullptr;
+    }
+
+    std::u16string matchedVal;
+    AcquireSRWLockShared(&g_tableLock);
+    if (!g_state->tables.textAssets.empty()) {
+        auto it = g_state->tables.textAssets.find(assetName);
+        if (it != g_state->tables.textAssets.end() && !it->second.empty()) {
+            matchedVal = it->second;
+        }
+    }
+    ReleaseSRWLockShared(&g_tableLock);
+
+    if (matchedVal.empty() || matchedVal.size() > static_cast<size_t>(INT32_MAX)) {
+        return nullptr;
+    }
+    Il2CppString* res = g_il2cpp.string_new_utf16(
+        reinterpret_cast<const uint16_t*>(matchedVal.data()),
+        static_cast<int32_t>(matchedVal.size()));
+    if (res) {
+        LONG hitNum = InterlockedIncrement(&g_hitLogCount);
+        if (hitNum <= 10) {
+            std::string nameUtf8 = Utf16ToUtf8Preview(
+                reinterpret_cast<const uint16_t*>(assetName.data()),
+                static_cast<int32_t>(assetName.size()),
+                48);
+            LogLine("[Hook %s] HIT #%ld asset=\"%s\" len=%zu",
+                    sourceTag, hitNum, nameUtf8.c_str(), matchedVal.size());
+        }
+    }
+    return res;
+}
+
 Il2CppString* ReadLocalizedMessageId(void* objOrStruct, bool fromInstanceMethod) {
-    if (!objOrStruct) return nullptr;
+    if (!objOrStruct || g_msgIdOffsetBoxed < 0) {
+        return nullptr;
+    }
     int32_t offset = -1;
     if (fromInstanceMethod) {
         offset = g_msgIsValueType ? g_msgIdOffsetUnboxed : g_msgIdOffsetBoxed;
+    } else if (!g_msgIsValueType) {
+        offset = g_msgIdOffsetBoxed;
     } else {
-        if (!g_msgIsValueType) {
-            offset = g_msgIdOffsetBoxed;
-        } else if (g_msgMaxFieldOffsetBoxed >= 24) {
-            // Struct > 8 bytes is passed by pointer to unboxed copy in Win64 ABI
-            offset = g_msgIdOffsetUnboxed;
-        } else {
-            // Single 8-byte pointer field struct passed directly in RCX
-            return reinterpret_cast<Il2CppString*>(objOrStruct);
+        bool passedInReg = (g_msgValueSize == 1 || g_msgValueSize == 2 ||
+                            g_msgValueSize == 4 || g_msgValueSize == 8);
+        if (passedInReg) {
+            if (g_msgValueSize == static_cast<int32_t>(sizeof(void*)) && g_msgIdOffsetUnboxed == 0) {
+                Il2CppString* direct = reinterpret_cast<Il2CppString*>(objOrStruct);
+                return IsValidIl2CppString(direct) ? direct : nullptr;
+            }
+            return nullptr;
         }
+        offset = g_msgIdOffsetUnboxed;
     }
-    if (offset < 0) return nullptr;
-    return *reinterpret_cast<Il2CppString* const*>(reinterpret_cast<const uint8_t*>(objOrStruct) + offset);
+    if (offset < 0) {
+        return nullptr;
+    }
+    const void* fieldAddr = reinterpret_cast<const uint8_t*>(objOrStruct) + offset;
+    if (!IsReadableAddress(fieldAddr, sizeof(void*))) {
+        return nullptr;
+    }
+    Il2CppString* candidate = *reinterpret_cast<Il2CppString* const*>(fieldAddr);
+    return IsValidIl2CppString(candidate) ? candidate : nullptr;
 }
 
 Il2CppString* Hook_MsgGetRawText0(void* self, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 && IsCurrentLanguageZhCn()) {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
+        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+        IsCurrentLanguageZhCn()) {
         Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(self, true), "LocalizedMessage::GetRawText()");
-        if (patched) return patched;
+        if (patched) {
+            return patched;
+        }
     }
     return g_origMsgGetRawText0(self, method);
 }
 
 Il2CppString* Hook_MsgGetRawText1(void* self, int32_t lang, const MethodInfo* method) {
-    if (g_lastObservedLang != lang) {
-        InterlockedExchange(&g_lastObservedLang, lang);
-    }
-    if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 && (g_zhCnLang < 0 || lang == g_zhCnLang)) {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
+        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+        (g_zhCnLang < 0 || lang == g_zhCnLang)) {
         Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(self, true), "LocalizedMessage::GetRawText(lang)");
-        if (patched) return patched;
+        if (patched) {
+            return patched;
+        }
     }
     return g_origMsgGetRawText1(self, lang, method);
 }
 
 Il2CppString* Hook_MsgGetRawTextStatic1(void* msg, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 && IsCurrentLanguageZhCn()) {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
+        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+        IsCurrentLanguageZhCn()) {
         Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(msg, false), "LocalizedMessage::GetRawText(msg)");
-        if (patched) return patched;
+        if (patched) {
+            return patched;
+        }
     }
     return g_origMsgGetRawTextStatic1(msg, method);
 }
 
 Il2CppString* Hook_SysGetRawForCurrStatic(void* msg, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 && IsCurrentLanguageZhCn()) {
-        Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(msg, false), "LocalizationSystem::GetRawTextForCurrentLanguage(1)");
-        if (patched) return patched;
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
+        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+        IsCurrentLanguageZhCn()) {
+        Il2CppString* patched = TryTranslateById(
+            ReadLocalizedMessageId(msg, false),
+            "LocalizationSystem::GetRawTextForCurrentLanguage(1)");
+        if (patched) {
+            return patched;
+        }
     }
     return g_origSysGetRawForCurrStatic(msg, method);
 }
 
 Il2CppString* Hook_SysGetRawForCurrStatic2(void* msg, int32_t lang, const MethodInfo* method) {
-    if (g_lastObservedLang != lang) {
-        InterlockedExchange(&g_lastObservedLang, lang);
-    }
-    if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 && (g_zhCnLang < 0 || lang == g_zhCnLang)) {
-        Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(msg, false), "LocalizationSystem::GetRawTextForCurrentLanguage(msg,lang)");
-        if (patched) return patched;
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
+        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+        (g_zhCnLang < 0 || lang == g_zhCnLang)) {
+        Il2CppString* patched = TryTranslateById(
+            ReadLocalizedMessageId(msg, false),
+            "LocalizationSystem::GetRawTextForCurrentLanguage(msg,lang)");
+        if (patched) {
+            return patched;
+        }
     }
     return g_origSysGetRawForCurrStatic2(msg, lang, method);
+}
+
+Il2CppString* Hook_SysGetRawForCurrInst(void* self, void* msg, const MethodInfo* method) {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
+        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+        IsCurrentLanguageZhCn()) {
+        Il2CppString* patched = TryTranslateById(
+            ReadLocalizedMessageId(msg, false),
+            "LocalizationSystem::GetRawTextForCurrentLanguage(inst)");
+        if (patched) {
+            return patched;
+        }
+    }
+    return g_origSysGetRawForCurrInst(self, msg, method);
+}
+
+Il2CppString* Hook_TextAssetGetText0(void* self, const MethodInfo* method) {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
+        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+        IsCurrentLanguageZhCn()) {
+        Il2CppString* patched = TryTranslateTextAsset(self, "LocalizedTextAsset::GetText()");
+        if (patched) {
+            return patched;
+        }
+    }
+    return g_origTextAssetGetText0(self, method);
+}
+
+Il2CppString* Hook_TextAssetGetText2(void* self, int32_t lang, Il2CppString* fallbackText, const MethodInfo* method) {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0 &&
+        InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+        (g_zhCnLang < 0 || lang == g_zhCnLang)) {
+        Il2CppString* patched = TryTranslateTextAsset(self, "LocalizedTextAsset::GetText(lang,str)");
+        if (patched) {
+            return patched;
+        }
+    }
+    return g_origTextAssetGetText2(self, lang, fallbackText, method);
 }
 
 void Hook_SysSetActiveLang(void* self, int32_t value, const MethodInfo* method) {
     LONG prev = InterlockedExchange(&g_lastObservedLang, value);
     g_origSysSetActiveLang(self, value, method);
-    if (prev == value) {
+    if (prev == value || InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0) {
         return;
     }
-    LogLine("[Lang] ActiveLanguage changed to %d", value);
-    RefreshTrackedTmpTexts();
+    LogLineFlush("[Lang] ActiveLanguage changed: %ld -> %d", prev, value);
+    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    if (mainTid != 0 && GetCurrentThreadId() == mainTid) {
+        RefreshTrackedTmpTexts();
+    } else {
+        InterlockedExchange(&g_pendingRefresh, 1);
+    }
 }
 
 void Hook_TmpOnEnable(void* self, const MethodInfo* method) {
     g_origTmpOnEnable(self, method);
-    if (!IsTrackedTmpClass(self)) return;
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0 ||
+        !IsTrackedTmpClass(self) || !IsUnityObjectAlive(self)) {
+        return;
+    }
 
-    Il2CppString* rawText = ReadTmpTextFieldDirect(self);
-    if (!rawText) return;
+    Il2CppString* rawText = ReadTmpTextFieldSafe(self);
+    if (!rawText) {
+        return;
+    }
     const uint16_t* chars = g_il2cpp.string_chars(rawText);
     int32_t len = g_il2cpp.string_length(rawText);
-    if (FastRejectUiText(chars, len)) return;
+    if (FastRejectUiText(chars, len)) {
+        return;
+    }
 
     std::u16string_view curView(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
     bool needsObjName = false;
-    if (!IsCandidateUiText(curView, needsObjName)) return;
+    if (!IsCandidateUiText(curView, needsObjName)) {
+        return;
+    }
 
     std::u16string objName = needsObjName ? GetUnityObjNameSafe(self) : std::u16string();
     std::u16string zhText;
     if (LookupUiTextTranslation(curView, objName, zhText)) {
-        std::u16string curCopy(curView);
-        AcquireSRWLockExclusive(&g_tmpTrackLock);
-        g_trackedTmp[self] = TrackedTmpEntry{std::move(curCopy), objName};
-        InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_trackedTmp.size()));
-        ReleaseSRWLockExclusive(&g_tmpTrackLock);
+        std::u16string origCopy(curView);
+        std::u16string zhCopy = zhText;
+        TrackTmpObject(self, std::move(origCopy), objName, std::move(zhCopy));
 
         if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 && IsZhCnActiveFast()) {
             LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
             if (hits <= 20) {
-                std::string n8 = Utf16ToUtf8Preview(reinterpret_cast<const uint16_t*>(objName.data()), static_cast<int32_t>(objName.size()), 32);
+                std::string n8 = Utf16ToUtf8Preview(
+                    reinterpret_cast<const uint16_t*>(objName.data()),
+                    static_cast<int32_t>(objName.size()), 32);
                 std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
-                std::string z8 = Utf16ToUtf8Preview(reinterpret_cast<const uint16_t*>(zhText.data()), static_cast<int32_t>(zhText.size()), 48);
-                LogLine("[UI-TMP OnEnable] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"", hits, n8.c_str(), o8.c_str(), z8.c_str());
+                std::string z8 = Utf16ToUtf8Preview(
+                    reinterpret_cast<const uint16_t*>(zhText.data()),
+                    static_cast<int32_t>(zhText.size()), 48);
+                LogLine("[UI-TMP OnEnable] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"",
+                        hits, n8.c_str(), o8.c_str(), z8.c_str());
             }
             ApplyTmpTextDirect(self, zhText);
         }
@@ -785,40 +1778,57 @@ void Hook_TmpOnEnable(void* self, const MethodInfo* method) {
 }
 
 void Hook_TmpSetText(void* self, Il2CppString* value, const MethodInfo* method) {
-    if (!IsTrackedTmpClass(self)) {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0 ||
+        InterlockedCompareExchange(&g_applyTmpThreadId, 0, 0) == static_cast<LONG>(GetCurrentThreadId()) ||
+        !IsTrackedTmpClass(self) || !IsUnityObjectAlive(self)) {
         g_origTmpSetText(self, value, method);
         return;
     }
 
-    const uint16_t* chars = value ? g_il2cpp.string_chars(value) : nullptr;
-    int32_t len = value ? g_il2cpp.string_length(value) : 0;
-    if (!FastRejectUiText(chars, len)) {
-        std::u16string_view curView(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
-        bool needsObjName = false;
-        if (IsCandidateUiText(curView, needsObjName)) {
-            std::u16string objName = needsObjName ? GetUnityObjNameSafe(self) : std::u16string();
-            std::u16string zhText;
-            if (LookupUiTextTranslation(curView, objName, zhText)) {
-                std::u16string curCopy(curView);
-                AcquireSRWLockExclusive(&g_tmpTrackLock);
-                g_trackedTmp[self] = TrackedTmpEntry{std::move(curCopy), objName};
-                InterlockedExchange(&g_trackedTmpCount, static_cast<LONG>(g_trackedTmp.size()));
-                ReleaseSRWLockExclusive(&g_tmpTrackLock);
+    if (IsValidIl2CppString(value)) {
+        const uint16_t* chars = g_il2cpp.string_chars(value);
+        int32_t len = g_il2cpp.string_length(value);
+        if (chars && len > 0) {
+            std::u16string_view curView(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
+            if (!FastRejectUiText(chars, len)) {
+                bool needsObjName = false;
+                if (IsCandidateUiText(curView, needsObjName)) {
+                    std::u16string objName = needsObjName ? GetUnityObjNameSafe(self) : std::u16string();
+                    std::u16string zhText;
+                    if (LookupUiTextTranslation(curView, objName, zhText)) {
+                        std::u16string origCopy(curView);
+                        std::u16string zhCopy = zhText;
+                        TrackTmpObject(self, std::move(origCopy), objName, std::move(zhCopy));
 
-                if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 && IsZhCnActiveFast()) {
-                    LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
-                    if (hits <= 20) {
-                        std::string n8 = Utf16ToUtf8Preview(reinterpret_cast<const uint16_t*>(objName.data()), static_cast<int32_t>(objName.size()), 32);
-                        std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
-                        std::string z8 = Utf16ToUtf8Preview(reinterpret_cast<const uint16_t*>(zhText.data()), static_cast<int32_t>(zhText.size()), 48);
-                        LogLine("[UI-TMP set_text] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"", hits, n8.c_str(), o8.c_str(), z8.c_str());
+                        if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 &&
+                            IsZhCnActiveFast() &&
+                            zhText.size() <= static_cast<size_t>(INT32_MAX)) {
+                            LONG hits = InterlockedIncrement(&g_tmpHitLogCount);
+                            if (hits <= 20) {
+                                std::string n8 = Utf16ToUtf8Preview(
+                                    reinterpret_cast<const uint16_t*>(objName.data()),
+                                    static_cast<int32_t>(objName.size()), 32);
+                                std::string o8 = Utf16ToUtf8Preview(chars, len, 48);
+                                std::string z8 = Utf16ToUtf8Preview(
+                                    reinterpret_cast<const uint16_t*>(zhText.data()),
+                                    static_cast<int32_t>(zhText.size()), 48);
+                                LogLine("[UI-TMP set_text] HIT #%ld go=\"%s\" \"%s\" -> \"%s\"",
+                                        hits, n8.c_str(), o8.c_str(), z8.c_str());
+                            }
+                            Il2CppString* rep = g_il2cpp.string_new_utf16(
+                                reinterpret_cast<const uint16_t*>(zhText.data()),
+                                static_cast<int32_t>(zhText.size()));
+                            LONG tid = static_cast<LONG>(GetCurrentThreadId());
+                            InterlockedExchange(&g_applyTmpThreadId, tid);
+                            g_origTmpSetText(self, rep ? rep : value, method);
+                            InterlockedExchange(&g_applyTmpThreadId, 0);
+                            return;
+                        }
+                        g_origTmpSetText(self, value, method);
+                        return;
                     }
-                    Il2CppString* rep = g_il2cpp.string_new_utf16(
-                        reinterpret_cast<const uint16_t*>(zhText.data()),
-                        static_cast<int32_t>(zhText.size()));
-                    g_origTmpSetText(self, rep ? rep : value, method);
-                    return;
                 }
+            } else if (IsTrackedTmpSameZh(self, curView)) {
                 g_origTmpSetText(self, value, method);
                 return;
             }
@@ -834,13 +1844,9 @@ void Hook_TmpOnDestroy(void* self, const MethodInfo* method) {
     g_origTmpOnDestroy(self, method);
 }
 
-Il2CppString* Hook_SysGetRawForCurrInst(void* self, void* msg, const MethodInfo* method) {
-    if (InterlockedCompareExchange(&g_enabled, 0, 0) != 0 && IsCurrentLanguageZhCn()) {
-        Il2CppString* patched = TryTranslateById(ReadLocalizedMessageId(msg, false), "LocalizationSystem::GetRawTextForCurrentLanguage(inst)");
-        if (patched) return patched;
-    }
-    return g_origSysGetRawForCurrInst(self, msg, method);
-}
+// ----------------------------------------------------------------------------
+// IL2CPP Metadata Inspection
+// ----------------------------------------------------------------------------
 
 void InspectAndLogClassMethods(Il2CppClass* cls, const char* clsLabel) {
     if (!cls) {
@@ -854,13 +1860,15 @@ void InspectAndLogClassMethods(Il2CppClass* cls, const char* clsLabel) {
         uint32_t flags = g_il2cpp.method_get_flags(m, &iflags);
         bool isStatic = (flags & kMethodAttrStatic) != 0;
         uint32_t pcount = g_il2cpp.method_get_param_count(m);
-        void* rawPtr = *reinterpret_cast<void* const*>(m);
+        void* rawPtr = IsReadableAddress(m, sizeof(void*)) ? *reinterpret_cast<void* const*>(m) : nullptr;
         void* gaPtr = GetMethodPointerChecked(m);
 
         std::string params;
         for (uint32_t i = 0; i < pcount; ++i) {
             const char* pname = g_il2cpp.method_get_param_name(m, i);
-            if (i > 0) params += ", ";
+            if (i > 0) {
+                params += ", ";
+            }
             params += (pname ? pname : "?");
         }
         LogLine("[Method] %s::%s(%s) static=%d pcount=%u raw=%p inGA=%d",
@@ -876,47 +1884,81 @@ void InspectAndLogClassMethods(Il2CppClass* cls, const char* clsLabel) {
 
 void InspectLocalizedMessageFields(Il2CppClass* cls) {
     g_msgIsValueType = g_il2cpp.class_is_valuetype(cls);
-    LogLine("[Inspect] LocalizedMessage is_valuetype=%d", g_msgIsValueType ? 1 : 0);
+    g_msgValueSize = g_msgIsValueType ? g_il2cpp.class_value_size(cls, nullptr) : 0;
+    LogLine("[Inspect] LocalizedMessage is_valuetype=%d value_size=%d",
+            g_msgIsValueType ? 1 : 0, g_msgValueSize);
 
-    int32_t fallbackFirstStringOrField = -1;
+    int32_t exactIdOffset = -1;
+    int32_t altIdOffset = -1;
+    int32_t fallbackFirstStringOffset = -1;
     void* iter = nullptr;
     while (FieldInfo* f = g_il2cpp.class_get_fields(cls, &iter)) {
+        int32_t flags = g_il2cpp.field_get_flags(f);
         const char* fname = g_il2cpp.field_get_name(f);
         size_t off = g_il2cpp.field_get_offset(f);
-        LogLine("[Field] LocalizedMessage::%s offset=%zu (0x%zX)", fname ? fname : "?", off, off);
-        if (off >= 16 && static_cast<int32_t>(off) > g_msgMaxFieldOffsetBoxed) {
-            g_msgMaxFieldOffsetBoxed = static_cast<int32_t>(off);
+        const Il2CppType* ftype = g_il2cpp.field_get_type(f);
+        int tcode = ftype ? g_il2cpp.type_get_type(ftype) : -1;
+
+        if (flags & (kFieldAttrStatic | kFieldAttrLiteral)) {
+            LogLine("[Field] LocalizedMessage::%s static/literal flags=0x%X skipped",
+                    fname ? fname : "?", static_cast<unsigned>(flags));
+            continue;
         }
-        if (fname && (StrIEquals(fname, "Id") || StrIEquals(fname, "_id") || StrIEquals(fname, "m_id") || StrIEquals(fname, "id"))) {
-            g_msgIdOffsetBoxed = static_cast<int32_t>(off);
+        LogLine("[Field] LocalizedMessage::%s offset=%zu (0x%zX) type=0x%X",
+                fname ? fname : "?", off, off, tcode);
+        if (tcode != kIl2CppTypeString) {
+            continue;
         }
-        if (fallbackFirstStringOrField < 0 && off >= 16) {
-            fallbackFirstStringOrField = static_cast<int32_t>(off);
+        if (off < 16) {
+            continue;
+        }
+        if (fname) {
+            if (strcmp(fname, "Id") == 0) {
+                exactIdOffset = static_cast<int32_t>(off);
+            } else if (altIdOffset < 0 &&
+                       (strcmp(fname, "_id") == 0 || strcmp(fname, "m_id") == 0 || strcmp(fname, "id") == 0)) {
+                altIdOffset = static_cast<int32_t>(off);
+            }
+        }
+        if (fallbackFirstStringOffset < 0) {
+            fallbackFirstStringOffset = static_cast<int32_t>(off);
         }
     }
-    if (g_msgIdOffsetBoxed < 0) {
-        g_msgIdOffsetBoxed = fallbackFirstStringOrField;
+
+    if (exactIdOffset >= 0) {
+        g_msgIdOffsetBoxed = exactIdOffset;
+    } else if (altIdOffset >= 0) {
+        g_msgIdOffsetBoxed = altIdOffset;
+    } else {
+        g_msgIdOffsetBoxed = fallbackFirstStringOffset;
     }
+
     if (g_msgIdOffsetBoxed >= 16) {
         g_msgIdOffsetUnboxed = g_msgIdOffsetBoxed - 16;
     }
-    LogLine("[Inspect] Selected Id offsets: boxed=%d unboxed=%d maxBoxed=%d",
-            g_msgIdOffsetBoxed, g_msgIdOffsetUnboxed, g_msgMaxFieldOffsetBoxed);
+    LogLine("[Inspect] Selected Id offsets: boxed=%d unboxed=%d",
+            g_msgIdOffsetBoxed, g_msgIdOffsetUnboxed);
 }
 
 void ResolveLanguageEnum(Il2CppClass* langCls) {
     if (!langCls) {
-        LogLine("[Inspect] Moon.Forsaken.Language NOT FOUND");
+        LogLineFlush("[Inspect] Moon.Forsaken.Language NOT FOUND");
         return;
     }
     void* iter = nullptr;
     while (FieldInfo* f = g_il2cpp.class_get_fields(langCls, &iter)) {
         const char* fname = g_il2cpp.field_get_name(f);
-        if (!fname || StrIEquals(fname, "value__")) continue;
-        int32_t val = -1;
+        if (!fname || strcmp(fname, "value__") == 0) {
+            continue;
+        }
+        int32_t flags = g_il2cpp.field_get_flags(f);
+        if ((flags & kFieldAttrStatic) == 0) {
+            continue;
+        }
+        int32_t val = 0;
         g_il2cpp.field_static_get_value(f, &val);
         LogLine("[Enum] Language::%s = %d", fname, val);
-        if (StrIEquals(fname, "SimplifiedChinese")) {
+        if (strcmp(fname, "SimplifiedChinese") == 0) {
             g_zhCnLang = val;
         }
     }
@@ -924,8 +1966,15 @@ void ResolveLanguageEnum(Il2CppClass* langCls) {
 }
 
 void InvokeRefreshBindings() {
-    if (!g_domain) return;
-    g_il2cpp.thread_attach(g_domain);
+    if (!g_domain || !g_il2cpp.runtime_invoke) {
+        return;
+    }
+    DWORD curTid = GetCurrentThreadId();
+    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    if (mainTid != 0 && curTid != mainTid) {
+        return;
+    }
+
     const MethodInfo* target = g_clearCachesMethod ? g_clearCachesMethod : g_refreshBindingsMethod;
     bool isStatic = g_clearCachesMethod ? g_clearCachesIsStatic : g_refreshBindingsIsStatic;
     if (!target) {
@@ -942,135 +1991,704 @@ void InvokeRefreshBindings() {
     }
     Il2CppObject* exc = nullptr;
     g_il2cpp.runtime_invoke(target, isStatic ? nullptr : sys, nullptr, &exc);
-    LogLine("[Refresh] Invoked %s (static=%d, inst=%p), exc=%p",
-            g_il2cpp.method_get_name(target), isStatic ? 1 : 0, sys, exc);
+    LogLineFlush("[Refresh] Invoked %s (static=%d, inst=%p), exc=%p",
+                 g_il2cpp.method_get_name(target), isStatic ? 1 : 0, sys, exc);
+}
+
+// ----------------------------------------------------------------------------
+// Lazy USER32 Resolution & Main-Thread Window Subclassing
+// ----------------------------------------------------------------------------
+
+bool EnsureUser32Api() {
+    if (g_user32.call_window_proc_w && g_user32.set_window_long_ptr_w &&
+        g_user32.get_window_long_ptr_w && g_user32.enum_thread_windows &&
+        g_user32.get_class_name_w && g_user32.get_window_thread_process_id &&
+        g_user32.def_window_proc_w) {
+        return true;
+    }
+    HMODULE u32 = GetModuleHandleW(L"user32.dll");
+    if (!u32) {
+        u32 = LoadLibraryExW(L"user32.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+    }
+    if (!u32) {
+        return false;
+    }
+    g_user32.enum_thread_windows = reinterpret_cast<FnEnumThreadWindows>(GetProcAddress(u32, "EnumThreadWindows"));
+    g_user32.get_class_name_w = reinterpret_cast<FnGetClassNameW>(GetProcAddress(u32, "GetClassNameW"));
+    g_user32.get_window_thread_process_id = reinterpret_cast<FnGetWindowThreadProcessId>(GetProcAddress(u32, "GetWindowThreadProcessId"));
+    g_user32.get_window_long_ptr_w = reinterpret_cast<FnGetWindowLongPtrW>(GetProcAddress(u32, "GetWindowLongPtrW"));
+    g_user32.set_window_long_ptr_w = reinterpret_cast<FnSetWindowLongPtrW>(GetProcAddress(u32, "SetWindowLongPtrW"));
+    g_user32.call_window_proc_w = reinterpret_cast<FnCallWindowProcW>(GetProcAddress(u32, "CallWindowProcW"));
+    g_user32.def_window_proc_w = reinterpret_cast<FnDefWindowProcW>(GetProcAddress(u32, "DefWindowProcW"));
+    return g_user32.call_window_proc_w && g_user32.set_window_long_ptr_w &&
+           g_user32.get_window_long_ptr_w && g_user32.enum_thread_windows &&
+           g_user32.get_class_name_w && g_user32.get_window_thread_process_id &&
+           g_user32.def_window_proc_w;
 }
 
 LRESULT CALLBACK HookedWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-    if (msg == WM_KEYDOWN && (lParam & (1LL << 30)) == 0) {
+    if (msg == WM_KEYDOWN && (lParam & (1LL << 30)) == 0 &&
+        InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0) {
         if (wParam == VK_F8) {
             LONG next = InterlockedXor(&g_enabled, 1) ^ 1;
-            LogLine("[Hotkey F8] Patch enabled = %ld", next);
-            InvokeRefreshBindings();
-            RefreshTrackedTmpTexts();
+            InterlockedExchange(&g_pendingF8Log, next + 1);
+            InterlockedExchange(&g_pendingRefresh, 1);
         } else if (wParam == VK_F9) {
-            LogLine("[Hotkey F9] Reloading patch JSON...");
-            LoadPatchFromDisk();
-            InvokeRefreshBindings();
-            RefreshTrackedTmpTexts();
+            if (InterlockedCompareExchange(&g_reloadInFlight, 1, 0) == 0) {
+                HANDLE hThread = CreateThread(nullptr, 0, ReloadJsonWorkerThread, nullptr, 0, nullptr);
+                if (hThread) {
+                    HANDLE prev = reinterpret_cast<HANDLE>(
+                        InterlockedExchangePointer(reinterpret_cast<PVOID volatile*>(&g_reloadThread), hThread));
+                    if (prev) {
+                        CloseHandle(prev);
+                    }
+                } else {
+                    InterlockedExchange(&g_reloadInFlight, 0);
+                }
+            }
         }
     }
-    return CallWindowProcW(g_origWndProc, hwnd, msg, wParam, lParam);
+
+    WNDPROC orig = reinterpret_cast<WNDPROC>(
+        InterlockedCompareExchangePointer(reinterpret_cast<PVOID volatile*>(&g_origWndProc), nullptr, nullptr));
+    if (orig && orig != HookedWndProc && g_user32.call_window_proc_w) {
+        return g_user32.call_window_proc_w(orig, hwnd, msg, wParam, lParam);
+    }
+    if (g_user32.def_window_proc_w) {
+        return g_user32.def_window_proc_w(hwnd, msg, wParam, lParam);
+    }
+    return 0;
 }
 
-struct EnumWinCtx {
-    DWORD pid;
+struct EnumThreadWinCtx {
+    DWORD mainTid;
     HWND unityWnd;
-    HWND fallbackWnd;
 };
 
-BOOL CALLBACK EnumWindowsProc(HWND hwnd, LPARAM lParam) {
-    auto* ctx = reinterpret_cast<EnumWinCtx*>(lParam);
-    DWORD winPid = 0;
-    GetWindowThreadProcessId(hwnd, &winPid);
-    if (winPid != ctx->pid) return TRUE;
-
-    WCHAR clsName[128] = {};
-    GetClassNameW(hwnd, clsName, 128);
-    if (wcscmp(clsName, L"UnityWndClass") == 0) {
-        ctx->unityWnd = hwnd;
+BOOL CALLBACK EnumThreadWinProc(HWND hwnd, LPARAM lParam) {
+    auto* ctx = reinterpret_cast<EnumThreadWinCtx*>(lParam);
+    if (!g_user32.get_window_thread_process_id || !g_user32.get_class_name_w) {
         return FALSE;
     }
-    if (!ctx->fallbackWnd && IsWindowVisible(hwnd) && GetWindowTextLengthW(hwnd) > 0) {
-        ctx->fallbackWnd = hwnd;
+    DWORD tid = g_user32.get_window_thread_process_id(hwnd, nullptr);
+    if (tid != ctx->mainTid) {
+        return TRUE;
+    }
+    WCHAR clsName[128] = {};
+    if (g_user32.get_class_name_w(hwnd, clsName, 128) > 0 && wcscmp(clsName, L"UnityWndClass") == 0) {
+        ctx->unityWnd = hwnd;
+        return FALSE;
     }
     return TRUE;
 }
 
-void AttachWindowHotkeyHook() {
-    DWORD pid = GetCurrentProcessId();
-    for (int attempt = 0; attempt < 60 && InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0; ++attempt) {
-        EnumWinCtx ctx{pid, nullptr, nullptr};
-        EnumWindows(EnumWindowsProc, reinterpret_cast<LPARAM>(&ctx));
-        HWND hwnd = ctx.unityWnd ? ctx.unityWnd : ctx.fallbackWnd;
-        if (hwnd) {
-            SetLastError(0);
-            LONG_PTR prev = SetWindowLongPtrW(hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(HookedWndProc));
-            if (prev != 0 || GetLastError() == 0) {
-                g_gameHwnd = hwnd;
-                g_origWndProc = reinterpret_cast<WNDPROC>(prev);
-                LogLine("[Window] Subclassed HWND=%p for F8/F9 hotkeys", hwnd);
-                return;
-            }
-        }
-        Sleep(500);
+void TryAttachWindowHotkeyHookOnMainThread() {
+    if (InterlockedCompareExchange(&g_wndProcAttached, 0, 0) != 0) {
+        return;
     }
-    LogLine("[Window] Warning: Unity game window not found within timeout; hotkeys unavailable");
+    LONG attempts = InterlockedCompareExchange(&g_wndProbeAttempts, 0, 0);
+    if (attempts >= 120) {
+        return;
+    }
+    ULONGLONG now = GetTickCount64();
+    LONG64 lastTick = InterlockedCompareExchange64(&g_lastWndProbeTick, 0, 0);
+    if (lastTick != 0 && now >= static_cast<ULONGLONG>(lastTick) &&
+        (now - static_cast<ULONGLONG>(lastTick)) < 250ULL) {
+        return;
+    }
+    InterlockedExchange64(&g_lastWndProbeTick, static_cast<LONG64>(now));
+    attempts = InterlockedIncrement(&g_wndProbeAttempts);
+
+    if (!EnsureUser32Api()) {
+        return;
+    }
+    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    if (mainTid == 0) {
+        return;
+    }
+    EnumThreadWinCtx ctx{mainTid, nullptr};
+    g_user32.enum_thread_windows(mainTid, EnumThreadWinProc, reinterpret_cast<LPARAM>(&ctx));
+    HWND hwnd = ctx.unityWnd;
+    if (!hwnd) {
+        if (attempts == 120) {
+            LogLineFlush("[Window] Warning: UnityWndClass not found on main thread; hotkeys unavailable");
+        }
+        return;
+    }
+
+    LONG_PTR currentProc = g_user32.get_window_long_ptr_w(hwnd, GWLP_WNDPROC);
+    if (currentProc == reinterpret_cast<LONG_PTR>(HookedWndProc)) {
+        InterlockedExchange(&g_wndProcAttached, 1);
+        return;
+    }
+
+    InterlockedExchangePointer(
+        reinterpret_cast<PVOID volatile*>(&g_origWndProc),
+        reinterpret_cast<PVOID>(currentProc));
+    SetLastError(0);
+    LONG_PTR prev = g_user32.set_window_long_ptr_w(
+        hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(HookedWndProc));
+    if (prev != 0 || GetLastError() == 0) {
+        InterlockedExchangePointer(
+            reinterpret_cast<PVOID volatile*>(&g_origWndProc),
+            reinterpret_cast<PVOID>(prev));
+        InterlockedExchangePointer(
+            reinterpret_cast<PVOID volatile*>(&g_gameHwnd),
+            reinterpret_cast<PVOID>(hwnd));
+        InterlockedExchange(&g_wndProcAttached, 1);
+        LogLineFlush("[Window] Subclassed UnityWndClass HWND=%p on main thread for F8/F9 hotkeys", hwnd);
+    }
 }
 
+void DrainPendingMainThreadActions() {
+    if (InterlockedCompareExchange(&g_inMainDrain, 1, 0) != 0) {
+        return;
+    }
+
+    LONG f8Log = InterlockedExchange(&g_pendingF8Log, 0);
+    if (f8Log != 0) {
+        LogLineFlush("[Hotkey F8] Patch enabled = %ld", f8Log - 1);
+    }
+
+    if (InterlockedCompareExchange(&g_pendingRefresh, 0, 1) == 1) {
+        InvokeRefreshBindings();
+        RefreshTrackedTmpTexts();
+        FlushLogFile();
+    }
+
+    InterlockedExchange(&g_inMainDrain, 0);
+}
+
+void OnMainThreadMessagePumpTick() {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0) {
+        return;
+    }
+    if (InterlockedCompareExchange(&g_il2cppInitDone, 0, 0) == 0) {
+        HMODULE ga = GetModuleHandleW(L"GameAssembly.dll");
+        if (ga) {
+            auto domGet = reinterpret_cast<FnDomainGet>(GetProcAddress(ga, "il2cpp_domain_get"));
+            if (domGet && domGet() != nullptr &&
+                InterlockedCompareExchange(&g_il2cppInitDone, 1, 0) == 0) {
+                g_gameAssemblyModule = ga;
+                OnIl2CppInitializedOnMainThread();
+            }
+        }
+        return;
+    }
+    TryAttachWindowHotkeyHookOnMainThread();
+    DrainPendingMainThreadActions();
+}
+
+// ----------------------------------------------------------------------------
+// UnityPlayer.dll Message Pump & Early Bootstrap IAT Hooks
+// ----------------------------------------------------------------------------
+
+BOOL WINAPI Hook_PeekMessageW(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wMsgFilterMax, UINT wRemoveMsg) {
+    FnPeekMessageW orig = reinterpret_cast<FnPeekMessageW>(
+        __atomic_load_n(&g_origPeekMessageW, __ATOMIC_ACQUIRE));
+    BOOL res = orig ? orig(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg) : FALSE;
+    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    if (mainTid == 0 || GetCurrentThreadId() == mainTid) {
+        OnMainThreadMessagePumpTick();
+    }
+    return res;
+}
+
+BOOL WINAPI Hook_PeekMessageA(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wMsgFilterMax, UINT wRemoveMsg) {
+    FnPeekMessageA orig = reinterpret_cast<FnPeekMessageA>(
+        __atomic_load_n(&g_origPeekMessageA, __ATOMIC_ACQUIRE));
+    BOOL res = orig ? orig(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg) : FALSE;
+    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    if (mainTid == 0 || GetCurrentThreadId() == mainTid) {
+        OnMainThreadMessagePumpTick();
+    }
+    return res;
+}
+
+BOOL WINAPI Hook_GetMessageW(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, UINT wMsgFilterMax) {
+    FnGetMessageW orig = reinterpret_cast<FnGetMessageW>(
+        __atomic_load_n(&g_origGetMessageW, __ATOMIC_ACQUIRE));
+    BOOL res = orig ? orig(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax) : FALSE;
+    DWORD mainTid = static_cast<DWORD>(InterlockedCompareExchange(&g_mainThreadId, 0, 0));
+    if (mainTid == 0 || GetCurrentThreadId() == mainTid) {
+        OnMainThreadMessagePumpTick();
+    }
+    return res;
+}
+
+struct IatPatchEntry {
+    const char* funcName;
+    PVOID hookFn;
+    PVOID volatile* origSlot;
+    bool patched;
+};
+
+bool IsLoaderDllName(const char* dllName) {
+    if (!dllName) {
+        return false;
+    }
+    return _stricmp(dllName, "KERNEL32.dll") == 0 ||
+           _strnicmp(dllName, "api-ms-win-core-libraryloader-", 30) == 0;
+}
+
+bool IsUser32DllName(const char* dllName) {
+    return dllName && _stricmp(dllName, "USER32.dll") == 0;
+}
+
+size_t PatchModuleIat(HMODULE mod, bool (*dllMatch)(const char*), IatPatchEntry* entries, size_t entryCount) {
+    uintptr_t baseAddr = 0;
+    uintptr_t endAddr = 0;
+    if (!GetModulePeRange(mod, baseAddr, endAddr)) {
+        return 0;
+    }
+    const auto* base = reinterpret_cast<const uint8_t*>(mod);
+    const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+    const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + dos->e_lfanew);
+
+    const IMAGE_DATA_DIRECTORY& impDir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+    if (impDir.VirtualAddress == 0 || impDir.Size < sizeof(IMAGE_IMPORT_DESCRIPTOR)) {
+        return 0;
+    }
+
+    size_t patchedCount = 0;
+    const auto* desc = reinterpret_cast<const IMAGE_IMPORT_DESCRIPTOR*>(base + impDir.VirtualAddress);
+    while (desc->Name != 0) {
+        const char* dllName = reinterpret_cast<const char*>(base + desc->Name);
+        if (dllMatch(dllName) && desc->OriginalFirstThunk != 0 && desc->FirstThunk != 0) {
+            const auto* origThunk = reinterpret_cast<const IMAGE_THUNK_DATA64*>(base + desc->OriginalFirstThunk);
+            auto* iatThunk = reinterpret_cast<IMAGE_THUNK_DATA64*>(
+                const_cast<uint8_t*>(base) + desc->FirstThunk);
+
+            while (origThunk->u1.AddressOfData != 0) {
+                if (!IMAGE_SNAP_BY_ORDINAL64(origThunk->u1.Ordinal)) {
+                    const auto* imp = reinterpret_cast<const IMAGE_IMPORT_BY_NAME*>(
+                        base + origThunk->u1.AddressOfData);
+                    const char* fnName = reinterpret_cast<const char*>(imp->Name);
+                    for (size_t i = 0; i < entryCount; ++i) {
+                        if (strcmp(fnName, entries[i].funcName) == 0) {
+                            PVOID cur = reinterpret_cast<PVOID>(iatThunk->u1.Function);
+                            if (cur != entries[i].hookFn) {
+                                InterlockedCompareExchangePointer(entries[i].origSlot, cur, nullptr);
+                                DWORD oldProt = 0;
+                                if (VirtualProtect(&iatThunk->u1.Function, sizeof(ULONG_PTR), PAGE_READWRITE, &oldProt)) {
+                                    InterlockedExchangePointer(
+                                        reinterpret_cast<PVOID volatile*>(&iatThunk->u1.Function),
+                                        entries[i].hookFn);
+                                    DWORD dummy = 0;
+                                    VirtualProtect(&iatThunk->u1.Function, sizeof(ULONG_PTR), oldProt, &dummy);
+                                    entries[i].patched = true;
+                                    ++patchedCount;
+                                }
+                            } else {
+                                entries[i].patched = true;
+                            }
+                            break;
+                        }
+                    }
+                }
+                ++origThunk;
+                ++iatThunk;
+            }
+        }
+        ++desc;
+    }
+    return patchedCount;
+}
+
+void RestoreModuleIat(HMODULE mod, bool (*dllMatch)(const char*), const IatPatchEntry* entries, size_t entryCount) {
+    uintptr_t baseAddr = 0;
+    uintptr_t endAddr = 0;
+    if (!GetModulePeRange(mod, baseAddr, endAddr)) {
+        return;
+    }
+    const auto* base = reinterpret_cast<const uint8_t*>(mod);
+    const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+    const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + dos->e_lfanew);
+
+    const IMAGE_DATA_DIRECTORY& impDir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+    if (impDir.VirtualAddress == 0 || impDir.Size < sizeof(IMAGE_IMPORT_DESCRIPTOR)) {
+        return;
+    }
+
+    const auto* desc = reinterpret_cast<const IMAGE_IMPORT_DESCRIPTOR*>(base + impDir.VirtualAddress);
+    while (desc->Name != 0) {
+        const char* dllName = reinterpret_cast<const char*>(base + desc->Name);
+        if (dllMatch(dllName) && desc->OriginalFirstThunk != 0 && desc->FirstThunk != 0) {
+            const auto* origThunk = reinterpret_cast<const IMAGE_THUNK_DATA64*>(base + desc->OriginalFirstThunk);
+            auto* iatThunk = reinterpret_cast<IMAGE_THUNK_DATA64*>(
+                const_cast<uint8_t*>(base) + desc->FirstThunk);
+
+            while (origThunk->u1.AddressOfData != 0) {
+                if (!IMAGE_SNAP_BY_ORDINAL64(origThunk->u1.Ordinal)) {
+                    const auto* imp = reinterpret_cast<const IMAGE_IMPORT_BY_NAME*>(
+                        base + origThunk->u1.AddressOfData);
+                    const char* fnName = reinterpret_cast<const char*>(imp->Name);
+                    for (size_t i = 0; i < entryCount; ++i) {
+                        if (strcmp(fnName, entries[i].funcName) == 0) {
+                            PVOID origVal = __atomic_load_n(entries[i].origSlot, __ATOMIC_ACQUIRE);
+                            PVOID cur = reinterpret_cast<PVOID>(iatThunk->u1.Function);
+                            if (origVal && cur == entries[i].hookFn) {
+                                DWORD oldProt = 0;
+                                if (VirtualProtect(&iatThunk->u1.Function, sizeof(ULONG_PTR), PAGE_READWRITE, &oldProt)) {
+                                    InterlockedExchangePointer(
+                                        reinterpret_cast<PVOID volatile*>(&iatThunk->u1.Function),
+                                        origVal);
+                                    DWORD dummy = 0;
+                                    VirtualProtect(&iatThunk->u1.Function, sizeof(ULONG_PTR), oldProt, &dummy);
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
+                ++origThunk;
+                ++iatThunk;
+            }
+        }
+        ++desc;
+    }
+}
+
+uintptr_t Hook_Il2CppInit(const char* domainName) {
+    FnIl2CppInit orig = reinterpret_cast<FnIl2CppInit>(
+        __atomic_load_n(&g_origIl2CppInit, __ATOMIC_ACQUIRE));
+    uintptr_t ret = orig ? orig(domainName) : 0;
+    if (InterlockedCompareExchange(&g_il2cppInitDone, 1, 0) == 0) {
+        OnIl2CppInitializedOnMainThread();
+    }
+    return ret;
+}
+
+uintptr_t Hook_Il2CppInitUtf16(const uint16_t* domainName) {
+    FnIl2CppInitUtf16 orig = reinterpret_cast<FnIl2CppInitUtf16>(
+        __atomic_load_n(&g_origIl2CppInitUtf16, __ATOMIC_ACQUIRE));
+    uintptr_t ret = orig ? orig(domainName) : 0;
+    if (InterlockedCompareExchange(&g_il2cppInitDone, 1, 0) == 0) {
+        OnIl2CppInitializedOnMainThread();
+    }
+    return ret;
+}
+
+void PatchLoaderIatForModule(HMODULE mod);
+
+void OnModuleLoadedByGame(HMODULE hMod) {
+    if (!hMod || InterlockedCompareExchange(&g_il2cppInitDone, 0, 0) != 0) {
+        return;
+    }
+    if (InterlockedCompareExchange(&g_unityPlayerIatPatched, 0, 0) == 0) {
+        HMODULE up = GetModuleHandleW(L"UnityPlayer.dll");
+        if (up && up == hMod && InterlockedCompareExchange(&g_unityPlayerIatPatched, 1, 0) == 0) {
+            PatchLoaderIatForModule(up);
+        }
+    }
+    if (__atomic_load_n(&g_gameAssemblyModule, __ATOMIC_ACQUIRE) == nullptr) {
+        HMODULE ga = GetModuleHandleW(L"GameAssembly.dll");
+        if (ga && ga == hMod) {
+            InterlockedCompareExchangePointer(
+                reinterpret_cast<PVOID volatile*>(&g_gameAssemblyModule), ga, nullptr);
+        }
+    }
+}
+
+HMODULE WINAPI Hook_LoadLibraryW(LPCWSTR lpLibFileName) {
+    FnLoadLibraryW orig = reinterpret_cast<FnLoadLibraryW>(
+        __atomic_load_n(&g_origLoadLibraryW, __ATOMIC_ACQUIRE));
+    if (!orig) {
+        HMODULE k32 = GetModuleHandleW(L"kernel32.dll");
+        orig = k32 ? reinterpret_cast<FnLoadLibraryW>(GetProcAddress(k32, "LoadLibraryW")) : nullptr;
+        if (!orig) {
+            return nullptr;
+        }
+    }
+    HMODULE hMod = orig(lpLibFileName);
+    OnModuleLoadedByGame(hMod);
+    return hMod;
+}
+
+HMODULE WINAPI Hook_LoadLibraryExW(LPCWSTR lpLibFileName, HANDLE hFile, DWORD dwFlags) {
+    FnLoadLibraryExW orig = reinterpret_cast<FnLoadLibraryExW>(
+        __atomic_load_n(&g_origLoadLibraryExW, __ATOMIC_ACQUIRE));
+    if (!orig) {
+        HMODULE k32 = GetModuleHandleW(L"kernel32.dll");
+        orig = k32 ? reinterpret_cast<FnLoadLibraryExW>(GetProcAddress(k32, "LoadLibraryExW")) : nullptr;
+        if (!orig) {
+            return nullptr;
+        }
+    }
+    HMODULE hMod = orig(lpLibFileName, hFile, dwFlags);
+    OnModuleLoadedByGame(hMod);
+    return hMod;
+}
+
+HMODULE WINAPI Hook_LoadLibraryA(LPCSTR lpLibFileName) {
+    FnLoadLibraryA orig = reinterpret_cast<FnLoadLibraryA>(
+        __atomic_load_n(&g_origLoadLibraryA, __ATOMIC_ACQUIRE));
+    if (!orig) {
+        HMODULE k32 = GetModuleHandleW(L"kernel32.dll");
+        orig = k32 ? reinterpret_cast<FnLoadLibraryA>(GetProcAddress(k32, "LoadLibraryA")) : nullptr;
+        if (!orig) {
+            return nullptr;
+        }
+    }
+    HMODULE hMod = orig(lpLibFileName);
+    OnModuleLoadedByGame(hMod);
+    return hMod;
+}
+
+HMODULE WINAPI Hook_LoadLibraryExA(LPCSTR lpLibFileName, HANDLE hFile, DWORD dwFlags) {
+    FnLoadLibraryExA orig = reinterpret_cast<FnLoadLibraryExA>(
+        __atomic_load_n(&g_origLoadLibraryExA, __ATOMIC_ACQUIRE));
+    if (!orig) {
+        HMODULE k32 = GetModuleHandleW(L"kernel32.dll");
+        orig = k32 ? reinterpret_cast<FnLoadLibraryExA>(GetProcAddress(k32, "LoadLibraryExA")) : nullptr;
+        if (!orig) {
+            return nullptr;
+        }
+    }
+    HMODULE hMod = orig(lpLibFileName, hFile, dwFlags);
+    OnModuleLoadedByGame(hMod);
+    return hMod;
+}
+
+bool IsGameAssemblyHandle(HMODULE hModule) {
+    if (!hModule) {
+        return false;
+    }
+    HMODULE ga = reinterpret_cast<HMODULE>(
+        __atomic_load_n(&g_gameAssemblyModule, __ATOMIC_ACQUIRE));
+    if (ga) {
+        return hModule == ga;
+    }
+    ga = GetModuleHandleW(L"GameAssembly.dll");
+    if (ga) {
+        InterlockedCompareExchangePointer(
+            reinterpret_cast<PVOID volatile*>(&g_gameAssemblyModule), ga, nullptr);
+        return hModule == ga;
+    }
+    return false;
+}
+
+FARPROC WINAPI Hook_GetProcAddress(HMODULE hModule, LPCSTR lpProcName) {
+    FnGetProcAddress orig = reinterpret_cast<FnGetProcAddress>(
+        __atomic_load_n(&g_origGetProcAddress, __ATOMIC_ACQUIRE));
+    if (!orig) {
+        HMODULE k32 = GetModuleHandleW(L"kernel32.dll");
+        orig = k32 ? reinterpret_cast<FnGetProcAddress>(GetProcAddress(k32, "GetProcAddress")) : nullptr;
+        if (!orig) {
+            return nullptr;
+        }
+    }
+    FARPROC realFn = orig(hModule, lpProcName);
+    if (!realFn || !lpProcName || reinterpret_cast<uintptr_t>(lpProcName) <= 0xFFFFu) {
+        return realFn;
+    }
+    if (InterlockedCompareExchange(&g_il2cppInitDone, 0, 0) != 0) {
+        return realFn;
+    }
+    if (lpProcName[0] != 'i' || strncmp(lpProcName, "il2cpp_init", 11) != 0) {
+        return realFn;
+    }
+    bool isInit = (lpProcName[11] == '\0');
+    bool isInitUtf16 = (!isInit && strcmp(lpProcName + 11, "_utf16") == 0);
+    if (!isInit && !isInitUtf16) {
+        return realFn;
+    }
+    if (!IsGameAssemblyHandle(hModule)) {
+        return realFn;
+    }
+    if (isInit) {
+        InterlockedCompareExchangePointer(
+            reinterpret_cast<PVOID volatile*>(&g_origIl2CppInit),
+            reinterpret_cast<PVOID>(realFn),
+            nullptr);
+        return reinterpret_cast<FARPROC>(reinterpret_cast<void*>(&Hook_Il2CppInit));
+    }
+    InterlockedCompareExchangePointer(
+        reinterpret_cast<PVOID volatile*>(&g_origIl2CppInitUtf16),
+        reinterpret_cast<PVOID>(realFn),
+        nullptr);
+    return reinterpret_cast<FARPROC>(reinterpret_cast<void*>(&Hook_Il2CppInitUtf16));
+}
+
+void PatchLoaderIatForModule(HMODULE mod) {
+    IatPatchEntry entries[] = {
+        {"LoadLibraryW", reinterpret_cast<PVOID>(&Hook_LoadLibraryW), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryW), false},
+        {"LoadLibraryExW", reinterpret_cast<PVOID>(&Hook_LoadLibraryExW), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryExW), false},
+        {"LoadLibraryA", reinterpret_cast<PVOID>(&Hook_LoadLibraryA), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryA), false},
+        {"LoadLibraryExA", reinterpret_cast<PVOID>(&Hook_LoadLibraryExA), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryExA), false},
+        {"GetProcAddress", reinterpret_cast<PVOID>(&Hook_GetProcAddress), reinterpret_cast<PVOID volatile*>(&g_origGetProcAddress), false},
+    };
+    PatchModuleIat(mod, IsLoaderDllName, entries, sizeof(entries) / sizeof(entries[0]));
+}
+
+bool InstallUnityPlayerMessagePumpIatHooks(HMODULE unityPlayerMod) {
+    if (!unityPlayerMod || InterlockedCompareExchange(&g_msgPumpIatPatched, 1, 0) != 0) {
+        return false;
+    }
+    IatPatchEntry peekEntries[] = {
+        {"PeekMessageW", reinterpret_cast<PVOID>(&Hook_PeekMessageW), reinterpret_cast<PVOID volatile*>(&g_origPeekMessageW), false},
+        {"PeekMessageA", reinterpret_cast<PVOID>(&Hook_PeekMessageA), reinterpret_cast<PVOID volatile*>(&g_origPeekMessageA), false},
+    };
+    size_t patched = PatchModuleIat(unityPlayerMod, IsUser32DllName, peekEntries, sizeof(peekEntries) / sizeof(peekEntries[0]));
+    if (patched == 0) {
+        IatPatchEntry fallbackEntries[] = {
+            {"GetMessageW", reinterpret_cast<PVOID>(&Hook_GetMessageW), reinterpret_cast<PVOID volatile*>(&g_origGetMessageW), false},
+        };
+        patched = PatchModuleIat(unityPlayerMod, IsUser32DllName, fallbackEntries, sizeof(fallbackEntries) / sizeof(fallbackEntries[0]));
+    }
+    LogLineFlush("[Window] UnityPlayer.dll IAT message-pump hooks=%zu (PeekMessageW=%d PeekMessageA=%d)",
+                 patched, peekEntries[0].patched ? 1 : 0, peekEntries[1].patched ? 1 : 0);
+    return patched > 0;
+}
+
+void InstallBootstrapIatHooks() {
+    HMODULE up = GetModuleHandleW(L"UnityPlayer.dll");
+    if (up) {
+        InterlockedExchange(&g_unityPlayerIatPatched, 1);
+        PatchLoaderIatForModule(up);
+    } else {
+        HMODULE exeMod = GetModuleHandleW(nullptr);
+        if (exeMod) {
+            PatchLoaderIatForModule(exeMod);
+        }
+    }
+
+    HMODULE ga = GetModuleHandleW(L"GameAssembly.dll");
+    if (ga) {
+        InterlockedCompareExchangePointer(
+            reinterpret_cast<PVOID volatile*>(&g_gameAssemblyModule), ga, nullptr);
+        if (up) {
+            InstallUnityPlayerMessagePumpIatHooks(up);
+        }
+    }
+}
+
+void RestoreAllIatHooks() {
+    IatPatchEntry loaderEntries[] = {
+        {"LoadLibraryW", reinterpret_cast<PVOID>(&Hook_LoadLibraryW), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryW), false},
+        {"LoadLibraryExW", reinterpret_cast<PVOID>(&Hook_LoadLibraryExW), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryExW), false},
+        {"LoadLibraryA", reinterpret_cast<PVOID>(&Hook_LoadLibraryA), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryA), false},
+        {"LoadLibraryExA", reinterpret_cast<PVOID>(&Hook_LoadLibraryExA), reinterpret_cast<PVOID volatile*>(&g_origLoadLibraryExA), false},
+        {"GetProcAddress", reinterpret_cast<PVOID>(&Hook_GetProcAddress), reinterpret_cast<PVOID volatile*>(&g_origGetProcAddress), false},
+    };
+    IatPatchEntry msgEntries[] = {
+        {"PeekMessageW", reinterpret_cast<PVOID>(&Hook_PeekMessageW), reinterpret_cast<PVOID volatile*>(&g_origPeekMessageW), false},
+        {"PeekMessageA", reinterpret_cast<PVOID>(&Hook_PeekMessageA), reinterpret_cast<PVOID volatile*>(&g_origPeekMessageA), false},
+        {"GetMessageW", reinterpret_cast<PVOID>(&Hook_GetMessageW), reinterpret_cast<PVOID volatile*>(&g_origGetMessageW), false},
+    };
+
+    if (HMODULE up = GetModuleHandleW(L"UnityPlayer.dll")) {
+        RestoreModuleIat(up, IsLoaderDllName, loaderEntries, sizeof(loaderEntries) / sizeof(loaderEntries[0]));
+        RestoreModuleIat(up, IsUser32DllName, msgEntries, sizeof(msgEntries) / sizeof(msgEntries[0]));
+    }
+    if (HMODULE exe = GetModuleHandleW(nullptr)) {
+        RestoreModuleIat(exe, IsLoaderDllName, loaderEntries, sizeof(loaderEntries) / sizeof(loaderEntries[0]));
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Synchronous Main-Thread IL2CPP Initialization
+// ----------------------------------------------------------------------------
+
 bool CreateAndLogHook(void* target, void* detour, void** orig, const char* label) {
-    if (!target) return false;
+    if (!target) {
+        return false;
+    }
     MH_STATUS st = MH_CreateHook(target, detour, orig);
     LogLine("[MinHook] MH_CreateHook(%s @ %p) -> %d", label, target, static_cast<int>(st));
     return st == MH_OK;
 }
 
-DWORD WINAPI InitWorkerThread(LPVOID) {
-    InitPaths(g_selfModule);
-    OpenLogFile();
-    LogLine("=== NRFW Open Beta Standalone ZH Proxy Starting ===");
-    LoadPatchFromDisk();
+void OnIl2CppInitializedOnMainThread() {
+    if (InterlockedCompareExchange(&g_stopRequested, 0, 0) != 0) {
+        return;
+    }
+    InterlockedExchange(&g_mainThreadId, static_cast<LONG>(GetCurrentThreadId()));
 
-    HMODULE ga = nullptr;
-    for (int i = 0; i < 120 && InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0; ++i) {
+    if (g_patchReadyEvent) {
+        DWORD wr = WaitForSingleObject(g_patchReadyEvent, 10000);
+        if (wr != WAIT_OBJECT_0) {
+            LogLineFlush("[Init] WARNING: WaitForSingleObject(g_patchReadyEvent) returned %lu",
+                         static_cast<unsigned long>(wr));
+        }
+    }
+
+    HMODULE ga = reinterpret_cast<HMODULE>(
+        __atomic_load_n(&g_gameAssemblyModule, __ATOMIC_ACQUIRE));
+    if (!ga) {
         ga = GetModuleHandleW(L"GameAssembly.dll");
-        if (ga) break;
-        Sleep(500);
+        if (ga) {
+            InterlockedCompareExchangePointer(
+                reinterpret_cast<PVOID volatile*>(&g_gameAssemblyModule), ga, nullptr);
+        }
     }
     if (!ga) {
-        LogLine("[Init] Timeout waiting for GameAssembly.dll");
-        return 0;
+        LogLineFlush("[Init] ERROR: GameAssembly.dll not found during il2cpp_init");
+        return;
     }
-    LogLine("[Init] Found GameAssembly.dll at %p", ga);
 
     if (!ResolveIl2CppApi(ga)) {
-        return 0;
+        LogLineFlush("[Init] ERROR: Missing required IL2CPP exports; aborting hooking");
+        return;
+    }
+
+    g_domain = g_il2cpp.domain_get();
+    if (!g_domain) {
+        LogLineFlush("[Init] ERROR: il2cpp_domain_get() returned null; aborting hooking");
+        return;
+    }
+
+    int incGc = g_il2cpp.gc_is_incremental ? (g_il2cpp.gc_is_incremental() ? 1 : 0) : -1;
+    LogLine("[Init] MainThread=%lu Domain=%p GCIncremental=%d",
+            static_cast<unsigned long>(GetCurrentThreadId()), g_domain, incGc);
+
+    LONG entryCount = InterlockedCompareExchange(&g_patchEntryTotal, 0, 0);
+    if (entryCount <= 0) {
+        LogLineFlush("[Init] WARNING: 0 patch entries loaded (missing or corrupt JSON); skipping game hooks (mod inactive)");
+        return;
     }
 
     const Il2CppImage* forsakenImg = nullptr;
     const Il2CppImage* tmpImg = nullptr;
     const Il2CppImage* coreImg = nullptr;
-    for (int i = 0; i < 120 && InterlockedCompareExchange(&g_stopRequested, 0, 0) == 0; ++i) {
-        g_domain = g_il2cpp.domain_get();
-        if (g_domain) {
-            size_t asmCount = 0;
-            const Il2CppAssembly** asms = g_il2cpp.domain_get_assemblies(g_domain, &asmCount);
-            if (asms && asmCount > 0) {
-                for (size_t a = 0; a < asmCount; ++a) {
-                    const Il2CppImage* img = g_il2cpp.assembly_get_image(asms[a]);
-                    const char* iname = img ? g_il2cpp.image_get_name(img) : nullptr;
-                    if (!iname) continue;
-                    if (StrIContains(iname, "__forsaken")) {
-                        forsakenImg = img;
-                    } else if (StrIContains(iname, "Unity.TextMeshPro")) {
-                        tmpImg = img;
-                    } else if (StrIContains(iname, "UnityEngine.CoreModule")) {
-                        coreImg = img;
-                    }
-                }
+    const Il2CppImage* mscorlibImg = nullptr;
+    size_t asmCount = 0;
+    const Il2CppAssembly** asms = g_il2cpp.domain_get_assemblies(g_domain, &asmCount);
+    if (asms && asmCount > 0) {
+        for (size_t a = 0; a < asmCount; ++a) {
+            const Il2CppImage* img = g_il2cpp.assembly_get_image(asms[a]);
+            const char* iname = img ? g_il2cpp.image_get_name(img) : nullptr;
+            if (!iname) {
+                continue;
+            }
+            if (!forsakenImg && StrIContains(iname, "__forsaken")) {
+                forsakenImg = img;
+            } else if (!tmpImg && StrIContains(iname, "Unity.TextMeshPro")) {
+                tmpImg = img;
+            } else if (!coreImg && StrIContains(iname, "UnityEngine.CoreModule")) {
+                coreImg = img;
+            } else if (!mscorlibImg && StrIContains(iname, "mscorlib")) {
+                mscorlibImg = img;
             }
         }
-        if (forsakenImg) break;
-        Sleep(500);
-    }
-    if (!forsakenImg || !g_domain) {
-        LogLine("[Init] Timeout waiting for IL2CPP domain or __forsaken assembly");
-        return 0;
     }
 
-    g_il2cpp.thread_attach(g_domain);
-    LogLine("[Init] Attached IL2CPP domain=%p image=%s tmp=%p core=%p",
-            g_domain, g_il2cpp.image_get_name(forsakenImg), tmpImg, coreImg);
+    if (mscorlibImg) {
+        g_stringClass = g_il2cpp.class_from_name(mscorlibImg, "System", "String");
+    }
+    if (!g_stringClass) {
+        Il2CppString* emptyStr = g_il2cpp.string_new_utf16(reinterpret_cast<const uint16_t*>(u""), 0);
+        if (emptyStr) {
+            g_stringClass = g_il2cpp.object_get_class(reinterpret_cast<Il2CppObject*>(emptyStr));
+        }
+    }
+    LogLine("[Inspect] System.String=%p forsaken=%p tmp=%p core=%p asms=%zu",
+            g_stringClass, forsakenImg, tmpImg, coreImg, asmCount);
+
+    if (!forsakenImg || !g_stringClass) {
+        LogLineFlush("[Init] ERROR: Required __forsaken image or System.String class missing; skipping hooking");
+        return;
+    }
 
     Il2CppClass* langCls = g_il2cpp.class_from_name(forsakenImg, "Moon.Forsaken", "Language");
     Il2CppClass* msgCls = g_il2cpp.class_from_name(forsakenImg, "Moon.Forsaken", "LocalizedMessage");
@@ -1083,11 +2701,17 @@ DWORD WINAPI InitWorkerThread(LPVOID) {
         InspectLocalizedMessageFields(msgCls);
     }
 
+    if (g_zhCnLang < 0) {
+        LogLineFlush("[Inspect] WARNING: Language.SimplifiedChinese not resolved");
+    }
+
     MH_STATUS mhInit = MH_Initialize();
     LogLine("[MinHook] MH_Initialize() -> %d", static_cast<int>(mhInit));
     if (mhInit != MH_OK && mhInit != MH_ERROR_ALREADY_INITIALIZED) {
-        return 0;
+        LogLineFlush("[MinHook] ERROR: MH_Initialize failed (%d)", static_cast<int>(mhInit));
+        return;
     }
+    InterlockedExchange(&g_mhInitialized, 1);
 
     int hooksCreated = 0;
 
@@ -1095,23 +2719,39 @@ DWORD WINAPI InitWorkerThread(LPVOID) {
         void* iter = nullptr;
         while (const MethodInfo* m = g_il2cpp.class_get_methods(msgCls, &iter)) {
             const char* mname = g_il2cpp.method_get_name(m);
-            if (!mname || !StrIEquals(mname, "GetRawText")) continue;
+            if (!mname || strcmp(mname, "GetRawText") != 0) {
+                continue;
+            }
             uint32_t iflags = 0;
             bool isStatic = (g_il2cpp.method_get_flags(m, &iflags) & kMethodAttrStatic) != 0;
             uint32_t pcount = g_il2cpp.method_get_param_count(m);
             void* target = GetMethodPointerChecked(m);
-            if (!target) continue;
+            if (!target) {
+                continue;
+            }
+            if (g_il2cpp.method_get_return_type) {
+                const Il2CppType* rt = g_il2cpp.method_get_return_type(m);
+                if (!rt || g_il2cpp.type_get_type(rt) != kIl2CppTypeString) {
+                    continue;
+                }
+            }
 
             if (!isStatic && pcount == 0 && !g_origMsgGetRawText0) {
-                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawText0), reinterpret_cast<void**>(&g_origMsgGetRawText0), "LocalizedMessage::GetRawText()")) {
+                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawText0),
+                                     reinterpret_cast<void**>(&g_origMsgGetRawText0),
+                                     "LocalizedMessage::GetRawText()")) {
                     ++hooksCreated;
                 }
             } else if (!isStatic && pcount == 1 && !g_origMsgGetRawText1) {
-                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawText1), reinterpret_cast<void**>(&g_origMsgGetRawText1), "LocalizedMessage::GetRawText(lang)")) {
+                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawText1),
+                                     reinterpret_cast<void**>(&g_origMsgGetRawText1),
+                                     "LocalizedMessage::GetRawText(lang)")) {
                     ++hooksCreated;
                 }
             } else if (isStatic && pcount == 1 && !g_origMsgGetRawTextStatic1) {
-                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawTextStatic1), reinterpret_cast<void**>(&g_origMsgGetRawTextStatic1), "LocalizedMessage::GetRawText(msg)")) {
+                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawTextStatic1),
+                                     reinterpret_cast<void**>(&g_origMsgGetRawTextStatic1),
+                                     "LocalizedMessage::GetRawText(msg)")) {
                     ++hooksCreated;
                 }
             }
@@ -1122,50 +2762,71 @@ DWORD WINAPI InitWorkerThread(LPVOID) {
         void* iter = nullptr;
         while (const MethodInfo* m = g_il2cpp.class_get_methods(sysCls, &iter)) {
             const char* mname = g_il2cpp.method_get_name(m);
-            if (!mname) continue;
+            if (!mname) {
+                continue;
+            }
             uint32_t iflags = 0;
             bool isStatic = (g_il2cpp.method_get_flags(m, &iflags) & kMethodAttrStatic) != 0;
             uint32_t pcount = g_il2cpp.method_get_param_count(m);
 
-            if (isStatic && pcount == 0 && StrIEquals(mname, "Get")) {
+            if (isStatic && pcount == 0 && strcmp(mname, "Get") == 0) {
                 g_sysGetMethod = m;
-            } else if (pcount == 0 && StrIEquals(mname, "get_ActiveLanguage")) {
+                g_sysGetPtr = reinterpret_cast<FnSysGet>(GetMethodPointerChecked(m));
+            } else if (pcount == 0 && strcmp(mname, "get_ActiveLanguage") == 0) {
                 g_getActiveLanguageMethod = m;
                 g_getActiveLangIsStatic = isStatic;
-            } else if (pcount == 0 && StrIEquals(mname, "ClearCachesAndRefreshAllBindings")) {
+                g_getActiveLangRawPtr = GetMethodPointerChecked(m);
+            } else if (pcount == 0 && strcmp(mname, "ClearCachesAndRefreshAllBindings") == 0) {
                 g_clearCachesMethod = m;
                 g_clearCachesIsStatic = isStatic;
-            } else if (pcount == 0 && StrIEquals(mname, "RefreshAllBindings")) {
+            } else if (pcount == 0 && strcmp(mname, "RefreshAllBindings") == 0) {
                 g_refreshBindingsMethod = m;
                 g_refreshBindingsIsStatic = isStatic;
-            } else if (!isStatic && pcount == 1 && StrIEquals(mname, "set_ActiveLanguage")) {
+            } else if (!isStatic && pcount == 1 && strcmp(mname, "set_ActiveLanguage") == 0) {
                 void* target = GetMethodPointerChecked(m);
                 if (target && !g_origSysSetActiveLang) {
-                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysSetActiveLang), reinterpret_cast<void**>(&g_origSysSetActiveLang), "LocalizationSystem::set_ActiveLanguage")) {
+                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysSetActiveLang),
+                                         reinterpret_cast<void**>(&g_origSysSetActiveLang),
+                                         "LocalizationSystem::set_ActiveLanguage")) {
                         ++hooksCreated;
                     }
                 }
-            } else if (StrIEquals(mname, "GetRawTextForCurrentLanguage") && g_msgIdOffsetBoxed >= 0) {
+            } else if (strcmp(mname, "GetRawTextForCurrentLanguage") == 0 && g_msgIdOffsetBoxed >= 0) {
                 void* target = GetMethodPointerChecked(m);
-                if (!target) continue;
+                if (!target) {
+                    continue;
+                }
+                if (g_il2cpp.method_get_return_type) {
+                    const Il2CppType* rt = g_il2cpp.method_get_return_type(m);
+                    if (!rt || g_il2cpp.type_get_type(rt) != kIl2CppTypeString) {
+                        continue;
+                    }
+                }
                 if (isStatic && pcount == 2 && !g_origSysGetRawForCurrStatic2) {
-                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysGetRawForCurrStatic2), reinterpret_cast<void**>(&g_origSysGetRawForCurrStatic2), "LocalizationSystem::GetRawTextForCurrentLanguage(msg,lang)")) {
+                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysGetRawForCurrStatic2),
+                                         reinterpret_cast<void**>(&g_origSysGetRawForCurrStatic2),
+                                         "LocalizationSystem::GetRawTextForCurrentLanguage(msg,lang)")) {
                         ++hooksCreated;
                     }
                 } else if (isStatic && pcount == 1 && !g_origSysGetRawForCurrStatic) {
-                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysGetRawForCurrStatic), reinterpret_cast<void**>(&g_origSysGetRawForCurrStatic), "LocalizationSystem::GetRawTextForCurrentLanguage(1)")) {
+                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysGetRawForCurrStatic),
+                                         reinterpret_cast<void**>(&g_origSysGetRawForCurrStatic),
+                                         "LocalizationSystem::GetRawTextForCurrentLanguage(1)")) {
                         ++hooksCreated;
                     }
                 } else if (!isStatic && pcount == 1 && !g_origSysGetRawForCurrInst) {
-                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysGetRawForCurrInst), reinterpret_cast<void**>(&g_origSysGetRawForCurrInst), "LocalizationSystem::GetRawTextForCurrentLanguage(inst)")) {
+                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysGetRawForCurrInst),
+                                         reinterpret_cast<void**>(&g_origSysGetRawForCurrInst),
+                                         "LocalizationSystem::GetRawTextForCurrentLanguage(inst)")) {
                         ++hooksCreated;
                     }
                 }
             }
         }
+        LogLine("[Inspect] LocalizationSystem Get=%p get_ActiveLanguage=%p (static=%d)",
+                g_sysGetPtr, g_getActiveLangRawPtr, g_getActiveLangIsStatic ? 1 : 0);
     }
 
-    // Resolve UnityEngine.Object & TextMeshProUGUI hardcoded UI fallback hooks
     if (coreImg) {
         Il2CppClass* objCls = g_il2cpp.class_from_name(coreImg, "UnityEngine", "Object");
         if (objCls) {
@@ -1178,17 +2839,64 @@ DWORD WINAPI InitWorkerThread(LPVOID) {
                 const char* mname = g_il2cpp.method_get_name(m);
                 uint32_t iflags = 0;
                 bool isStatic = (g_il2cpp.method_get_flags(m, &iflags) & kMethodAttrStatic) != 0;
-                if (mname && !isStatic && g_il2cpp.method_get_param_count(m) == 0 && StrIEquals(mname, "get_name")) {
+                if (mname && !isStatic && g_il2cpp.method_get_param_count(m) == 0 && strcmp(mname, "get_name") == 0) {
                     g_objGetNameMethod = m;
                     g_objGetNamePtr = reinterpret_cast<FnObjGetName>(GetMethodPointerChecked(m));
                     break;
                 }
             }
-            LogLine("[Inspect] UnityEngine.Object m_CachedPtr=%d get_name=%p", g_unityObjCachedPtrOffset, g_objGetNamePtr);
+            LogLine("[Inspect] UnityEngine.Object m_CachedPtr=%d get_name=%p",
+                    g_unityObjCachedPtrOffset, g_objGetNamePtr);
         }
     }
 
-    if (tmpImg) {
+    if (assetCls && g_unityObjCachedPtrOffset >= 0 && g_objGetNamePtr) {
+        bool hasTextAssets = false;
+        AcquireSRWLockShared(&g_tableLock);
+        hasTextAssets = (g_state && !g_state->tables.textAssets.empty());
+        ReleaseSRWLockShared(&g_tableLock);
+
+        if (hasTextAssets) {
+            void* iter = nullptr;
+            while (const MethodInfo* m = g_il2cpp.class_get_methods(assetCls, &iter)) {
+                const char* mname = g_il2cpp.method_get_name(m);
+                if (!mname || strcmp(mname, "GetText") != 0) {
+                    continue;
+                }
+                uint32_t iflags = 0;
+                bool isStatic = (g_il2cpp.method_get_flags(m, &iflags) & kMethodAttrStatic) != 0;
+                uint32_t pcount = g_il2cpp.method_get_param_count(m);
+                void* target = GetMethodPointerChecked(m);
+                if (!target || isStatic) {
+                    continue;
+                }
+                if (g_il2cpp.method_get_return_type) {
+                    const Il2CppType* rt = g_il2cpp.method_get_return_type(m);
+                    if (!rt || g_il2cpp.type_get_type(rt) != kIl2CppTypeString) {
+                        continue;
+                    }
+                }
+                if (pcount == 0 && !g_origTextAssetGetText0) {
+                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_TextAssetGetText0),
+                                         reinterpret_cast<void**>(&g_origTextAssetGetText0),
+                                         "LocalizedTextAsset::GetText()")) {
+                        ++hooksCreated;
+                    }
+                } else if (pcount == 2 && !g_origTextAssetGetText2) {
+                    const Il2CppType* p1 = g_il2cpp.method_get_param(m, 1);
+                    if (p1 && g_il2cpp.type_get_type(p1) == kIl2CppTypeString) {
+                        if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_TextAssetGetText2),
+                                             reinterpret_cast<void**>(&g_origTextAssetGetText2),
+                                             "LocalizedTextAsset::GetText(lang,str)")) {
+                            ++hooksCreated;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (tmpImg && g_unityObjCachedPtrOffset >= 0) {
         g_tmpTextClass = g_il2cpp.class_from_name(tmpImg, "TMPro", "TMP_Text");
         g_tmpUguiClass = g_il2cpp.class_from_name(tmpImg, "TMPro", "TextMeshProUGUI");
         if (g_tmpTextClass) {
@@ -1199,86 +2907,186 @@ DWORD WINAPI InitWorkerThread(LPVOID) {
             LogLine("[Inspect] TMPro.TMP_Text=%p m_text=%d TMPro.TextMeshProUGUI=%p",
                     g_tmpTextClass, g_tmpTextFieldOffset, g_tmpUguiClass);
 
-            void* iter = nullptr;
-            while (const MethodInfo* m = g_il2cpp.class_get_methods(g_tmpTextClass, &iter)) {
-                const char* mname = g_il2cpp.method_get_name(m);
-                if (!mname || !StrIEquals(mname, "set_text")) continue;
-                uint32_t iflags = 0;
-                bool isStatic = (g_il2cpp.method_get_flags(m, &iflags) & kMethodAttrStatic) != 0;
-                if (!isStatic && g_il2cpp.method_get_param_count(m) == 1 && !g_origTmpSetText) {
+            if (g_tmpUguiClass && g_tmpTextFieldOffset >= 0) {
+                void* iter = nullptr;
+                while (const MethodInfo* m = g_il2cpp.class_get_methods(g_tmpTextClass, &iter)) {
+                    const char* mname = g_il2cpp.method_get_name(m);
+                    if (!mname || strcmp(mname, "set_text") != 0) {
+                        continue;
+                    }
+                    uint32_t iflags = 0;
+                    bool isStatic = (g_il2cpp.method_get_flags(m, &iflags) & kMethodAttrStatic) != 0;
+                    if (isStatic || g_il2cpp.method_get_param_count(m) != 1 || g_origTmpSetText) {
+                        continue;
+                    }
+                    const Il2CppType* p0 = g_il2cpp.method_get_param(m, 0);
+                    if (!p0 || g_il2cpp.type_get_type(p0) != kIl2CppTypeString) {
+                        continue;
+                    }
                     void* target = GetMethodPointerChecked(m);
                     if (target) {
                         g_tmpSetTextMethod = m;
-                        if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_TmpSetText), reinterpret_cast<void**>(&g_origTmpSetText), "TMP_Text::set_text")) {
+                        if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_TmpSetText),
+                                             reinterpret_cast<void**>(&g_origTmpSetText),
+                                             "TMP_Text::set_text(string)")) {
                             ++hooksCreated;
                         }
+                        break;
                     }
                 }
             }
         }
-        if (g_tmpUguiClass) {
-            void* iter = nullptr;
-            while (const MethodInfo* m = g_il2cpp.class_get_methods(g_tmpUguiClass, &iter)) {
-                const char* mname = g_il2cpp.method_get_name(m);
-                if (!mname) continue;
-                uint32_t iflags = 0;
-                bool isStatic = (g_il2cpp.method_get_flags(m, &iflags) & kMethodAttrStatic) != 0;
-                if (isStatic || g_il2cpp.method_get_param_count(m) != 0) continue;
-                void* target = GetMethodPointerChecked(m);
-                if (!target) continue;
-                if (StrIEquals(mname, "OnEnable") && !g_origTmpOnEnable) {
-                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_TmpOnEnable), reinterpret_cast<void**>(&g_origTmpOnEnable), "TextMeshProUGUI::OnEnable")) {
-                        ++hooksCreated;
+        if (g_tmpUguiClass && g_tmpTextFieldOffset >= 0 && g_origTmpSetText) {
+            Il2CppClass* curCls = g_tmpUguiClass;
+            for (int depth = 0; curCls && depth < 12 && (!g_origTmpOnEnable || !g_origTmpOnDestroy); ++depth) {
+                void* iter = nullptr;
+                while (const MethodInfo* m = g_il2cpp.class_get_methods(curCls, &iter)) {
+                    const char* mname = g_il2cpp.method_get_name(m);
+                    if (!mname) {
+                        continue;
                     }
-                } else if (StrIEquals(mname, "OnDestroy") && !g_origTmpOnDestroy) {
-                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_TmpOnDestroy), reinterpret_cast<void**>(&g_origTmpOnDestroy), "TextMeshProUGUI::OnDestroy")) {
-                        ++hooksCreated;
+                    uint32_t iflags = 0;
+                    bool isStatic = (g_il2cpp.method_get_flags(m, &iflags) & kMethodAttrStatic) != 0;
+                    if (isStatic || g_il2cpp.method_get_param_count(m) != 0) {
+                        continue;
+                    }
+                    void* target = GetMethodPointerChecked(m);
+                    if (!target) {
+                        continue;
+                    }
+                    if (strcmp(mname, "OnEnable") == 0 && !g_origTmpOnEnable) {
+                        if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_TmpOnEnable),
+                                             reinterpret_cast<void**>(&g_origTmpOnEnable),
+                                             "TextMeshProUGUI::OnEnable")) {
+                            ++hooksCreated;
+                        }
+                    } else if (strcmp(mname, "OnDestroy") == 0 && !g_origTmpOnDestroy) {
+                        if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_TmpOnDestroy),
+                                             reinterpret_cast<void**>(&g_origTmpOnDestroy),
+                                             "TextMeshProUGUI::OnDestroy")) {
+                            ++hooksCreated;
+                        }
                     }
                 }
+                curCls = g_il2cpp.class_get_parent(curCls);
+            }
+            if (!g_origTmpOnDestroy) {
+                LogLineFlush("[Inspect] WARNING: TextMeshProUGUI::OnDestroy not found in inheritance chain; relying on weakrefs");
             }
         }
     }
 
     if (hooksCreated > 0) {
         MH_STATUS en = MH_EnableHook(MH_ALL_HOOKS);
-        LogLine("[MinHook] MH_EnableHook(MH_ALL_HOOKS) -> %d (hooks=%d)", static_cast<int>(en), hooksCreated);
+        LogLineFlush("[MinHook] MH_EnableHook(MH_ALL_HOOKS) -> %d (hooks=%d)",
+                     static_cast<int>(en), hooksCreated);
+        if (en != MH_OK) {
+            LogLineFlush("[MinHook] ERROR: MH_EnableHook failed (%d)", static_cast<int>(en));
+            return;
+        }
+        if (HMODULE up = GetModuleHandleW(L"UnityPlayer.dll")) {
+            InstallUnityPlayerMessagePumpIatHooks(up);
+        }
+        LogLineFlush("[Init] Ready on main thread. Press F8 to toggle vanilla/patched CN, F9 to hot-reload JSON.");
     } else {
-        LogLine("[MinHook] WARNING: 0 hooks created! Dumping diagnostics:");
+        LogLineFlush("[MinHook] WARNING: 0 hooks created! Dumping diagnostics:");
+        if (!sysCls) {
+            LogLineFlush("[Init] HINT: Moon.Forsaken.LocalizationSystem not found - verify this is the Open Beta client (BuildID 36789+), not the older Early Access client (e.g. BuildID 29466).");
+        }
         InspectAndLogClassMethods(msgCls, "LocalizedMessage");
         InspectAndLogClassMethods(sysCls, "LocalizationSystem");
         InspectAndLogClassMethods(assetCls, "LocalizedTextAsset");
+        FlushLogFile();
     }
-
-    AttachWindowHotkeyHook();
-    LogLine("[Init] Ready. Press F8 to toggle vanilla/patched CN, F9 to hot-reload JSON.");
-    return 0;
 }
 
 }  // namespace
 
 extern "C" void NrfwPatchStart(HMODULE selfModule) {
     g_selfModule = selfModule;
-    g_workerThread = CreateThread(nullptr, 0, InitWorkerThread, nullptr, 0, nullptr);
+    GetModulePeRange(selfModule, g_selfBase, g_selfEnd);
+
+    g_state = new (std::nothrow) PatchRuntimeState();
+    if (!g_state) {
+        return;
+    }
+
+    g_patchReadyEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+    g_vehHandle = AddVectoredExceptionHandler(0, VectoredCrashLogger);
+    InstallBootstrapIatHooks();
+
+    g_loaderThread = CreateThread(nullptr, 0, JsonLoaderThread, nullptr, 0, nullptr);
+    if (!g_loaderThread && g_patchReadyEvent) {
+        SetEvent(g_patchReadyEvent);
+    }
 }
 
-extern "C" void NrfwPatchStop(void) {
+extern "C" void NrfwPatchStop(BOOL processTerminating) {
     InterlockedExchange(&g_stopRequested, 1);
-    if (g_gameHwnd && g_origWndProc) {
-        SetWindowLongPtrW(g_gameHwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(g_origWndProc));
+    if (processTerminating) {
+        // Under ExitProcess, skip locks, thread waits, MinHook teardown, and C++ dtors.
+        return;
+    }
+
+    if (g_loaderThread) {
+        WaitForSingleObject(g_loaderThread, 2000);
+        CloseHandle(g_loaderThread);
+        g_loaderThread = nullptr;
+    }
+    HANDLE rel = reinterpret_cast<HANDLE>(
+        InterlockedExchangePointer(reinterpret_cast<PVOID volatile*>(&g_reloadThread), nullptr));
+    if (rel) {
+        WaitForSingleObject(rel, 2000);
+        CloseHandle(rel);
+    }
+
+    if (g_gameHwnd && g_origWndProc && g_user32.get_window_long_ptr_w && g_user32.set_window_long_ptr_w) {
+        if (g_user32.get_window_long_ptr_w(g_gameHwnd, GWLP_WNDPROC) == reinterpret_cast<LONG_PTR>(HookedWndProc)) {
+            g_user32.set_window_long_ptr_w(
+                g_gameHwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(g_origWndProc));
+        }
         g_origWndProc = nullptr;
         g_gameHwnd = nullptr;
     }
-    MH_DisableHook(MH_ALL_HOOKS);
-    MH_Uninitialize();
-    if (g_workerThread) {
-        WaitForSingleObject(g_workerThread, 1500);
-        CloseHandle(g_workerThread);
-        g_workerThread = nullptr;
+
+    RestoreAllIatHooks();
+
+    if (InterlockedCompareExchange(&g_mhInitialized, 0, 0) != 0) {
+        MH_DisableHook(MH_ALL_HOOKS);
+        MH_Uninitialize();
+        InterlockedExchange(&g_mhInitialized, 0);
     }
+
+    if (g_vehHandle) {
+        RemoveVectoredExceptionHandler(g_vehHandle);
+        g_vehHandle = nullptr;
+    }
+
+    if (g_state && g_il2cpp.gchandle_free) {
+        AcquireSRWLockExclusive(&g_tmpTrackLock);
+        for (const auto& kv : g_state->trackedTmp) {
+            if (kv.second.weakHandle) {
+                g_il2cpp.gchandle_free(kv.second.weakHandle);
+            }
+        }
+        g_state->trackedTmp.clear();
+        InterlockedExchange(&g_trackedTmpCount, 0);
+        ReleaseSRWLockExclusive(&g_tmpTrackLock);
+    }
+
     AcquireSRWLockExclusive(&g_logLock);
-    if (g_logFile != INVALID_HANDLE_VALUE) {
-        CloseHandle(g_logFile);
-        g_logFile = INVALID_HANDLE_VALUE;
+    HANDLE hLog = __atomic_exchange_n(&g_logFile, INVALID_HANDLE_VALUE, __ATOMIC_ACQ_REL);
+    if (hLog != INVALID_HANDLE_VALUE) {
+        FlushFileBuffers(hLog);
+        CloseHandle(hLog);
     }
     ReleaseSRWLockExclusive(&g_logLock);
+
+    if (g_patchReadyEvent) {
+        CloseHandle(g_patchReadyEvent);
+        g_patchReadyEvent = nullptr;
+    }
+
+    delete g_state;
+    g_state = nullptr;
 }

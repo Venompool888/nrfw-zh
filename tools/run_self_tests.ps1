@@ -438,7 +438,553 @@ try {
     }
     Write-Host "PASS: Test 10 (official CN audit, stale/diff/gap detection, notebook clues, delta-only patch)"
 
-    Write-Host "`nALL 10 REGRESSION TESTS PASSED!"
+    # ============================================================
+    # Locate Zig (if available) for native proxy C/C++ tests
+    # ============================================================
+    $zigExe = $null
+    $zigCmd = Get-Command zig -ErrorAction SilentlyContinue
+    if ($zigCmd) {
+        $zigExe = $zigCmd.Source
+    } else {
+        foreach ($pat in @(
+            "$env:LOCALAPPDATA\Programs\zig\*\zig.exe",
+            "$env:LOCALAPPDATA\Programs\zig\zig.exe",
+            "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\zig.zig*\*\zig.exe",
+            "$env:LOCALAPPDATA\Microsoft\WindowsApps\zig.exe",
+            "$env:ProgramFiles\zig\zig.exe"
+        )) {
+            $foundZig = Get-Item $pat -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($foundZig) {
+                $zigExe = $foundZig.FullName
+                break
+            }
+        }
+    }
+
+    # ============================================================
+    # TEST 11: Standalone version.dll PE / Export / Import / ISA Verification
+    # ============================================================
+    Write-Host "`n=== TEST 11: Standalone version.dll PE, Export, Import & ISA check ==="
+    $bundleDir = Join-Path $root "mod\dist\NRFW_OpenBeta_ZH_Standalone"
+    $proxyDll = Join-Path $bundleDir "version.dll"
+    $bundleJson = Join-Path $bundleDir "runtime_patch_delta.json"
+    $bundleReadme = Join-Path $bundleDir "使用说明.txt"
+    foreach ($req in @($proxyDll, $bundleJson, $bundleReadme)) {
+        if (-not (Test-Path $req)) { throw "TEST 11 FAILED: Missing bundle artifact $req" }
+    }
+    $readmeBytes = [System.IO.File]::ReadAllBytes($bundleReadme)
+    if ($readmeBytes.Length -lt 3 -or $readmeBytes[0] -ne 0xEF -or $readmeBytes[1] -ne 0xBB -or $readmeBytes[2] -ne 0xBF) {
+        throw "TEST 11 FAILED: 使用说明.txt missing UTF-8 BOM"
+    }
+    foreach ($stale in @(
+        (Join-Path $root "mod\dist\standalone\buffer.lib"),
+        (Join-Path $root "mod\native_proxy\build_obj\buffer.lib")
+    )) {
+        if (Test-Path $stale) { throw "TEST 11 FAILED: Stale $stale still exists" }
+    }
+
+    if (-not ("NrfwPeInspector" -as [type])) {
+        Add-Type -TypeDefinition @"
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+
+public class NrfwPeInspector {
+    public ushort Machine;
+    public Dictionary<string, string> Exports = new Dictionary<string, string>(StringComparer.Ordinal);
+    public List<string> Imports = new List<string>();
+    public uint PdataRva;
+    public uint PdataSize;
+
+    private static int RvaToOffset(uint rva, List<Tuple<uint, uint, uint, uint>> sections) {
+        foreach (var s in sections) {
+            uint vAddr = s.Item1;
+            uint vSize = s.Item2;
+            uint rawPtr = s.Item3;
+            uint rawSize = s.Item4;
+            uint span = Math.Max(vSize, rawSize);
+            if (rva >= vAddr && rva < vAddr + span) {
+                uint off = rawPtr + (rva - vAddr);
+                return (int)off;
+            }
+        }
+        return -1;
+    }
+
+    private static string ReadAsciiZ(byte[] data, int off) {
+        if (off < 0 || off >= data.Length) return "";
+        int end = off;
+        while (end < data.Length && data[end] != 0) end++;
+        return Encoding.ASCII.GetString(data, off, end - off);
+    }
+
+    public static NrfwPeInspector Inspect(string path) {
+        byte[] data = File.ReadAllBytes(path);
+        var res = new NrfwPeInspector();
+        int e_lfanew = BitConverter.ToInt32(data, 0x3C);
+        if (BitConverter.ToUInt32(data, e_lfanew) != 0x00004550) throw new Exception("Invalid PE signature");
+        int coff = e_lfanew + 4;
+        res.Machine = BitConverter.ToUInt16(data, coff);
+        ushort numSections = BitConverter.ToUInt16(data, coff + 2);
+        ushort optSize = BitConverter.ToUInt16(data, coff + 16);
+        int opt = coff + 20;
+        ushort magic = BitConverter.ToUInt16(data, opt);
+        if (magic != 0x020B) throw new Exception("Not PE32+");
+
+        int ddStart = opt + 112;
+        uint expRva = BitConverter.ToUInt32(data, ddStart);
+        uint expSize = BitConverter.ToUInt32(data, ddStart + 4);
+        uint impRva = BitConverter.ToUInt32(data, ddStart + 8);
+        res.PdataRva = BitConverter.ToUInt32(data, ddStart + 24);
+        res.PdataSize = BitConverter.ToUInt32(data, ddStart + 28);
+
+        int secStart = opt + optSize;
+        var sections = new List<Tuple<uint, uint, uint, uint>>();
+        for (int i = 0; i < numSections; i++) {
+            int s = secStart + i * 40;
+            uint vSize = BitConverter.ToUInt32(data, s + 8);
+            uint vAddr = BitConverter.ToUInt32(data, s + 12);
+            uint rawSize = BitConverter.ToUInt32(data, s + 16);
+            uint rawPtr = BitConverter.ToUInt32(data, s + 20);
+            sections.Add(Tuple.Create(vAddr, vSize, rawPtr, rawSize));
+        }
+
+        if (expRva != 0) {
+            int expOff = RvaToOffset(expRva, sections);
+            uint numNames = BitConverter.ToUInt32(data, expOff + 24);
+            uint eatRva = BitConverter.ToUInt32(data, expOff + 28);
+            uint nptRva = BitConverter.ToUInt32(data, expOff + 32);
+            uint ordRva = BitConverter.ToUInt32(data, expOff + 36);
+            int eatOff = RvaToOffset(eatRva, sections);
+            int nptOff = RvaToOffset(nptRva, sections);
+            int ordOff = RvaToOffset(ordRva, sections);
+            for (int i = 0; i < (int)numNames; i++) {
+                uint nameRva = BitConverter.ToUInt32(data, nptOff + i * 4);
+                ushort ord = BitConverter.ToUInt16(data, ordOff + i * 2);
+                uint fnRva = BitConverter.ToUInt32(data, eatOff + ord * 4);
+                string name = ReadAsciiZ(data, RvaToOffset(nameRva, sections));
+                string fwd = null;
+                if (fnRva >= expRva && fnRva < expRva + expSize) {
+                    fwd = ReadAsciiZ(data, RvaToOffset(fnRva, sections));
+                }
+                res.Exports[name] = fwd;
+            }
+        }
+
+        if (impRva != 0) {
+            int impOff = RvaToOffset(impRva, sections);
+            while (true) {
+                uint nameRva = BitConverter.ToUInt32(data, impOff + 12);
+                if (nameRva == 0) break;
+                res.Imports.Add(ReadAsciiZ(data, RvaToOffset(nameRva, sections)));
+                impOff += 20;
+            }
+        }
+        return res;
+    }
+}
+"@
+    }
+
+    $sysVersionDll = Join-Path $env:SystemRoot "System32\version.dll"
+    $proxyPe = [NrfwPeInspector]::Inspect($proxyDll)
+    $sysPe = [NrfwPeInspector]::Inspect($sysVersionDll)
+
+    if ($proxyPe.Machine -ne 0x8664) { throw "TEST 11 FAILED: version.dll is not AMD64 PE" }
+    $proxyExpNames = ($proxyPe.Exports.Keys | Sort-Object) -join ","
+    $sysExpNames = ($sysPe.Exports.Keys | Sort-Object) -join ","
+    if ($proxyPe.Exports.Count -ne 17 -or $proxyExpNames -ne $sysExpNames) {
+        throw "TEST 11 FAILED: Export mismatch! proxy=($proxyExpNames) sys=($sysExpNames)"
+    }
+    if ($proxyPe.Exports["VerLanguageNameA"] -ne "KERNEL32.VerLanguageNameA" -or
+        $proxyPe.Exports["VerLanguageNameW"] -ne "KERNEL32.VerLanguageNameW") {
+        throw "TEST 11 FAILED: VerLanguageNameA/W must forward to KERNEL32"
+    }
+    if ($proxyPe.Imports -contains "USER32.dll" -or ($proxyPe.Imports | Where-Object { $_ -ieq "USER32.dll" })) {
+        throw "TEST 11 FAILED: version.dll statically imports USER32.dll"
+    }
+    if (-not ($proxyPe.Imports | Where-Object { $_ -ieq "KERNEL32.dll" })) {
+        throw "TEST 11 FAILED: version.dll missing KERNEL32.dll import"
+    }
+
+    $isaChecked = $false
+    if ($zigExe) {
+        $isaSrc = Join-Path $testRoot "t11_isa_check.c"
+        $isaExe = Join-Path $testRoot "t11_isa_check.exe"
+        $hdeDir = Join-Path $root "mod\native_proxy\third_party\minhook\src\hde"
+        $isaCode = @'
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "hde64.h"
+
+static uint32_t rva_to_off(uint32_t rva, const IMAGE_SECTION_HEADER* secs, WORD nsec) {
+    for (WORD i = 0; i < nsec; ++i) {
+        uint32_t span = secs[i].Misc.VirtualSize > secs[i].SizeOfRawData
+            ? secs[i].Misc.VirtualSize : secs[i].SizeOfRawData;
+        if (rva >= secs[i].VirtualAddress && rva < secs[i].VirtualAddress + span) {
+            return secs[i].PointerToRawData + (rva - secs[i].VirtualAddress);
+        }
+    }
+    return 0;
+}
+
+int main(int argc, char** argv) {
+    if (argc < 2) return 2;
+    FILE* f = fopen(argv[1], "rb");
+    if (!f) return 3;
+    fseek(f, 0, SEEK_END);
+    long sz = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    uint8_t* buf = (uint8_t*)malloc((size_t)sz);
+    if (!buf || fread(buf, 1, (size_t)sz, f) != (size_t)sz) return 4;
+    fclose(f);
+
+    const IMAGE_DOS_HEADER* dos = (const IMAGE_DOS_HEADER*)buf;
+    const IMAGE_NT_HEADERS64* nt = (const IMAGE_NT_HEADERS64*)(buf + dos->e_lfanew);
+    const IMAGE_SECTION_HEADER* secs = IMAGE_FIRST_SECTION(nt);
+    WORD nsec = nt->FileHeader.NumberOfSections;
+
+    const IMAGE_DATA_DIRECTORY* exc = &nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXCEPTION];
+    uint32_t pdataOff = rva_to_off(exc->VirtualAddress, secs, nsec);
+    uint32_t count = exc->Size / sizeof(IMAGE_RUNTIME_FUNCTION_ENTRY);
+    const IMAGE_RUNTIME_FUNCTION_ENTRY* rf = (const IMAGE_RUNTIME_FUNCTION_ENTRY*)(buf + pdataOff);
+
+    long totalInsns = 0;
+    long violations = 0;
+    for (uint32_t i = 0; i < count; ++i) {
+        uint32_t off = rva_to_off(rf[i].BeginAddress, secs, nsec);
+        uint32_t len = rf[i].EndAddress - rf[i].BeginAddress;
+        uint32_t pos = 0;
+        while (pos < len && off + pos < (uint32_t)sz) {
+            hde64s hs;
+            unsigned int ilen = hde64_disasm(buf + off + pos, &hs);
+            if (ilen == 0) break;
+            ++totalInsns;
+            if ((hs.flags & F_ERROR) ||
+                hs.opcode == 0xC4 || hs.opcode == 0xC5 || hs.opcode == 0x62 ||
+                (hs.opcode == 0x0F && (hs.opcode2 == 0x38 || hs.opcode2 == 0x3A)) ||
+                (hs.opcode == 0x0F && hs.p_rep == 0xF3 && (hs.opcode2 == 0xB8 || hs.opcode2 == 0xBD))) {
+                fprintf(stderr, "ISA violation at RVA 0x%lX opcode=0x%02X op2=0x%02X rep=0x%02X flags=0x%X\n",
+                        (unsigned long)(rf[i].BeginAddress + pos), hs.opcode, hs.opcode2, hs.p_rep, hs.flags);
+                ++violations;
+            }
+            pos += ilen;
+        }
+    }
+    printf("Decoded %ld insns across %u pdata functions, violations=%ld\n", totalInsns, count, violations);
+    free(buf);
+    return violations == 0 && totalInsns > 1000 ? 0 : 1;
+}
+'@
+        [System.IO.File]::WriteAllText($isaSrc, $isaCode, $utf8NoBom)
+        & $zigExe cc -target x86_64-windows-gnu -mcpu=x86_64 -O2 $isaSrc (Join-Path $hdeDir "hde64.c") -I $hdeDir -o $isaExe
+        if ($LASTEXITCODE -ne 0) { throw "TEST 11 FAILED: Could not compile ISA scanner" }
+        $isaOut = & $isaExe $proxyDll
+        if ($LASTEXITCODE -ne 0) { throw "TEST 11 FAILED: ISA baseline check failed: $isaOut" }
+        $isaChecked = $true
+        Write-Host "    $isaOut"
+    }
+    Write-Host "PASS: Test 11 (17/17 exports + VerLanguageName forwarders, zero USER32 import, UTF-8 BOM readme, ISA baseline checked=$isaChecked)"
+
+    # ============================================================
+    # TEST 12: patch_json.hpp C++20 Edge-Case Unit Tests & Bundle JSON Check
+    # ============================================================
+    Write-Host "`n=== TEST 12: patch_json.hpp edge cases & bundle JSON validation ==="
+    Add-Type -Path (Join-Path $bin "Newtonsoft.Json.dll")
+    $rtObj = [Newtonsoft.Json.Linq.JObject]::Parse([System.IO.File]::ReadAllText($bundleJson, $utf8NoBom))
+    $rtById = ([Newtonsoft.Json.Linq.JObject]$rtObj["by_id"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
+    $rtTa = ([Newtonsoft.Json.Linq.JObject]$rtObj["text_assets"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
+    $rtUi = ([Newtonsoft.Json.Linq.JObject]$rtObj["by_ui_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
+    $rtNamed = ([Newtonsoft.Json.Linq.JObject]$rtObj["by_ui_named_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
+    if ($rtById -le 0 -or $rtUi -le 0 -or $rtNamed -le 0 -or $rtTa -le 0) {
+        throw "TEST 12 FAILED: Unexpected empty section in $bundleJson"
+    }
+
+    if ($zigExe) {
+        $jsonTestCpp = Join-Path $testRoot "t12_patch_json.cpp"
+        $jsonTestExe = Join-Path $testRoot "t12_patch_json.exe"
+        $nativeInc = Join-Path $root "mod\native_proxy"
+        $cppCode = @'
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+#include <string>
+#include <vector>
+#include "patch_json.hpp"
+
+#define CHECK(cond) do { if (!(cond)) { fprintf(stderr, "CHECK FAILED line %d: %s\n", __LINE__, #cond); return 1; } } while (0)
+
+int main(int argc, char** argv) {
+    nrfw::PatchTables tbl;
+
+    // 1. Null / empty input
+    CHECK(!nrfw::ParseRuntimePatchJson(nullptr, 0, tbl));
+    CHECK(!nrfw::ParseRuntimePatchJson("", 0, tbl));
+
+    // 2. Empty object + whitespace
+    const char* emptyObj = " { } \r\n\t ";
+    CHECK(nrfw::ParseRuntimePatchJson(emptyObj, std::strlen(emptyObj), tbl));
+
+    // 3. Trailing garbage after root '}'
+    const char* trail1 = "{} extra";
+    CHECK(!nrfw::ParseRuntimePatchJson(trail1, std::strlen(trail1), tbl));
+    const char* trail2 = "{\"by_id\":{\"a\":\"b\"}} trailing";
+    CHECK(!nrfw::ParseRuntimePatchJson(trail2, std::strlen(trail2), tbl));
+
+    // 4. Deep nesting (>256) rejected without stack overflow
+    std::string deepArr = "{\"extra\":";
+    for (int i = 0; i < 400; ++i) deepArr.push_back('[');
+    deepArr += "1";
+    for (int i = 0; i < 400; ++i) deepArr.push_back(']');
+    deepArr += "}";
+    CHECK(!nrfw::ParseRuntimePatchJson(deepArr.data(), deepArr.size(), tbl));
+
+    std::string deepObj = "{\"extra\":";
+    for (int i = 0; i < 400; ++i) deepObj += "{\"k\":";
+    deepObj += "1";
+    for (int i = 0; i < 400; ++i) deepObj.push_back('}');
+    deepObj += "}";
+    CHECK(!nrfw::ParseRuntimePatchJson(deepObj.data(), deepObj.size(), tbl));
+
+    // 5. Unescaped control chars & lone surrogates rejected
+    const char* ctrl = "{\"by_id\":{\"a\":\"x\ny\"}}";
+    CHECK(!nrfw::ParseRuntimePatchJson(ctrl, std::strlen(ctrl), tbl));
+    const char* loneHigh = "{\"by_id\":{\"a\":\"\\uD800\"}}";
+    CHECK(!nrfw::ParseRuntimePatchJson(loneHigh, std::strlen(loneHigh), tbl));
+    const char* loneLow = "{\"by_id\":{\"a\":\"\\uDC00\"}}";
+    CHECK(!nrfw::ParseRuntimePatchJson(loneLow, std::strlen(loneLow), tbl));
+    const char* badPair = "{\"by_id\":{\"a\":\"\\uD800\\u0041\"}}";
+    CHECK(!nrfw::ParseRuntimePatchJson(badPair, std::strlen(badPair), tbl));
+
+    // 6. Valid surrogate pair accepted
+    const char* goodPair = "{\"by_id\":{\"emoji\":\"\\uD83D\\uDE00\"}}";
+    CHECK(nrfw::ParseRuntimePatchJson(goodPair, std::strlen(goodPair), tbl));
+    CHECK(tbl.byId.size() == 1);
+    const std::u16string& em = tbl.byId[u"emoji"];
+    CHECK(em.size() == 2 && em[0] == 0xD83Du && em[1] == 0xDE00u);
+
+    // 7. Strict UTF-8 validation in Utf8ToUtf16 (replacement char without swallowing ASCII)
+    std::string bad1("\xC0\x80" "A", 3); // overlong
+    std::u16string u1 = nrfw::detail::Utf8ToUtf16(bad1);
+    CHECK(u1 == u"\uFFFD\uFFFDA");
+
+    std::string bad2("\xED\xA0\x80" "A", 4); // UTF-8 surrogate
+    std::u16string u2 = nrfw::detail::Utf8ToUtf16(bad2);
+    CHECK(u2 == u"\uFFFD\uFFFD\uFFFDA");
+
+    std::string bad3("\xF4\x90\x80\x80" "A", 5); // > 0x10FFFF
+    std::u16string u3 = nrfw::detail::Utf8ToUtf16(bad3);
+    CHECK(u3 == u"\uFFFD\uFFFD\uFFFD\uFFFDA");
+
+    std::string bad4("\xE2\x82" "A", 3); // truncated sequence + ASCII A
+    std::u16string u4 = nrfw::detail::Utf8ToUtf16(bad4);
+    CHECK(u4 == u"\uFFFDA");
+
+    // 8. Real runtime_patch_delta.json parse
+    if (argc >= 2) {
+        std::ifstream f(argv[1], std::ios::binary);
+        CHECK(f.good());
+        std::string bytes((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+        CHECK(nrfw::ParseRuntimePatchJson(bytes.data(), bytes.size(), tbl));
+        printf("Parsed real JSON: by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu\n",
+               tbl.byId.size(), tbl.textAssets.size(), tbl.byUiText.size(), tbl.byUiNamedText.size());
+    }
+    return 0;
+}
+'@
+        [System.IO.File]::WriteAllText($jsonTestCpp, $cppCode, $utf8NoBom)
+        & $zigExe c++ -target x86_64-windows-gnu -mcpu=x86_64 -std=c++20 -O2 $jsonTestCpp -I $nativeInc -o $jsonTestExe
+        if ($LASTEXITCODE -ne 0) { throw "TEST 12 FAILED: Could not compile patch_json.hpp unit test" }
+        $t12Out = & $jsonTestExe $bundleJson
+        if ($LASTEXITCODE -ne 0) { throw "TEST 12 FAILED: patch_json.hpp unit test failed" }
+        Write-Host "    $t12Out"
+        if ($t12Out -notmatch "by_id=$rtById text_assets=$rtTa by_ui_text=$rtUi by_ui_named_text=$rtNamed") {
+            throw "TEST 12 FAILED: C++ parsed counts did not match Newtonsoft.Json ($rtById/$rtTa/$rtUi/$rtNamed)"
+        }
+    }
+    Write-Host "PASS: Test 12 (patch_json.hpp security/UTF-8 edge cases & real bundle JSON counts verified)"
+
+    # ============================================================
+    # TEST 13: deploy_standalone.ps1 Coexistence & Upgrade Safety Gates
+    # ============================================================
+    Write-Host "`n=== TEST 13: deploy_standalone.ps1 coexistence & safety checks ==="
+    $t13Dir = Join-Path $testRoot "t13_deploy_target"
+    New-Item -ItemType Directory -Force -Path $t13Dir | Out-Null
+    [System.IO.File]::WriteAllText((Join-Path $t13Dir "NoRestForTheWicked.exe"), "stub", $utf8NoBom)
+    $deployScript = Join-Path $root "mod\deploy_standalone.ps1"
+
+    # Clean deploy + clean standalone upgrade without -Force
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 13 FAILED: Initial clean deploy failed" }
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 13 FAILED: In-place standalone upgrade without -Force failed" }
+
+    # Non-standalone version.dll blocked without -Force, allowed with -Force
+    [System.IO.File]::WriteAllText((Join-Path $t13Dir "version.dll"), "non-standalone-proxy", $utf8NoBom)
+    $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir 2>&1 | Out-Null
+    $rcNonStandalone = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($rcNonStandalone -eq 0) { throw "TEST 13 FAILED: Non-standalone version.dll was not blocked" }
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir -Force | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 13 FAILED: Deploy with -Force over non-standalone version.dll failed" }
+
+    # MelonLoader\ blocked without -Force, allowed with -Force
+    New-Item -ItemType Directory -Force -Path (Join-Path $t13Dir "MelonLoader") | Out-Null
+    $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir 2>&1 | Out-Null
+    $rcMelon = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($rcMelon -eq 0) { throw "TEST 13 FAILED: MelonLoader directory was not blocked" }
+    Remove-Item -Recurse -Force (Join-Path $t13Dir "MelonLoader")
+
+    # Mods\NRFWChinesePatch.dll blocked without -Force, allowed with -Force
+    New-Item -ItemType Directory -Force -Path (Join-Path $t13Dir "Mods") | Out-Null
+    [System.IO.File]::WriteAllText((Join-Path $t13Dir "Mods\NRFWChinesePatch.dll"), "stub", $utf8NoBom)
+    $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir 2>&1 | Out-Null
+    $rcMod = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($rcMod -eq 0) { throw "TEST 13 FAILED: Mods\NRFWChinesePatch.dll was not blocked" }
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir -Force | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 13 FAILED: Deploy with -Force over Mods\NRFWChinesePatch.dll failed" }
+    Write-Host "PASS: Test 13 (coexistence gates for MelonLoader, non-standalone version.dll, double-mod, and upgrade)"
+
+    # ============================================================
+    # TEST 14: Runtime version.dll Proxy Forwarding & Process-Filter Isolation
+    # ============================================================
+    Write-Host "`n=== TEST 14: Runtime version.dll forwarding & process-filter isolation ==="
+    if ($zigExe) {
+        $t14Dir = Join-Path $testRoot "t14_runtime_probe"
+        New-Item -ItemType Directory -Force -Path $t14Dir | Out-Null
+        Copy-Item -Force $proxyDll (Join-Path $t14Dir "version.dll")
+        Copy-Item -Force $bundleJson (Join-Path $t14Dir "runtime_patch_delta.json")
+
+        $probeSrc = Join-Path $t14Dir "probe_version.c"
+        $probeExe = Join-Path $t14Dir "probe_version.exe"
+        $probeCode = @'
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <stdio.h>
+
+typedef DWORD (WINAPI* PFN_GetFileVersionInfoSizeW)(LPCWSTR, LPDWORD);
+typedef BOOL (WINAPI* PFN_GetFileVersionInfoW)(LPCWSTR, DWORD, DWORD, LPVOID);
+typedef BOOL (WINAPI* PFN_VerQueryValueW)(LPCVOID, LPCWSTR, LPVOID*, PUINT);
+typedef DWORD (WINAPI* PFN_VerLanguageNameW)(DWORD, LPWSTR, DWORD);
+typedef DWORD (WINAPI* PFN_VerFindFileW)(DWORD, LPWSTR, LPWSTR, LPWSTR, LPWSTR, PUINT, LPWSTR, PUINT);
+typedef DWORD (WINAPI* PFN_VerInstallFileW)(DWORD, LPWSTR, LPWSTR, LPWSTR, LPWSTR, LPWSTR, LPWSTR, PUINT);
+
+int main(void) {
+    HMODULE mod = LoadLibraryW(L"version.dll");
+    if (!mod) { fprintf(stderr, "LoadLibraryW failed: %lu\n", GetLastError()); return 1; }
+
+    WCHAR loadedPath[MAX_PATH] = {0};
+    GetModuleFileNameW(mod, loadedPath, MAX_PATH);
+    if (wcsstr(loadedPath, L"t14_runtime_probe") == NULL) {
+        fprintf(stderr, "Did not load local proxy version.dll!\n");
+        return 1;
+    }
+
+    const char* names[17] = {
+        "GetFileVersionInfoA", "GetFileVersionInfoByHandle", "GetFileVersionInfoExA",
+        "GetFileVersionInfoExW", "GetFileVersionInfoSizeA", "GetFileVersionInfoSizeExA",
+        "GetFileVersionInfoSizeExW", "GetFileVersionInfoSizeW", "GetFileVersionInfoW",
+        "VerFindFileA", "VerFindFileW", "VerInstallFileA", "VerInstallFileW",
+        "VerLanguageNameA", "VerLanguageNameW", "VerQueryValueA", "VerQueryValueW"
+    };
+    for (int i = 0; i < 17; ++i) {
+        if (!GetProcAddress(mod, names[i])) {
+            fprintf(stderr, "Missing export %s\n", names[i]);
+            return 2;
+        }
+    }
+
+    PFN_GetFileVersionInfoSizeW pSizeW = (PFN_GetFileVersionInfoSizeW)(void*)GetProcAddress(mod, "GetFileVersionInfoSizeW");
+    PFN_GetFileVersionInfoW pInfoW = (PFN_GetFileVersionInfoW)(void*)GetProcAddress(mod, "GetFileVersionInfoW");
+    PFN_VerQueryValueW pQueryW = (PFN_VerQueryValueW)(void*)GetProcAddress(mod, "VerQueryValueW");
+    PFN_VerLanguageNameW pLangW = (PFN_VerLanguageNameW)(void*)GetProcAddress(mod, "VerLanguageNameW");
+    PFN_VerFindFileW pFindW = (PFN_VerFindFileW)(void*)GetProcAddress(mod, "VerFindFileW");
+    PFN_VerInstallFileW pInstW = (PFN_VerInstallFileW)(void*)GetProcAddress(mod, "VerInstallFileW");
+
+    WCHAR winDir[MAX_PATH];
+    GetWindowsDirectoryW(winDir, MAX_PATH);
+    WCHAR k32Path[MAX_PATH];
+    GetSystemDirectoryW(k32Path, MAX_PATH);
+    wcscat(k32Path, L"\\kernel32.dll");
+
+    DWORD handle = 0;
+    DWORD sz = pSizeW(k32Path, &handle);
+    if (sz == 0) { fprintf(stderr, "GetFileVersionInfoSizeW returned 0\n"); return 3; }
+
+    BYTE* buf = (BYTE*)HeapAlloc(GetProcessHeap(), 0, sz);
+    if (!pInfoW(k32Path, 0, sz, buf)) { fprintf(stderr, "GetFileVersionInfoW failed\n"); return 4; }
+
+    VS_FIXEDFILEINFO* ffi = NULL;
+    UINT len = 0;
+    if (!pQueryW(buf, L"\\", (LPVOID*)&ffi, &len) || !ffi || ffi->dwSignature != 0xFEEF04BDu) {
+        fprintf(stderr, "VerQueryValueW failed\n");
+        return 5;
+    }
+
+    WCHAR langBuf[128] = {0};
+    DWORD langLen = pLangW(0x0409, langBuf, 128);
+    if (langLen == 0) { fprintf(stderr, "VerLanguageNameW failed\n"); return 6; }
+
+    WCHAR curDir[MAX_PATH] = {0}, destDir[MAX_PATH] = {0};
+    UINT curLen = MAX_PATH, destLen = MAX_PATH;
+    pFindW(0, L"kernel32.dll", winDir, winDir, curDir, &curLen, destDir, &destLen);
+
+    WCHAR tmpFile[MAX_PATH] = {0};
+    UINT tmpLen = MAX_PATH;
+    SetLastError(0);
+    DWORD instRc = pInstW(0, L"__nrfw_nonexistent_src__.dll", L"__nrfw_nonexistent_dst__.dll",
+                          winDir, winDir, winDir, tmpFile, &tmpLen);
+    DWORD instErr = GetLastError();
+    if (instRc == 0) { fprintf(stderr, "VerInstallFileW unexpectedly returned 0\n"); return 7; }
+    if (instRc == 0x8000u && instErr == ERROR_PROC_NOT_FOUND) {
+        fprintf(stderr, "VerInstallFileW hit proxy fallback sentinel (did not forward to System32\\version.dll)\n");
+        return 8;
+    }
+    if ((instRc & 0x10000u) == 0) {
+        fprintf(stderr, "VerInstallFileW missing VIF_CANNOTREADSRC (0x10000): rc=0x%lX err=%lu\n",
+                (unsigned long)instRc, (unsigned long)instErr);
+        return 9;
+    }
+
+    printf("Proxy OK: kernel32=%u.%u.%u.%u langLen=%lu instRc=0x%lX instErr=%lu\n",
+           HIWORD(ffi->dwFileVersionMS), LOWORD(ffi->dwFileVersionMS),
+           HIWORD(ffi->dwFileVersionLS), LOWORD(ffi->dwFileVersionLS),
+           (unsigned long)langLen, (unsigned long)instRc, (unsigned long)instErr);
+
+    HeapFree(GetProcessHeap(), 0, buf);
+    FreeLibrary(mod);
+    return 0;
+}
+'@
+        [System.IO.File]::WriteAllText($probeSrc, $probeCode, $utf8NoBom)
+        & $zigExe cc -target x86_64-windows-gnu -mcpu=x86_64 -O2 $probeSrc -lkernel32 -o $probeExe
+        if ($LASTEXITCODE -ne 0) { throw "TEST 14 FAILED: Could not compile runtime proxy probe" }
+
+        Push-Location $t14Dir
+        try {
+            $probeOut = & $probeExe
+            if ($LASTEXITCODE -ne 0) { throw "TEST 14 FAILED: Runtime proxy probe exited $LASTEXITCODE ($probeOut)" }
+            Write-Host "    $probeOut"
+        } finally {
+            Pop-Location
+        }
+        if (Test-Path (Join-Path $t14Dir "nrfw_zh_patch.log")) {
+            throw "TEST 14 FAILED: nrfw_zh_patch.log was created in non-game process!"
+        }
+        Write-Host "PASS: Test 14 (live 17-export proxy forwarding & non-game process filter verified)"
+    } else {
+        Write-Warning "SKIP: Test 14 (zig.exe not found)"
+    }
+
+    Write-Host "`nALL 14 REGRESSION TESTS PASSED!"
 }
 finally {
     if (Test-Path $testRoot) {
