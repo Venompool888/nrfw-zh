@@ -3,13 +3,34 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <unordered_map>
+#include <unordered_set>
 
 namespace nrfw {
 
+struct U16TransparentHash {
+    using is_transparent = void;
+    size_t operator()(std::u16string_view sv) const noexcept {
+        return std::hash<std::u16string_view>{}(sv);
+    }
+};
+
+struct U16TransparentEq {
+    using is_transparent = void;
+    bool operator()(std::u16string_view a, std::u16string_view b) const noexcept {
+        return a == b;
+    }
+};
+
+using U16Map = std::unordered_map<std::u16string, std::u16string, U16TransparentHash, U16TransparentEq>;
+using U16Set = std::unordered_set<std::u16string, U16TransparentHash, U16TransparentEq>;
+
 struct PatchTables {
-    std::unordered_map<std::u16string, std::u16string> byId;
-    std::unordered_map<std::u16string, std::u16string> textAssets;
+    U16Map byId;
+    U16Map textAssets;
+    U16Map byUiText;
+    U16Map byUiNamedText;
 };
 
 namespace detail {
@@ -280,7 +301,7 @@ public:
         return false;
     }
 
-    bool ParseStringMap(std::unordered_map<std::u16string, std::u16string>& outMap) {
+    bool ParseStringMap(U16Map& outMap) {
         if (!Consume('{')) {
             return false;
         }
@@ -324,6 +345,8 @@ private:
 inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& out) {
     out.byId.clear();
     out.textAssets.clear();
+    out.byUiText.clear();
+    out.byUiNamedText.clear();
 
     detail::JsonCursor cur(data, size);
     if (!cur.Consume('{')) {
@@ -347,6 +370,14 @@ inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& ou
             }
         } else if (key == "text_assets") {
             if (!cur.ParseStringMap(out.textAssets)) {
+                return false;
+            }
+        } else if (key == "by_ui_text") {
+            if (!cur.ParseStringMap(out.byUiText)) {
+                return false;
+            }
+        } else if (key == "by_ui_named_text") {
+            if (!cur.ParseStringMap(out.byUiNamedText)) {
                 return false;
             }
         } else {

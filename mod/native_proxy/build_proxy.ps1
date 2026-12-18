@@ -67,7 +67,7 @@ foreach ($src in $cSources) {
 
 $cppSrc = Join-Path $scriptDir "nrfw_patch.cpp"
 $cppObj = Join-Path $objDir "nrfw_patch.o"
-& $ZigExe c++ -target x86_64-windows-gnu -std=c++17 -O2 -fno-exceptions -fno-rtti -c $cppSrc -I $mhInc -I $scriptDir -o $cppObj
+& $ZigExe c++ -target x86_64-windows-gnu -std=c++20 -O2 -fno-exceptions -fno-rtti -c $cppSrc -I $mhInc -I $scriptDir -o $cppObj
 if ($LASTEXITCODE -ne 0) { throw "Failed compiling $cppSrc" }
 $objs += $cppObj
 
@@ -79,6 +79,12 @@ if (-not (Test-Path $patchJsonSrc)) {
     throw "Missing patch json at $patchJsonSrc"
 }
 
+$injectScript = Join-Path $repoRoot "tools\inject_ui_hardcoded.ps1"
+if (Test-Path $injectScript) {
+    powershell -ExecutionPolicy Bypass -File $injectScript
+    if ($LASTEXITCODE -ne 0) { throw "Failed running inject_ui_hardcoded.ps1" }
+}
+
 Copy-Item -Force $outDll (Join-Path $bundleDir "version.dll")
 Copy-Item -Force $patchJsonSrc (Join-Path $bundleDir "runtime_patch_delta.json")
 
@@ -87,7 +93,8 @@ $readme = @"
 
 【特点】
 - 零依赖、免 MelonLoader、不联网下载运行库，直接拖放即可使用。
-- 已包含针对 Open Beta (Unity 6 IL2CPP) 的 1,984 条精选优化与补全翻译。
+- 已包含针对 Open Beta (Unity 6 IL2CPP) 的 1,985 条精选多语言优化与补全翻译。
+- 额外修复官方 UI 预制体中漏绑多语言组件的硬编码英文（如 FARMING 农耕页签、FILTER: TEXT 筛选标签、瘟疫脓液 CLAIM 领取按钮等），并支持 F8 双向热切换。
 
 【安装方法（1 秒安装）】
 1. 在 Steam 中右键游戏 -> 管理 -> 浏览本地文件，打开游戏根目录（能看到 NoRestForTheWicked.exe 的文件夹）。
@@ -97,7 +104,7 @@ $readme = @"
 3. 像往常一样启动游戏，确保游戏内语言设置为“简体中文”即可生效。
 
 【游戏内快捷键】
-- F8：实时切换“官方原版简中”与“本优化补丁”并立即刷新界面（适合录屏对比）。
+- F8：实时切换“官方原版简中”与“本优化补丁”并立即刷新界面（含硬编码 UI 双向同步切换，适合录屏对比）。
 - F9：热重载修改后的 runtime_patch_delta.json 并立即刷新界面。
 
 【卸载方法（1 秒还原）】

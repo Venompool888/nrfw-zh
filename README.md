@@ -6,14 +6,17 @@
 > - **旧公测 (`kb/old_beta`)**：当前已安装的老测试/抢先体验客户端（`D:\SteamLibrary\steamapps\common\NoRestForTheWicked`），所有读取严格只读。
 > - **Open Beta (`kb/patches/open_beta`)**：18 号上线的新独立测试客户端，两者在 Steam 中并存。
 
-## v0.1.0 独立汉化补丁（免 MelonLoader / 零依赖）
+## v0.2.5 独立汉化补丁（免 MelonLoader / 零依赖）
 
 面向普通玩家提供纯原生 `version.dll` 代理方案，**无需安装 MelonLoader、不联网下载任何运行库**：
 
-- **1 秒安装**：将 `NRFW_OpenBeta_ZH_v0.1.0_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到游戏根目录（`NoRestForTheWicked.exe` 同级目录），游戏内语言选择**简体中文**即可生效。
-- **游戏内快捷键**：
-  - **`F8`**：实时切换「官方原版简中 / 优化汉化补丁」并立即刷新界面。
+- **覆盖范围**：收录针对 Open Beta 的 **`1,985` 条精选 `LocalizedMessage` 纠错与补全**（含试炼波次 `Wave → 波次` 等），并额外修复 **`65` 处官方 UI 预制体漏绑多语言组件的硬编码英文**（`50` 条通用文本 + `15` 条控件名精确限定规则，覆盖 `FARMING → 农耕`、`Filter: → 筛选：全部`、`CLAIM → 领取`、塞利姆核心、试炼、交易与主菜单等）。
+- **零开销热路径**：C++20 `u16string_view` 透明查找、`FastRejectUiText` 前置过滤、`set_ActiveLanguage` 去重及 `m_CachedPtr`/`VirtualQuery` 防野指针保护。
+- **1 秒安装**：将 `NRFW_OpenBeta_ZH_v0.2.5_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到游戏根目录（`NoRestForTheWicked.exe` 同级目录），游戏内语言选择**简体中文**即可生效。
+- **游戏内快捷键与切语言联动**：
+  - **`F8`**：实时切换「官方原版简中 / 优化汉化补丁」并立即刷新界面（含硬编码 UI 双向同步切换）。
   - **`F9`**：热重载修改后的 `runtime_patch_delta.json` 并立即刷新界面。
+  - **切语言自动还原**：在设置中切换到其他语言时，已拦截的硬编码 UI 自动恢复原文。
 - **1 秒卸载**：退出游戏后删除游戏根目录下的 `version.dll`、`runtime_patch_delta.json`（及运行生成的 `nrfw_zh_patch.log`）即可完全恢复原版。
 - **开发者本地编译与部署**：需先克隆 [MinHook](https://github.com/TsudaKageyu/minhook) 至 `mod/native_proxy/third_party/minhook`，随后运行：
 
