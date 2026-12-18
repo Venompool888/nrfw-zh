@@ -6,16 +6,16 @@
 > - **旧公测 (`kb/old_beta`)**：当前已安装的老测试/抢先体验客户端（`D:\SteamLibrary\steamapps\common\NoRestForTheWicked`），所有读取严格只读。
 > - **Open Beta (`kb/patches/open_beta`)**：18 号上线的新独立测试客户端，两者在 Steam 中并存。
 
-## v0.3.0 简繁双语独立汉化补丁（免 MelonLoader / 零依赖 · 支持 Steam Deck / Proton）
+## v0.3.1 简繁双语独立汉化补丁（免 MelonLoader / 零依赖 · 支持 Steam Deck / Proton）
 
-面向普通玩家提供纯原生 `version.dll` 代理方案，**无需安装 MelonLoader、不联网下载任何运行库**，同一套 `version.dll` + `runtime_patch_delta.json` 自动适配游戏内**简体中文**与**繁体中文**（仅适用于 Steam **Open Beta 联机公测版 BuildID 36789+**）：
+面向普通玩家提供纯原生 `version.dll` 代理方案，**无需安装 MelonLoader、不联网下载任何运行库**，同一套 `version.dll` + `runtime_patch_delta.json` 自动适配游戏内**简体中文**与**繁体中文**（已适配 Steam **Open Beta 职业公测 Hotfix 1 · 游戏内 BuildID `36823` / Steam `experimental` BuildID `27503322`**，并兼容 BuildID `36789+`）：
 
 - **覆盖范围（一包双语自动适配）**：
-  - **简体中文 (`zh_cn`)**：收录针对 Open Beta 的 **`3,211` 条精选 `LocalizedMessage` 纠错、补全与全量 TMP 视觉高亮优化**（含试炼波次 `Wave → 波次`、全库战斗数值绿/红/暖金语义高亮与图标排版规范等）、**`2` 项长文本资源 (`LocalizedTextAsset`)**，以及 **`65` 处官方 UI 预制体漏绑多语言组件的硬编码英文修复**（`50` 条通用文本 + `15` 条控件名精确限定规则，覆盖 `FARMING → 农耕`、`Filter: → 筛选：全部`、`CLAIM → 领取`、塞利姆核心、试炼、交易与主菜单等）。
-  - **繁体中文 (`zh_tw`)**：收录 **`4,642` 条臺灣繁體中文精校與補全 `LocalizedMessage`**（基於 `overrides_zh_tw.jsonl` `4,830` 條精校語料，涵蓋原版繁中漏翻補齊、官繁錯漏修復與 TMP 語義視覺高亮移植，並嚴格對齊官方繁中術語如 `塞里姆`、`聖禮`、`考驗`、`瘟疫靈液`、`賜福`、`特性`、`屏障`、`擊暈`、`回音`、`洞察`）、**`2` 项 `LocalizedTextAsset`**，以及 **`65` 处對應繁中硬編碼 UI**（`50` 條通用文本 + `15` 條控件名精確限定規則）。
-- **无锁底层架构与零开销热路径**：采用双语无锁不可变扁平表 (`PatchSnapshot` 含 `zhCn`/`zhTw` 双 `LocaleSnapshot` + 联合 UI 快筛位图) 与 `il2cpp_gchandle_new` 强引用 `Il2CppString*` 槽位缓存，热路径零 `VirtualQuery`、零 `SRWLOCK`、零重复 GC 分配、零主线程 `FlushFileBuffers`；支持老版 v2 JSON 向后兼容；主线程 `il2cpp_init[_utf16]` 同步初始化消除启动 `Fatal error in GC` 崩溃，并在 `il2cpp_init` 后还原加载器 IAT 钩子；完整保留无锁 `KernelBase` + 系统目录 `version.dll` 转发与自递归保护，以及 Wine/Proton 与错版启动诊断日志。
-- **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.3.0_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到游戏根目录（`NoRestForTheWicked.exe` 同级目录），游戏内语言选择**简体中文**或**繁体中文**均可自动生效（从 v0.2.8 / v0.2.9 升级需同时覆盖 `version.dll` 与 `runtime_patch_delta.json`）。
-- **Steam Deck / Linux (Proton)**：同样将上述两文件复制到 Open Beta 游戏根目录，并在 Steam **属性 -> 通用 -> 启动选项** 中填入 `WINEDLLOVERRIDES="version=n,b" %command%`（仅适用于 Open Beta BuildID 36789+）。
+  - **简体中文 (`zh_cn`)**：收录针对 Open Beta Hotfix 1 的 **`3,228` 条精选 `LocalizedMessage` 纠错、补全与全量 TMP 视觉高亮优化**（基于 `overrides.jsonl` `4,499` 条精校语料，涵盖 Hotfix 1 刺客/幽魂平衡性文本与研究笔记同步、新增按键提示/卡罗琳酒馆对话/宝典描述补全、`Counterstrike → 反制打击` 与 `Frostplate → 霜甲` 术语统一、试炼波次 `Wave → 波次`、全库战斗数值绿/红/暖金语义高亮与图标排版规范等）、**`2` 项长文本资源 (`LocalizedTextAsset`)**，以及 **`65` 处官方 UI 预制体漏绑多语言组件的硬编码英文修复**（`50` 条通用文本 + `15` 条控件名精确限定规则，覆盖 `FARMING → 农耕`、`Filter: → 筛选：全部`、`CLAIM → 领取`、塞利姆核心、试炼、交易与主菜单等）。
+  - **繁体中文 (`zh_tw`)**：收录 **`4,657` 条臺灣繁體中文精校與補全 `LocalizedMessage`**（基於 `overrides_zh_tw.jsonl` `4,845` 條精校語料，涵蓋 Hotfix 1 同步、原版繁中漏翻補齊、副手寶典/煙斗錯漏修復如 `infernalTome.Name → 地獄書卷` 與 TMP 語義視覺高亮移植，並嚴格對齊官方繁中術語如 `塞里姆`、`聖禮`、`考驗`、`瘟疫靈液`、`賜福`、`特性`、`屏障`、`擊暈`、`回音`、`洞察`、`反制打擊`、`霜甲`）、**`2` 项 `LocalizedTextAsset`**，以及 **`65` 处對應繁中硬編碼 UI**（`50` 條通用文本 + `15` 條控件名精確限定規則）。
+- **无锁底层架构与零开销热路径 (`v0.3.1-standalone`)**：采用双语无锁不可变扁平表 (`PatchSnapshot` 含 `zhCn`/`zhTw` 双 `LocaleSnapshot` + 联合 UI 快筛位图) 与 `il2cpp_gchandle_new` 强引用 `Il2CppString*` 槽位缓存，热路径零 `VirtualQuery`、零 `SRWLOCK`、零重复 GC 分配、零主线程 `FlushFileBuffers`；支持老版 v2 JSON 向后兼容；主线程 `il2cpp_init[_utf16]` 同步初始化消除启动 `Fatal error in GC` 崩溃，并在 `il2cpp_init` 后还原加载器 IAT 钩子；完整保留无锁 `KernelBase` + 系统目录 `version.dll` 转发与自递归保护，以及 `StreamingAssets/build_version.json` 优先探测、Wine/Proton 与错版启动诊断日志。
+- **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.3.1_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到游戏根目录（`NoRestForTheWicked.exe` 同级目录），游戏内语言选择**简体中文**或**繁体中文**均可自动生效（建议双文件同步覆盖升级；若当前已是 v0.3.0，其 `version.dll` 亦向下兼容本版 JSON，而从 v0.2.9 及更早版本升级**必须**同时覆盖两个文件）。
+- **Steam Deck / Linux (Proton)**：同样将上述两文件复制到 Open Beta 游戏根目录，并在 Steam **属性 -> 通用 -> 启动选项** 中填入 `WINEDLLOVERRIDES="version=n,b" %command%`（适用于 Open Beta BuildID `36789+` / Hotfix 1 BuildID `36823`）。
 - **游戏内快捷键与切语言联动**：
   - **`F8`**：在简体中文或繁体中文模式下均可实时切换「官方原版译文 / 优化汉化补丁」并立即刷新界面（含硬编码 UI 双向同步切换）。
   - **`F9`**：热重载修改后的 `runtime_patch_delta.json` 并立即刷新界面。
@@ -40,7 +40,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\mod\deploy_standalone.ps1 
 - **遗留英文表 (`StringResourcesAsset`)**：**6,630** 条（存为 `kb/old_beta/string_resources_legacy.jsonl` 作审计参考）
 - **无绑定字幕审计 (`SubtitleAnimator`)**：**156** 条（均已核实为编辑器占位符 `<color=red>No LocalizedMessage set!</color>`，无漏网台词）
 - **官方中文字体备份 (`kb/old_beta/fonts/`)**：已提取 `NotoSerifSC-Regular.otf`（10.23 MB）与 `NotoSerifSC-Bold.otf`（10.35 MB）
-- **核心词汇表 (`kb/glossary/glossary.json`)** 收录 **162** 条旧公测及 Open Beta 术语。专有名词 **Insight → 洞察** 已锁定，新旧键的独立标签均优先采用词典译名。
+- **核心词汇表 (`kb/glossary/glossary.json` v1.3)** 收录 **200** 条旧公测及 Open Beta 核验术语（含 38 条已实装 Open Beta 职业、势力与系统机制词条）。专有名词 **Insight → 洞察** 已锁定，新旧键的独立标签均优先采用词典译名。
 
 ## 目录速查
 

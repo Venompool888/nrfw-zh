@@ -1,6 +1,6 @@
 {
-  "version": "1.2",
-  "source": "Extracted directly from 旧公测 LocalizedMessage assets + confirmed Open Beta class terms",
+  "version": "1.3",
+  "source": "Extracted directly from 旧公测 LocalizedMessage assets + verified Open Beta class/system terms",
   "terms": [
     {
       "en": "Cerim",
@@ -2146,6 +2146,488 @@
       "domain": "keyword",
       "strict": true,
       "notes": ""
+    },
+    {
+      "en": "Cerim Core",
+      "en_variants": [
+        "Cerim Cores"
+      ],
+      "zh_cn": "塞利姆核心",
+      "zh_cn_aliases": [],
+      "zh_tw": "塞里姆核心",
+      "zh_tw_aliases": [],
+      "domain": "class_system",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业系统核心成长槽位，对应 ui.tutorials.cores.title。"
+    },
+    {
+      "en": "Archer",
+      "en_variants": [],
+      "zh_cn": "弓箭手",
+      "zh_cn_aliases": [],
+      "zh_tw": "弓箭手",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.archerName）。"
+    },
+    {
+      "en": "Ascetic",
+      "en_variants": [],
+      "zh_cn": "苦行者",
+      "zh_cn_aliases": [],
+      "zh_tw": "苦行者",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.asceticName）。"
+    },
+    {
+      "en": "Assassin",
+      "en_variants": [],
+      "zh_cn": "刺客",
+      "zh_cn_aliases": [],
+      "zh_tw": "刺客",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.assassinName）。"
+    },
+    {
+      "en": "Barbarian",
+      "en_variants": [],
+      "zh_cn": "野蛮人",
+      "zh_cn_aliases": [],
+      "zh_tw": "野蠻人",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.barbarianName）。"
+    },
+    {
+      "en": "Blademaster",
+      "en_variants": [],
+      "zh_cn": "刀锋大师",
+      "zh_cn_aliases": [],
+      "zh_tw": "劍術大師",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.blademasterName）。"
+    },
+    {
+      "en": "Cleric",
+      "en_variants": [],
+      "zh_cn": "牧师",
+      "zh_cn_aliases": [],
+      "zh_tw": "修士",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.clericName）。"
+    },
+    {
+      "en": "Crusader",
+      "en_variants": [],
+      "zh_cn": "圣战骑士",
+      "zh_cn_aliases": [],
+      "zh_tw": "十字軍騎士",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.crusaderName）。"
+    },
+    {
+      "en": "Cutthroat",
+      "en_variants": [],
+      "zh_cn": "割喉者",
+      "zh_cn_aliases": [],
+      "zh_tw": "割喉者",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.cutthroatName）。"
+    },
+    {
+      "en": "Dragoon",
+      "en_variants": [],
+      "zh_cn": "龙骑兵",
+      "zh_cn_aliases": [],
+      "zh_tw": "龍騎士",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.dragoonName）。"
+    },
+    {
+      "en": "Fencer",
+      "en_variants": [],
+      "zh_cn": "剑斗士",
+      "zh_cn_aliases": [],
+      "zh_tw": "劍客",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.fencerName）。"
+    },
+    {
+      "en": "Frost Mage",
+      "en_variants": [],
+      "zh_cn": "冰霜法师",
+      "zh_cn_aliases": [],
+      "zh_tw": "冰霜法師",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.frostMageName）。"
+    },
+    {
+      "en": "Guardian",
+      "en_variants": [],
+      "zh_cn": "守护者",
+      "zh_cn_aliases": [],
+      "zh_tw": "守護者",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.guardianName）。"
+    },
+    {
+      "en": "Harbinger",
+      "en_variants": [],
+      "zh_cn": "预言者",
+      "zh_cn_aliases": [],
+      "zh_tw": "先驅",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.harbingerName）。"
+    },
+    {
+      "en": "Knight",
+      "en_variants": [],
+      "zh_cn": "骑士",
+      "zh_cn_aliases": [],
+      "zh_tw": "騎士",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.knightName）。"
+    },
+    {
+      "en": "Marauder",
+      "en_variants": [],
+      "zh_cn": "掠夺者",
+      "zh_cn_aliases": [],
+      "zh_tw": "掠奪者",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.marauderName）。"
+    },
+    {
+      "en": "Monk",
+      "en_variants": [],
+      "zh_cn": "僧人",
+      "zh_cn_aliases": [],
+      "zh_tw": "武僧",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.monkName）。"
+    },
+    {
+      "en": "Paladin",
+      "en_variants": [],
+      "zh_cn": "圣骑士",
+      "zh_cn_aliases": [],
+      "zh_tw": "聖騎士",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.paladinName）。"
+    },
+    {
+      "en": "Pyromancer",
+      "en_variants": [],
+      "zh_cn": "炎术师",
+      "zh_cn_aliases": [],
+      "zh_tw": "火焰術士",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.pyromancerName）。"
+    },
+    {
+      "en": "Rogue",
+      "en_variants": [],
+      "zh_cn": "游侠",
+      "zh_cn_aliases": [],
+      "zh_tw": "盜賊",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.rogueName）。"
+    },
+    {
+      "en": "Sentinel",
+      "en_variants": [],
+      "zh_cn": "哨兵",
+      "zh_cn_aliases": [],
+      "zh_tw": "哨兵",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.sentinelName）。"
+    },
+    {
+      "en": "Storm Bringer",
+      "en_variants": [],
+      "zh_cn": "驭雷者",
+      "zh_cn_aliases": [],
+      "zh_tw": "風暴使者",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.stormBringerName）。"
+    },
+    {
+      "en": "Viper",
+      "en_variants": [],
+      "zh_cn": "蛇使",
+      "zh_cn_aliases": [],
+      "zh_tw": "毒蛇",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.viperName）。"
+    },
+    {
+      "en": "Warlord",
+      "en_variants": [],
+      "zh_cn": "军阀",
+      "zh_cn_aliases": [],
+      "zh_tw": "督軍",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.warlordName）。"
+    },
+    {
+      "en": "Wraith",
+      "en_variants": [],
+      "zh_cn": "幽魂",
+      "zh_cn_aliases": [],
+      "zh_tw": "幽魂",
+      "zh_tw_aliases": [],
+      "domain": "class",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业名（classes.wraithName）。"
+    },
+    {
+      "en": "House of the Born God",
+      "en_variants": [],
+      "zh_cn": "本源神教团",
+      "zh_cn_aliases": [],
+      "zh_tw": "生神之家",
+      "zh_tw_aliases": [],
+      "domain": "faction",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业所属势力（classes.factions.factionHouseOfBornGodName）。"
+    },
+    {
+      "en": "Hunters' Guild",
+      "en_variants": [],
+      "zh_cn": "猎人公会",
+      "zh_cn_aliases": [],
+      "zh_tw": "獵人公會",
+      "zh_tw_aliases": [],
+      "domain": "faction",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业所属势力（classes.factions.factionHuntersName）。"
+    },
+    {
+      "en": "Sacrament Guard",
+      "en_variants": [],
+      "zh_cn": "圣城卫队",
+      "zh_cn_aliases": [],
+      "zh_tw": "聖禮衛隊",
+      "zh_tw_aliases": [],
+      "domain": "faction",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业所属势力（classes.factions.factionSacramentGuardName）。"
+    },
+    {
+      "en": "Scuttlers",
+      "en_variants": [],
+      "zh_cn": "赶海人",
+      "zh_cn_aliases": [],
+      "zh_tw": "沉船者",
+      "zh_tw_aliases": [],
+      "domain": "faction",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业所属势力（classes.factions.factionScuttlersName）。"
+    },
+    {
+      "en": "Severed Hand",
+      "en_variants": [],
+      "zh_cn": "断手会",
+      "zh_cn_aliases": [],
+      "zh_tw": "斷手會",
+      "zh_tw_aliases": [],
+      "domain": "faction",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 职业所属势力（classes.factions.factionSeveredHandName）。"
+    },
+    {
+      "en": "Wave",
+      "en_variants": [
+        "Waves"
+      ],
+      "zh_cn": "波次",
+      "zh_cn_aliases": [
+        "挥手"
+      ],
+      "zh_tw": "波次",
+      "zh_tw_aliases": [
+        "揮手"
+      ],
+      "domain": "system",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "试炼/遭遇战波次（ui.crucible.horde.wave）；表情动作作「挥手/揮手」。"
+    },
+    {
+      "en": "Sub Wave",
+      "en_variants": [],
+      "zh_cn": "增援波次",
+      "zh_cn_aliases": [],
+      "zh_tw": "增援波次",
+      "zh_tw_aliases": [],
+      "domain": "system",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "试炼波次硬编码 UI（Sub Wave Incoming -> 增援波次来袭/增援波次來襲）。"
+    },
+    {
+      "en": "Farming",
+      "en_variants": [],
+      "zh_cn": "农耕",
+      "zh_cn_aliases": [],
+      "zh_tw": "農耕",
+      "zh_tw_aliases": [],
+      "domain": "system",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "Open Beta 农耕玩法与按键分类（ui.inputBinding.categories.farming）。"
+    },
+    {
+      "en": "Boon",
+      "en_variants": [
+        "Boons"
+      ],
+      "zh_cn": "恩惠",
+      "zh_cn_aliases": [
+        "恩赐"
+      ],
+      "zh_tw": "賜福",
+      "zh_tw_aliases": [],
+      "domain": "system",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "试炼增益项，官简多作「恩惠」，官繁固定作「賜福」。"
+    },
+    {
+      "en": "Echo",
+      "en_variants": [
+        "Echoes"
+      ],
+      "zh_cn": "回声",
+      "zh_cn_aliases": [
+        "回响"
+      ],
+      "zh_tw": "回音",
+      "zh_tw_aliases": [
+        "回響"
+      ],
+      "domain": "system",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "试炼回声（ui.boonScreen.BoonTitle）；刺客特质同名作「回响/回響」。"
+    },
+    {
+      "en": "Barrier",
+      "en_variants": [],
+      "zh_cn": "护盾",
+      "zh_cn_aliases": [],
+      "zh_tw": "屏障",
+      "zh_tw_aliases": [],
+      "domain": "combat",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "战斗机制状态词条（statusEffects.keywordModifiers.buffs.barrier.Name），官简作「护盾」、官繁作「屏障」。"
+    },
+    {
+      "en": "Bounty",
+      "en_variants": [
+        "Bounties"
+      ],
+      "zh_cn": "悬赏",
+      "zh_cn_aliases": [
+        "悬赏任务"
+      ],
+      "zh_tw": "懸賞任務",
+      "zh_tw_aliases": [
+        "懸賞"
+      ],
+      "domain": "system",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "活动系统悬赏任务（ui.activityScreen.bountiesCategoryLabel）。"
+    },
+    {
+      "en": "Challenge",
+      "en_variants": [
+        "Challenges"
+      ],
+      "zh_cn": "挑战",
+      "zh_cn_aliases": [],
+      "zh_tw": "挑戰",
+      "zh_tw_aliases": [],
+      "domain": "system",
+      "strict": false,
+      "source": "open_beta_verified",
+      "notes": "活动系统挑战目标（ui.activityScreen.challengesCategoryLabel）。"
     }
   ]
 }

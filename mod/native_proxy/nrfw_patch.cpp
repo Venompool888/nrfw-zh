@@ -19,7 +19,7 @@
 
 namespace {
 
-constexpr const char* kProxyVersion = "v0.3.0-standalone";
+constexpr const char* kProxyVersion = "v0.3.1-standalone";
 
 constexpr uint32_t kMethodAttrStatic = 0x0010u;
 constexpr uint32_t kFieldAttrStatic = 0x0010u;
@@ -939,8 +939,10 @@ void LogStartupMetadata() {
 
     if (!g_state->baseDir.empty()) {
         std::string bvBytes;
-        if (LoadFileBytes(g_state->baseDir + L"\\build_version.json", bvBytes) &&
-            !bvBytes.empty() && bvBytes.size() <= 4096) {
+        const bool loadedBv =
+            LoadFileBytes(g_state->baseDir + L"\\NoRestForTheWicked_Data\\StreamingAssets\\build_version.json", bvBytes) ||
+            LoadFileBytes(g_state->baseDir + L"\\build_version.json", bvBytes);
+        if (loadedBv && !bvBytes.empty() && bvBytes.size() <= 4096) {
             std::string preview;
             preview.reserve(bvBytes.size() < 240 ? bvBytes.size() : 240);
             bool prevSpace = false;

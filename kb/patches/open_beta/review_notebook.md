@@ -1,9 +1,9 @@
 # Open Beta 拿不准小本本（待核查与语境排查清单）
 
-- 待核实 (`open`)：**2237** 条 | 已敲定 (`resolved`)：**447** 条
+- 待核实 (`open`)：**2246** 条 | 已敲定 (`resolved`)：**447** 条
 - 用法：平时翻译或测试时遇到拿不准的词条统一记到这里；核实后将定稿写入 `overrides/overrides.jsonl`，并把 `review_notebook.jsonl` 中对应条目 `status` 改为 `resolved`。
 
-## 待核实条目 (2237)
+## 待核实条目 (2246)
 
 ### 很可能出现的位置：NPC 对话 / 字幕（sacramentGeneric）
 
@@ -239,7 +239,7 @@
   - **暂定译法**：苦修核心
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 苦修核心
+  - **线索与候选**：官中基础包译文: 苦修核心 | 命中词汇: Ascetic=苦行者
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`cores.attunedCore.Name`** — EN: `Attuned Core`
   - **暂定译法**：调谐核心
@@ -1391,7 +1391,7 @@
   - **暂定译法**：回响
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 回响 | 参考[0.67] Dual Echo => 双重回响 (boons.rare.luck.dualEcho.Name) | 参考[0.67] Echo Heal => 回声治疗 (entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.echoHeal.name) | 参考[0.67] Echoes => 回声 (ui.boonScreen.BoonTitle)
+  - **线索与候选**：官中基础包译文: 回响 | 参考[0.67] Dual Echo => 双重回响 (boons.rare.luck.dualEcho.Name) | 参考[0.67] Echo Heal => 回声治疗 (entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.echoHeal.name) | 参考[0.67] Echoes => 回声 (ui.boonScreen.BoonTitle) | 命中词汇: Echo=回声
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.classes.assassin.shadowKit.assassinShadowTraitFromTheDark.Name`** — EN: `Loophole`
   - **暂定译法**：暗中袭来
@@ -2507,7 +2507,7 @@
   - **暂定译法**：传奇割喉者
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 传奇割喉者
+  - **线索与候选**：官中基础包译文: 传奇割喉者 | 命中词汇: Cutthroat=割喉者
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.classes.cutthroat.traits.legendaryCutthroatA.Name`** — EN: `Showstopper`
   - **暂定译法**：压轴好戏
@@ -3041,7 +3041,7 @@
   - **暂定译法**：冰川回响
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 冰川回响
+  - **线索与候选**：官中基础包译文: 冰川回响 | 命中词汇: Echo=回声
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.classes.frostMage.reworkKit.frostmageReworkTraitGlacialWard.Name`** — EN: `Glacial Ward`
   - **暂定译法**：冰川守护
@@ -3143,7 +3143,7 @@
   - **暂定译法**：冰川回响
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 冰川回响
+  - **线索与候选**：官中基础包译文: 冰川回响 | 命中词汇: Echo=回声
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.classes.frostMage.traits.glacialFooting.Name`** — EN: `Glacial Footing`
   - **暂定译法**：冰川立足
@@ -3155,7 +3155,7 @@
   - **暂定译法**：白霜
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 白霜
+  - **线索与候选**：官中基础包译文: 白霜 | 官中基础包译文: 霜甲
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.classes.frostMage.traits.iceShard.Name`** — EN: `Shatter Into Pieces`
   - **暂定译法**：粉碎四散
@@ -3245,7 +3245,7 @@
   - **暂定译法**：守护天使
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 守护天使
+  - **线索与候选**：官中基础包译文: 守护天使 | 命中词汇: Guardian=守护者
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.classes.guardian.aegisKit.guardianAegisTraitHallowedBulwark.Name`** — EN: `Hallowed Bulwark`
   - **暂定译法**：神圣壁垒
@@ -3365,7 +3365,7 @@
   - **暂定译法**：守护者誓言
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 守护者誓言
+  - **线索与候选**：官中基础包译文: 守护者誓言 | 命中词汇: Guardian=守护者
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.classes.guardian.traits.lastStand.Name`** — EN: `Last Stand`
   - **暂定译法**：背水一战
@@ -4541,7 +4541,7 @@
   - **暂定译法**：瘟疫护盾
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 瘟疫护盾 | 参考[0.75] Plague Carrier => 疫毒载体 (boons.plagued.plague.plagueCarrier.Name) | 参考[0.75] Plague Barrage => 疫毒弹幕 (items.runes.plagueBarrage.Name) | 命中词汇: Plague=瘟疫
+  - **线索与候选**：官中基础包译文: 瘟疫护盾 | 参考[0.75] Plague Carrier => 疫毒载体 (boons.plagued.plague.plagueCarrier.Name) | 参考[0.75] Plague Barrage => 疫毒弹幕 (items.runes.plagueBarrage.Name) | 命中词汇: Plague=瘟疫 | 命中词汇: Plague=瘟疫; Barrier=护盾
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.classes.plaguebearer.traits.realmOfDeath.Name`** — EN: `Realm Of Death`
   - **暂定译法**：死亡领域
@@ -7505,7 +7505,7 @@
   - **暂定译法**：护盾
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 护盾
+  - **线索与候选**：官中基础包译文: 护盾 | 命中词汇: Barrier=护盾
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.keywordModifiers.buffs.bastion.Name`** — EN: `Bastion`
   - **暂定译法**：棱堡
@@ -7607,7 +7607,7 @@
   - **暂定译法**：还击
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 还击
+  - **线索与候选**：官中基础包译文: 还击 | 官中基础包译文: 反制打击
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.keywordModifiers.buffs.deathExplosion.Name`** — EN: `Death Explosion`
   - **暂定译法**：死亡爆炸
@@ -7872,6 +7872,12 @@
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
   - **线索与候选**：官中基础包译文: 清醒虚弱
+  - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`statusEffects.keywordModifiers.buffs.pipes.oakenHeaviness.Name`** — EN: `Oaken Heaviness`
+  - **暂定译法**：橡木沉重
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 橡木沉重
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`statusEffects.keywordModifiers.buffs.pipes.sanguineFog.Name`** — EN: `Sanguine Fog`
   - **暂定译法**：猩红雾气
@@ -10023,7 +10029,7 @@ this is the will of the Sayer</i></nobr>) | 命中词汇: Sayer=出言者
   - **暂定译法**：悬赏 \n挑战
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 悬赏 \n挑战 | 参考[0.79] Bounties & Challenges => 悬赏和挑战 (ui.tutorials.systems.bountiesChallenges.title) | 参考[0.67] BOUNTIES => 悬赏 (ui.activityScreen.bountiesCategoryLabel)
+  - **线索与候选**：官中基础包译文: 悬赏 \n挑战 | 参考[0.79] Bounties & Challenges => 悬赏和挑战 (ui.tutorials.systems.bountiesChallenges.title) | 参考[0.67] BOUNTIES => 悬赏 (ui.activityScreen.bountiesCategoryLabel) | 命中词汇: Bounty=悬赏
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`activities.npc.whittacker.whittackerFunctions`** — EN: `Carpentry`
   - **暂定译法**：木工
@@ -10077,7 +10083,7 @@ this is the will of the Sayer</i></nobr>) | 命中词汇: Sayer=出言者
   - **暂定译法**：农业用品
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
-  - **线索与候选**：官中基础包译文: 农业用品
+  - **线索与候选**：官中基础包译文: 农业用品 | 命中词汇: Farming=农耕
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 
 ### 很可能出现的位置：抄写台的配方转录确认框
@@ -10168,6 +10174,12 @@ this is the will of the Sayer</i></nobr>) | 命中词汇: Sayer=出言者
   - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
   - **线索与候选**：官中基础包译文: 设为默认 | 参考[0.71] Default => 默认 (ui.settings.graphics.dlssPresetModel.default) | 参考[0.70] Reset to default => 重置为默认 (ui.settings.controls.mappingResettoDefault)
   - **排查建议**：短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.tutorials.items.quickItemToggling.description`** — EN: `You can swap the <color=#F2E6BD>selected</color> quick item.`
+  - **暂定译法**：你可以切换<color=#F2E6BD>选中的</color>快捷物品。
+  - **拿不准原因**：`official_diverged_from_tm` — 官中基础包译法与旧公测同英文译法不一致，需核对是否术语漂移或官方优化
+  - **资源包定位**：duplicates_assets_all_ebbbed59113e4ec361b6f10cbc7afad9.bundle
+  - **线索与候选**：官中基础包译文: 你可以切换<color=#F2E6BD>选中的</color>快捷物品。 | 旧公测译文: 你可以互换<color=#F2E6BD>选中的</color>快捷物品。 (旧EN: You can swap the <color=#F2E6BD>selected</color> quick item.)
+  - **排查建议**：结合上下文邻句与实机位置核实后，定稿写入 overrides.jsonl 并标为 resolved
 - [ ] **`ui.tutorials.luring.title`** — EN: `Luring Enemies`
   - **暂定译法**：引诱敌人
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
@@ -11816,11 +11828,29 @@ this is the will of the Sayer</i></nobr>) | 命中词汇: Sayer=出言者
   - **资源包定位**：qdb_assets_all(核心数据表)
   - **线索与候选**：官中基础包译文: 封烬烟斗
   - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.churchwardenPipe.Name`** — EN: `Churchwarden Pipe`
+  - **暂定译法**：教堂执事烟斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 教堂执事烟斗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`items.gear.offHands.pipes.deadlyHabit.Name`** — EN: `Deadly Habit`
   - **暂定译法**：致命嗜好
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
   - **线索与候选**：官中基础包译文: 致命嗜好 | 参考[0.67] Deadly => 致命 (ui.areas.dangerLevel.deadlyDangerLevel)
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.goldenEmber.Name`** — EN: `Golden Ember`
+  - **暂定译法**：金色余烬
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 金色余烬
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.slopedViridPipe.Name`** — EN: `Sloped Virid Pipe`
+  - **暂定译法**：倚翠烟斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 倚翠烟斗
   - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`items.gear.offHands.pipes.smokesnail.Name`** — EN: `Smokesnail`
   - **暂定译法**：烟蜗
@@ -11840,6 +11870,12 @@ this is the will of the Sayer</i></nobr>) | 命中词汇: Sayer=出言者
   - **资源包定位**：qdb_assets_all(核心数据表)
   - **线索与候选**：官中基础包译文: 裂口烟囱 | 参考[0.67] Chimney => 烟囱 (items.houseItems.furniture.chimneys.chimney.chimney.Name)
   - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.pipes.stolenWisdom.Name`** — EN: `Stolen Wisdom`
+  - **暂定译法**：窃智烟斗
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 窃智烟斗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`items.gear.offHands.pipes.swinishPipe.Name`** — EN: `Swinish Pipe`
   - **暂定译法**：豕形烟斗
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
@@ -11851,6 +11887,12 @@ this is the will of the Sayer</i></nobr>) | 命中词汇: Sayer=出言者
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
   - **线索与候选**：官中基础包译文: 黄玉短烟斗
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.tomes.aethericTome.Name`** — EN: `Aetheric Tome`
+  - **暂定译法**：以太魔典
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 以太魔典 | 命中词汇: Tome=宝典
   - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`items.gear.offHands.tomes.bloodboughHymnal.Name`** — EN: `Bloodbough Hymnal`
   - **暂定译法**：血枝圣咏集
@@ -11869,6 +11911,12 @@ this is the will of the Sayer</i></nobr>) | 命中词汇: Sayer=出言者
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：qdb_assets_all(核心数据表)
   - **线索与候选**：官中基础包译文: 暂无描述
+  - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`items.gear.offHands.tomes.infernalTome.Name`** — EN: `Infernal Tome`
+  - **暂定译法**：地狱魔典
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：qdb_assets_all(核心数据表)
+  - **线索与候选**：官中基础包译文: 地狱魔典 | 命中词汇: Tome=宝典
   - **排查建议**：对照同系列装备/符文描述格式，在游戏中打开背包/附魔面板核对是否截断或换行；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`items.gear.offHands.trinkets.alchemistSatchel.Name`** — EN: `Alchemist's Satchel`
   - **暂定译法**：炼金术士的挎包
@@ -12571,6 +12619,12 @@ Attack Speed reduced => 伤害增加
   - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
   - **资源包定位**：duplicates_assets_all_53f1ae740bf2f415763a7941d0114793.bundle
   - **线索与候选**：官中基础包译文: 放置
+  - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
+- [ ] **`ui.common.press`** — EN: `Press`
+  - **暂定译法**：按
+  - **拿不准原因**：`short_no_context` — 超短孤立短语/单词（<=3词），缺上下文易拿不准
+  - **资源包定位**：world_assets_all_ffb570aa973b0dd533e6d5b10d558639.bundle
+  - **线索与候选**：官中基础包译文: 按
   - **排查建议**：通用 UI 键可能出现在多个弹窗/页签中，在 old_beta 主库搜同前缀确认前后按钮译法；短词优先核对词性（名词/动词/按钮标签）与屏幕空间
 - [ ] **`ui.common.runeArchetype`** — EN: `Archetype:`
   - **暂定译法**：类型：

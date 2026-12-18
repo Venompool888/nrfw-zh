@@ -1,17 +1,18 @@
-# 《恶意不息》官方专有词汇表（共 162 条）
+# 《恶意不息》官方专有词汇表（共 200 条）
 
 > 核心词条均核对自 **旧公测** 游戏解包文本（kb/old_beta/localized_messages.jsonl），并已预先纳入已确认的 **Open Beta** 新职业系统词条（如 Insight→**洞察**、Traits→**特质**）。严禁翻译时自行另译。
 > 修改 glossary.json 后可运行 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\sync_glossary.ps1 一键同步本表与 glossary.tsv。
 
-## Open Beta 职业系统（已确认） (3)
+## Open Beta 职业系统（已确认） (4)
 
 | 英文 (EN) | 规范简中 (ZH-CN) | 别名/变体 | 严格校验 | 来源 | 备注 |
 | --- | --- | --- | --- | --- | --- |
 | Insight | **洞察** |  | 是 | open_beta_confirmed | 游戏专有名词，固定译为「洞察」。独立标签优先使用词典，含旧键 ui.common.insight，禁用旧译「详情」。 |
 | Traits | **特质** | EN: Trait | 是 | open_beta_confirmed | Open Beta 职业系统特质。 |
 | Classes | **职业** | EN: Class | 否 | open_beta_confirmed | 角色职业系统；注意 Weight Class 固定译为「重量等级」。 |
+| Cerim Core | **塞利姆核心** | EN: Cerim Cores | 否 | open_beta_verified | Open Beta 职业系统核心成长槽位，对应 ui.tutorials.cores.title。 |
 
-## 职业名称（旧公测官方） (4)
+## 职业名称（旧公测官方） (28)
 
 | 英文 (EN) | 规范简中 (ZH-CN) | 别名/变体 | 严格校验 | 来源 | 备注 |
 | --- | --- | --- | --- | --- | --- |
@@ -19,6 +20,30 @@
 | Brute | **蛮兵** |  | 是 | old_beta | 旧公测 classes.bruteName 官方译名。 |
 | Plaguebearer | **瘟疫使者** |  | 是 | old_beta | 旧公测 classes.plaguebearerName 官方译名。 |
 | Mystic | **神秘** | ZH: 秘术师, 神秘学者 | 否 | old_beta | 旧公测 classes.mysticName 译作「神秘」，如 Open Beta 上线后职业定位明确可再微调为「秘术师/神秘学者」。 |
+| Archer | **弓箭手** |  | 否 | open_beta_verified | Open Beta 职业名（classes.archerName）。 |
+| Ascetic | **苦行者** |  | 否 | open_beta_verified | Open Beta 职业名（classes.asceticName）。 |
+| Assassin | **刺客** |  | 否 | open_beta_verified | Open Beta 职业名（classes.assassinName）。 |
+| Barbarian | **野蛮人** |  | 否 | open_beta_verified | Open Beta 职业名（classes.barbarianName）。 |
+| Blademaster | **刀锋大师** |  | 否 | open_beta_verified | Open Beta 职业名（classes.blademasterName）。 |
+| Cleric | **牧师** |  | 否 | open_beta_verified | Open Beta 职业名（classes.clericName）。 |
+| Crusader | **圣战骑士** |  | 否 | open_beta_verified | Open Beta 职业名（classes.crusaderName）。 |
+| Cutthroat | **割喉者** |  | 否 | open_beta_verified | Open Beta 职业名（classes.cutthroatName）。 |
+| Dragoon | **龙骑兵** |  | 否 | open_beta_verified | Open Beta 职业名（classes.dragoonName）。 |
+| Fencer | **剑斗士** |  | 否 | open_beta_verified | Open Beta 职业名（classes.fencerName）。 |
+| Frost Mage | **冰霜法师** |  | 否 | open_beta_verified | Open Beta 职业名（classes.frostMageName）。 |
+| Guardian | **守护者** |  | 否 | open_beta_verified | Open Beta 职业名（classes.guardianName）。 |
+| Harbinger | **预言者** |  | 否 | open_beta_verified | Open Beta 职业名（classes.harbingerName）。 |
+| Knight | **骑士** |  | 否 | open_beta_verified | Open Beta 职业名（classes.knightName）。 |
+| Marauder | **掠夺者** |  | 否 | open_beta_verified | Open Beta 职业名（classes.marauderName）。 |
+| Monk | **僧人** |  | 否 | open_beta_verified | Open Beta 职业名（classes.monkName）。 |
+| Paladin | **圣骑士** |  | 否 | open_beta_verified | Open Beta 职业名（classes.paladinName）。 |
+| Pyromancer | **炎术师** |  | 否 | open_beta_verified | Open Beta 职业名（classes.pyromancerName）。 |
+| Rogue | **游侠** |  | 否 | open_beta_verified | Open Beta 职业名（classes.rogueName）。 |
+| Sentinel | **哨兵** |  | 否 | open_beta_verified | Open Beta 职业名（classes.sentinelName）。 |
+| Storm Bringer | **驭雷者** |  | 否 | open_beta_verified | Open Beta 职业名（classes.stormBringerName）。 |
+| Viper | **蛇使** |  | 否 | open_beta_verified | Open Beta 职业名（classes.viperName）。 |
+| Warlord | **军阀** |  | 否 | open_beta_verified | Open Beta 职业名（classes.warlordName）。 |
+| Wraith | **幽魂** |  | 否 | open_beta_verified | Open Beta 职业名（classes.wraithName）。 |
 
 ## 世界观与核心设定 (9)
 
@@ -34,7 +59,7 @@
 | Madrigal | **牧歌主教** | EN: Madrigal's | 是 | old_beta |  |
 | Dasha | **达沙** | ZH: 达沙人 | 是 | old_beta |  |
 
-## 势力与族群 (9)
+## 势力与族群 (14)
 
 | 英文 (EN) | 规范简中 (ZH-CN) | 别名/变体 | 严格校验 | 来源 | 备注 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,6 +72,11 @@
 | Balak Taw | **巴勒陶** |  | 是 | old_beta |  |
 | Boarskin | **野猪皮** | EN: Boarskins; ZH: 野猪皮氏族 | 是 | old_beta |  |
 | Knights of Tanth | **坦斯骑士** |  | 是 | old_beta |  |
+| House of the Born God | **本源神教团** |  | 否 | open_beta_verified | Open Beta 职业所属势力（classes.factions.factionHouseOfBornGodName）。 |
+| Hunters' Guild | **猎人公会** |  | 否 | open_beta_verified | Open Beta 职业所属势力（classes.factions.factionHuntersName）。 |
+| Sacrament Guard | **圣城卫队** |  | 否 | open_beta_verified | Open Beta 职业所属势力（classes.factions.factionSacramentGuardName）。 |
+| Scuttlers | **赶海人** |  | 否 | open_beta_verified | Open Beta 职业所属势力（classes.factions.factionScuttlersName）。 |
+| Severed Hand | **断手会** |  | 否 | open_beta_verified | Open Beta 职业所属势力（classes.factions.factionSeveredHandName）。 |
 
 ## 地名与区域 (25)
 
@@ -195,7 +225,7 @@
 | Lightning Echo | **闪电回声** |  | 是 | old_beta |  |
 | Plague Echo | **瘟疫回声** |  | 是 | old_beta |  |
 
-## 系统与玩法 (5)
+## 系统与玩法 (12)
 
 | 英文 (EN) | 规范简中 (ZH-CN) | 别名/变体 | 严格校验 | 来源 | 备注 |
 | --- | --- | --- | --- | --- | --- |
@@ -204,6 +234,13 @@
 | Enchantment | **附魔** | EN: Enchantments, Enchant | 否 | old_beta |  |
 | Infuse | **镶嵌** | EN: Infusion; ZH: 注入 | 否 | old_beta | 宝石/符文界面动词作“镶嵌”，属性词条作“注入”（如流血注入）。 |
 | Exalt | **晋升** | EN: Exaltation; ZH: 升华 | 否 | old_beta | UI 动词为“晋升”，总管工程/成就名多作“升华”。 |
+| Wave | **波次** | EN: Waves; ZH: 挥手 | 否 | open_beta_verified | 试炼/遭遇战波次（ui.crucible.horde.wave）；表情动作作「挥手/揮手」。 |
+| Sub Wave | **增援波次** |  | 否 | open_beta_verified | 试炼波次硬编码 UI（Sub Wave Incoming -> 增援波次来袭/增援波次來襲）。 |
+| Farming | **农耕** |  | 否 | open_beta_verified | Open Beta 农耕玩法与按键分类（ui.inputBinding.categories.farming）。 |
+| Boon | **恩惠** | EN: Boons; ZH: 恩赐 | 否 | open_beta_verified | 试炼增益项，官简多作「恩惠」，官繁固定作「賜福」。 |
+| Echo | **回声** | EN: Echoes; ZH: 回响 | 否 | open_beta_verified | 试炼回声（ui.boonScreen.BoonTitle）；刺客特质同名作「回响/回響」。 |
+| Bounty | **悬赏** | EN: Bounties; ZH: 悬赏任务 | 否 | open_beta_verified | 活动系统悬赏任务（ui.activityScreen.bountiesCategoryLabel）。 |
+| Challenge | **挑战** | EN: Challenges | 否 | open_beta_verified | 活动系统挑战目标（ui.activityScreen.challengesCategoryLabel）。 |
 
 ## 属性与数值 (13)
 
@@ -223,7 +260,7 @@
 | Lightning Damage | **闪电伤害** |  | 是 | old_beta |  |
 | Plague Damage | **瘟疫伤害** |  | 是 | old_beta |  |
 
-## 战斗机制 (6)
+## 战斗机制 (7)
 
 | 英文 (EN) | 规范简中 (ZH-CN) | 别名/变体 | 严格校验 | 来源 | 备注 |
 | --- | --- | --- | --- | --- | --- |
@@ -233,6 +270,7 @@
 | Stagger | **硬直** | EN: Stagger Damage, Stagger Chance | 否 | old_beta |  |
 | Parry | **招架** | EN: Parrying | 否 | old_beta |  |
 | Backstab | **背刺** | EN: Backstabs | 是 | old_beta |  |
+| Barrier | **护盾** |  | 否 | open_beta_verified | 战斗机制状态词条（statusEffects.keywordModifiers.buffs.barrier.Name），官简作「护盾」、官繁作「屏障」。 |
 
 ## mechanic (1)
 
