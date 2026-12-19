@@ -180,7 +180,7 @@
 {"id":"NPCs.sacramentVendors.carolineTheInnkeeper.eavesdrop8","en":"Another bloody traveler.","zh_cn":"又来一个该死的旅人。"}
 {"id":"NPCs.sacramentVendors.carolineTheInnkeeper.eavesdrop9","en":"You better not be bringing trouble in with you.","zh_cn":"你最好别把麻烦也一块儿带进来。"}
 {"id":"NPCs.sacramentVendors.cookGordon.firstInteractionLine6","en":"And if you ever find yourself chafing against how many meals you can eat in the middle of a fight, well I can help with that too.","zh_cn":"要是哪天<%g 你 | 妳 %>嫌战斗中能吃的食物份数太少、总觉得不够吃，这事我也能帮上忙。"}
-{"id":"NPCs.sacramentVendors.enchantressEleanor.exitingMenu.interact1","en":"May the Mother embrace you.","zh_cn":"愿母神拥你入怀。"}
+{"id":"NPCs.sacramentVendors.enchantressEleanor.exitingMenu.interact1","en":"May the Mother embrace you.","zh_cn":"愿母神拥<%g 你 | 妳 %>入怀。"}
 {"id":"NPCs.sacramentVendors.farmerWill.menuExit1","en":"Oh, well, goodbye.","zh_cn":"哦，那...再见了。"}
 {"id":"NPCs.sacramentVendors.farmerWill.menuExit2","en":"Good well. I mean fair luck. I mean...","zh_cn":"一路好风...我是说，祝你顺运。哎，我是说..."}
 {"id":"NPCs.sacramentVendors.farmerWill.menuExit3","en":"Can't blame you.","zh_cn":"这也怪不得你。"}
@@ -1030,6 +1030,7 @@
 {"id":"entities.npcs.friendly.quest.weepingSisters.hunters.hunterMalvo.name","en":"Mavlo","zh_cn":"马夫洛"}
 {"id":"entities.npcs.friendly.story.sentinelIrii.name","en":"Sentinel Irii","zh_cn":"哨兵伊里"}
 {"id":"entities.npcs.friendly.story.sentinelValis.name","en":"Sentinel Valis","zh_cn":"哨兵瓦里斯"}
+{"id":"entities.npcs.friendly.temp.stubInQuestSetupNpc.npcStubInQuestSetup.name","en":"Tourguide Data Name Record","zh_cn":"引导数据名称记录"}
 {"id":"entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.fifthCrucibleStatue.description","en":"Unlocks the 5th Trial Statue","zh_cn":"解锁第5座试炼雕像"}
 {"id":"entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.fifthCrucibleStatue.name","en":"5th Trial Statue","zh_cn":"第5座试炼雕像"}
 {"id":"entities.npcs.friendly.vendors.crucibleVendor.projects.vendors.secondCrucibleStatue.description","en":"Awaken a new Crucible trial in the <color=#F2E6BD>Atrium</color> where Cerim must defeat endless waves of enemies.","zh_cn":"在<color=#F2E6BD>中庭</color>唤醒一项新的试炼，塞利姆必须在其中击败接连不断的无尽敌人。"}

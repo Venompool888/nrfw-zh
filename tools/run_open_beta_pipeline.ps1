@@ -129,7 +129,8 @@ if ((Test-Path $backfillScript) -and (-not [string]::IsNullOrWhiteSpace($effecti
         -TargetRawPath (Join-Path $extractedDir "localized_messages_raw.jsonl") `
         -OldBetaPath (Join-Path $oldBetaDir "localized_messages.jsonl") `
         -OutJsonl $hiddenBackfillFile `
-        -OutReport (Join-Path $workDir "hidden_items_backfill_report.json")
+        -OutReport (Join-Path $workDir "hidden_items_backfill_report.json") `
+        -IncludeExtendedCorrespondence
     if ($LASTEXITCODE -ne 0) { throw "backfill_hidden_items.ps1 failed ($LASTEXITCODE)" }
 }
 

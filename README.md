@@ -6,15 +6,15 @@
 > - **旧公测 (`kb/old_beta`)**：当前已安装的老测试/抢先体验客户端（`D:\SteamLibrary\steamapps\common\NoRestForTheWicked`），所有读取严格只读。
 > - **Open Beta (`kb/patches/open_beta`)**：18 号上线的新独立测试客户端，两者在 Steam 中并存。
 
-## v0.3.2 简繁双语独立汉化补丁（免 MelonLoader / 零依赖 · 支持 Steam Deck / Proton）
+## v0.3.3 简繁双语独立汉化补丁（免 MelonLoader / 零依赖 · 支持 Steam Deck / Proton）
 
 面向普通玩家提供纯原生 `version.dll` 代理方案，**无需安装 MelonLoader、不联网下载任何运行库**，同一套 `version.dll` + `runtime_patch_delta.json` 自动适配游戏内**简体中文**与**繁体中文**（已适配 Steam **Open Beta 职业公测 Hotfix 1 · 游戏内 BuildID `36823` / Steam `experimental` BuildID `27503322`**，并兼容 BuildID `36789+`）：
 
-- **覆盖范围（一包双语自动适配）**：
-  - **简体中文 (`zh_cn`)**：收录针对 Open Beta Hotfix 1 的 **`4,124` 条精选 `LocalizedMessage` 纠错、补全与全量 TMP 视觉高亮优化**（基于 `overrides.jsonl` `4,523` 条精校语料 + **`833` 条隐藏/脱敏高阶物品回填与精译**：`719` 条官译精准回填 + `114` 条纯英文隐藏条目精译，涵盖全库 245 处地毯式审校与 1,251 组剧情上下文深校修复、Hotfix 1 平衡性文本同步、新增对话与宝典描述、`Counterstrike → 反制打击` 与 `Frostplate → 霜甲` 术语统一、全库战斗数值语义高亮等）、**`2` 项长文本资源 (`LocalizedTextAsset`)**，以及 **`65` 处官方 UI 预制体漏绑多语言组件的硬编码英文修复**（`50` 条通用文本 + `15` 条控件名精确限定规则）。
-  - **繁体中文 (`zh_tw`)**：收录 **`5,590` 条臺灣繁體中文精校與補全 `LocalizedMessage`**（基於 `overrides_zh_tw.jsonl` `4,942` 條精校語料 + `833` 條隱藏/脫敏高階物品回填與精譯，涵蓋全庫審校與劇情上下文深校、繁中陳舊職業/特性與簡體字殘留清理、Hotfix 1 同步、原版繁中漏翻補齊及 TMP 語義視覺高亮移植）、**`2` 项 `LocalizedTextAsset`**，以及 **`65` 处對應繁中硬編碼 UI**（`50` 條通用文本 + `15` 條控件名精確限定規則）。
-- **无锁底层架构与隐藏装备放行 (`v0.3.2-standalone`)**：采用双语无锁不可变扁平表 (`PatchSnapshot` 含 `zhCn`/`zhTw` 双 `LocaleSnapshot` + 联合 UI 快筛位图) 与 `il2cpp_gchandle_new` 强引用 `Il2CppString*` 槽位缓存，热路径零 `VirtualQuery`、零 `SRWLOCK`、零重复 GC 分配、零主线程 `FlushFileBuffers`；**`v0.3.2` 新增 `FromLocalizedMessage` / `NodeToCommands_Translation` / `ResolveText` 三处条件放行钩子，仅在 `msg.Id` 命中 `by_id` 时绕过 `HiddenInThisBuild` 空串早退，确保 833 条隐藏高阶装备译文在游戏内正常显示**；主线程 `il2cpp_init[_utf16]` 同步初始化消除启动崩溃，保留无锁 `KernelBase` 转发与 `StreamingAssets/build_version.json` 优先探测。
-- **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.3.2_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到游戏根目录（`NoRestForTheWicked.exe` 同级目录），游戏内语言选择**简体中文**或**繁体中文**均可自动生效（⚠️ **从任何旧版本升级至 `v0.3.2` 都必须同时覆盖 `version.dll` 与 `runtime_patch_delta.json` 两个文件**，以启用隐藏装备底层放行钩子）。
+- **覆盖范围（一包双语自动适配 · 全库可译英文清零）**：
+  - **简体中文 (`zh_cn`)**：收录针对 Open Beta Hotfix 1 的 **`4,358` 条精选 `LocalizedMessage` 纠错、补全与全量 TMP 视觉高亮优化**（基于 `overrides.jsonl` `4,524` 条精校语料 + **`1,066` 条隐藏/脱敏条目全覆盖**：`949` 条官译精准回填 [`371` 物品名 + `372` 物品描述含 `24` 件高阶隐藏工具 + `206` 条唯一高置信度隐藏剧情/过场/竞技场/宝典/任务条目] + `117` 条纯英文隐藏条目精译，全库 `15,628` 条有英文原文条目缺漏为 `0`，可译隐藏条目 `remTranslatable = 0`；同时补齐开发占位 NPC 简中名并恢复埃莉诺告别台词性别标签）、**`2` 项长文本资源 (`LocalizedTextAsset`)**，以及 **`65` 处官方 UI 预制体漏绑多语言组件的硬编码英文修复**（`50` 条通用文本 + `15` 条控件名精确限定规则）。
+  - **繁体中文 (`zh_tw`)**：收录 **`5,823` 条臺灣繁體中文精校與補全 `LocalizedMessage`**（基於 `overrides_zh_tw.jsonl` `4,942` 條精校語料 + **`1,066` 條隱藏/脫敏條目全覆蓋**：`949` 條官譯精準回填 + `117` 條純英文隱藏條目精譯，涵蓋全庫審校與劇情上下文深校、繁中陳舊職業/特性與簡體字殘留清理、Hotfix 1 同步、原版繁中漏翻補齊及 TMP 語義視覺高亮移植）、**`2` 项 `LocalizedTextAsset`**，以及 **`65` 处對應繁中硬編碼 UI**（`50` 條通用文本 + `15` 條控件名精確限定規則）。
+- **无锁底层架构与隐藏装备放行 (`v0.3.2-standalone` · `v0.3.3` 原样复用)**：采用双语无锁不可变扁平表 (`PatchSnapshot` 含 `zhCn`/`zhTw` 双 `LocaleSnapshot` + 联合 UI 快筛位图) 与 `il2cpp_gchandle_new` 强引用 `Il2CppString*` 槽位缓存，热路径零 `VirtualQuery`、零 `SRWLOCK`、零重复 GC 分配、零主线程 `FlushFileBuffers`；**`FromLocalizedMessage` / `NodeToCommands_Translation` / `ResolveText` 三处条件放行钩子仅在 `msg.Id` 命中 `by_id` 时绕过 `HiddenInThisBuild` 空串早退，确保 `1,066` 条隐藏条目译文在游戏内正常显示**；主线程 `il2cpp_init[_utf16]` 同步初始化消除启动崩溃，保留无锁 `KernelBase` 转发与 `StreamingAssets/build_version.json` 优先探测。
+- **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.3.3_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到游戏根目录（`NoRestForTheWicked.exe` 同级目录），游戏内语言选择**简体中文**或**繁体中文**均可自动生效（✅ **`v0.3.2` 玩家只需覆盖 `runtime_patch_delta.json` 单文件即可热更新**；⚠️ **`v0.3.1` 及更早版本升级必须同时覆盖 `version.dll` 与 `runtime_patch_delta.json` 两个文件**，以启用隐藏装备底层放行钩子）。
 - **Steam Deck / Linux (Proton)**：同样将上述两文件复制到 Open Beta 游戏根目录，并在 Steam **属性 -> 通用 -> 启动选项** 中填入 `WINEDLLOVERRIDES="version=n,b" %command%`（适用于 Open Beta BuildID `36789+` / Hotfix 1 BuildID `36823`）。
 - **游戏内快捷键与切语言联动**：
   - **`F8`**：在简体中文或繁体中文模式下均可实时切换「官方原版译文 / 优化汉化补丁」并立即刷新界面（含硬编码 UI 双向同步切换）。

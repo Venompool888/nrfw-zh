@@ -3,7 +3,8 @@
     [string]$TargetRawPath = "",
     [string]$OldBetaPath = "",
     [string]$OutJsonl = "",
-    [string]$OutReport = ""
+    [string]$OutReport = "",
+    [switch]$IncludeExtendedCorrespondence
 )
 
 $ErrorActionPreference = "Stop"
@@ -211,6 +212,7 @@ function Resolve-CanonicalFromOldBeta {
         if ($OldBetaMap.TryGetValue($OldKey, [ref]$ob)) {
             $obZh = if ($null -ne $ob.zh_cn) { $ob.zh_cn.Trim() } else { "" }
             $obTw = if ($null -ne $ob.zh_tw) { $ob.zh_tw.Trim() } else { "" }
+            $obEn = if ($null -ne $ob.en) { $ob.en.Trim() } else { "" }
             if (-not [string]::IsNullOrEmpty($obZh)) {
                 $normOb = $wsRegex.Replace($obZh, " ").Trim()
                 $normTsv = $wsRegex.Replace($cleanZh, " ").Trim()
@@ -219,9 +221,10 @@ function Resolve-CanonicalFromOldBeta {
                     $tw = $obTw
                 }
             }
+            return @{ zh_cn = $cleanZh; zh_tw = $tw; ref_en = $obEn }
         }
     }
-    return @{ zh_cn = $cleanZh; zh_tw = $tw }
+    return @{ zh_cn = $cleanZh; zh_tw = $tw; ref_en = "" }
 }
 
 # Load inputs (direct file reads only; never recursively scan OpenBetaDataDir)
@@ -256,7 +259,8 @@ if (-not [string]::IsNullOrWhiteSpace($OldBetaPath) -and (Test-Path -LiteralPath
             if ([string]::IsNullOrWhiteSpace($oid)) { continue }
             $ozh = if ($null -ne $obj["zh_cn"]) { $obj["zh_cn"].ToString() } else { "" }
             $otw = if ($null -ne $obj["zh_tw"]) { $obj["zh_tw"].ToString() } else { "" }
-            $oldBetaMap[$oid] = @{ zh_cn = $ozh; zh_tw = $otw }
+            $oen = if ($null -ne $obj["en"]) { $obj["en"].ToString() } else { "" }
+            $oldBetaMap[$oid] = @{ zh_cn = $ozh; zh_tw = $otw; en = $oen }
         }
     } finally {
         $sr.Dispose()
@@ -267,12 +271,15 @@ $emitted = New-Object 'System.Collections.Generic.Dictionary[string,object]' ([S
 $nameSkips = @{}
 $descSkips = @{}
 $guidReusedSkipped = New-Object 'System.Collections.Generic.List[hashtable]'
+$reusedIdSet = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
 $seenNameKeys = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
 
 $addedNames = 0
 $addedNamesTw = 0
 $addedDescs = 0
 $addedDescsTw = 0
+$addedExtended = 0
+$addedExtendedTw = 0
 
 # Pass 1: Item Names from items.tsv (with safe correspondence.tsv fallback)
 foreach ($it in $itemsRows) {
@@ -291,6 +298,7 @@ foreach ($it in $itemsRows) {
     if (-not [string]::IsNullOrWhiteSpace($oldName) -and
         -not $oldName.Equals($name, [System.StringComparison]::OrdinalIgnoreCase)) {
         Increment-Counter -Counters $nameSkips -Key "guid_reused_renamed"
+        [void]$reusedIdSet.Add($key)
         $guidReusedSkipped.Add(@{
             kind = "name"
             id = $key
@@ -369,6 +377,7 @@ foreach ($kv in $itemsByDesc.GetEnumerator()) {
     }
     if ($null -ne $reusedItem) {
         Increment-Counter -Counters $descSkips -Key "guid_reused_renamed"
+        [void]$reusedIdSet.Add($dk)
         $guidReusedSkipped.Add(@{
             kind = "description"
             id = $dk
@@ -425,6 +434,86 @@ foreach ($kv in $itemsByDesc.GetEnumerator()) {
     if (-not [string]::IsNullOrEmpty($canon.zh_tw)) { $addedDescsTw++ }
 }
 
+# Pass 2b: Remaining single-candidate hidden asset entries from correspondence.tsv (e.g. ToolDataAsset not in items.tsv)
+foreach ($c in $corrRows) {
+    $cid = $c["id"]
+    if ([string]::IsNullOrEmpty($cid) -or -not $hex32Regex.IsMatch($cid)) { continue }
+    if ($emitted.ContainsKey($cid) -or $reusedIdSet.Contains($cid)) { continue }
+    if ($c["hidden"] -ne "1" -or $c["method"] -ne "asset") { continue }
+    $candCount = Get-CandidateCount -CandidatesJson $c["candidates"]
+    if ($candCount -ne 1) { continue }
+
+    $rawErr = Test-RawEmptyAndPresent -Id $cid -PrimaryRaw $primaryRaw -CrossCheckRaw $crossCheckRaw
+    if ($null -ne $rawErr) { continue }
+
+    $zh = if ($null -ne $c["oldZh"]) { $c["oldZh"].Trim() } else { "" }
+    $en = if ($null -ne $c["oldEn"]) { $c["oldEn"].Trim() } else { "" }
+    $phReason = Get-SkipPlaceholderReason -Zh $zh -En $en
+    if ($null -ne $phReason) { continue }
+
+    $oldKey = $c["oldKey"]
+    $canon = Resolve-CanonicalFromOldBeta -OldKey $oldKey -TsvZh $zh -OldBetaMap $oldBetaMap
+    $kind = if ($oldKey -match '\.Description$') { "description" } else { "name" }
+    $rec = [ordered]@{
+        id = $cid
+        kind = $kind
+        item_name = $c["source"]
+        old_key = $oldKey
+        zh_cn = $canon.zh_cn
+        zh_tw = $canon.zh_tw
+    }
+    $refEn = if (-not [string]::IsNullOrEmpty($canon.ref_en)) { $canon.ref_en } else { $en }
+    if (($canon.zh_cn -match '<color=(?!#)' -or $canon.zh_tw -match '<color=(?!#)') -and ($refEn -match '<color=(?!#)')) {
+        $rec["ref_en"] = $refEn
+    }
+    $emitted[$cid] = $rec
+    if ($kind -eq "description") {
+        $addedDescs++
+        if (-not [string]::IsNullOrEmpty($canon.zh_tw)) { $addedDescsTw++ }
+    } else {
+        $addedNames++
+        if (-not [string]::IsNullOrEmpty($canon.zh_tw)) { $addedNamesTw++ }
+    }
+}
+
+# Pass 3 (opt-in): All remaining single-candidate hidden correspondence entries (dialogues, cinematics, arena, compendium, etc.)
+if ($IncludeExtendedCorrespondence) {
+    foreach ($c in $corrRows) {
+        $cid = $c["id"]
+        if ([string]::IsNullOrEmpty($cid) -or -not $hex32Regex.IsMatch($cid)) { continue }
+        if ($emitted.ContainsKey($cid) -or $reusedIdSet.Contains($cid)) { continue }
+        if ($c["hidden"] -ne "1" -or [string]::IsNullOrWhiteSpace($c["method"])) { continue }
+        $candCount = Get-CandidateCount -CandidatesJson $c["candidates"]
+        if ($candCount -ne 1) { continue }
+
+        $rawErr = Test-RawEmptyAndPresent -Id $cid -PrimaryRaw $primaryRaw -CrossCheckRaw $crossCheckRaw
+        if ($null -ne $rawErr) { continue }
+
+        $zh = if ($null -ne $c["oldZh"]) { $c["oldZh"].Trim() } else { "" }
+        $en = if ($null -ne $c["oldEn"]) { $c["oldEn"].Trim() } else { "" }
+        $phReason = Get-SkipPlaceholderReason -Zh $zh -En $en
+        if ($null -ne $phReason) { continue }
+
+        $oldKey = $c["oldKey"]
+        $canon = Resolve-CanonicalFromOldBeta -OldKey $oldKey -TsvZh $zh -OldBetaMap $oldBetaMap
+        $rec = [ordered]@{
+            id = $cid
+            kind = "extended"
+            item_name = $c["source"]
+            old_key = $oldKey
+            zh_cn = $canon.zh_cn
+            zh_tw = $canon.zh_tw
+        }
+        $refEn = if (-not [string]::IsNullOrEmpty($canon.ref_en)) { $canon.ref_en } else { $en }
+        if (($canon.zh_cn -match '<color=(?!#)' -or $canon.zh_tw -match '<color=(?!#)') -and ($refEn -match '<color=(?!#)')) {
+            $rec["ref_en"] = $refEn
+        }
+        $emitted[$cid] = $rec
+        $addedExtended++
+        if (-not [string]::IsNullOrEmpty($canon.zh_tw)) { $addedExtendedTw++ }
+    }
+}
+
 # Write sorted JSONL output
 $outJsonlDir = Split-Path -Parent $OutJsonl
 if (-not [string]::IsNullOrEmpty($outJsonlDir)) {
@@ -469,6 +558,8 @@ $reportObj = [ordered]@{
     descriptions_with_zh_tw = $addedDescsTw
     descriptions_skipped_total = $descSkipTotal
     descriptions_skipped_reasons = $orderedDescSkips
+    extended_added = $addedExtended
+    extended_with_zh_tw = $addedExtendedTw
     guid_reused_skipped = $guidReusedSkipped
 }
 
@@ -482,8 +573,8 @@ if (-not [string]::IsNullOrEmpty($outReportDir)) {
     $utf8NoBom
 )
 
-Write-Host ("Hidden items backfill complete: total={0} (names={1} [zh_tw={2}], descriptions={3} [zh_tw={4}]) | skipped names={5}, descs={6}" -f `
-    $emitted.Count, $addedNames, $addedNamesTw, $addedDescs, $addedDescsTw, $nameSkipTotal, $descSkipTotal)
+Write-Host ("Hidden items backfill complete: total={0} (names={1} [zh_tw={2}], descriptions={3} [zh_tw={4}], extended={5} [zh_tw={6}]) | skipped names={7}, descs={8}" -f `
+    $emitted.Count, $addedNames, $addedNamesTw, $addedDescs, $addedDescsTw, $addedExtended, $addedExtendedTw, $nameSkipTotal, $descSkipTotal)
 Write-Host ("  Name skips: " + (($orderedNameSkips.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ", "))
 Write-Host ("  Desc skips: " + (($orderedDescSkips.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ", "))
 Write-Host ("  Output JSONL: $OutJsonl")
