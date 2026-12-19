@@ -7,9 +7,9 @@
 ## 一、环境约定与仓库边界
 
 1. **运行环境（Windows PowerShell）**
-   - 本机 `node`、`git` 与 `bash` 位于用户本地目录；若终端默认 `PATH` 未包含，执行任何需要 `node`/`git`/`bash` 的命令前先注入：
+   - 本机 `node`、`git`、`bash` 与 `gh` 位于用户本地目录；若终端默认 `PATH` 未包含，执行任何需要 `node`/`git`/`bash`/`gh` 的命令前先注入：
      ```powershell
-     $env:PATH = "$env:LOCALAPPDATA\Programs\nodejs;$env:LOCALAPPDATA\Programs\Git\cmd;$env:LOCALAPPDATA\Programs\Git\bin;" + $env:PATH
+     $env:PATH = "$env:LOCALAPPDATA\Programs\nodejs;$env:LOCALAPPDATA\Programs\Git\cmd;$env:LOCALAPPDATA\Programs\Git\bin;$env:LOCALAPPDATA\Programs\gh\bin;" + $env:PATH
      ```
 2. **Git 仓库边界**
    - `mod/dist/` 目录已在 `.gitignore` 中忽略（包含构建包、图文渲染图、PDF、发布缓存及网盘状态记录 `mod/dist/quark_release_state.json`），**严禁将二进制构建包或任何内部网盘状态/ID 提交进 Git 仓库**。
@@ -121,9 +121,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\stage_quark_release.
    ```
    *(注：`git add` 时先用 `git status -s` 核对变更，切勿误加未跟踪临时文件；`.gitignore` 已自动排除 `mod/dist/`。)*
 3. 发布 GitHub Release（`Venompool888/nrfw-zh`）：
-   - **若本机已安装并登录 `gh` CLI**：
+   - **双边同步铁律**：每次发版必须**同步完成夸克网盘与 GitHub Release 两边发布**（仅推送 `tag` 不会自动创建 Release），两者全部核验通过后方可宣告发版完成。
+   - **若本机已安装并登录 `gh` CLI**（如默认 `PATH` 未找到，先注入 `$env:LOCALAPPDATA\Programs\gh\bin` 或检查 WinGet 安装路径 `%LOCALAPPDATA%\Microsoft\WinGet\Packages\GitHub.cli_*\bin\gh.exe`）：
      ```powershell
-     gh release create vX.Y.Z ".\mod\dist\NRFW_OpenBeta_ZH_vX.Y.Z_Standalone.zip" --title "vX.Y.Z - <简短标题>" --notes-file ".\mod\dist\RELEASE_NOTES_vX.Y.Z.md"
+     gh release create vX.Y.Z ".\mod\dist\NRFW_OpenBeta_ZH_vX.Y.Z_Standalone.zip" --title "vX.Y.Z - <简短标题>" --notes-file ".\mod\dist\RELEASE_NOTES_vX.Y.Z.md" --latest
      ```
    - **若本机未安装 `gh` CLI**：完成 `git push origin vX.Y.Z` 后，向用户提供一键发布入口：
      - 打开 `https://github.com/Venompool888/nrfw-zh/releases/new?tag=vX.Y.Z`

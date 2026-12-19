@@ -9,10 +9,10 @@
 
 ## Windows PowerShell 环境约定
 
-本机 `node`、`git` 与 `bash` 位于用户本地目录；若终端默认 `PATH` 缺失，命令前先注入：
+本机 `node`、`git`、`bash` 与 `gh` 位于用户本地目录；若终端默认 `PATH` 缺失，命令前先注入：
 
 ```powershell
-$env:PATH = "$env:LOCALAPPDATA\Programs\nodejs;$env:LOCALAPPDATA\Programs\Git\cmd;$env:LOCALAPPDATA\Programs\Git\bin;" + $env:PATH
+$env:PATH = "$env:LOCALAPPDATA\Programs\nodejs;$env:LOCALAPPDATA\Programs\Git\cmd;$env:LOCALAPPDATA\Programs\Git\bin;$env:LOCALAPPDATA\Programs\gh\bin;" + $env:PATH
 ```
 
 ## 常用构建与自测入口
