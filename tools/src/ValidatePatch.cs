@@ -12,6 +12,7 @@ namespace NrfwTools
     {
         [JsonProperty("id")] public string Id { get; set; }
         [JsonProperty("en")] public string En { get; set; }
+        [JsonProperty("ref_en")] public string RefEn { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
         [JsonProperty("zh_tw")] public string ZhTw { get; set; }
         [JsonProperty("source_tier")] public string SourceTier { get; set; }
@@ -182,7 +183,67 @@ namespace NrfwTools
                     string scope = !locked && LegacyTiers.Contains(tier) ? "legacy_baseline" : "new_translation";
                     var targetList = scope == "legacy_baseline" ? legacyIssues : newIssues;
 
-                    if (string.IsNullOrWhiteSpace(en)) continue;
+                    if (string.IsNullOrWhiteSpace(en))
+                    {
+                        if (tier == "hidden_item_backfill")
+                        {
+                            string refEn = e.RefEn ?? "";
+                            if (string.IsNullOrWhiteSpace(zh))
+                            {
+                                AddIssue(targetList, e.Id, scope, tier, "error", "structural", "empty_translation",
+                                    locale + " is empty for hidden_item_backfill entry.", refEn, zh, locale);
+                                continue;
+                            }
+                            if (!string.IsNullOrWhiteSpace(refEn))
+                            {
+                                CheckMultisetParity(FormatPlaceholderRegex, refEn, zh, "placeholder", e.Id, scope, tier, refEn, zh, locale, targetList);
+                                CheckMultisetParity(BracketMacroRegex, refEn, zh, "macro", e.Id, scope, tier, refEn, zh, locale, targetList);
+                                CheckBracketStyleBalance(zh, e.Id, scope, tier, refEn, locale, targetList);
+                                CheckRichTags(refEn, zh, e.Id, scope, tier, locale, targetList);
+                                CheckGenderTags(zh, e.Id, scope, tier, refEn, locale, targetList);
+                                if (isTw)
+                                {
+                                    CheckSimplifiedResidue(zh, e.Id, scope, tier, refEn, locale, targetList);
+                                }
+                                string refLockedZh;
+                                if (lockedLabels.TryGetValue(refEn.Trim(), out refLockedZh))
+                                {
+                                    if (zh.Trim() != refLockedZh)
+                                        AddIssue(targetList, e.Id, scope, tier, warnGlossary ? "warning" : "error",
+                                            "glossary", "locked_label_mismatch", "Expected exact label: " + refLockedZh, refEn, zh, locale);
+                                }
+                                else
+                                {
+                                    foreach (var cg in glossary)
+                                    {
+                                        if (cg.EnPatterns.Any(rx => rx.IsMatch(refEn)))
+                                        {
+                                            bool ok = cg.AcceptedZhForms.Any(f => zh.Contains(f));
+                                            if (!ok)
+                                            {
+                                                string sev = (cg.Term.Strict == true && !warnGlossary) ? "error" : "warning";
+                                                AddIssue(targetList, e.Id, scope, tier, sev, "glossary", "glossary_mismatch",
+                                                    string.Format("ref_en matches '{0}', expected one of [{1}] in {2}.",
+                                                        cg.Term.En, string.Join(", ", cg.AcceptedZhForms), locale),
+                                                    refEn, zh, locale);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                CheckBracketStyleBalance(zh, e.Id, scope, tier, en, locale, targetList);
+                                CheckRichTags("", zh, e.Id, scope, tier, locale, targetList);
+                                CheckGenderTags(zh, e.Id, scope, tier, en, locale, targetList);
+                                if (isTw)
+                                {
+                                    CheckSimplifiedResidue(zh, e.Id, scope, tier, en, locale, targetList);
+                                }
+                            }
+                        }
+                        continue;
+                    }
 
                     // 1. Empty / untranslated check
                     if (string.IsNullOrWhiteSpace(zh))

@@ -1,5 +1,6 @@
 ﻿param(
     [string]$OpenBetaDir = "",
+    [string]$OpenBetaDataDir = "",
     [string]$Label = "open_beta",
     [int]$BatchSize = 40,
     [int]$MinCount = 1000
@@ -16,6 +17,8 @@ $workDir = Join-Path $patchDir "work"
 $batchesDir = Join-Path $workDir "batches"
 $overridesFile = Join-Path $patchDir "overrides\overrides.jsonl"
 $overridesTwFile = Join-Path $patchDir "overrides\overrides_zh_tw.jsonl"
+$hiddenBackfillFile = Join-Path $patchDir "overrides\hidden_items_backfill.jsonl"
+$hiddenTranslatedFile = Join-Path $patchDir "overrides\hidden_items_translated.jsonl"
 $outputDir = Join-Path $patchDir "output"
 
 if ([string]::IsNullOrWhiteSpace($OpenBetaDir)) {
@@ -117,6 +120,19 @@ $notebookTsv = Join-Path $patchDir "review_notebook.tsv"
     --out-tsv $notebookTsv
 if ($LASTEXITCODE -ne 0) { throw "UpdateNotebook.exe failed ($LASTEXITCODE)" }
 
+$backfillScript = Join-Path $PSScriptRoot "backfill_hidden_items.ps1"
+$effectiveOpenBetaDataDir = if (-not [string]::IsNullOrWhiteSpace($OpenBetaDataDir)) { $OpenBetaDataDir } else { $env:NRFW_OPEN_BETA_DATA_DIR }
+if ((Test-Path $backfillScript) -and (-not [string]::IsNullOrWhiteSpace($effectiveOpenBetaDataDir)) -and (Test-Path $effectiveOpenBetaDataDir)) {
+    Write-Host "=== Step 3c: Generating hidden Open Beta item name/description backfill ==="
+    & $backfillScript `
+        -OpenBetaDataDir $effectiveOpenBetaDataDir `
+        -TargetRawPath (Join-Path $extractedDir "localized_messages_raw.jsonl") `
+        -OldBetaPath (Join-Path $oldBetaDir "localized_messages.jsonl") `
+        -OutJsonl $hiddenBackfillFile `
+        -OutReport (Join-Path $workDir "hidden_items_backfill_report.json")
+    if ($LASTEXITCODE -ne 0) { throw "backfill_hidden_items.ps1 failed ($LASTEXITCODE)" }
+}
+
 Write-Host "=== Step 4: Building Day-0 runtime patch (schema v2/v3 with strict ID safety) ==="
 $autoFile = Join-Path $workDir "auto_matched.jsonl"
 $mergedJsonl = Join-Path $outputDir "merged_patch.jsonl"
@@ -138,6 +154,8 @@ $mergeArgs = @(
 )
 if (Test-Path $overridesFile) { $mergeArgs += @("--overrides", $overridesFile) }
 if (Test-Path $overridesTwFile) { $mergeArgs += @("--overrides-tw", $overridesTwFile, "--out-jsonl-tw", $mergedTwJsonl) }
+if (Test-Path $hiddenBackfillFile) { $mergeArgs += @("--hidden-backfill", $hiddenBackfillFile) }
+if (Test-Path $hiddenTranslatedFile) { $mergeArgs += @("--hidden-backfill", $hiddenTranslatedFile) }
 if (Test-Path $oldTextAssets) { $mergeArgs += @("--old-text-assets", $oldTextAssets) }
 if (Test-Path $tgtTextAssets) { $mergeArgs += @("--target-text-assets", $tgtTextAssets) }
 
@@ -191,6 +209,8 @@ if (Test-Path $officialSnapshot) {
     )
     if (Test-Path $overridesFile) { $deltaArgs += @("--overrides", $overridesFile) }
     if (Test-Path $overridesTwFile) { $deltaArgs += @("--overrides-tw", $overridesTwFile, "--out-jsonl-tw", $mergedDeltaTwJsonl) }
+    if (Test-Path $hiddenBackfillFile) { $deltaArgs += @("--hidden-backfill", $hiddenBackfillFile) }
+    if (Test-Path $hiddenTranslatedFile) { $deltaArgs += @("--hidden-backfill", $hiddenTranslatedFile) }
     if (Test-Path $oldTextAssets) { $deltaArgs += @("--old-text-assets", $oldTextAssets) }
     if (Test-Path $tgtTextAssets) { $deltaArgs += @("--target-text-assets", $tgtTextAssets) }
     & $mergeExe @deltaArgs

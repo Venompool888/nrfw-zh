@@ -1204,7 +1204,202 @@ int main(void) {
     }
     Write-Host "PASS: Test 16 (dual-locale MergePatch stale/delta/text_assets, UI injection, ValidatePatch --locale zh_tw structural/style/glossary/simplified-residue)"
 
-    Write-Host "`nALL 16 REGRESSION TESTS PASSED!"
+    # ============================================================
+    # TEST 17: Hidden Open Beta item backfill generator, priority, and QA
+    # ============================================================
+    Write-Host "`n=== TEST 17: Hidden Open Beta item backfill (name + desc + guards + QA) ==="
+    $t17Dir = Join-Path $testRoot "t17_hidden_backfill"
+    $t17Data = Join-Path $t17Dir "open_beta_data"
+    New-Item -ItemType Directory -Force -Path (Join-Path $t17Data "diff"), (Join-Path $t17Data "experimental\text"), (Join-Path $t17Data "localization") | Out-Null
+
+    $idOkName       = "00000000000000000000000000000001"
+    $idOkDesc       = "00000000000000000000000000000002"
+    $idReusedName   = "00000000000000000000000000000003"
+    $idReusedDesc   = "00000000000000000000000000000004"
+    $idMultiDesc    = "00000000000000000000000000000005"
+    $idNonAssetDesc = "00000000000000000000000000000006"
+    $idPhDesc       = "00000000000000000000000000000007"
+    $idOfficialName = "00000000000000000000000000000008"
+    $idNonEmptyEn   = "00000000000000000000000000000009"
+    $idOverrideWin  = "0000000000000000000000000000000a"
+    $idMissingInTgt = "0000000000000000000000000000000b"
+    $idTransOnly    = "0000000000000000000000000000000c"
+
+    $t17ItemsHeader = "state`tname`toldName`tkey`toldZh`toldEn`tdescKey"
+    [System.IO.File]::WriteAllLines((Join-Path $t17Data "diff\items.tsv"), @(
+        $t17ItemsHeader,
+        "两版均有`tduelistPalms`tduelistPalms`t$idOkName`t决斗士护手`tDuelist Palms`t$idOkDesc",
+        "两版均有`tlargeInsightPotion`tlargeAntidotePotion`t$idReusedName`t大瓶解毒药剂`tLarge Antidote Potion`t$idReusedDesc",
+        "两版均有`tmultiItem`tmultiItem`t`t`t`t$idMultiDesc",
+        "两版均有`tconcurrentItem`tconcurrentItem`t`t`t`t$idNonAssetDesc",
+        "两版均有`tringPlaceholder`tringPlaceholder`t`t`t`t$idPhDesc",
+        "两版均有`tofficialItem`tofficialItem`t$idOfficialName`t旧译名`tOld Name`t",
+        "两版均有`tactiveEnItem`tactiveEnItem`t$idNonEmptyEn`t旧译名`tActive Name`t",
+        "两版均有`toverrideItem`toverrideItem`t$idOverrideWin`t旧自动名`tOverride Name`t"
+    ), $utf8NoBom)
+
+    $t17CorrHeader = "id`tname`thidden`toldKey`tmethod`tmatch`tcandidates`toldZh`toldEn`tsource"
+    [System.IO.File]::WriteAllLines((Join-Path $t17Data "experimental\text\correspondence.tsv"), @(
+        $t17CorrHeader,
+        "$idOkName`tName`t1`titems.test.duelist.Name`tasset`tguid`t{""items.test.duelist.Name"":[""guid""]}`t决斗士护手`tDuelist Palms`tduelistPalms",
+        "$idOkDesc`tDescription`t1`titems.test.duelist.Description`tasset`tguid`t{""items.test.duelist.Description"":[""guid""]}`t第一行描述。 第二行<color=#F2E6BD>高亮</color>。`tLine one. Line two.`tduelistPalms",
+        "$idReusedDesc`tDescription`t1`titems.test.antidote.Description`tasset`tguid`t{""items.test.antidote.Description"":[""guid""]}`t解毒描述`tAntidote desc`tlargeInsightPotion",
+        "$idMultiDesc`tDescription`t1`titems.test.multi.Description`tasset`tguid`t{""a"":[""guid""],""b"":[""ref""]}`t多候选描述`tMulti desc`tmultiItem",
+        "$idNonAssetDesc`tDescription`t1`titems.test.conc.Description`tconcurrent`tguid`t{""items.test.conc.Description"":[""guid""]}`t并发描述`tConc desc`tconcurrentItem",
+        "$idPhDesc`tDescription`t1`titems.test.ph.Description`tasset`tguid`t{""items.test.ph.Description"":[""guid""]}`t...`t…`tringPlaceholder",
+        "$idOverrideWin`tName`t1`titems.test.override.Name`tasset`tguid`t{""items.test.override.Name"":[""guid""]}`t旧自动名`tOverride Name`toverrideItem"
+    ), $utf8NoBom)
+
+    $t17Raw = Join-Path $t17Dir "target_raw.jsonl"
+    [System.IO.File]::WriteAllLines($t17Raw, @(
+        "{""asset_name"":""n1"",""id"":""$idOkName"",""en"":"""",""zh_cn"":"""",""zh_tw"":""""}",
+        "{""asset_name"":""d1"",""id"":""$idOkDesc"",""en"":"""",""zh_cn"":"""",""zh_tw"":""""}",
+        "{""asset_name"":""rn"",""id"":""$idReusedName"",""en"":"""",""zh_cn"":"""",""zh_tw"":""""}",
+        "{""asset_name"":""rd"",""id"":""$idReusedDesc"",""en"":"""",""zh_cn"":"""",""zh_tw"":""""}",
+        "{""asset_name"":""md"",""id"":""$idMultiDesc"",""en"":"""",""zh_cn"":"""",""zh_tw"":""""}",
+        "{""asset_name"":""nd"",""id"":""$idNonAssetDesc"",""en"":"""",""zh_cn"":"""",""zh_tw"":""""}",
+        "{""asset_name"":""pd"",""id"":""$idPhDesc"",""en"":"""",""zh_cn"":"""",""zh_tw"":""""}",
+        "{""asset_name"":""on"",""id"":""$idOfficialName"",""en"":"""",""zh_cn"":""官方已有译文"",""zh_tw"":""官方已有譯文""}",
+        "{""asset_name"":""en"",""id"":""$idNonEmptyEn"",""en"":""Active Name"",""zh_cn"":"""",""zh_tw"":""""}",
+        "{""asset_name"":""ov"",""id"":""$idOverrideWin"",""en"":"""",""zh_cn"":"""",""zh_tw"":""""}",
+        "{""asset_name"":""tr"",""id"":""$idTransOnly"",""en"":"""",""zh_cn"":"""",""zh_tw"":""""}"
+    ), $utf8NoBom)
+    Copy-Item -LiteralPath $t17Raw -Destination (Join-Path $t17Data "localization\localized_messages_raw.jsonl")
+
+    $t17OldBeta = Join-Path $t17Dir "old_beta.jsonl"
+    [System.IO.File]::WriteAllLines($t17OldBeta, @(
+        '{ "id":"items.test.duelist.Name","zh_cn":"决斗士护手","zh_tw":"決鬥士護手" }',
+        '{ "id":"items.test.duelist.Description","zh_cn":"第一行描述。\n第二行<color=#F2E6BD>高亮</color>。","zh_tw":"第一行描述。\n第二行<color=#F2E6BD>高亮</color>。" }',
+        '{ "id":"items.test.override.Name","zh_cn":"旧自动名","zh_tw":"舊自動名" }'
+    ), $utf8NoBom)
+
+    $t17Backfill = Join-Path $t17Dir "hidden_items_backfill.jsonl"
+    $t17Report = Join-Path $t17Dir "hidden_items_backfill_report.json"
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\backfill_hidden_items.ps1" `
+        -OpenBetaDataDir $t17Data `
+        -TargetRawPath $t17Raw `
+        -OldBetaPath $t17OldBeta `
+        -OutJsonl $t17Backfill `
+        -OutReport $t17Report | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 17 FAILED: backfill_hidden_items.ps1 failed" }
+
+    $bfRep = Get-Content $t17Report -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($bfRep.names_added -ne 2 -or $bfRep.descriptions_added -ne 1) {
+        throw "TEST 17 FAILED: Expected names_added=2, descriptions_added=1; got names=$($bfRep.names_added), descs=$($bfRep.descriptions_added)"
+    }
+    $bfRows = Get-Content $t17Backfill -Encoding UTF8 | ForEach-Object { $_ | ConvertFrom-Json }
+    $descRow = $bfRows | Where-Object { $_.id -eq $idOkDesc }
+    if ($null -eq $descRow -or $descRow.zh_cn -ne "第一行描述。`n第二行<color=#F2E6BD>高亮</color>。" -or $descRow.zh_tw -notmatch "第一行描述") {
+        throw "TEST 17 FAILED: Newline or zh_tw recovery from old_beta failed"
+    }
+
+    # Append a missing-in-target stale ID + test override precedence in MergePatch
+    [System.IO.File]::AppendAllLines($t17Backfill, [string[]]@(
+        "{""id"":""$idMissingInTgt"",""kind"":""name"",""zh_cn"":""幽灵物品"",""zh_tw"":""幽靈物品""}",
+        "{""id"":""$idOfficialName"",""kind"":""name"",""zh_cn"":""不应覆盖官中"",""zh_tw"":""不應覆蓋官中""}",
+        "{""id"":""$idNonEmptyEn"",""kind"":""name"",""zh_cn"":""不应覆盖非空EN"",""zh_tw"":""不應覆蓋非空EN""}"
+    ), $utf8NoBom)
+
+    $t17Ov = Join-Path $t17Dir "overrides.jsonl"
+    [System.IO.File]::WriteAllLines($t17Ov, @(
+        "{""id"":""$idOverrideWin"",""en"":"""",""zh_cn"":""手工覆盖优先""}"
+    ), $utf8NoBom)
+    $t17OvTw = Join-Path $t17Dir "overrides_tw.jsonl"
+    [System.IO.File]::WriteAllLines($t17OvTw, @(
+        "{""id"":""$idOverrideWin"",""en"":"""",""zh_tw"":""手工覆蓋優先""}"
+    ), $utf8NoBom)
+    $t17Auto = Join-Path $t17Dir "auto.jsonl"
+    [System.IO.File]::WriteAllText($t17Auto, "", $utf8NoBom)
+
+    $t17Translated = Join-Path $t17Dir "hidden_items_translated.jsonl"
+    [System.IO.File]::WriteAllLines($t17Translated, @(
+        "{""id"":""$idOkName"",""kind"":""name"",""ref_en"":""Duelist Palms"",""zh_cn"":""不应覆盖首文件"",""zh_tw"":""不應覆蓋首文件""}",
+        "{""id"":""$idTransOnly"",""kind"":""description"",""ref_en"":""Gain {0} Cerim Focus with <b>Style</b>."",""zh_cn"":""获得{0}点塞利姆专注与<b>风格</b>。"",""zh_tw"":""獲得{0}點賽里姆專注與<b>風格</b>。""}"
+    ), $utf8NoBom)
+
+    foreach ($mode in @("full", "delta")) {
+        $mSc = Join-Path $t17Dir "merged_$mode.jsonl"
+        $mTw = Join-Path $t17Dir "merged_tw_$mode.jsonl"
+        $rtP = Join-Path $t17Dir "runtime_$mode.json"
+        $stP = Join-Path $t17Dir "stale_$mode.json"
+        $mArgs = @("--auto", $t17Auto, "--overrides", $t17Ov, "--overrides-tw", $t17OvTw, "--hidden-backfill", $t17Backfill, "--hidden-backfill", $t17Translated, "--target-raw", $t17Raw, "--out-jsonl", $mSc, "--out-jsonl-tw", $mTw, "--out-runtime", $rtP, "--out-stale", $stP)
+        if ($mode -eq "delta") { $mArgs += "--delta-only" }
+        & (Join-Path $bin "MergePatch.exe") @mArgs
+        if ($LASTEXITCODE -ne 0) { throw "TEST 17 FAILED: MergePatch ($mode) failed" }
+        $rt17 = Get-Content $rtP -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($rt17.by_id.$idOkName -ne "决斗士护手") { throw "TEST 17 FAILED ($mode): first --hidden-backfill did not win over second for idOkName" }
+        if ($rt17.by_id.$idOkDesc -ne "第一行描述。`n第二行<color=#F2E6BD>高亮</color>。") { throw "TEST 17 FAILED ($mode): missing idOkDesc" }
+        if ($rt17.by_id.$idTransOnly -ne "获得{0}点塞利姆专注与<b>风格</b>。") { throw "TEST 17 FAILED ($mode): second --hidden-backfill missing idTransOnly" }
+        if ($rt17.by_id.$idOverrideWin -ne "手工覆盖优先") { throw "TEST 17 FAILED ($mode): override did not win" }
+        if ($null -ne $rt17.by_id.$idOfficialName) { throw "TEST 17 FAILED ($mode): official zh_cn was overwritten!" }
+        if ($null -ne $rt17.by_id.$idNonEmptyEn) { throw "TEST 17 FAILED ($mode): non-empty EN entry was overwritten!" }
+        if ($null -ne $rt17.by_id.$idReusedName -or $null -ne $rt17.by_id.$idReusedDesc) { throw "TEST 17 FAILED ($mode): GUID reused item leaked!" }
+        if ($null -ne $rt17.by_id.$idMultiDesc -or $null -ne $rt17.by_id.$idNonAssetDesc -or $null -ne $rt17.by_id.$idPhDesc) { throw "TEST 17 FAILED ($mode): low-confidence or placeholder desc leaked!" }
+        if ($rt17.by_id_count -ne 4 -or $rt17.entry_count -ne 4 -or $rt17.by_en_count -ne 0) { throw "TEST 17 FAILED ($mode): unexpected counts id=$($rt17.by_id_count) entry=$($rt17.entry_count) en=$($rt17.by_en_count)" }
+        $expectedTwCount = if ($mode -eq "full") { 5 } else { 4 }
+        if ($rt17.zh_tw.by_id.$idOkName -ne "決鬥士護手" -or $rt17.zh_tw.by_id.$idTransOnly -ne "獲得{0}點賽里姆專注與<b>風格</b>。" -or $rt17.zh_tw.by_id.$idOverrideWin -ne "手工覆蓋優先" -or $rt17.zh_tw.by_id_count -ne $expectedTwCount) {
+            throw "TEST 17 FAILED ($mode): zh_tw backfill mismatch (got $($rt17.zh_tw.by_id_count), expected $expectedTwCount)"
+        }
+        if ($mode -eq "full" -and $rt17.zh_tw.by_id.$idOfficialName -ne "官方已有譯文") {
+            throw "TEST 17 FAILED (full): official zh_tw was overwritten or missing!"
+        }
+        if ($mode -eq "delta" -and $null -ne $rt17.zh_tw.by_id.$idOfficialName) {
+            throw "TEST 17 FAILED (delta): official zh_tw leaked into delta!"
+        }
+        $mScRows = Get-Content $mSc -Encoding UTF8 | ForEach-Object { $_ | ConvertFrom-Json }
+        $trScRow = $mScRows | Where-Object { $_.id -eq $idTransOnly }
+        if ($null -eq $trScRow -or $trScRow.en -ne "" -or $trScRow.ref_en -ne "Gain {0} Cerim Focus with <b>Style</b>.") {
+            throw "TEST 17 FAILED ($mode): ref_en propagation or en='' invariant failed on merged SC jsonl"
+        }
+        $mTwRows = Get-Content $mTw -Encoding UTF8 | ForEach-Object { $_ | ConvertFrom-Json }
+        $trTwRow = $mTwRows | Where-Object { $_.id -eq $idTransOnly }
+        if ($null -eq $trTwRow -or $trTwRow.en -ne "" -or $trTwRow.ref_en -ne "Gain {0} Cerim Focus with <b>Style</b>.") {
+            throw "TEST 17 FAILED ($mode): ref_en propagation or en='' invariant failed on merged TW jsonl"
+        }
+    }
+
+    # ValidatePatch on clean merged hidden_item_backfill rows (with and without ref_en) + traps
+    $t17Gloss = Join-Path $t17Dir "t17_glossary.json"
+    [System.IO.File]::WriteAllText($t17Gloss, (@{
+        terms = @(
+            @{ en = "Cerim"; zh_cn = "塞利姆"; zh_tw = "賽里姆"; strict = $true },
+            @{ en = "Focus"; zh_cn = "专注"; zh_tw = "專注"; strict = $true }
+        )
+    } | ConvertTo-Json -Depth 5), $utf8NoBom)
+    & (Join-Path $bin "ValidatePatch.exe") --patch (Join-Path $t17Dir "merged_delta.jsonl") --glossary $t17Gloss --out-report (Join-Path $t17Dir "qa_sc_good.json")
+    if ($LASTEXITCODE -ne 0) { throw "TEST 17 FAILED: clean hidden_item_backfill SC failed ValidatePatch" }
+    & (Join-Path $bin "ValidatePatch.exe") --patch (Join-Path $t17Dir "merged_tw_delta.jsonl") --glossary $t17Gloss --locale zh_tw --out-report (Join-Path $t17Dir "qa_tw_good.json")
+    if ($LASTEXITCODE -ne 0) { throw "TEST 17 FAILED: clean hidden_item_backfill TW failed ValidatePatch" }
+
+    $t17Bad = Join-Path $t17Dir "bad_hidden.jsonl"
+    $t17BadRep = Join-Path $t17Dir "qa_bad.json"
+    [System.IO.File]::WriteAllLines($t17Bad, @(
+        '{"id":"000000000000000000000000000000ff","en":"","zh_cn":"未闭合<color=#F2E6BD>标签","source_tier":"hidden_item_backfill"}',
+        '{"id":"000000000000000000000000000000fe","en":"","zh_cn":"非法颜色<color=lightblue>标签</color>","source_tier":"hidden_item_backfill"}',
+        '{"id":"000000000000000000000000000000fd","en":"","ref_en":"Gain {0} Focus.","zh_cn":"获得专注。","source_tier":"hidden_item_backfill"}',
+        '{"id":"000000000000000000000000000000fc","en":"","ref_en":"<b>Bold</b> Focus.","zh_cn":"粗体专注。","source_tier":"hidden_item_backfill"}',
+        '{"id":"000000000000000000000000000000fb","en":"","ref_en":"Cerim artifact.","zh_cn":"赛利姆遗物。","source_tier":"hidden_item_backfill"}'
+    ), $utf8NoBom)
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    & (Join-Path $bin "ValidatePatch.exe") --patch $t17Bad --glossary $t17Gloss --out-report $t17BadRep
+    $t17BadCode = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($t17BadCode -ne 2) { throw "TEST 17 FAILED: broken hidden_item_backfill tags/ref_en must fail ValidatePatch (got $t17BadCode)" }
+    $rep17Bad = Get-Content $t17BadRep -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($tid in @(
+        "000000000000000000000000000000ff",
+        "000000000000000000000000000000fe",
+        "000000000000000000000000000000fd",
+        "000000000000000000000000000000fc",
+        "000000000000000000000000000000fb"
+    )) {
+        $hit = $rep17Bad.new_issues | Where-Object { $_.id -eq $tid -and $_.severity -eq "error" }
+        if (-not $hit) { throw "TEST 17 FAILED: Trap $tid was NOT caught!" }
+    }
+    Write-Host "PASS: Test 17 (hidden item backfill generator, multi-file precedence, ref_en propagation/QA, guards)"
+
+    Write-Host "`nALL 17 REGRESSION TESTS PASSED!"
 }
 finally {
     if (Test-Path $testRoot) {

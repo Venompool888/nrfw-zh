@@ -26,6 +26,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\mod\package_standalone.ps1
 
 ## 发版与分发规范（必读引用）
 
+- **本地化审校与工程避坑经验**：凡涉及译文精校、剧情上下文审查、隐藏脱敏条目回填或构建打包排障，**先查阅 [kb/LOCALIZATION_LESSONS.md](kb/LOCALIZATION_LESSONS.md)**。
 - **权威发布手册**：凡涉及版本打包发布、更新国内网盘或发布 GitHub Release，**必须先阅读并严格执行 [DISTRIBUTION.md](DISTRIBUTION.md)**。
 - **项目级 Skill**：[.agents/skills/nrfw-release-distribution/SKILL.md](.agents/skills/nrfw-release-distribution/SKILL.md)（Codex 与 Antigravity 均可自动发现）。
 - **分发渠道速查**：

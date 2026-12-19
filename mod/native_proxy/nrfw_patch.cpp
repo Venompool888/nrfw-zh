@@ -19,11 +19,12 @@
 
 namespace {
 
-constexpr const char* kProxyVersion = "v0.3.1-standalone";
+constexpr const char* kProxyVersion = "v0.3.2-standalone";
 
 constexpr uint32_t kMethodAttrStatic = 0x0010u;
 constexpr uint32_t kFieldAttrStatic = 0x0010u;
 constexpr uint32_t kFieldAttrLiteral = 0x0040u;
+constexpr int kIl2CppTypeBoolean = 0x02;
 constexpr int kIl2CppTypeString = 0x0E;
 
 #ifndef LOAD_LIBRARY_SEARCH_SYSTEM32
@@ -342,6 +343,8 @@ struct PatchRuntimeState {
     std::wstring processPath;
     std::vector<PatchSnapshot*> allSnapshots;
     std::unordered_map<void*, TrackedTmpEntry> trackedTmp;
+    CRITICAL_SECTION hiddenMsgPatchCs;
+    bool hiddenMsgPatchCsInit = false;
 };
 
 struct MinimalFixedFileInfo {
@@ -403,6 +406,9 @@ bool g_msgIsValueType = false;
 int32_t g_msgValueSize = 0;
 int32_t g_msgIdOffsetBoxed = -1;
 int32_t g_msgIdOffsetUnboxed = -1;
+int32_t g_msgEnglishOffsetBoxed = -1;
+int32_t g_msgHiddenOffsetBoxed = -1;
+volatile LONG g_hiddenBypassLogCount = 0;
 
 const MethodInfo* g_sysGetMethod = nullptr;
 using FnSysGet = Il2CppObject* (*)(const MethodInfo*);
@@ -498,6 +504,9 @@ using FnSysGetRawForCurrStatic2 = Il2CppString* (*)(void*, int32_t, const Method
 using FnSysGetRawForCurrInst = Il2CppString* (*)(void*, void*, const MethodInfo*);
 using FnTextAssetGetText0 = Il2CppString* (*)(void*, const MethodInfo*);
 using FnTextAssetGetText2 = Il2CppString* (*)(void*, int32_t, Il2CppString*, const MethodInfo*);
+using FnSysFromLocalizedMessage = uint64_t (*)(void*, void*, const MethodInfo*);
+using FnSysNodeToCommandsTranslation = void (*)(void*, void*, void*, void*, const MethodInfo*);
+using FnMsgResolveText3 = Il2CppString* (*)(void*, int32_t, int32_t, Il2CppString*, const MethodInfo*);
 
 FnMsgGetRawText0 g_origMsgGetRawText0 = nullptr;
 FnMsgGetRawText1 g_origMsgGetRawText1 = nullptr;
@@ -507,6 +516,9 @@ FnSysGetRawForCurrStatic2 g_origSysGetRawForCurrStatic2 = nullptr;
 FnSysGetRawForCurrInst g_origSysGetRawForCurrInst = nullptr;
 FnTextAssetGetText0 g_origTextAssetGetText0 = nullptr;
 FnTextAssetGetText2 g_origTextAssetGetText2 = nullptr;
+FnSysFromLocalizedMessage g_origSysFromLocalizedMessage = nullptr;
+FnSysNodeToCommandsTranslation g_origSysNodeToCommandsTranslation = nullptr;
+FnMsgResolveText3 g_origMsgResolveText3 = nullptr;
 
 // Forward declarations
 void OnIl2CppInitializedOnMainThread();
@@ -2037,6 +2049,48 @@ Il2CppString* TryTranslateById(Il2CppString* idStr, PatchLocale loc, const char*
     return nullptr;
 }
 
+bool HasPatchByIdForLocale(Il2CppString* idStr, PatchLocale loc) {
+    if (!g_state || !idStr || loc == PatchLocale::None ||
+        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0) {
+        return false;
+    }
+    PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
+    LocaleSnapshot* locSnap = SelectLocaleSnapshot(snap, loc);
+    if (!locSnap || locSnap->byId.Empty()) {
+        return false;
+    }
+    const uint16_t* chars = g_il2cpp.string_chars(idStr);
+    int32_t len = g_il2cpp.string_length(idStr);
+    if (!chars || len <= 0) {
+        return false;
+    }
+    return locSnap->byId.Contains(
+        reinterpret_cast<const char16_t*>(chars),
+        static_cast<size_t>(len));
+}
+
+bool HasPatchByIdAnyLocale(Il2CppString* idStr) {
+    if (!g_state || !idStr ||
+        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0) {
+        return false;
+    }
+    PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
+    if (!snap) {
+        return false;
+    }
+    const uint16_t* chars = g_il2cpp.string_chars(idStr);
+    int32_t len = g_il2cpp.string_length(idStr);
+    if (!chars || len <= 0) {
+        return false;
+    }
+    const char16_t* u16 = reinterpret_cast<const char16_t*>(chars);
+    size_t u16Len = static_cast<size_t>(len);
+    return snap->zhCn.byId.Contains(u16, u16Len) ||
+           snap->zhTw.byId.Contains(u16, u16Len);
+}
+
 Il2CppString* TryTranslateTextAsset(void* asset, PatchLocale loc, const char* sourceTag) {
     if (!g_state || loc == PatchLocale::None ||
         __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
@@ -2197,6 +2251,119 @@ Il2CppString* Hook_SysGetRawForCurrInst(void* self, void* msg, const MethodInfo*
         }
     }
     return g_origSysGetRawForCurrInst(self, msg, method);
+}
+
+uint64_t Hook_SysFromLocalizedMessage(void* self, void* msg, const MethodInfo* method) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0 ||
+        !g_state || !g_state->hiddenMsgPatchCsInit ||
+        !IsLikelyUserPtr(msg) || g_msgIsValueType ||
+        g_msgHiddenOffsetBoxed < 0 || g_msgEnglishOffsetBoxed < 0) {
+        return g_origSysFromLocalizedMessage(self, msg, method);
+    }
+
+    const uint8_t* msgBytes = reinterpret_cast<const uint8_t*>(msg);
+    uint8_t hidden = *reinterpret_cast<const uint8_t*>(msgBytes + g_msgHiddenOffsetBoxed);
+    Il2CppString* enStr = *reinterpret_cast<Il2CppString* const*>(msgBytes + g_msgEnglishOffsetBoxed);
+    bool enEmpty = (!IsValidIl2CppString(enStr) || g_il2cpp.string_length(enStr) <= 0);
+    if (hidden == 0 && !enEmpty) {
+        return g_origSysFromLocalizedMessage(self, msg, method);
+    }
+
+    Il2CppString* idStr = ReadLocalizedMessageId(msg, false);
+    if (!idStr || !HasPatchByIdAnyLocale(idStr)) {
+        return g_origSysFromLocalizedMessage(self, msg, method);
+    }
+
+    EnterCriticalSection(&g_state->hiddenMsgPatchCs);
+    uint8_t* hiddenPtr = reinterpret_cast<uint8_t*>(msg) + g_msgHiddenOffsetBoxed;
+    Il2CppString** enPtr = reinterpret_cast<Il2CppString**>(
+        reinterpret_cast<uint8_t*>(msg) + g_msgEnglishOffsetBoxed);
+    uint8_t savedHidden = *hiddenPtr;
+    Il2CppString* savedEn = *enPtr;
+    bool needTempEn = (!IsValidIl2CppString(savedEn) || g_il2cpp.string_length(savedEn) <= 0);
+    *hiddenPtr = 0;
+    if (needTempEn) {
+        *enPtr = idStr;
+    }
+    uint64_t ret = g_origSysFromLocalizedMessage(self, msg, method);
+    *hiddenPtr = savedHidden;
+    if (needTempEn) {
+        *enPtr = savedEn;
+    }
+    LeaveCriticalSection(&g_state->hiddenMsgPatchCs);
+
+    if (__atomic_load_n(&g_hiddenBypassLogCount, __ATOMIC_RELAXED) < 10) {
+        LONG hitNum = InterlockedIncrement(&g_hiddenBypassLogCount);
+        if (hitNum <= 10) {
+            const uint16_t* chars = g_il2cpp.string_chars(idStr);
+            int32_t len = g_il2cpp.string_length(idStr);
+            std::string idUtf8 = Utf16ToUtf8Preview(chars, len, 64);
+            LogLine("[Hook HiddenBypass] FromLocalizedMessage #%ld id=\"%s\" (savedHidden=%u needTempEn=%d)",
+                    hitNum, idUtf8.c_str(), static_cast<unsigned>(savedHidden), needTempEn ? 1 : 0);
+        }
+    }
+    return ret;
+}
+
+void Hook_SysNodeToCommandsTranslation(void* self, void* msg, void* cmds, void* ctx, const MethodInfo* method) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0 ||
+        !g_state || !g_state->hiddenMsgPatchCsInit ||
+        !IsLikelyUserPtr(msg) || g_msgIsValueType ||
+        g_msgHiddenOffsetBoxed < 0) {
+        g_origSysNodeToCommandsTranslation(self, msg, cmds, ctx, method);
+        return;
+    }
+
+    uint8_t* hiddenPtr = reinterpret_cast<uint8_t*>(msg) + g_msgHiddenOffsetBoxed;
+    if (*hiddenPtr == 0) {
+        g_origSysNodeToCommandsTranslation(self, msg, cmds, ctx, method);
+        return;
+    }
+
+    PatchLocale loc = GetActivePatchLocaleFast();
+    Il2CppString* idStr = ReadLocalizedMessageId(msg, false);
+    if (loc != PatchLocale::None && idStr && HasPatchByIdForLocale(idStr, loc)) {
+        EnterCriticalSection(&g_state->hiddenMsgPatchCs);
+        uint8_t savedHidden = *hiddenPtr;
+        *hiddenPtr = 0;
+        g_origSysNodeToCommandsTranslation(self, msg, cmds, ctx, method);
+        *hiddenPtr = savedHidden;
+        LeaveCriticalSection(&g_state->hiddenMsgPatchCs);
+        return;
+    }
+
+    g_origSysNodeToCommandsTranslation(self, msg, cmds, ctx, method);
+}
+
+Il2CppString* Hook_MsgResolveText3(void* self, int32_t lang, int32_t gender, Il2CppString* defaultMsg, const MethodInfo* method) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
+        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0 ||
+        !g_state || !g_state->hiddenMsgPatchCsInit ||
+        !IsLikelyUserPtr(self) || g_msgIsValueType ||
+        g_msgHiddenOffsetBoxed < 0) {
+        return g_origMsgResolveText3(self, lang, gender, defaultMsg, method);
+    }
+
+    uint8_t* hiddenPtr = reinterpret_cast<uint8_t*>(self) + g_msgHiddenOffsetBoxed;
+    if (*hiddenPtr == 0) {
+        return g_origMsgResolveText3(self, lang, gender, defaultMsg, method);
+    }
+
+    PatchLocale loc = LocaleForLang(lang);
+    Il2CppString* idStr = ReadLocalizedMessageId(self, true);
+    if (loc != PatchLocale::None && idStr && HasPatchByIdForLocale(idStr, loc)) {
+        EnterCriticalSection(&g_state->hiddenMsgPatchCs);
+        uint8_t savedHidden = *hiddenPtr;
+        *hiddenPtr = 0;
+        Il2CppString* ret = g_origMsgResolveText3(self, lang, gender, defaultMsg, method);
+        *hiddenPtr = savedHidden;
+        LeaveCriticalSection(&g_state->hiddenMsgPatchCs);
+        return ret;
+    }
+
+    return g_origMsgResolveText3(self, lang, gender, defaultMsg, method);
 }
 
 Il2CppString* Hook_TextAssetGetText0(void* self, const MethodInfo* method) {
@@ -2448,15 +2615,21 @@ void InspectLocalizedMessageFields(Il2CppClass* cls) {
         }
         LogLine("[Field] LocalizedMessage::%s offset=%zu (0x%zX) type=0x%X",
                 fname ? fname : "?", off, off, tcode);
-        if (tcode != kIl2CppTypeString) {
+        if (off < 16) {
             continue;
         }
-        if (off < 16) {
+        if (tcode == kIl2CppTypeBoolean && fname && strcmp(fname, "HiddenInThisBuild") == 0) {
+            g_msgHiddenOffsetBoxed = static_cast<int32_t>(off);
+            continue;
+        }
+        if (tcode != kIl2CppTypeString) {
             continue;
         }
         if (fname) {
             if (strcmp(fname, "Id") == 0) {
                 exactIdOffset = static_cast<int32_t>(off);
+            } else if (strcmp(fname, "English") == 0) {
+                g_msgEnglishOffsetBoxed = static_cast<int32_t>(off);
             } else if (altIdOffset < 0 &&
                        (strcmp(fname, "_id") == 0 || strcmp(fname, "m_id") == 0 || strcmp(fname, "id") == 0)) {
                 altIdOffset = static_cast<int32_t>(off);
@@ -2478,8 +2651,8 @@ void InspectLocalizedMessageFields(Il2CppClass* cls) {
     if (g_msgIdOffsetBoxed >= 16) {
         g_msgIdOffsetUnboxed = g_msgIdOffsetBoxed - 16;
     }
-    LogLine("[Inspect] Selected Id offsets: boxed=%d unboxed=%d",
-            g_msgIdOffsetBoxed, g_msgIdOffsetUnboxed);
+    LogLine("[Inspect] Selected offsets: Id(boxed=%d, unboxed=%d) English=%d HiddenInThisBuild=%d",
+            g_msgIdOffsetBoxed, g_msgIdOffsetUnboxed, g_msgEnglishOffsetBoxed, g_msgHiddenOffsetBoxed);
 }
 
 void ResolveLanguageEnum(Il2CppClass* langCls) {
@@ -3271,6 +3444,18 @@ void OnIl2CppInitializedOnMainThread() {
     Il2CppClass* msgCls = g_il2cpp.class_from_name(forsakenImg, "Moon.Forsaken", "LocalizedMessage");
     Il2CppClass* sysCls = g_il2cpp.class_from_name(forsakenImg, "Moon.Forsaken", "LocalizationSystem");
     Il2CppClass* assetCls = g_il2cpp.class_from_name(forsakenImg, "Moon.Forsaken", "LocalizedTextAsset");
+    Il2CppClass* locStrCls = g_il2cpp.class_from_name(forsakenImg, "Moon.Forsaken", "LocStr");
+    bool locStrFitsReg = false;
+    if (locStrCls) {
+        bool locStrIsVt = g_il2cpp.class_is_valuetype(locStrCls);
+        int32_t locStrSize = locStrIsVt ? g_il2cpp.class_value_size(locStrCls, nullptr) : 0;
+        locStrFitsReg = (!locStrIsVt) ||
+                        (locStrSize == 1 || locStrSize == 2 || locStrSize == 4 || locStrSize == 8);
+        LogLine("[Inspect] LocStr is_valuetype=%d value_size=%d fits_reg=%d",
+                locStrIsVt ? 1 : 0, locStrSize, locStrFitsReg ? 1 : 0);
+    } else {
+        LogLine("[Inspect] Moon.Forsaken.LocStr NOT FOUND");
+    }
 
     ResolveLanguageEnum(langCls);
     if (msgCls) {
@@ -3298,7 +3483,12 @@ void OnIl2CppInitializedOnMainThread() {
         void* iter = nullptr;
         while (const MethodInfo* m = g_il2cpp.class_get_methods(msgCls, &iter)) {
             const char* mname = g_il2cpp.method_get_name(m);
-            if (!mname || strcmp(mname, "GetRawText") != 0) {
+            if (!mname) {
+                continue;
+            }
+            bool isGetRawText = (strcmp(mname, "GetRawText") == 0);
+            bool isResolveText = (strcmp(mname, "ResolveText") == 0);
+            if (!isGetRawText && !isResolveText) {
                 continue;
             }
             uint32_t iflags = 0;
@@ -3315,22 +3505,32 @@ void OnIl2CppInitializedOnMainThread() {
                 }
             }
 
-            if (!isStatic && pcount == 0 && !g_origMsgGetRawText0) {
-                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawText0),
-                                     reinterpret_cast<void**>(&g_origMsgGetRawText0),
-                                     "LocalizedMessage::GetRawText()")) {
-                    ++hooksCreated;
+            if (isGetRawText) {
+                if (!isStatic && pcount == 0 && !g_origMsgGetRawText0) {
+                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawText0),
+                                         reinterpret_cast<void**>(&g_origMsgGetRawText0),
+                                         "LocalizedMessage::GetRawText()")) {
+                        ++hooksCreated;
+                    }
+                } else if (!isStatic && pcount == 1 && !g_origMsgGetRawText1) {
+                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawText1),
+                                         reinterpret_cast<void**>(&g_origMsgGetRawText1),
+                                         "LocalizedMessage::GetRawText(lang)")) {
+                        ++hooksCreated;
+                    }
+                } else if (isStatic && pcount == 1 && !g_origMsgGetRawTextStatic1) {
+                    if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawTextStatic1),
+                                         reinterpret_cast<void**>(&g_origMsgGetRawTextStatic1),
+                                         "LocalizedMessage::GetRawText(msg)")) {
+                        ++hooksCreated;
+                    }
                 }
-            } else if (!isStatic && pcount == 1 && !g_origMsgGetRawText1) {
-                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawText1),
-                                     reinterpret_cast<void**>(&g_origMsgGetRawText1),
-                                     "LocalizedMessage::GetRawText(lang)")) {
-                    ++hooksCreated;
-                }
-            } else if (isStatic && pcount == 1 && !g_origMsgGetRawTextStatic1) {
-                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgGetRawTextStatic1),
-                                     reinterpret_cast<void**>(&g_origMsgGetRawTextStatic1),
-                                     "LocalizedMessage::GetRawText(msg)")) {
+            } else if (isResolveText && !isStatic && pcount == 3 &&
+                       !g_msgIsValueType && g_msgHiddenOffsetBoxed >= 0 &&
+                       !g_origMsgResolveText3) {
+                if (CreateAndLogHook(target, reinterpret_cast<void*>(Hook_MsgResolveText3),
+                                     reinterpret_cast<void**>(&g_origMsgResolveText3),
+                                     "LocalizedMessage::ResolveText(lang,gender,default)")) {
                     ++hooksCreated;
                 }
             }
@@ -3399,6 +3599,25 @@ void OnIl2CppInitializedOnMainThread() {
                                          "LocalizationSystem::GetRawTextForCurrentLanguage(inst)")) {
                         ++hooksCreated;
                     }
+                }
+            } else if (!isStatic && pcount == 1 && strcmp(mname, "FromLocalizedMessage") == 0 &&
+                       locStrFitsReg && !g_msgIsValueType &&
+                       g_msgIdOffsetBoxed >= 0 && g_msgHiddenOffsetBoxed >= 0 && g_msgEnglishOffsetBoxed >= 0 &&
+                       !g_origSysFromLocalizedMessage) {
+                void* target = GetMethodPointerChecked(m);
+                if (target && CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysFromLocalizedMessage),
+                                               reinterpret_cast<void**>(&g_origSysFromLocalizedMessage),
+                                               "LocalizationSystem::FromLocalizedMessage(msg)")) {
+                    ++hooksCreated;
+                }
+            } else if (!isStatic && pcount == 3 && strcmp(mname, "NodeToCommands_Translation") == 0 &&
+                       !g_msgIsValueType && g_msgIdOffsetBoxed >= 0 && g_msgHiddenOffsetBoxed >= 0 &&
+                       !g_origSysNodeToCommandsTranslation) {
+                void* target = GetMethodPointerChecked(m);
+                if (target && CreateAndLogHook(target, reinterpret_cast<void*>(Hook_SysNodeToCommandsTranslation),
+                                               reinterpret_cast<void**>(&g_origSysNodeToCommandsTranslation),
+                                               "LocalizationSystem::NodeToCommands_Translation")) {
+                    ++hooksCreated;
                 }
             }
         }
@@ -3589,6 +3808,8 @@ extern "C" void NrfwPatchStart(HMODULE selfModule) {
     if (!g_state) {
         return;
     }
+    InitializeCriticalSection(&g_state->hiddenMsgPatchCs);
+    g_state->hiddenMsgPatchCsInit = true;
 
     g_patchReadyEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     g_vehHandle = AddVectoredExceptionHandler(0, VectoredCrashLogger);
@@ -3689,6 +3910,10 @@ extern "C" void NrfwPatchStop(BOOL processTerminating) {
         g_patchReadyEvent = nullptr;
     }
 
+    if (g_state->hiddenMsgPatchCsInit) {
+        DeleteCriticalSection(&g_state->hiddenMsgPatchCs);
+        g_state->hiddenMsgPatchCsInit = false;
+    }
     delete g_state;
     g_state = nullptr;
 }

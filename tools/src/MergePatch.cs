@@ -13,6 +13,7 @@ namespace NrfwTools
     {
         [JsonProperty("id")] public string Id { get; set; }
         [JsonProperty("en")] public string En { get; set; }
+        [JsonProperty("ref_en", NullValueHandling = NullValueHandling.Ignore)] public string RefEn { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
         [JsonProperty("zh_tw")] public string ZhTw { get; set; }
         [JsonProperty("tier")] public string Tier { get; set; }
@@ -44,6 +45,7 @@ namespace NrfwTools
     {
         [JsonProperty("id")] public string Id { get; set; }
         [JsonProperty("en")] public string En { get; set; }
+        [JsonProperty("ref_en", NullValueHandling = NullValueHandling.Ignore)] public string RefEn { get; set; }
         [JsonProperty("zh_cn")] public string ZhCn { get; set; }
         [JsonProperty("source_tier")] public string SourceTier { get; set; }
     }
@@ -52,6 +54,7 @@ namespace NrfwTools
     {
         [JsonProperty("id")] public string Id { get; set; }
         [JsonProperty("en")] public string En { get; set; }
+        [JsonProperty("ref_en", NullValueHandling = NullValueHandling.Ignore)] public string RefEn { get; set; }
         [JsonProperty("zh_tw")] public string ZhTw { get; set; }
         [JsonProperty("source_tier")] public string SourceTier { get; set; }
     }
@@ -88,6 +91,7 @@ namespace NrfwTools
             string translatedPath = null;
             string overridesPath = null;
             string overridesTwPath = null;
+            var hiddenBackfillPaths = new List<string>();
             string targetRawPath = null;
             string tmEnPath = null;
             string toTranslatePath = null;
@@ -105,6 +109,7 @@ namespace NrfwTools
                 else if (args[i] == "--translated" && i + 1 < args.Length) translatedPath = args[++i];
                 else if (args[i] == "--overrides" && i + 1 < args.Length) overridesPath = args[++i];
                 else if (args[i] == "--overrides-tw" && i + 1 < args.Length) overridesTwPath = args[++i];
+                else if (args[i] == "--hidden-backfill" && i + 1 < args.Length) hiddenBackfillPaths.Add(args[++i]);
                 else if (args[i] == "--target-raw" && i + 1 < args.Length) targetRawPath = args[++i];
                 else if (args[i] == "--tm-en" && i + 1 < args.Length) tmEnPath = args[++i];
                 else if (args[i] == "--to-translate" && i + 1 < args.Length) toTranslatePath = args[++i];
@@ -119,7 +124,7 @@ namespace NrfwTools
 
             if (string.IsNullOrEmpty(autoPath) || string.IsNullOrEmpty(outJsonl) || string.IsNullOrEmpty(outRuntime))
             {
-                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--overrides-tw <overrides_zh_tw.jsonl>] [--target-raw <localized_messages_raw.jsonl>] [--tm-en <tm_by_en_exact.json>] [--to-translate <to_translate.jsonl>] [--old-text-assets <json>] [--target-text-assets <json>] [--delta-only] --out-jsonl <merged_patch.jsonl> [--out-jsonl-tw <merged_patch_zh_tw.jsonl>] --out-runtime <runtime_patch.json>");
+                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--overrides-tw <overrides_zh_tw.jsonl>] [--hidden-backfill <hidden_items_backfill.jsonl>] [--target-raw <localized_messages_raw.jsonl>] [--tm-en <tm_by_en_exact.json>] [--to-translate <to_translate.jsonl>] [--old-text-assets <json>] [--target-text-assets <json>] [--delta-only] --out-jsonl <merged_patch.jsonl> [--out-jsonl-tw <merged_patch_zh_tw.jsonl>] --out-runtime <runtime_patch.json>");
                 return 1;
             }
 
@@ -144,6 +149,11 @@ namespace NrfwTools
                 LoadLayer(translatedPath, "translated", targetEnById, true, merged, staleRejected);
             if (!string.IsNullOrEmpty(overridesPath) && File.Exists(overridesPath))
                 LoadLayer(overridesPath, "override", targetEnById, true, merged, staleRejected);
+            foreach (var hbPath in hiddenBackfillPaths)
+            {
+                if (!string.IsNullOrEmpty(hbPath) && File.Exists(hbPath))
+                    LoadHiddenBackfillLayer(hbPath, targetEnById, targetZhById, merged, staleRejected);
+            }
 
             var ordered = merged.Values
                 .OrderBy(r => r.Id, StringComparer.Ordinal)
@@ -298,6 +308,11 @@ namespace NrfwTools
                             SourceTier = "auto_matched"
                         };
                     }
+                }
+                foreach (var hbPath in hiddenBackfillPaths)
+                {
+                    if (!string.IsNullOrEmpty(hbPath) && File.Exists(hbPath))
+                        LoadHiddenBackfillTwLayer(hbPath, targetEnById, targetTwById, twQaRows, staleRejected);
                 }
 
                 var twOrdered = twQaRows.Values
@@ -593,6 +608,126 @@ namespace NrfwTools
                         En = rowEn,
                         ZhCn = row.ZhCn,
                         SourceTier = tier
+                    };
+                }
+            }
+        }
+
+        static void LoadHiddenBackfillLayer(
+            string path,
+            Dictionary<string, string> targetEnById,
+            Dictionary<string, string> targetZhById,
+            Dictionary<string, MergedPatchRow> target,
+            List<StaleRejectedRow> staleRejected)
+        {
+            if (!File.Exists(path)) return;
+            using (var sr = new StreamReader(path, Utf8NoBom))
+            {
+                string line;
+                while ((line = sr.ReadLine()) != null)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    var row = JsonConvert.DeserializeObject<PatchInputRow>(line);
+                    if (row == null || string.IsNullOrWhiteSpace(row.Id)) continue;
+                    if (string.IsNullOrWhiteSpace(row.ZhCn)) continue;
+
+                    if (targetEnById != null)
+                    {
+                        string curEn;
+                        if (!targetEnById.TryGetValue(row.Id, out curEn))
+                        {
+                            staleRejected.Add(new StaleRejectedRow
+                            {
+                                Id = row.Id,
+                                Layer = "hidden_item_backfill",
+                                Reason = "id_not_in_target",
+                                StaleEn = "",
+                                CurrentEn = "",
+                                StaleZhCn = row.ZhCn
+                            });
+                            continue;
+                        }
+                        if (!string.IsNullOrWhiteSpace(curEn))
+                        {
+                            continue;
+                        }
+                        string curZh;
+                        if (targetZhById != null && targetZhById.TryGetValue(row.Id, out curZh) && !string.IsNullOrWhiteSpace(curZh))
+                        {
+                            continue;
+                        }
+                    }
+
+                    if (target.ContainsKey(row.Id))
+                        continue;
+
+                    target[row.Id] = new MergedPatchRow
+                    {
+                        Id = row.Id,
+                        En = "",
+                        RefEn = string.IsNullOrWhiteSpace(row.RefEn) ? null : row.RefEn,
+                        ZhCn = row.ZhCn,
+                        SourceTier = "hidden_item_backfill"
+                    };
+                }
+            }
+        }
+
+        static void LoadHiddenBackfillTwLayer(
+            string path,
+            Dictionary<string, string> targetEnById,
+            Dictionary<string, string> targetTwById,
+            Dictionary<string, MergedPatchTwRow> target,
+            List<StaleRejectedRow> staleRejected)
+        {
+            if (!File.Exists(path)) return;
+            using (var sr = new StreamReader(path, Utf8NoBom))
+            {
+                string line;
+                while ((line = sr.ReadLine()) != null)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    var row = JsonConvert.DeserializeObject<PatchInputRow>(line);
+                    if (row == null || string.IsNullOrWhiteSpace(row.Id)) continue;
+                    if (string.IsNullOrWhiteSpace(row.ZhTw)) continue;
+
+                    if (targetEnById != null)
+                    {
+                        string curEn;
+                        if (!targetEnById.TryGetValue(row.Id, out curEn))
+                        {
+                            staleRejected.Add(new StaleRejectedRow
+                            {
+                                Id = row.Id,
+                                Layer = "hidden_item_backfill_tw",
+                                Reason = "id_not_in_target",
+                                StaleEn = "",
+                                CurrentEn = "",
+                                StaleZhTw = row.ZhTw
+                            });
+                            continue;
+                        }
+                        if (!string.IsNullOrWhiteSpace(curEn))
+                        {
+                            continue;
+                        }
+                        string curTw;
+                        if (targetTwById != null && targetTwById.TryGetValue(row.Id, out curTw) && !string.IsNullOrWhiteSpace(curTw))
+                        {
+                            continue;
+                        }
+                    }
+
+                    if (target.ContainsKey(row.Id))
+                        continue;
+
+                    target[row.Id] = new MergedPatchTwRow
+                    {
+                        Id = row.Id,
+                        En = "",
+                        RefEn = string.IsNullOrWhiteSpace(row.RefEn) ? null : row.RefEn,
+                        ZhTw = row.ZhTw,
+                        SourceTier = "hidden_item_backfill"
                     };
                 }
             }
