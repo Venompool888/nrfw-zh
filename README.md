@@ -8,6 +8,11 @@
 
 ## v0.3.3 简繁双语独立汉化补丁（免 MelonLoader / 零依赖 · 支持 Steam Deck / Proton）
 
+| 下载内容 | GitHub Releases | 夸克网盘（永久免提取码） | 百度网盘（永久链接） |
+| --- | --- | --- | --- |
+| **简繁双语汉化补丁** | [最新版本](https://github.com/Venompool888/nrfw-zh/releases/latest) | [夸克网盘](https://pan.quark.cn/s/41f4b68413eb) | [百度网盘](https://pan.baidu.com/s/1saW6_cbAy3s7u5jBrmXj7w?pwd=d2zg)（提取码 `d2zg`） |
+| [外部修改器与安卓伴侣](https://github.com/Venompool888/nrfw-openbeta-trainer)（可选） | [最新版本](https://github.com/Venompool888/nrfw-openbeta-trainer/releases/latest) | [夸克网盘](https://pan.quark.cn/s/f2975fac53da) | [百度网盘](https://pan.baidu.com/s/1Lumh8FP1W9fK_2gofd68bA?pwd=3068)（提取码 `3068`） |
+
 面向普通玩家提供纯原生 `version.dll` 代理方案，**无需安装 MelonLoader、不联网下载任何运行库**，同一套 `version.dll` + `runtime_patch_delta.json` 自动适配游戏内**简体中文**与**繁体中文**（已适配 Steam **Open Beta 职业公测 Hotfix 1 · 游戏内 BuildID `36823` / Steam `experimental` BuildID `27503322`**，并兼容 BuildID `36789+`）：
 
 - **覆盖范围（一包双语自动适配 · 全库可译英文清零）**：
