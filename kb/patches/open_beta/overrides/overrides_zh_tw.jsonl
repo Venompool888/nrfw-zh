@@ -695,7 +695,6 @@
 {"id":"enchantments.focusCostDecreasedAtFullFocus.Description","en":"[StatFocusGain] <b>Focus Cost</b> reduced by {0} at Full Focus","zh_tw":"專注全滿時[StatFocusGain]<b>專注消耗</b>減少<style=Positive>{0}</style>"}
 {"id":"enchantments.focusCostDecreasedAtLowHealth.Description","en":"[StatFocusGain] <b>Focus Cost</b> reduced by {0} at Low Health","zh_tw":"生命值偏低時[StatFocusGain]<b>專注消耗</b>減少<style=Positive>{0}</style>"}
 {"id":"enchantments.focusCostIncreased.Description","en":"[StatFocusGain] <b>Focus Cost</b> increased by {0}","zh_tw":"[StatFocusGain]<b>專注消耗</b>提升<style=Negative>{0}</style>"}
-{"id":"enchantments.focusCostScalesWithMissingHealth.Description","en":"[StatFocusGain] <b>Focus Cost</b> reduced by up to {0} based on Missing Health","zh_tw":"根據失去的生命值，[StatFocusGain]<b>專注消耗</b>最高減少<style=Positive>{0}</style>"}
 {"id":"enchantments.focusGainDecreased.Description","en":"[StatFocusGain] <b>Focus Gain</b> reduced by {0}","zh_tw":"[StatFocusGain]<b>專注增益</b>減少<style=Negative>{0}</style>"}
 {"id":"enchantments.focusGainIncreased.Description","en":"[StatFocusGain] <b>Focus Gain</b> increased by {0}","zh_tw":"[StatFocusGain]<b>專注增益</b>提升<style=Positive>{0}</style>"}
 {"id":"enchantments.focusGainScalesWithDurability.Description","en":"[StatFocusGain] <b>Focus Gain</b> increased by {0} of <b>Current Durability</b>","zh_tw":"根據<b>目前耐久度</b>，[StatFocusGain]<b>專注增益</b>提升<style=Positive>{0}</style>"}
@@ -868,7 +867,7 @@
 {"id":"enchantments.staminaRegenerationScalesWithDurability.Description","en":"[StatStaminaRegen] <b>Stamina Recovery</b> increased by {0} of <b>Current Durability</b>","zh_tw":"根據<b>目前耐久度</b>，[StatStaminaRegen]<b>體力恢復</b>提升<style=Positive>{0}</style>"}
 {"id":"enchantments.takeDamageOnFocusUse.Description","en":"Take {0} [StatPhysicalDamage] [!sPhysical]Damage[/s] on Focus Use","zh_tw":"使用專注時受到<style=Negative>{0}</style>[StatPhysicalDamage][!sPhysical]傷害[/s]"}
 {"id":"enchantments.thornsIncreased.Description","en":"Gain {0} [StatThorns] <b>Thorns</b>","zh_tw":"獲得<style=Positive>{0}</style>[StatThorns]<b>棘刺術</b>"}
-{"id":"enchantments.tools.focusGainOnHitIncreased.Description","en":"<b>Focus Gain On Hit</b> increased by {0}","zh_tw":"<b>命中時專注增加</b>提升<style=Positive>{0}</style>"}
+{"id":"enchantments.tools.focusGainOnHitIncreased.Description","en":"<b>Focus Gain On Perfect Hit</b> increased by {0}","zh_tw":"<b>完美命中時獲得的專注</b>提升<style=Positive>{0}</style>"}
 {"id":"enchantments.tools.perfectGatherWindowDecreased.Description","en":"<b>Perfect Hit Window</b> decreased by {0}","zh_tw":"<b>完美命中判定時間</b>縮短<style=Negative>{0}</style>"}
 {"id":"enchantments.tools.perfectGatherWindowIncreased.Description","en":"<b>Perfect Hit Window</b> increased by {0}","zh_tw":"<b>完美命中判定時間</b>延長<style=Positive>{0}</style>"}
 {"id":"enchantments.tools.toolDamageDecreased.Description","en":"<b>Tool Damage</b> decreased by {0}","zh_tw":"<b>工具傷害</b>降低<style=Negative>{0}</style>"}
@@ -1026,18 +1025,8 @@
 {"id":"items.cookingIngredients.fruits.firebrandBerries.Description","en":"An invigorating snack.","zh_tw":"提神的小零食。"}
 {"id":"items.craftingMaterials.mulch.plaguedMulch.Description","en":"Rotten matter left by a culled <color=#F2E6BD>plagued crop</color>. Can be used for <color=#F2E6BD>crafting fertilizer</color>.","zh_tw":"鏟除<color=#F2E6BD>染疫作物</color>後留下的腐爛物。可用於<color=#F2E6BD>製作肥料</color>。"}
 {"id":"items.craftingMaterials.mulch.plaguedMulch.Name","en":"Plagued Mulch","zh_tw":"染疫腐殖物"}
-{"id":"items.craftingMaterials.oddities.oddityBannerOfTheLoyalCrusader.Description","en":"A grim keepsake taken from Seline's Keepers. Finley the trader is said to pay well for such oddities.","zh_tw":"從瑟林的看守人身上取下的陰森遺物。據說商人芬利願意高價收購這類奇物。"}
-{"id":"items.craftingMaterials.oddities.oddityBannerOfTheLoyalCrusader.Name","en":"Banner of the Hands","zh_tw":"眾手戰旗"}
 {"id":"items.craftingMaterials.oddities.oddityBowstringOfTheForgottenDaughter.Description","en":"A grim keepsake taken from the Lost Huntress. Finley the trader is said to pay well for such oddities.","zh_tw":"從失落女獵手身上取下的陰森遺物。據說商人芬利願意高價收購這類奇物。"}
 {"id":"items.craftingMaterials.oddities.oddityBowstringOfTheForgottenDaughter.Name","en":"Bowstring of the Huntress","zh_tw":"女獵手之弦"}
-{"id":"items.craftingMaterials.oddities.oddityClawOfTheMaw.Description","en":"A grim keepsake taken from the Drowned Maw. Finley the trader is said to pay well for such oddities.","zh_tw":"從溺亡巨口身上取下的陰森遺物。據說商人芬利願意高價收購這類奇物。"}
-{"id":"items.craftingMaterials.oddities.oddityClawOfTheMaw.Name","en":"Claw of the Bound God","zh_tw":"受縛神明之爪"}
-{"id":"items.craftingMaterials.oddities.oddityEyeOfTheAdversary.Description","en":"A grim keepsake taken from the Outsider. Finley the trader is said to pay well for such oddities.","zh_tw":"從外來者身上取下的陰森遺物。據說商人芬利願意高價收購這類奇物。"}
-{"id":"items.craftingMaterials.oddities.oddityEyeOfTheAdversary.Name","en":"Eye of the Adversary","zh_tw":"宿敵之眼"}
-{"id":"items.craftingMaterials.oddities.oddityHeartOfTheTornDevotee.Description","en":"A grim keepsake taken from the Many. Finley the trader is said to pay well for such oddities.","zh_tw":"從萬千之眾身上取下的陰森遺物。據說商人芬利願意高價收購這類奇物。"}
-{"id":"items.craftingMaterials.oddities.oddityHeartOfTheTornDevotee.Name","en":"Heart of the Sister","zh_tw":"修女之心"}
-{"id":"items.craftingMaterials.oddities.oddityHelmOfTheFallenCrusader.Description","en":"A grim keepsake taken from the Speaker's Champion. Finley the trader is said to pay well for such oddities.","zh_tw":"從代言人的勇士身上取下的陰森遺物。據說商人芬利願意高價收購這類奇物。"}
-{"id":"items.craftingMaterials.oddities.oddityHelmOfTheFallenCrusader.Name","en":"Helm of the Torn Crusader","zh_tw":"裂變十字軍頭盔"}
 {"id":"items.craftingMaterials.oddities.oddityLeftThumbOfTheFallenSoldier.Description","en":"A grim keepsake taken from Warrick the Torn. Finley the trader is said to pay well for such oddities.","zh_tw":"從裂變者沃里克身上取下的陰森遺物。據說商人芬利願意高價收購這類奇物。"}
 {"id":"items.craftingMaterials.oddities.oddityLeftThumbOfTheFallenSoldier.Name","en":"Tooth of the Fallen Soldier","zh_tw":"陣亡士兵之齒"}
 {"id":"items.craftingMaterials.oddities.oddityLiverOfTheWretchedOne.Description","en":"A grim keepsake taken from the Winged Brood. Finley the trader is said to pay well for such oddities.","zh_tw":"從翼翅幼雛身上取下的陰森遺物。據說商人芬利願意高價收購這類奇物。"}
@@ -1230,24 +1219,16 @@
 {"id":"items.questItems.questItem.darakPlagueIchor.Description","en":"A vial of corrupted essence extracted from Falstead Darak. It can be turned in to the Watcher to awaken a Cerim Core.","zh_tw":"一瓶從福斯泰德達拉克身上提取的腐化精華。可交給監視者以喚醒一顆塞里姆核心。"}
 {"id":"items.questItems.questItem.darakPlagueIchor.Flavour","en":"…","zh_tw":"..."}
 {"id":"items.questItems.questItem.darakPlagueIchor.Name","en":"Darak's Plague Ichor","zh_tw":"達拉克的瘟疫靈液"}
-{"id":"items.questItems.questItem.drownedMawPlagueIchor.Description","en":"A vial of corrupted essence extracted from the Drowned Maw. It can be turned in to the Watcher to awaken a Cerim Core.","zh_tw":"一瓶從溺亡巨口身上提取的腐化精華。可交給監視者以喚醒一顆塞里姆核心。"}
 {"id":"items.questItems.questItem.drownedMawPlagueIchor.Flavour","en":"…","zh_tw":"..."}
-{"id":"items.questItems.questItem.drownedMawPlagueIchor.Name","en":"Drowned Maw's Plague Ichor","zh_tw":"溺亡巨口的瘟疫靈液"}
-{"id":"items.questItems.questItem.meatKingPlagueIchor.Description","en":"A vial of corrupted essence extracted from the Many. It can be turned in to the Watcher to awaken a Cerim Core.","zh_tw":"一瓶從萬千之眾身上提取的腐化精華。可交給監視者以喚醒一顆塞里姆核心。"}
 {"id":"items.questItems.questItem.meatKingPlagueIchor.Flavour","en":"It keeps shifting, as if more than one will claims it.","zh_tw":"它不斷湧動變幻，彷彿有不止一個意志在爭奪它。"}
-{"id":"items.questItems.questItem.meatKingPlagueIchor.Name","en":"Ichor of the Many","zh_tw":"萬千之眾的靈液"}
-{"id":"items.questItems.questItem.outsiderPlagueIchor.Description","en":"A vial of corrupted essence extracted from the Outsider. It can be turned in to the Watcher to awaken a Cerim Core.","zh_tw":"一瓶從外來者身上提取的腐化精華。可交給監視者以喚醒一顆塞里姆核心。"}
 {"id":"items.questItems.questItem.outsiderPlagueIchor.Flavour","en":"…","zh_tw":"..."}
-{"id":"items.questItems.questItem.outsiderPlagueIchor.Name","en":"The Outsider's Plague Ichor","zh_tw":"外來者的瘟疫靈液"}
 {"id":"items.questItems.questItem.plagueBearPlagueIchor.Description","en":"A vial of corrupted essence extracted from the Lost Huntress. It can be turned in to the Watcher to awaken a Cerim Core.","zh_tw":"一瓶從失落女獵手身上提取的腐化精華。可交給監視者以喚醒一顆塞里姆核心。"}
 {"id":"items.questItems.questItem.plagueBearPlagueIchor.Flavour","en":"…","zh_tw":"..."}
 {"id":"items.questItems.questItem.plagueBearPlagueIchor.Name","en":"The Huntress's Plague Ichor","zh_tw":"女獵手的瘟疫靈液"}
 {"id":"items.questItems.questItem.rivenTwinsPlagueIchor.Description","en":"A vial of corrupted essence extracted from the Riven Twins. It can be turned in to the Watcher to awaken a Cerim Core.","zh_tw":"一瓶從破碎雙子身上提取的腐化精華。可交給監視者以喚醒一顆塞里姆核心。"}
 {"id":"items.questItems.questItem.rivenTwinsPlagueIchor.Flavour","en":"…","zh_tw":"..."}
 {"id":"items.questItems.questItem.rivenTwinsPlagueIchor.Name","en":"Riven Twins' Plague Ichor","zh_tw":"破碎雙子的瘟疫靈液"}
-{"id":"items.questItems.questItem.speakerLucianPlagueIchor.Description","en":"A vial of corrupted essence extracted from the Speaker's Champion. It can be turned in to the Watcher to awaken a Cerim Core.","zh_tw":"一瓶從代言人的勇士身上提取的腐化精華。可交給監視者以喚醒一顆塞里姆核心。"}
 {"id":"items.questItems.questItem.speakerLucianPlagueIchor.Flavour","en":"…","zh_tw":"..."}
-{"id":"items.questItems.questItem.speakerLucianPlagueIchor.Name","en":"The Champion's Plague Ichor","zh_tw":"勇士的瘟疫靈液"}
 {"id":"items.questItems.questItem.warrickPlagueIchor.Description","en":"A vial of corrupted essence extracted from Warrick the Torn. The Watcher may be able to refine it into something that can strengthen our kind.","zh_tw":"一瓶從裂變者沃里克身上提取的腐化精華。監視者或許能將其提煉為某種強化我族之物。"}
 {"id":"items.questItems.questItem.warrickPlagueIchor.Flavour","en":"…","zh_tw":"..."}
 {"id":"items.questItems.questItem.warrickPlagueIchor.Name","en":"Warrick's Plague Ichor","zh_tw":"沃里克的瘟疫靈液"}
@@ -1414,7 +1395,7 @@
 {"id":"items.runes.fireThrow.Description","en":"Throw your weapon for <style=TraitFire>{0} Fire damage</style>, up to <style=TraitFire>{1} Fire damage</style> against distant enemies. It hits again on the way back.","zh_tw":"投擲武器造成<style=TraitFire>{0}火屬性傷害</style>，對遠處的敵人最高造成<style=TraitFire>{1}火屬性傷害</style>。武器返回時還會再次命中。"}
 {"id":"items.runes.fireUpswing.Description","en":"Deliver a rising strike that deals <style=Fire>Fire</style> damage.","zh_tw":"施展一記上挑攻擊，造成<style=Fire>火屬性</style>傷害。"}
 {"id":"items.runes.fireUpswing.Name","en":"Fire Upswing","zh_tw":"烈焰上挑"}
-{"id":"items.runes.fireWalk.Description","en":"For <style=SimpleNumber>{0}</style> seconds, leave a trail of fire behind you that deals [StatFireDamage]  <style=Fire>Fire</style> damage to enemies inside.","zh_tw":"在<style=Positive>{0}</style>秒內，於身後留下一道火徑，對身處其中的敵人造成[StatFireDamage]<style=Fire>火屬性</style>傷害。"}
+{"id":"items.runes.fireWalk.Description","en":"For <style=SimpleNumber>{0}</style> seconds, leave a trail of fire behind you that deals <style=DamageInstance>20%</style> base <style=Fire>Fire</style> damage [StatFireDamage] to enemies inside every <style=SimpleNumber>1.1</style> seconds.","zh_tw":"在<style=Positive>{0}</style>秒內，於身後留下一道火徑，每<style=Positive>1.1</style>秒對火徑上的敵人造成<style=TraitDamage>20%</style>[StatFireDamage]基礎<style=Fire>火屬性</style>傷害。"}
 {"id":"items.runes.fireWall.Description","en":"Create a wall of fire in front of you for <style=DamageInstance>{2}</style> <style=Fire>Fire</style> damage [StatFireDamage]  to enemies that touch it.","zh_tw":"在身前製造一道火牆，對觸碰火牆的敵人造成<style=TraitDamage>{2}</style>[StatFireDamage]<style=Fire>火屬性</style>傷害。"}
 {"id":"items.runes.fireWave.Description","en":"Fire <style=SimpleNumber>5</style> fireballs in a fan for <style=DamageInstance>200%</style> <style=Fire>Fire</style> damage [StatFireDamage]  each. Charge them to deal up to <style=DamageInstance>250%</style> each.","zh_tw":"呈扇形發射<style=Positive>5</style>顆火球，每顆造成<style=TraitDamage>200%</style>[StatFireDamage]<style=Fire>火屬性</style>傷害。蓄力後每顆最多可造成<style=TraitDamage>250%</style>傷害。"}
 {"id":"items.runes.fireWhirl.Description","en":"Spin in a prolonged whirlwind, hitting enemies around you {2} times for <style=TraitFire>{1} Fire damage</style> each.","zh_tw":"持續旋轉形成旋風，命中周圍敵人<style=Positive>{2}</style>次，每次造成<style=TraitFire>{1}火屬性傷害</style>。"}
@@ -1443,7 +1424,7 @@
 {"id":"items.runes.frostStep.Description","en":"Dodge, then release a stream of frost that rapidly hits every enemy in its path for <style=DamageInstance>60%</style> <style=Ice>Ice</style> damage [StatColdDamage]  per hit.","zh_tw":"閃避，隨後釋放一道寒霜湧流，快速命中路徑上的每個敵人，每次命中造成<style=TraitDamage>60%</style>[StatColdDamage]<style=Ice>冰屬性</style>傷害。"}
 {"id":"items.runes.frostStream.Description","en":"Hold to channel a stream of frost that rapidly hits every enemy in its path for <style=DamageInstance>50%</style> <style=Ice>Ice</style> damage [StatColdDamage]  per hit.","zh_tw":"按住以引導一道寒霜湧流，快速命中路徑上的每個敵人，每次命中造成<style=TraitDamage>50%</style>[StatColdDamage]<style=Ice>冰屬性</style>傷害。"}
 {"id":"items.runes.glacialSpike.Description","en":"Aim at a spot, then leap up and slam down on it for <style=TraitIce>{2} Ice damage</style> to enemies around the impact.","zh_tw":"瞄準一處位置，隨後躍起並重砸而下，對落點周圍的敵人造成<style=TraitIce>{2}冰屬性傷害</style>。"}
-{"id":"items.runes.glideburst.Description","en":"Glide forward in a low, controlled slide, loosing three rapid arrows mid-motion to pressure and punish foes in your path.","zh_tw":"壓低身姿，以可控的滑行向前掠進，在移動途中迅速射出三支箭矢，對路徑上的敵人施壓並予以懲罰。"}
+{"id":"items.runes.glideburst.Description","en":"Glide forward in a low, controlled slide, loosing 3 rapid arrows mid-motion for <style=TraitDamage>{1} damage</style> each to pressure and punish foes in your path.","zh_tw":"壓低身姿平穩向前滑行，途中迅速射出<style=Positive>3</style>支箭矢，每支造成<style=TraitDamage>{1}傷害</style>，壓制並重創沿途的敵人。"}
 {"id":"items.runes.groundExplosion.Description","en":"<style=Negative>Requires a kill in the last {0} seconds.</style>\n\nSlam the ground for <style=Positive>250%</style> weapon damage around you.","zh_tw":"<style=Negative>需要在過去{0}秒內完成一次擊殺。</style>\n\n猛擊地面，對周圍造成<style=Positive>250%</style>武器傷害。"}
 {"id":"items.runes.groundExplosion.Name","en":"Ground Explosion","zh_tw":"大地爆破"}
 {"id":"items.runes.groundSlam.Description","en":"Sweep, then leap and slam down. Each of the {2} hits deals <style=TraitDamage>{1} damage</style>.","zh_tw":"先橫掃，隨後躍起並重砸而下。這<style=Positive>{2}</style>次命中每次造成<style=TraitDamage>{1}傷害</style>。"}
@@ -1521,7 +1502,7 @@
 {"id":"items.runes.lightningArrow.Description","en":"Shoot an arrow for <style=TraitLightning>{2} Lightning damage</style>.","zh_tw":"射出一支箭矢，造成<style=TraitLightning>{2}電屬性傷害</style>。"}
 {"id":"items.runes.lightningAssault.Description","en":"Dash to an enemy and strike for <style=TraitLightning>{2} Lightning damage</style>.","zh_tw":"疾衝至一名敵人身前並發動打擊，造成<style=TraitLightning>{2}電屬性傷害</style>。"}
 {"id":"items.runes.lightningBarrage.Description","en":"Dash into your enemies and strike <style=SimpleNumber>{11}</style> times, the first for <style=DamageInstance>{5}</style> <style=Lightning>Lightning</style> damage [StatLightningDamage]. Then fire a bolt of lightning for <style=DamageInstance>{8}</style>.","zh_tw":"衝入敵群，連擊<style=Positive>{11}</style>次，首次造成<style=TraitDamage>{5}</style>[StatLightningDamage]<style=Lightning>電屬性</style>傷害。隨後發射一道閃電矢，造成<style=TraitDamage>{8}</style>傷害。"}
-{"id":"items.runes.lightningBlast.Description","en":"Create a burst of lightning under your target for <style=DamageInstance>{2}</style> <style=Lightning>Lightning</style> damage [StatLightningDamage].","zh_tw":"在目標腳下引爆一道閃電，造成<style=TraitDamage>{2}</style>[StatLightningDamage]<style=Lightning>電屬性</style>傷害。"}
+{"id":"items.runes.lightningBlast.Description","en":"Create a burst of lightning under your target for <style=DamageInstance>{2}</style> <style=Lightning>Lightning</style> damage [StatLightningDamage].\nIts [StatFocusCost]  <style=TraitStat>Focus Cost</style> is reduced to 25 after you use 3 <style=TraitAction>Skills</style>.","zh_tw":"在目標腳下引爆一道閃電，造成<style=TraitDamage>{2}</style>[StatLightningDamage]<style=Lightning>電屬性</style>傷害。\n使用<style=Positive>3</style>次<style=TraitAction>技能</style>後，其[StatFocusCost]<style=TraitStat>專注消耗</style>降至<style=Positive>25</style>。"}
 {"id":"items.runes.lightningBolt.Description","en":"Call down a bolt of lightning on your target for <style=DamageInstance>{2}</style> <style=Lightning>Lightning</style> damage [StatLightningDamage].","zh_tw":"召喚一道落雷劈向目標，造成<style=TraitDamage>{2}</style>[StatLightningDamage]<style=Lightning>電屬性</style>傷害。"}
 {"id":"items.runes.lightningCrush.Description","en":"Strike in a heavy sweep for <style=TraitLightning>{2} Lightning damage</style>.","zh_tw":"以一記沉重的橫掃發動攻擊，造成<style=TraitLightning>{2}電屬性傷害</style>。"}
 {"id":"items.runes.lightningCrush.Name","en":"Lightning Crush","zh_tw":"閃電碎擊"}
@@ -1563,7 +1544,7 @@
 {"id":"items.runes.monkDragonflyKick.Name","en":"Dragonfly Kick","zh_tw":"蜻蜓飛踢"}
 {"id":"items.runes.monkFallingSky.Description","en":"Throw a rising uppercut for <style=TraitDamage>{2} damage</style>, then crash down with your fist, sending out a shockwave for <style=TraitDamage>300% damage</style> to <style=Heavy>Nearby</style> enemies.\nIts [StatFocusCost]  <style=TraitStat>Focus Cost</style> is reduced to 100 after you use a <style=TraitAction>Spell</style> with a [StatFocusCost]  <style=TraitStat>Focus Cost</style> of 100 or more.","zh_tw":"打出一記上勾拳，造成<style=TraitDamage>{2}傷害</style>，隨後揮拳砸落，釋放衝擊波，對<style=Heavy>附近</style>的敵人造成<style=TraitDamage>300%傷害</style>。\n在你使用一次[StatFocusCost]<style=TraitStat>專注消耗</style>不低於<style=Positive>100</style>的<style=TraitAction>法術</style>後，其[StatFocusCost]<style=TraitStat>專注消耗</style>降低至<style=Positive>100</style>。"}
 {"id":"items.runes.monkFallingSky.Name","en":"Falling Sky","zh_tw":"天幕墜落"}
-{"id":"items.runes.monkStormOfBlows.Description","en":"Unleash <style=SimpleNumber>14</style> rapid punches for <style=DamageInstance>50%</style> damage [StatDamage]  each, then lunge back in for <style=DamageInstance>200%</style> and hammer the ground, sending a shockwave forward for <style=DamageInstance>300%</style>.\nAfter you use a <style=SimpleNumber>100</style> Focus [StatFocus]  <style=TraitTerm>Spell</style>, its cost drops to <style=SimpleNumber>100</style> Focus [StatFocus].","zh_tw":"打出<style=Positive>14</style>記急速拳擊，每記造成<style=TraitDamage>50%</style>[StatDamage]傷害，隨後再次突進造成<style=TraitDamage>200%</style>，並錘擊地面，向前釋放衝擊波造成<style=TraitDamage>300%</style>。\n在你使用一次消耗<style=Positive>100</style>[StatFocus]專注的<style=TraitTerm>法術</style>後，其消耗降至<style=Positive>100</style>[StatFocus]專注。"}
+{"id":"items.runes.monkStormOfBlows.Description","en":"Unleash <style=SimpleNumber>14</style> rapid punches for <style=DamageInstance>50%</style> damage [StatDamage]  each, then lunge back in for <style=DamageInstance>200%</style> and hammer the ground, sending a shockwave forward for <style=DamageInstance>300%</style>.\nAfter you use a <style=SimpleNumber>100</style> Focus [StatFocus]  <style=TraitTerm>Spell</style>, its cost drops to <style=SimpleNumber>100</style> Focus [StatFocus]  for <style=SimpleNumber>15</style> seconds.","zh_tw":"打出<style=Positive>14</style>記急速拳擊，每記造成<style=TraitDamage>50%</style>[StatDamage]傷害，隨後再次突進造成<style=TraitDamage>200%</style>，並錘擊地面，向前釋放衝擊波造成<style=TraitDamage>300%</style>。\n在你使用一次消耗<style=Positive>100</style>[StatFocus]專注的<style=TraitTerm>法術</style>後，此招消耗降至<style=Positive>100</style>[StatFocus]專注，持續<style=Positive>15</style>秒。"}
 {"id":"items.runes.monkStormOfBlows.Name","en":"Storm of Blows","zh_tw":"拳雨風暴"}
 {"id":"items.runes.monkThousandFists.Description","en":"Drive forward through {3} rapid strikes for <style=TraitDamage>{2} damage</style> each.","zh_tw":"向前突進並打出<style=Positive>{3}</style>次急速打擊，每次造成<style=TraitDamage>{2}傷害</style>。"}
 {"id":"items.runes.monkThousandFists.Name","en":"Thousand Fists","zh_tw":"千拳"}
@@ -1598,7 +1579,7 @@
 {"id":"items.runes.plagueBarrage.Description","en":"Charge forward and fire <style=SimpleNumber>5</style> plague bolts at <style=TraitCondition>Nearby</style> enemies for <style=DamageInstance>{2}</style> <style=Plague>Plague</style> damage [StatPlagueDamage]  each.","zh_tw":"向前衝鋒，向<style=TraitCondition>附近</style>的敵人發射<style=Positive>5</style>枚瘟疫彈，每枚造成<style=TraitDamage>{2}</style>[StatPlagueDamage]<style=Plague>瘟疫屬性</style>傷害。"}
 {"id":"items.runes.plagueBreath.Description","en":"Throw a ball of plague for <style=DamageInstance>100%</style> <style=Plague>Plague</style> damage [StatPlagueDamage]. Charge it to deal up to <style=DamageInstance>220%</style>. Counts as a <style=TraitTerm>Charged Attack</style>.","zh_tw":"投擲一枚瘟疫球，造成<style=TraitDamage>100%</style>[StatPlagueDamage]<style=Plague>瘟疫屬性</style>傷害。蓄力後最多可造成<style=TraitDamage>220%</style>傷害。視為<style=TraitTerm>蓄力攻擊</style>。"}
 {"id":"items.runes.plagueBurst.Description","en":"Fire <style=SimpleNumber>4</style> plague bolts that explode on hit for <style=DamageInstance>230%</style> <style=Plague>Plague</style> damage [StatPlagueDamage]  each.","zh_tw":"發射<style=Positive>4</style>枚瘟疫彈，命中時爆炸，每枚造成<style=TraitDamage>230%</style>[StatPlagueDamage]<style=Plague>瘟疫屬性</style>傷害。"}
-{"id":"items.runes.plagueColumn.Description","en":"Raise <style=SimpleNumber>3</style> plague columns that fire at <style=TraitCondition>Nearby</style> enemies for <style=DamageInstance>80%</style> <style=Plague>Plague</style> damage [StatPlagueDamage]  per bolt.","zh_tw":"升起<style=Positive>3</style>根瘟疫之柱，向<style=TraitCondition>附近</style>的敵人射擊，每發造成<style=TraitDamage>80%</style>[StatPlagueDamage]<style=Plague>瘟疫屬性</style>傷害。"}
+{"id":"items.runes.plagueColumn.Description","en":"Raise <style=SimpleNumber>3</style> plague columns that fire at <style=TraitCondition>Nearby</style> enemies for <style=DamageInstance>80%</style> base <style=Plague>Plague</style> damage [StatPlagueDamage]  per bolt.","zh_tw":"升起<style=Positive>3</style>根瘟疫之柱，向<style=TraitCondition>附近</style>的敵人射擊，每發造成<style=TraitDamage>80%</style>[StatPlagueDamage]基礎<style=Plague>瘟疫屬性</style>傷害。"}
 {"id":"items.runes.plagueCrush.Description","en":"Strike in a heavy sweep for <style=TraitPlague>{2} Plague damage</style>.","zh_tw":"施展沉重的橫掃打擊，造成<style=TraitPlague>{2}瘟疫屬性傷害</style>。"}
 {"id":"items.runes.plagueDart.Description","en":"Throw a dart of plague for <style=DamageInstance>{4}</style> <style=Plague>Plague</style> damage [StatPlagueDamage]. Counts as a <style=TraitTerm>Basic Attack</style>.","zh_tw":"投擲一枚瘟疫飛鏢，造成<style=TraitDamage>{4}</style>[StatPlagueDamage]<style=Plague>瘟疫屬性</style>傷害。視為<style=TraitTerm>基本攻擊</style>。"}
 {"id":"items.runes.plagueDash.Description","en":"Dash forward and strike for <style=TraitPlague>{2} Plague damage</style>.","zh_tw":"向前疾衝並發動打擊，造成<style=TraitPlague>{2}瘟疫屬性傷害</style>。"}
@@ -1675,7 +1656,7 @@
 {"id":"items.runes.sentinelBlightShade.Name","en":"Blight Shade","zh_tw":"疫病之影"}
 {"id":"items.runes.sentinelBlightShadeEcho.Description","en":"Strike {8} times for <style=TraitPlague>{2} Plague damage</style> each, joined by 2 spirit weapons for <style=TraitPlague>30% Plague damage</style> each. While striking, [StatLifesteal]  <style=TraitStat>Lifesteal</style> is increased by {5}.","zh_tw":"攻擊<style=Positive>{8}</style>次，每次造成<style=TraitPlague>{2}瘟疫屬性傷害</style>，並有<style=Positive>2</style>把靈魂武器協同攻擊，每把造成<style=TraitPlague>30%瘟疫屬性傷害</style>。攻擊期間，[StatLifesteal]<style=TraitStat>生命值吸取</style>提高<style=Positive>{5}</style>。"}
 {"id":"items.runes.sentinelBlightShadeEcho.Name","en":"Blight Shade","zh_tw":"疫病之影"}
-{"id":"items.runes.sentinelCitadel.Description","en":"Slam for <style=DamageInstance>140%</style> damage [StatDamage]  and raise a large <style=Heavy>Fortress</style> for <style=SimpleNumber>6</style> seconds.\nEnemies inside take <style=DamageInstance>20%</style> damage [StatDamage]  every second. You and allies inside gain <style=SimpleNumber>1</style> <style=Heavy>Spirit Blade</style> every second. Raising another <style=Heavy>Fortress</style> extends it.","zh_tw":"猛砸地面，造成<style=TraitDamage>140%</style>[StatDamage]傷害，並升起一座大型<style=Heavy>堡壘</style>，持續<style=Positive>6</style>秒。\n堡壘內的敵人每秒受到<style=TraitDamage>20%</style>[StatDamage]傷害。你和堡壘內的友方每秒獲得<style=Positive>1</style>把<style=Heavy>靈魂之刃</style>。再次升起<style=Heavy>堡壘</style>會延長其持續時間。"}
+{"id":"items.runes.sentinelCitadel.Description","en":"Slam for <style=DamageInstance>140%</style> damage [StatDamage]  and raise a large <style=Heavy>Fortress</style> for <style=SimpleNumber>6</style> seconds.\nEnemies inside take <style=DamageInstance>20%</style> base damage [StatDamage]  every second. You and allies inside gain <style=SimpleNumber>1</style> <style=Heavy>Spirit Blade</style> every second. Raising another <style=Heavy>Fortress</style> extends it.","zh_tw":"猛砸地面，造成<style=TraitDamage>140%</style>[StatDamage]傷害，並升起一座大型<style=Heavy>堡壘</style>，持續<style=Positive>6</style>秒。\n堡壘內的敵人每秒受到<style=TraitDamage>20%</style>[StatDamage]基礎傷害。你與友軍在堡壘內時，每秒各獲得<style=Positive>1</style>把<style=Heavy>靈魂之刃</style>。再次升起<style=Heavy>堡壘</style>會延長其持續時間。"}
 {"id":"items.runes.sentinelCitadel.Name","en":"Citadel","zh_tw":"要塞"}
 {"id":"items.runes.sentinelCitadelEcho.Description","en":"Slam the ground for <style=TraitDamage>140% damage</style> to enemies within 5 units and raise a <style=Heavy>Fortress</style> for {5} seconds.\nGain 1 <style=Heavy>Spirit Blade</style> every {6} seconds for {5} seconds.","zh_tw":"猛砸地面，對<style=Positive>5</style>單位範圍內的敵人造成<style=TraitDamage>140%傷害</style>，並升起一座<style=Heavy>堡壘</style>，持續<style=Positive>{5}</style>秒。\n在<style=Positive>{5}</style>秒內，每<style=Positive>{6}</style>秒獲得<style=Positive>1</style>把<style=Heavy>靈魂之刃</style>。"}
 {"id":"items.runes.sentinelCitadelEcho.Name","en":"Citadel","zh_tw":"要塞"}
@@ -1725,7 +1706,7 @@
 {"id":"items.runes.spinStrike.Description","en":"Spin <style=SimpleNumber>{3}</style> times for <style=DamageInstance>{2}</style> <style=Fire>Fire</style> damage [StatFireDamage]  each to enemies around you.","zh_tw":"旋轉<style=Positive>{3}</style>次，每次對周圍敵人造成<style=TraitDamage>{2}</style>[StatFireDamage]<style=Fire>火屬性</style>傷害。"}
 {"id":"items.runes.spiralCrash.Description","en":"Step forward and spin, then strike for <style=TraitDamage>{2} damage</style>, knocking down enemies hit.","zh_tw":"向前踏步旋轉，隨後發動打擊，造成<style=TraitDamage>{2}傷害</style>，並擊倒命中的敵人。"}
 {"id":"items.runes.stamina.Description","en":"Tap into a wellspring of energy, increasing your Stamina and enabling you to perform more actions for <style=SimpleNumber>{0}</style> seconds.","zh_tw":"汲取能量源泉以提升體力，使你能夠做出更多行動，持續<style=Positive>{0}</style>秒。"}
-{"id":"items.runes.static.Description","en":"For {0} seconds, strike an enemy within 15 units every 2.5 seconds for <style=TraitLightning>{2} Lightning damage</style>.","zh_tw":"持續<style=Positive>{0}</style>秒，每<style=Positive>2.5</style>秒對<style=Positive>15</style>個單位內的一名敵人造成<style=TraitLightning>{2}電屬性傷害</style>。"}
+{"id":"items.runes.static.Description","en":"For {0} seconds, strike an enemy within 15 units every 2.5 seconds for <style=TraitLightning>{2} base Lightning damage</style>.","zh_tw":"持續<style=Positive>{0}</style>秒，每<style=Positive>2.5</style>秒對<style=Positive>15</style>單位範圍內的一名敵人造成<style=TraitLightning>{2}基礎電屬性傷害</style>。"}
 {"id":"items.runes.stormLunge.Name","en":"Storm Lunge","zh_tw":"風暴突刺"}
 {"id":"items.runes.stormbringerLightningBolt.Description","en":"Charge, then call down a bolt of lightning where you aim for <style=TraitLightning>{2} Lightning damage</style>.\nIts [StatFocusCost]  <style=TraitStat>Focus Cost</style> is reduced to 100 after you use a <style=TraitAction>Spell</style> with a [StatFocusCost]  <style=TraitStat>Focus Cost</style> of 100 or more.","zh_tw":"蓄力後在你瞄準的位置召下一道閃電，造成<style=TraitLightning>{2}電屬性傷害</style>。\n在你使用一次[StatFocusCost]<style=TraitStat>專注消耗</style>不低於<style=Positive>100</style>的<style=TraitAction>法術</style>後，其[StatFocusCost]<style=TraitStat>專注消耗</style>降低至<style=Positive>100</style>。"}
 {"id":"items.runes.stormbringerLightningBolt.Name","en":"Lightning Bolt","zh_tw":"雷霆霹靂"}
@@ -1897,7 +1878,7 @@
 {"id":"npcOrisonHaleyBGREndInteraction1_Line0","en":"Cerim. What news do you bring from Jorah and the westerly wind?","zh_tw":"塞里姆。<%g 你 | 妳 %>從約拉與西風那邊帶來了什麼消息？"}
 {"id":"npcWilmotTheStreetSweeperWilmotPoisoningLine1","en":"Ah... this drink tastes off. What... what did you...?","zh_tw":"呃...這杯東西味道不對勁。<%g 你 | 妳 %>...<%g 你 | 妳 %>下了什麼...？"}
 {"id":"npcXavierTheBrokeRichManXavierShakeDownLine1","en":"Alright, alright! Take it! Here's the payment... just don't hurt me!","zh_tw":"好好好，拿去！錢都在這裡... 別傷著我就行！"}
-{"id":"plaguePocketBomb_Description","en":"Throw an aimed bomb that explodes for [StatPlagueDamage]  <style=Plague>Plague</style> damage. Counts as a <style=TraitTerm>Bomb</style>.","zh_tw":"瞄準後投出一枚炸彈，爆炸後造成[StatPlagueDamage]<style=Plague>瘟疫</style>傷害。視為<style=TraitTerm>炸彈</style>。"}
+{"id":"plaguePocketBomb_Description","en":"Throw an aimed bomb that explodes for <style=DamageInstance>{0}</style> base <style=Plague>Plague</style> damage [StatPlagueDamage]. Counts as a <style=TraitTerm>Bomb</style>.","zh_tw":"瞄準後投出一枚炸彈，爆炸時造成<style=DamageInstance>{0}</style>基礎<style=Plague>瘟疫</style>傷害[StatPlagueDamage]。視為<style=TraitTerm>炸彈</style>。"}
 {"id":"plaguePocketBomb_Name","en":"Plague Pocket Bomb","zh_tw":"瘟疫口袋炸彈"}
 {"id":"quests.faithAndFlame.JournalEntry01","en":"We've received an urgent letter from Roan asking us to come to the rookery at once.","zh_tw":"我們收到羅恩的加急信件，信中催促我們立刻前往貧民塔。"}
 {"id":"quests.faithAndFlame.JournalEntry08","en":"We fought through the creatures at the Gate but the plague will be flooding all over Sacra now. We should venture through the mountain to see if the Madrigal survived.","zh_tw":"我們殺出山脈大門處的怪物重圍，但瘟疫此刻正席捲整個聖禮島。我們應該穿越群山，去看看牧歌主教是否還活著。"}
@@ -2004,10 +1985,10 @@
 {"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitFletchyRescueCooldown.Name","en":"Guardian Wing Cooldown","zh_tw":"守護之翼冷卻"}
 {"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitFlinch.Description","en":"<style=Highlight>Perfect Dodges</style> grant <style=Heavy>{1}</style>.","zh_tw":"<style=Highlight>完美閃避</style>獲得<style=Heavy>{1}</style>。"}
 {"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitHitAndRun.Description","en":"Hitting an enemy within <style=Positive>3</style> seconds after any <style=Highlight>Dodge</style> grants <style=Positive>{2}</style> <style=Heavy>{0}</style>, once per <style=Highlight>Dodge</style>.","zh_tw":"在任意<style=Highlight>閃避</style>後的<style=Positive>3</style>秒內命中敵人，獲得<style=Positive>{2}</style>層<style=Heavy>{0}</style>，每次<style=Highlight>閃避</style>限觸發一次。"}
-{"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitKeepDistance.Description","en":"While no enemy is <style=Heavy>Nearby</style>, <style=TraitAction>Ranged Attack hits</style> grant 2 <style=Heavy>Kinship</style> and <style=TraitAction>Aimed Action hits</style> grant 8.","zh_tw":"<style=Heavy>附近</style>沒有敵人時，<style=TraitAction>遠程攻擊命中</style>獲得<style=Positive>2</style>點<style=Heavy>羈絆</style>，<style=TraitAction>瞄準動作命中</style>獲得<style=Positive>8</style>點。"}
+{"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitKeepDistance.Description","en":"<style=TraitAction>Ranged Attack hits</style> grant 2 <style=Heavy>Kinship</style>. While no enemy is <style=Heavy>Nearby</style>, <style=TraitAction>Ranged Spell hits</style> and <style=TraitAction>Aimed Action hits</style> grant 8.","zh_tw":"<style=TraitAction>遠程攻擊命中</style>時獲得<style=Positive>2</style>點<style=Heavy>羈絆</style>。<style=Heavy>附近</style>沒有敵人時，<style=TraitAction>遠程法術命中</style>或<style=TraitAction>瞄準動作命中</style>皆可獲得<style=Positive>8</style>點。"}
 {"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitKeepDistance.Name","en":"Keep Distance","zh_tw":"保持距離"}
 {"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitKinship.Description","en":"<style=TraitAction>Basic Attack hits</style> grant 1 <style=Heavy>Kinship</style>.\n<style=TraitAction>Charged Attack hits</style> grant 2 <style=Heavy>Kinship</style>.","zh_tw":"<style=TraitAction>基本攻擊命中</style>時獲得<style=Positive>1</style>層<style=Heavy>羈絆</style>。\n<style=TraitAction>蓄力攻擊命中</style>時獲得<style=Positive>2</style>層<style=Heavy>羈絆</style>。"}
-{"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitLightStep.Description","en":"After a <style=TraitAction>Ranged Attack</style>, your next <style=TraitAction>Dodge</style> becomes a <style=Heavy>Quickstep</style>.","zh_tw":"進行<style=TraitAction>遠程攻擊</style>後，你的下一次<style=TraitAction>閃避</style>變為<style=Heavy>疾步</style>。"}
+{"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitLightStep.Description","en":"After a <style=TraitAction>Ranged Attack hit</style>, your next <style=TraitAction>Dodge</style> becomes a <style=Heavy>Quickstep</style>.","zh_tw":"<style=TraitAction>遠程攻擊命中</style>後，你的下一次<style=TraitAction>閃避</style>變為<style=Heavy>疾步</style>。"}
 {"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitQuickNock.Description","en":"<style=Highlight>Charged Attacks</style> draw <style=Positive>{0}</style> faster. <style=Highlight>Charged Attack</style> hits grant <style=Positive>2</style> <style=Heavy>{1}</style>.","zh_tw":"<style=Highlight>蓄力攻擊</style>的拉弓速度提高<style=Positive>{0}</style>。<style=Highlight>蓄力攻擊</style>命中獲得<style=Positive>2</style>層<style=Heavy>{1}</style>。"}
 {"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitRazorRain.Description","en":"<style=TraitAction>Ranged Attack hits</style> grant {0} <style=Heavy>{2}</style>.\n<style=TraitAction>Spell hits</style> spend all <style=Heavy>{2}</style> to rain feathers on the target, dealing <style=TraitDamage>50% damage</style> for every 4 stacks spent.","zh_tw":"<style=TraitAction>遠程攻擊命中</style>時獲得<style=Positive>{0}</style>層<style=Heavy>{2}</style>。\n<style=TraitAction>法術命中</style>時消耗所有<style=Heavy>{2}</style>，向目標降下羽雨，每消耗<style=Positive>4</style>層造成<style=TraitDamage>50%傷害</style>。"}
 {"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitRelentlessHunt.Description","en":"Every 5 <style=TraitAction>Ranged Attack hits</style> grant <style=Heavy>Fervor</style>.","zh_tw":"每<style=Positive>5</style>次<style=TraitAction>遠程攻擊命中</style>獲得<style=Heavy>狂熱</style>。"}
@@ -2317,7 +2298,7 @@
 {"id":"statusEffects.classes.crusader.reworkKit.crusaderReworkTraitMartyrsAnswer.Name","en":"Martyr's Answer","zh_tw":"殉道者的回應"}
 {"id":"statusEffects.classes.crusader.reworkKit.crusaderReworkTraitPenitentsBreath.Description","en":"<style=TraitAction>Staggering</style> an enemy restores 50% of your [StatMaxStamina]  <style=TraitStat>Max Stamina</style>. This can go above your <style=TraitStat>Max Stamina</style>.","zh_tw":"將敵人<style=TraitAction>擊暈</style>時恢復你[StatMaxStamina]<style=TraitStat>最大體力</style>的<style=Positive>50%</style>。此效果可超出你的<style=TraitStat>最大體力</style>。"}
 {"id":"statusEffects.classes.crusader.reworkKit.crusaderReworkTraitPenitentsBreath.Name","en":"Penitent's Breath","zh_tw":"懺悔者之息"}
-{"id":"statusEffects.classes.crusader.reworkKit.crusaderReworkTraitPurgeTheWicked.Description","en":"<style=TraitAction>Hits</style> against enemies with at least 75% [StatStaggerDamage]  <style=TraitStat>Poise Damage</style> Stagger them.\n<style=TraitAction>Staggering</style> an enemy creates <style=Heavy>Struck Earth</style> for 2 seconds.","zh_tw":"<style=TraitAction>命中</style>已累積至少<style=Positive>75%</style>[StatStaggerDamage]<style=TraitStat>韌性傷害</style>的敵人時將其擊暈。\n將敵人<style=TraitAction>擊暈</style>時生成<style=Heavy>雷擊之地</style>，持續<style=Positive>2</style>秒。"}
+{"id":"statusEffects.classes.crusader.reworkKit.crusaderReworkTraitPurgeTheWicked.Description","en":"[StatStaggerDamage]  <style=TraitStat>Poise Damage</style> is increased by 20%.\n<style=TraitAction>Staggering</style> an enemy creates <style=Heavy>Struck Earth</style> for 2 seconds.","zh_tw":"[StatStaggerDamage]<style=TraitStat>韌性傷害</style>提高<style=Positive>20%</style>。\n將敵人<style=TraitAction>擊暈</style>時生成<style=Heavy>雷擊之地</style>，持續<style=Positive>2</style>秒。"}
 {"id":"statusEffects.classes.crusader.reworkKit.crusaderReworkTraitPurgeTheWicked.Name","en":"Purge the Wicked","zh_tw":"淨化邪惡"}
 {"id":"statusEffects.classes.crusader.reworkKit.crusaderReworkTraitSmitingGround.Description","en":"<style=Heavy>Struck Earth</style> is larger and deals <style=TraitLightning>150% Lightning damage</style> to enemies inside every second, but lasts half as long.","zh_tw":"<style=Heavy>雷擊之地</style>範圍更大，每秒對範圍內的敵人造成<style=TraitLightning>150%電屬性傷害</style>，但持續時間減半。"}
 {"id":"statusEffects.classes.crusader.reworkKit.crusaderReworkTraitSmitingGround.Name","en":"Smiting Ground","zh_tw":"懲戒之地"}
@@ -2435,7 +2416,7 @@
 {"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitSlipstreamReversal.Description","en":"While in combat with no enemy <style=Heavy>Nearby</style>, gain {4} <style=Heavy>{2}</style> every {0} seconds. <style=TraitAction>Basic Attacks</style> spend 3 <style=Heavy>{2}</style> to grant <style=Heavy>{1}</style>.","zh_tw":"處於戰鬥中且<style=Heavy>附近</style>沒有敵人時，每<style=Positive>{0}</style>秒獲得<style=Positive>{4}</style>層<style=Heavy>{2}</style>。<style=TraitAction>基本攻擊</style>消耗<style=Positive>3</style>層<style=Heavy>{2}</style>以獲得<style=Heavy>{1}</style>。"}
 {"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitSpearsReach.Description","en":"<style=TraitAction>Rune Attack hits</style> from 6 units away and <style=TraitAction>Aimed Action hits</style> grant <style=Heavy>{0}</style>.","zh_tw":"距離<style=Positive>6</style>個單位以上的<style=TraitAction>符文攻擊命中</style>和<style=TraitAction>瞄準動作命中</style>會賦予<style=Heavy>{0}</style>。"}
 {"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitStudiedKill.Description","en":"After 2 seconds with no enemy <style=Heavy>Nearby</style>, <style=TraitAction>Aimed Actions</style> have [StatDamage]  <style=TraitStat>Damage</style> increased by 15% and [StatFocusCost]  <style=TraitStat>Focus Cost</style> reduced by 10%.\n<style=Heavy>Stormlances</style> count as <style=TraitAction>Aimed Actions</style>, but don't create new <style=Heavy>Stormlances</style>.","zh_tw":"<style=Heavy>附近</style>沒有敵人持續<style=Positive>2</style>秒後，<style=TraitAction>瞄準動作</style>的[StatDamage]<style=TraitStat>傷害</style>提高<style=Positive>15%</style>，[StatFocusCost]<style=TraitStat>專注消耗</style>降低<style=Positive>10%</style>。\n<style=Heavy>風暴之矛</style>視為<style=TraitAction>瞄準動作</style>，但不會生成新的<style=Heavy>風暴之矛</style>。"}
-{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitTailwind.Description","en":"<style=TraitAction>Rune Attacks</style> grant {2} <style=Heavy>{1}</style>. Your other actions have [StatStaminaCost]  <style=TraitStat>Stamina Cost</style> reduced by 2% per stack.\n<style=TraitAction>Being hit</style> removes 3 <style=Heavy>{1}</style>.","zh_tw":"<style=TraitAction>符文攻擊</style>獲得<style=Positive>{2}</style>層<style=Heavy>{1}</style>。每層使你的其他行動[StatStaminaCost]<style=TraitStat>體力消耗</style>降低<style=Positive>2%</style>。\n<style=TraitAction>被擊中</style>會移除<style=Positive>3</style>層<style=Heavy>{1}</style>。"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitTailwind.Description","en":"<style=TraitAction>Spells</style> grant {2} <style=Heavy>{1}</style>. Your other actions have [StatStaminaCost]  <style=TraitStat>Stamina Cost</style> reduced by 2% per stack.\n<style=TraitAction>Being hit</style> removes 3 <style=Heavy>{1}</style>.","zh_tw":"施放<style=TraitAction>法術</style>時獲得<style=Positive>{2}</style>層<style=Heavy>{1}</style>。每層使你其他行動的[StatStaminaCost]<style=TraitStat>體力消耗</style>降低<style=Positive>2%</style>。\n<style=TraitAction>被擊中</style>會移除<style=Positive>3</style>層<style=Heavy>{1}</style>。"}
 {"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitWindstep.Description","en":"<style=TraitAction>Perfect Dodges</style> grant {1} <style=Heavy>{0}</style>.","zh_tw":"<style=TraitAction>完美閃避</style>獲得<style=Positive>{1}</style>層<style=Heavy>{0}</style>。"}
 {"id":"statusEffects.classes.dragoon.traits.aerialMark.Description","en":"<style=Highlight>Aimed Actions</style> and <style=Highlight>Plunge Attacks</style> apply <style=Highlight>Mark</style>.","zh_tw":"<style=Highlight>瞄準動作</style>和<style=Highlight>下落攻擊</style>會施加<style=Highlight>印記</style>。"}
 {"id":"statusEffects.classes.dragoon.traits.aerialMark.Name","en":"Aerial Mark","zh_tw":"空襲印記"}
@@ -2667,7 +2648,7 @@
 {"id":"statusEffects.classes.harbinger.soulKit.harbingerSoulTraitDeathwatch.Name","en":"Deathwatch","zh_tw":"死亡守望"}
 {"id":"statusEffects.classes.harbinger.soulKit.harbingerSoulTraitFeedItWithMyOwnFlesh.Description","en":"<style=Heavy>Pestilence</style> has [StatDamage]  <style=TraitStat>Damage</style> increased by 50%. While an enemy is <style=Heavy>Nearby</style>, <style=Heavy>Pestilence</style> never fades, but drains <style=TraitLoss>1%</style> of your [StatMaxHealth]  <style=TraitStat>Max Health</style> every second. This cannot kill you.","zh_tw":"<style=Heavy>瘟疫</style>的[StatDamage]<style=TraitStat>傷害</style>提高<style=Positive>50%</style>。<style=Heavy>附近</style>有敵人時，<style=Heavy>瘟疫</style>不會消退，但每秒會流失你<style=TraitLoss>1%</style>的[StatMaxHealth]<style=TraitStat>最大生命值</style>。此效果無法致你死亡。"}
 {"id":"statusEffects.classes.harbinger.soulKit.harbingerSoulTraitFeedItWithMyOwnFlesh.Name","en":"Feed It With My Own Flesh","zh_tw":"以我血肉飼之"}
-{"id":"statusEffects.classes.harbinger.soulKit.harbingerSoulTraitGraveDebt.Description","en":"For {0} seconds after <style=TraitAction>being hit</style>, <style=TraitAction>hits</style> against the attacker heal [StatHealth]  <style=TraitStat>Health</style> equal to 30% of the damage taken.","zh_tw":"<style=TraitAction>被擊中</style>後的<style=Positive>{0}</style>秒內，<style=TraitAction>命中</style>攻擊者時會恢復[StatHealth]<style=TraitStat>生命值</style>，數值相當於所受傷害的<style=Positive>30%</style>。"}
+{"id":"statusEffects.classes.harbinger.soulKit.harbingerSoulTraitGraveDebt.Description","en":"For {0} seconds after <style=TraitAction>being hit</style>, your next <style=TraitAction>Attack hit</style> against the attacker heals [StatHealth]  <style=TraitStat>Health</style> equal to 30% of the damage taken.","zh_tw":"<style=TraitAction>被擊中</style>後的<style=Positive>{0}</style>秒內，你下一次<style=TraitAction>攻擊命中</style>該攻擊者時會恢復[StatHealth]<style=TraitStat>生命值</style>，數值相當於所受傷害的<style=Positive>30%</style>。"}
 {"id":"statusEffects.classes.harbinger.soulKit.harbingerSoulTraitGraveDebt.Name","en":"Grave Debt","zh_tw":"墓債"}
 {"id":"statusEffects.classes.harbinger.soulKit.harbingerSoulTraitGraveHunger.Description","en":"<style=TraitAction>Basic Attacks</style> and <style=TraitAction>Charged Attacks</style> grant 10 <style=Heavy>Soul</style>, but cost <style=TraitLoss>2%</style> of your [StatMaxHealth]  <style=TraitStat>Max Health</style>.","zh_tw":"<style=TraitAction>基本攻擊</style>和<style=TraitAction>蓄力攻擊</style>獲得<style=Positive>10</style>點<style=Heavy>靈魂</style>，但會消耗<style=TraitLoss>2%</style>的[StatMaxHealth]<style=TraitStat>最大生命值</style>。"}
 {"id":"statusEffects.classes.harbinger.soulKit.harbingerSoulTraitGraveHunger.Name","en":"Grave Hunger","zh_tw":"墓穴之飢"}
@@ -2778,7 +2759,7 @@
 {"id":"statusEffects.classes.marauder.reworkKit.marauderReworkTraitFrostforged.Name","en":"Frostforged","zh_tw":"霜鑄"}
 {"id":"statusEffects.classes.marauder.reworkKit.marauderReworkTraitFrozenBulwark.Description","en":"<style=TraitAction>Perfect Dodges</style> and <style=TraitAction>Blocking</style> an attack grant 2 <style=Heavy>Frostplate</style>.","zh_tw":"<style=TraitAction>完美閃避</style>和<style=TraitAction>格擋</style>攻擊時獲得<style=Positive>2</style>層<style=Heavy>霜甲</style>。"}
 {"id":"statusEffects.classes.marauder.reworkKit.marauderReworkTraitFrozenBulwark.Name","en":"Frozen Bulwark","zh_tw":"冰封壁壘"}
-{"id":"statusEffects.classes.marauder.reworkKit.marauderReworkTraitGlacialCharge.Description","en":"Every 3 <style=TraitAction>Basic Attack hits</style> grant 1 <style=Heavy>Winter's Bite</style>.","zh_tw":"每<style=Positive>3</style>次<style=TraitAction>基本攻擊命中</style>獲得<style=Positive>1</style>層<style=Heavy>寒冰灌注打擊</style>。"}
+{"id":"statusEffects.classes.marauder.reworkKit.marauderReworkTraitGlacialCharge.Description","en":"Every 3 <style=TraitAction>Attack hits</style> grant 1 <style=Heavy>Winter's Bite</style>.","zh_tw":"每<style=Positive>3</style>次<style=TraitAction>攻擊命中</style>獲得<style=Positive>1</style>層<style=Heavy>寒冰灌注打擊</style>。"}
 {"id":"statusEffects.classes.marauder.reworkKit.marauderReworkTraitGlacialCharge.Name","en":"Glacial Charge","zh_tw":"冰川衝鋒"}
 {"id":"statusEffects.classes.marauder.reworkKit.marauderReworkTraitGlacialHeart.Description","en":"<style=Heavy>Shattering</style> an enemy grants a [StatBarrier]  <style=TraitStat>Barrier</style> of 2% of your [StatMaxHealth]  <style=TraitStat>Max Health</style> per <style=Heavy>Frostplate</style> stack, up to 20%.","zh_tw":"<style=Heavy>粉碎</style>敵人時，每層<style=Heavy>霜甲</style>使你獲得相當於[StatMaxHealth]<style=TraitStat>最大生命值</style><style=Positive>2%</style>的[StatBarrier]<style=TraitStat>屏障</style>，最高<style=Positive>20%</style>。"}
 {"id":"statusEffects.classes.marauder.reworkKit.marauderReworkTraitGlacialHeart.Name","en":"Glacial Heart","zh_tw":"冰川之心"}
@@ -2932,7 +2913,7 @@
 {"id":"statusEffects.classes.paladin.traits.riteOfEmbers.Description","en":"Every 25 <style=TraitStat>Focus</style> [StatFocus] spent on <style=TraitAction>Spells</style> grants {2} <style=Heavy>{1}</style>.","zh_tw":"每在<style=TraitAction>法術</style>上消耗<style=Positive>25</style>點[StatFocus]<style=TraitStat>專注</style>，獲得<style=Positive>{2}</style>層<style=Heavy>{1}</style>。"}
 {"id":"statusEffects.classes.paladin.traits.riteOfEmbersStack.Description","en":"After a Rune Attack, your next <style=Positive>3</style> attacks erupt in <style=Highlight>Burn</style> damage. Charged Attacks create a stronger explosion.","zh_tw":"施放符文攻擊後，接下來的<style=Positive>3</style>次攻擊會引發爆炸，造成<style=Highlight>燃燒</style>傷害。蓄力攻擊引發的爆炸更強。"}
 {"id":"statusEffects.classes.paladin.traits.riteOfEmbersStack.Name","en":"Rite of Embers","zh_tw":"餘燼儀式"}
-{"id":"statusEffects.classes.paladin.traits.stokeTheFlames.Description","en":"Every 3 <style=TraitAction>hits</style> grant 1 <style=Heavy>Radiant Fire</style>. <style=TraitAction>Charged Attack hits</style> count as 3.","zh_tw":"每<style=TraitAction>命中</style><style=Positive>3</style>次獲得<style=Positive>1</style>層<style=Heavy>正義之火</style>。<style=TraitAction>蓄力攻擊命中</style>計為<style=Positive>3</style>次。"}
+{"id":"statusEffects.classes.paladin.traits.stokeTheFlames.Description","en":"Every 3 <style=TraitAction>Basic Attack hits</style> grant 1 <style=Heavy>Radiant Fire</style>. <style=TraitAction>Charged Attack hits</style> count as 3.","zh_tw":"每<style=Positive>3</style>次<style=TraitAction>基本攻擊命中</style>獲得<style=Positive>1</style>層<style=Heavy>正義之火</style>。<style=TraitAction>蓄力攻擊命中</style>計為<style=Positive>3</style>次。"}
 {"id":"statusEffects.classes.paladin.traits.stokeTheFlames.Name","en":"Stoke the Flames","zh_tw":"煽風助焰"}
 {"id":"statusEffects.classes.paladin.traits.temperingBlows.Description","en":"<style=TraitAction>Being hit</style> grants 1 <style=Heavy>Conviction</style>, 2 while winding up a <style=TraitAction>Charged Attack</style>.","zh_tw":"<style=TraitAction>被擊中</style>時獲得<style=Positive>1</style>層<style=Heavy>信念</style>，若正處於<style=TraitAction>蓄力攻擊</style>前搖期間則獲得<style=Positive>2</style>層。"}
 {"id":"statusEffects.classes.paladin.traits.wardOfEmbers.Description","en":"<style=TraitFire>Burning</style> an enemy grants <style=Heavy>Bastion</style>.","zh_tw":"使敵人<style=TraitFire>燃燒</style>時，獲得<style=Heavy>棱堡</style>。"}
@@ -3257,7 +3238,7 @@
 {"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitDreadStep.Description","en":"<style=TraitAction>Perfect Dodges</style> apply <style=Heavy>Weak</style> to the attacker.","zh_tw":"<style=TraitAction>完美閃避</style>會對攻擊者施加<style=Heavy>虛弱</style>。"}
 {"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitDreadStep.Name","en":"Dread Step","zh_tw":"恐懼步伐"}
 {"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitEchoingSteps.Description","en":"<style=TraitAction>Blinks</style> grant <style=Heavy>Afterimage</style> for 3 seconds.","zh_tw":"<style=TraitAction>閃現</style>會賦予<style=Heavy>殘影</style>，持續<style=Positive>3</style>秒。"}
-{"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitEmberWake.Description","en":"<style=TraitAction>Blinks</style> create a fire burst at the starting point that deals <style=TraitFire>100% Fire damage</style> to enemies within 3 units.","zh_tw":"<style=TraitAction>閃現</style>會在起點處引發火焰爆發，對<style=Positive>3</style>單位範圍內的敵人造成<style=TraitFire>100%火屬性傷害</style>。"}
+{"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitEmberWake.Description","en":"<style=TraitAction>Blinks</style> create a fire burst at the starting point that deals <style=TraitFire>130% base Fire damage</style> to enemies within 3 units.","zh_tw":"<style=TraitAction>閃現</style>會在起點處引發火焰爆發，對<style=Positive>3</style>單位範圍內的敵人造成<style=TraitFire>130%基礎火屬性傷害</style>。"}
 {"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitFlicker.Description","en":"While your [StatWeight]  <style=TraitStat>Weight</style> is below 65, <style=TraitAction>Attack hits</style> grant 2 <style=Heavy>Mirage</style>.","zh_tw":"你的[StatWeight]<style=TraitStat>負重</style>低於<style=Positive>65</style>時，<style=TraitAction>攻擊命中</style>獲得<style=Positive>2</style>層<style=Heavy>幻象</style>。"}
 {"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitFlicker.Name","en":"Flicker","zh_tw":"閃爍"}
 {"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitGhostDance.Description","en":"<style=TraitAction>Perfect Dodges</style> grant 4 <style=Heavy>Mirage</style> and <style=Heavy>Afterimage</style> for 3 seconds.","zh_tw":"<style=TraitAction>完美閃避</style>時獲得<style=Positive>4</style>層<style=Heavy>幻象</style>，並獲得<style=Heavy>殘影</style>，持續<style=Positive>3</style>秒。"}
@@ -3943,7 +3924,7 @@
 {"id":"statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.movementSpeedDecreasedRare.Name","en":"Heavy Legs","zh_tw":"雙腿沉重"}
 {"id":"statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.oneMealUnique.Description","en":"In combat you can eat only one <b>Food</b>. It heals you fully and clears every status.","zh_tw":"戰鬥中你只能食用一份<b>食物</b>。它會將你的生命值完全恢復，並清除所有狀態。"}
 {"id":"statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.oneMealUnique.Name","en":"Lone Feast","zh_tw":"獨享盛宴"}
-{"id":"statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.onePunch.Description","en":"Everything dies in 1 hit","zh_tw":"一切都會被一擊斃命"}
+{"id":"statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.onePunch.Description","en":"Everything has 1 <b>Max Health</b>.","zh_tw":"所有目標的<b>生命值上限</b>皆為<style=Positive>1</style>點。"}
 {"id":"statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.onePunch.Name","en":"One Punch","zh_tw":"一擊必殺"}
 {"id":"statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.openGuardUnique.Description","en":"You cannot <b>Block</b> or <b>Parry</b>. Dodging costs 75% less <b>Stamina</b>.","zh_tw":"你無法<b>格擋</b>或<b>招架</b>。閃避的<b>體力</b>消耗降低<style=Positive>75%</style>。"}
 {"id":"statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.openGuardUnique.Name","en":"Open Guard","zh_tw":"空門大開"}
@@ -4021,7 +4002,7 @@
 {"id":"statusEffects.entities.npcs.enemies.enemyAffixes.plagueSystem.hero.weakOnHitRare.Name","en":"Weakening Blows","zh_tw":"致弱打擊"}
 {"id":"statusEffects.keywordModifiers.buffs.RegainableHealth.Description","en":"Recovered by damaging enemies. Holds up to 50% of your [StatMaxHealth]  <style=TraitStat>Max Health</style>.","zh_tw":"透過對敵人造成傷害來恢復。上限為你[StatMaxHealth]<style=TraitStat>最大生命值</style>的<style=Positive>50%</style>。"}
 {"id":"statusEffects.keywordModifiers.buffs.aegisStrike.Description","en":"Your next <style=TraitAction>hit</style> becomes a <style=TraitAction>Critical Hit</style>.","zh_tw":"你的下一次<style=TraitAction>命中</style>變為<style=TraitAction>暴擊</style>。"}
-{"id":"statusEffects.keywordModifiers.buffs.afterimage.wraithAfterimage.Description","en":"Your next <style=TraitAction>hit</style> strikes again, dealing <style=TraitDamage>25% of its damage</style> and triggering on hit effects again.","zh_tw":"你的下一次<style=TraitAction>命中</style>會再次打擊，造成<style=TraitDamage>該次傷害的25%</style>，並再次觸發命中效果。"}
+{"id":"statusEffects.keywordModifiers.buffs.afterimage.wraithAfterimage.Description","en":"Your next <style=TraitAction>Attack hit</style> strikes again, dealing <style=TraitDamage>25% of its damage</style> and triggering on hit effects again.","zh_tw":"你的下一次<style=TraitAction>攻擊命中</style>時會追加一次打擊，造成<style=TraitDamage>該次傷害的25%</style>，並再次觸發命中效果。"}
 {"id":"statusEffects.keywordModifiers.buffs.aim.aim.Description","en":"At max stacks, all stacks are spent and your next <style=TraitAction>Aimed Action</style> has [StatDamage]  <style=TraitStat>Damage</style> increased by 100%. Max 10 stacks.","zh_tw":"達到最大層數時，消耗所有層數，使你的下一次<style=TraitAction>瞄準動作</style>的[StatDamage]<style=TraitStat>傷害</style>提高<style=Positive>100%</style>。最多疊加<style=Positive>10</style>層。"}
 {"id":"statusEffects.keywordModifiers.buffs.aim.aimPrimed.Description","en":"Your next <style=Highlight>Aimed Action</style> deals <style=Positive>+100%</style> damage.","zh_tw":"你的下一次<style=Highlight>瞄準動作</style>造成<style=Positive>+100%</style>傷害。"}
 {"id":"statusEffects.keywordModifiers.buffs.arcCharge.Description","en":"Picking it up makes your next <style=TraitAction>Attack hit</style> a <style=TraitAction>Critical Hit</style>. Max 5 stacks.","zh_tw":"拾取後使你的下一次<style=TraitAction>攻擊命中</style>必定<style=TraitAction>暴擊</style>。最多疊加<style=Positive>5</style>層。"}
@@ -4108,7 +4089,7 @@
 {"id":"statusEffects.keywordModifiers.buffs.lowHealth.Name","en":"Low Health","zh_tw":"生命值低"}
 {"id":"statusEffects.keywordModifiers.buffs.mend.Description","en":"Heals {1} of your [StatMaxHealth]  <style=TraitStat>Max Health</style> every {0} seconds. Max 9 stacks.","zh_tw":"每<style=Positive>{0}</style>秒治療相當於你[StatMaxHealth]<style=TraitStat>最大生命值</style><style=Positive>{1}</style>的生命值。最多疊加<style=Positive>9</style>層。"}
 {"id":"statusEffects.keywordModifiers.buffs.mirage.wraithMirageArmed.Description","en":"Reaching <style=Positive>8</style> stacks spends all <style=Heavy>Mirage</style> and grants <style=Positive>3</style> <style=Highlight>Blinks</style>. While you have <style=Highlight>Blinks</style>, your <style=Highlight>Dodge</style> becomes a <style=Highlight>Blink</style> that deals <style=Positive>25%</style> weapon damage to nearby enemies. No <style=Heavy>Mirage</style> can be gained while you have <style=Highlight>Blinks</style>.","zh_tw":"達到<style=Positive>8</style>層時消耗所有<style=Heavy>幻象</style>，並獲得<style=Positive>3</style>次<style=Highlight>閃現</style>。擁有<style=Highlight>閃現</style>期間，你的<style=Highlight>閃避</style>變為<style=Highlight>閃現</style>，對附近敵人造成<style=Positive>25%</style>武器傷害。擁有<style=Highlight>閃現</style>期間無法獲得<style=Heavy>幻象</style>。"}
-{"id":"statusEffects.keywordModifiers.buffs.mirage.wraithMirageBase.Description","en":"At 4 or more stacks, your <style=TraitAction>Dodge</style> becomes a <style=TraitAction>Blink</style> that spends 4 stacks and deals <style=TraitPhysical>50% Physical damage</style> along its path. <style=TraitAction>Blinks</style> can trigger <style=TraitAction>Perfect Dodges</style>. Max 8 stacks.","zh_tw":"達到<style=Positive>4</style>層及以上時，你的<style=TraitAction>閃避</style>變為<style=TraitAction>閃現</style>，消耗<style=Positive>4</style>層並對路徑上的敵人造成<style=TraitPhysical>50%物理傷害</style>。<style=TraitAction>閃現</style>可觸發<style=TraitAction>完美閃避</style>。最多疊加<style=Positive>8</style>層。"}
+{"id":"statusEffects.keywordModifiers.buffs.mirage.wraithMirageBase.Description","en":"At 4 or more stacks, your <style=TraitAction>Dodge</style> becomes a <style=TraitAction>Blink</style> that spends 4 stacks and deals <style=TraitPhysical>65% base Physical damage</style> along its path. <style=TraitAction>Blinks</style> can trigger <style=TraitAction>Perfect Dodges</style>. Max 8 stacks.","zh_tw":"達到<style=Positive>4</style>層及以上時，你的<style=TraitAction>閃避</style>變為<style=TraitAction>閃現</style>，消耗<style=Positive>4</style>層並對路徑上的敵人造成<style=TraitPhysical>65%基礎物理傷害</style>。<style=TraitAction>閃現</style>可觸發<style=TraitAction>完美閃避</style>。最多疊加<style=Positive>8</style>層。"}
 {"id":"statusEffects.keywordModifiers.buffs.mirage.wraithMirageWraithform.Description","en":"Your <style=Highlight>Dodge</style> is a <style=Highlight>Blink</style>.","zh_tw":"你的<style=Highlight>閃避</style>會替換為<style=Highlight>閃現</style>。"}
 {"id":"statusEffects.keywordModifiers.buffs.monkCombo.monkCombo.Description","en":"At max stacks, your next <style=TraitAction>Attack hit</style> unleashes <style=Heavy>Force Palm</style>, dealing <style=TraitDamage>125% damage</style> in a cone in front of you. <style=TraitAction>Being hit</style> removes 3 stacks. Max 6 stacks.","zh_tw":"達到最大層數時，下一次<style=TraitAction>攻擊命中</style>會釋放<style=Heavy>勁掌</style>，對前方錐形範圍造成<style=TraitDamage>125%傷害</style>。<style=TraitAction>被擊中</style>會移除<style=Negative>3</style>層。最多疊加<style=Positive>6</style>層。"}
 {"id":"statusEffects.keywordModifiers.buffs.monkCombo.monkCombo.Name","en":"Combo","zh_tw":"連擊"}
@@ -4650,8 +4631,6 @@
 {"id":"ui.repairScreen.confirmSpendRepairAll","en":"Are you sure you'd like to repair all for {0}{1}{2}?","zh_tw":"確定要花費{0}{1}{2}修理全部裝備嗎？"}
 {"id":"ui.repairScreen.confirmSpendRepairEquipped","en":"Are you sure you'd like to repair equipped for {0}{1}{2}?","zh_tw":"確定要花費{0}{1}{2}修理已裝備物品嗎？"}
 {"id":"ui.repairScreen.freeRepair","en":"Free Repair","zh_tw":"免費修理"}
-{"id":"ui.repairScreen.helperToolMessageAfterAnvil","en":"Mend damaged tools at an [!sHighlight]Anvil[/s] before they [!sHighlight]break[/s].","zh_tw":"在[!sHighlight]鐵砧[/s]上修理受損的工具，以免工具[!sHighlight]損壞[/s]。"}
-{"id":"ui.repairScreen.helperToolMessageBeforeAnvil","en":"Tools [!sHighlight]break[/s] at <color=#ff8c83>0</color> durability.\\nUnlock the [!sHighlight]Anvil[/s] through Danos’ projects to mend them.","zh_tw":"耐久值變為 <color=#FF8C83>0</color> 時，工具會[!sHighlight]損壞[/s]。\\n透過達諾斯的計畫解鎖[!sHighlight]鐵砧[/s]以修理工具。"}
 {"id":"ui.repairScreen.notEnoughMoneyRepairAll","en":"Not enough money to repair all for {0}{1}{2}.","zh_tw":"資金不足，無法花費{0}{1}{2}修理全部裝備。"}
 {"id":"ui.repairScreen.notEnoughMoneyRepairEquipped","en":"Not enough money to repair equipped for {0}{1}{2}.","zh_tw":"資金不足，無法花費{0}{1}{2}修理已裝備物品。"}
 {"id":"ui.researchRecipes.plusIngredients","en":"+ Ingredients","zh_tw":"+ 材料"}
@@ -4940,3 +4919,314 @@
 {"id":"ui.tutorials.items.discovery.shields.description","en":"[!sHighlight]<nobr>[shield] Ready a Shield</nobr>[/s] to block enemy attacks and reduce damage received.\n\n[!sSubtext]Shields do not reduce [IconMaxPoise] Poise Damage.[/s]","zh_tw":"[!sHighlight]<nobr>[shield] 舉起盾牌</nobr>[/s]格擋敵人的攻擊，並減少受到的傷害。\n\n[!sSubtext]盾牌不會減少[IconMaxPoise]韌性傷害[/s]。"}
 {"id":"ui.tutorials.systems.fastTravel.title","en":"Fast Travel","zh_tw":"快速傳送"}
 {"id":"ui.tutorials.systems.runesScreen.description2","en":"Modify your equipped [!sHighlight]Utility Runes[/s].","zh_tw":"調整你已裝備的 [!sHighlight]功能符文[/s]。"}
+{"id":"enchantments.healingDisabledDuringRune.Description","en":"[StatHealing] <b>Healing</b> disabled during Rune actions","zh_tw":"進行符文行動期間無法獲得[StatHealing]<b>治療</b>"}
+{"id":"items.runes.airDodge.Name","en":"Air Dodge","zh_tw":"空中閃避"}
+{"id":"items.runes.armageddon.Name","en":"Armageddon","zh_tw":"世界末日"}
+{"id":"items.runes.bareKnuckle.Name","en":"Bare Knuckle","zh_tw":"赤手空拳"}
+{"id":"items.runes.berserkFlurry.Name","en":"Berserk Flurry","zh_tw":"狂暴亂舞"}
+{"id":"items.runes.berserkerMode.Name","en":"Berserker Mode","zh_tw":"狂暴戰士模式"}
+{"id":"items.runes.blazingRupture.Name","en":"Blazing Rupture","zh_tw":"熾烈裂隙"}
+{"id":"items.runes.brutalReprise.Name","en":"Brutal Reprise","zh_tw":"殘酷重演"}
+{"id":"items.runes.chainLightning.Name","en":"Chain Lightning","zh_tw":"閃電連鎖"}
+{"id":"items.runes.chargedBolt.Name","en":"Charged Bolt","zh_tw":"充能箭"}
+{"id":"items.runes.circular.Name","en":"Circular","zh_tw":"圓環斬"}
+{"id":"items.runes.coldEnchantment.Name","en":"Cold Enchantment","zh_tw":"冰凍附魔"}
+{"id":"items.runes.coldSling.Name","en":"Cold Sling","zh_tw":"擲冰索"}
+{"id":"items.runes.convergingFlame.Name","en":"Converging Flame","zh_tw":"匯聚火焰"}
+{"id":"items.runes.crush.Name","en":"Crush","zh_tw":"碎擊"}
+{"id":"items.runes.crushingFlurry.Name","en":"Crushing Flurry","zh_tw":"粉碎亂舞"}
+{"id":"items.runes.crushingTriple.Name","en":"Crushing Triple","zh_tw":"粉碎三連擊"}
+{"id":"items.runes.damage.Name","en":"Damage Surge","zh_tw":"傷害激增"}
+{"id":"items.runes.dashingStab.Name","en":"Dashing Stab","zh_tw":"疾刺"}
+{"id":"items.runes.dodgeSlamdown.Name","en":"Dodge Slamdown","zh_tw":"閃避重擊"}
+{"id":"items.runes.doubleSpin.Name","en":"Double Spin","zh_tw":"雙重旋擊"}
+{"id":"items.runes.dropkick.Name","en":"Dropkick","zh_tw":"飛踢"}
+{"id":"items.runes.dualBreaker.Name","en":"Dual Breaker","zh_tw":"雙重破擊"}
+{"id":"items.runes.dualFlurry.Name","en":"Dual Flurry","zh_tw":"雙刃亂舞"}
+{"id":"items.runes.dualSlash.Name","en":"Dual Slash","zh_tw":"雙重斬"}
+{"id":"items.runes.electricEnchantment.Name","en":"Electric Enchantment","zh_tw":"雷擊附魔"}
+{"id":"items.runes.eruption.Name","en":"Eruption","zh_tw":"爆發"}
+{"id":"items.runes.evasiveSwing.Name","en":"Evasive Swing","zh_tw":"閃遁揮擊"}
+{"id":"items.runes.fireArrow.Name","en":"Fire Arrow","zh_tw":"火焰箭"}
+{"id":"items.runes.fireBlast.Name","en":"Fire Blast","zh_tw":"火焰衝擊"}
+{"id":"items.runes.fireBurst.Name","en":"Fire Burst","zh_tw":"烈焰之爆"}
+{"id":"items.runes.fireDart.Name","en":"Fire Dart","zh_tw":"火焰鏢"}
+{"id":"items.runes.fireDash.Name","en":"Fire Dash","zh_tw":"火焰衝刺"}
+{"id":"items.runes.fireFlurry.Name","en":"Fire Flurry","zh_tw":"烈焰亂舞"}
+{"id":"items.runes.fireNova.Name","en":"Fire Nova","zh_tw":"烈焰新星"}
+{"id":"items.runes.fireSwipe.Name","en":"Fire Swipe","zh_tw":"烈焰揮砍"}
+{"id":"items.runes.fireThrow.Name","en":"Fire Throw","zh_tw":"烈焰投擲"}
+{"id":"items.runes.fireWalk.Name","en":"Fire Walk","zh_tw":"火焰之路"}
+{"id":"items.runes.fireWall.Name","en":"Fire Wall","zh_tw":"火牆術"}
+{"id":"items.runes.fireWave.Name","en":"Fire Wave","zh_tw":"烈焰波"}
+{"id":"items.runes.fireWhirl.Name","en":"Fire Whirl","zh_tw":"烈焰漩渦"}
+{"id":"items.runes.fireWhirlwind.Name","en":"Fire Whirlwind","zh_tw":"烈焰旋風"}
+{"id":"items.runes.fireball.Name","en":"Fireball","zh_tw":"火球術"}
+{"id":"items.runes.flameSweep.Name","en":"Flame Sweep","zh_tw":"烈焰橫掃"}
+{"id":"items.runes.frenziedCleave.Name","en":"Frenzied Cleave","zh_tw":"狂怒劈砍"}
+{"id":"items.runes.frigidArc.Name","en":"Frigid Arc","zh_tw":"寒冰弧光"}
+{"id":"items.runes.frostNeedles.Name","en":"Frost Needles","zh_tw":"霜針"}
+{"id":"items.runes.frostNova.Name","en":"Frost Nova","zh_tw":"冰霜新星"}
+{"id":"items.runes.frostStep.Name","en":"Frost Step","zh_tw":"冰霜步伐"}
+{"id":"items.runes.frostStream.Name","en":"Frost Stream","zh_tw":"冰霜湧流"}
+{"id":"items.runes.glacialSpike.Name","en":"Glacial Spike","zh_tw":"冰川尖刺"}
+{"id":"items.runes.groundSlam.Name","en":"Ground Slam","zh_tw":"地面猛砸"}
+{"id":"items.runes.gyroSlash.Name","en":"Gyro Slash","zh_tw":"螺旋斬"}
+{"id":"items.runes.hail.Name","en":"Hail","zh_tw":"冰雹"}
+{"id":"items.runes.healAura.Name","en":"Heal Aura","zh_tw":"治癒靈光"}
+{"id":"items.runes.health.Name","en":"Pulse of Health","zh_tw":"生命脈動"}
+{"id":"items.runes.heatEnchantment.Name","en":"Heat Enchantment","zh_tw":"灼熱附魔"}
+{"id":"items.runes.hellfire.Name","en":"Hellfire","zh_tw":"地獄業火"}
+{"id":"items.runes.homingFrost.Name","en":"Homing Frost","zh_tw":"追蹤霜凍"}
+{"id":"items.runes.iceArrow.Name","en":"Ice Arrow","zh_tw":"冰凍箭"}
+{"id":"items.runes.iceDart.Name","en":"Ice Dart","zh_tw":"寒冰鏢"}
+{"id":"items.runes.iceSweep.Name","en":"Ice Sweep","zh_tw":"冰封橫掃"}
+{"id":"items.runes.iceWhirl.Name","en":"Ice Whirl","zh_tw":"寒冰漩渦"}
+{"id":"items.runes.icebolt.Name","en":"Icebolt","zh_tw":"寒冰矢"}
+{"id":"items.runes.inferno.Name","en":"Inferno","zh_tw":"煉獄焚燒"}
+{"id":"items.runes.juggleStrike.Name","en":"Juggle Strike","zh_tw":"雜技突擊"}
+{"id":"items.runes.jumpCut.Name","en":"Jump Cut","zh_tw":"跳躍斬擊"}
+{"id":"items.runes.leap.Name","en":"Leap","zh_tw":"躍擊"}
+{"id":"items.runes.lightningArrow.Name","en":"Lightning Arrow","zh_tw":"雷電箭"}
+{"id":"items.runes.lightningAssault.Name","en":"Lightning Assault","zh_tw":"迅雷突襲"}
+{"id":"items.runes.lightningBarrage.Name","en":"Lightning Barrage","zh_tw":"雷霆彈幕"}
+{"id":"items.runes.lightningBlast.Name","en":"Lightning Blast","zh_tw":"雷霆衝擊"}
+{"id":"items.runes.lightningBolt.Name","en":"Lightning Bolt","zh_tw":"閃電箭"}
+{"id":"items.runes.lightningDart.Name","en":"Lightning Dart","zh_tw":"雷霆鏢"}
+{"id":"items.runes.lightningDash.Name","en":"Lightning Dash","zh_tw":"雷霆衝刺"}
+{"id":"items.runes.lightningFlash.Name","en":"Lightning Flash","zh_tw":"雷光一閃"}
+{"id":"items.runes.lightningFlurry.Name","en":"Lightning Flurry","zh_tw":"閃雷亂舞"}
+{"id":"items.runes.lightningLeap.Name","en":"Lightning Leap","zh_tw":"雷霆躍擊"}
+{"id":"items.runes.lightningSlam.Name","en":"Lightning Slam","zh_tw":"雷霆重擊"}
+{"id":"items.runes.lightningSpin.Name","en":"Lightning Spin","zh_tw":"雷霆旋擊"}
+{"id":"items.runes.lightningStorm.Name","en":"Lightning Storm","zh_tw":"閃電風暴"}
+{"id":"items.runes.lightningSweep.Name","en":"Lightning Sweep","zh_tw":"雷霆橫掃"}
+{"id":"items.runes.lightningThrow.Name","en":"Lightning Throw","zh_tw":"雷電投擲"}
+{"id":"items.runes.lightningWhirl.Name","en":"Lightning Whirl","zh_tw":"雷霆漩渦"}
+{"id":"items.runes.multiSpin.Name","en":"Multi Spin","zh_tw":"多重旋擊"}
+{"id":"items.runes.overrun.Name","en":"Overrun","zh_tw":"猛襲"}
+{"id":"items.runes.pestilence.Name","en":"Pestilence","zh_tw":"瘟疫"}
+{"id":"items.runes.piercingCrush.Name","en":"Tornado Spin","zh_tw":"龍捲旋擊"}
+{"id":"items.runes.piercingDash.Name","en":"Piercing Dash","zh_tw":"穿刺疾衝"}
+{"id":"items.runes.piercingDodge.Name","en":"Piercing Dodge","zh_tw":"穿透閃避"}
+{"id":"items.runes.piercingFlurry.Name","en":"Piercing Flurry","zh_tw":"刺擊亂舞"}
+{"id":"items.runes.piercingSpin.Name","en":"Piercing Spin","zh_tw":"穿刺旋擊"}
+{"id":"items.runes.plagueArrow.Name","en":"Plague Arrow","zh_tw":"疫毒箭"}
+{"id":"items.runes.plagueBarrage.Name","en":"Plague Barrage","zh_tw":"瘟疫彈幕"}
+{"id":"items.runes.plagueBreath.Name","en":"Plague Breath","zh_tw":"疫毒吐息"}
+{"id":"items.runes.plagueBurst.Name","en":"Plague Burst","zh_tw":"瘟疫爆發"}
+{"id":"items.runes.plagueColumn.Name","en":"Plague Column","zh_tw":"瘟疫柱"}
+{"id":"items.runes.plagueCrush.Name","en":"Plague Crush","zh_tw":"疫毒碎擊"}
+{"id":"items.runes.plagueDart.Name","en":"Plague Dart","zh_tw":"疫毒鏢"}
+{"id":"items.runes.plagueDash.Name","en":"Plague Dash","zh_tw":"疫毒衝刺"}
+{"id":"items.runes.plagueEnchantment.Name","en":"Plague Enchantment","zh_tw":"疫毒附魔"}
+{"id":"items.runes.plagueExplosion.Name","en":"Plague Explosion","zh_tw":"瘟疫爆破"}
+{"id":"items.runes.plagueLaunch.Name","en":"Plague Launch","zh_tw":"瘟疫彈射"}
+{"id":"items.runes.plagueNova.Name","en":"Plague Nova","zh_tw":"疫毒新星"}
+{"id":"items.runes.plagueSmite.Name","en":"Plague Smite","zh_tw":"疫毒斬"}
+{"id":"items.runes.plagueSplatter.Name","en":"Plague Splatter","zh_tw":"瘟疫飛濺"}
+{"id":"items.runes.plagueStrike.Name","en":"Plague Strike","zh_tw":"疫毒突擊"}
+{"id":"items.runes.plagueSweep.Name","en":"Plague Sweep","zh_tw":"疫毒橫掃"}
+{"id":"items.runes.plagueSwirl.Name","en":"Plague Swirl","zh_tw":"疫毒螺旋"}
+{"id":"items.runes.plagueThrow.Name","en":"Plague Throw","zh_tw":"疫毒投擲"}
+{"id":"items.runes.plagueWave.Name","en":"Plague Wave","zh_tw":"疫毒波"}
+{"id":"items.runes.plagueWhirl.Name","en":"Plague Whirl","zh_tw":"疫毒漩渦"}
+{"id":"items.runes.poiseDefense.Name","en":"Poise Shield","zh_tw":"韌性護盾"}
+{"id":"items.runes.poleDodge.Name","en":"Ice Ram","zh_tw":"冰凍鎚擊"}
+{"id":"items.runes.ragingSpiral.Name","en":"Raging Spiral","zh_tw":"狂暴螺旋"}
+{"id":"items.runes.reap.Name","en":"Reap","zh_tw":"收割"}
+{"id":"items.runes.regurgitate.Name","en":"Regurgitate","zh_tw":"反芻"}
+{"id":"items.runes.relentlessCleave.Name","en":"Relentless Cleave","zh_tw":"無情劈砍"}
+{"id":"items.runes.rotwheel.Name","en":"Rotwheel","zh_tw":"瘟疫之輪"}
+{"id":"items.runes.scream.Name","en":"Scream","zh_tw":"咆嘯術"}
+{"id":"items.runes.seedOfHealing.Name","en":"Seed of Healing","zh_tw":"治療之種"}
+{"id":"items.runes.seismicCrush.Name","en":"Seismic Crush","zh_tw":"地震粉碎"}
+{"id":"items.runes.shockNova.Name","en":"Shock Nova","zh_tw":"霹靂新星"}
+{"id":"items.runes.shockStrike.Name","en":"Shock Strike","zh_tw":"霹靂伏擊"}
+{"id":"items.runes.skewer.Name","en":"Skewer","zh_tw":"串刺"}
+{"id":"items.runes.skyshatter.Name","en":"Skyshatter","zh_tw":"碎天"}
+{"id":"items.runes.skyward.Name","en":"Skyward","zh_tw":"沖天"}
+{"id":"items.runes.slamdown.Name","en":"Slamdown","zh_tw":"落地重擊"}
+{"id":"items.runes.slashingDash.Name","en":"Slashing Dash","zh_tw":"劈斬衝刺"}
+{"id":"items.runes.slashingDodge.Name","en":"Slashing Dodge","zh_tw":"劈斬閃避"}
+{"id":"items.runes.slashingPirouette.Name","en":"Slashing Pirouette","zh_tw":"芭蕾旋斬"}
+{"id":"items.runes.slashingSpin.Name","en":"Slashing Spin","zh_tw":"迴旋斬"}
+{"id":"items.runes.somersault.Name","en":"Surge Slash","zh_tw":"急流劈斬"}
+{"id":"items.runes.spark.Name","en":"Spark","zh_tw":"電光石火"}
+{"id":"items.runes.spectre.Name","en":"Spectre","zh_tw":"降靈術"}
+{"id":"items.runes.speed.Name","en":"Gale of Speed","zh_tw":"疾風加速"}
+{"id":"items.runes.spin.Name","en":"Spin","zh_tw":"旋擊"}
+{"id":"items.runes.spinCrush.Name","en":"Spin Crush","zh_tw":"迴旋碎擊"}
+{"id":"items.runes.spinStrike.Name","en":"Spin Strike","zh_tw":"迴旋打擊"}
+{"id":"items.runes.spiralCrash.Name","en":"Spiral Crash","zh_tw":"螺旋衝擊"}
+{"id":"items.runes.stamina.Name","en":"Stamina Wellspring","zh_tw":"體力泉源"}
+{"id":"items.runes.static.Name","en":"Static","zh_tw":"靜電"}
+{"id":"items.runes.strikeDown.Name","en":"Strike Down","zh_tw":"下劈"}
+{"id":"items.runes.throw.Name","en":"Throw","zh_tw":"投擲"}
+{"id":"items.runes.throwKnife.Name","en":"Throw Knife","zh_tw":"擲刀"}
+{"id":"items.runes.throwSpear.Name","en":"Spear Throw","zh_tw":"投擲長矛"}
+{"id":"items.runes.thrust.Name","en":"Thrust","zh_tw":"突刺"}
+{"id":"items.runes.thunderstrike.Name","en":"Thunderstrike","zh_tw":"落雷"}
+{"id":"items.runes.tornadoStrike.Name","en":"Tornado Strike","zh_tw":"龍捲打擊"}
+{"id":"items.runes.tremorWave.Name","en":"Tremor Wave","zh_tw":"地震波"}
+{"id":"items.runes.tripleSwipe.Name","en":"Triple Swipe","zh_tw":"三重揮砍"}
+{"id":"items.runes.turnbackKick.Name","en":"Turnback Kick","zh_tw":"迴旋踢"}
+{"id":"items.runes.twirlDash.Name","en":"Twirl Dash","zh_tw":"旋風衝刺"}
+{"id":"items.runes.twirlSpin.Name","en":"Twirl Spin","zh_tw":"旋風一擊"}
+{"id":"items.runes.twoCut.Name","en":"Twin Cut","zh_tw":"雙生斬"}
+{"id":"items.runes.whirlstepStrike.Name","en":"Whirlstep Strike","zh_tw":"旋步突擊"}
+{"id":"items.runes.wildRush.Name","en":"Wild Rush","zh_tw":"狂野突襲"}
+{"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitComposure.Name","en":"Composure","zh_tw":"沉著"}
+{"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitKinship.Name","en":"Kinship","zh_tw":"羈絆"}
+{"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitLightStep.Name","en":"Light Step","zh_tw":"輕盈步伐"}
+{"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitRazorRain.Name","en":"Razor Rain","zh_tw":"鋒銳之雨"}
+{"id":"statusEffects.classes.archer.kinshipKit.archerKinshipTraitRicochet.Name","en":"Ricochet","zh_tw":"彈射"}
+{"id":"statusEffects.classes.assassin.shadowKit.assassinShadowTraitEcho.Name","en":"Echo","zh_tw":"回響"}
+{"id":"statusEffects.classes.assassin.shadowKit.assassinShadowTraitSentence.Name","en":"Sentence","zh_tw":"判決"}
+{"id":"statusEffects.classes.assassin.shadowKit.assassinShadowTraitStakeout.Name","en":"Stakeout","zh_tw":"埋伏"}
+{"id":"statusEffects.classes.assassin.shadowKit.assassinShadowTraitVanish.Name","en":"Vanish","zh_tw":"消失"}
+{"id":"statusEffects.classes.assassin.shadowKit.assassinShadowTraitVeiledPresence.Name","en":"Veiled Presence","zh_tw":"隱匿氣息"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitBloodFeud.Name","en":"Blood Feud","zh_tw":"血仇"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitBrawn.Name","en":"Brawn","zh_tw":"蠻力"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitEarthshaker.Name","en":"Earthshaker","zh_tw":"撼地者"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitGrudge.Name","en":"Grudge","zh_tw":"積怨"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitHeavyHands.Name","en":"Heavy Hands","zh_tw":"重手"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitMeetItHeadOn.Name","en":"Meet It Head On","zh_tw":"正面迎擊"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitPainIsFuel.Name","en":"Pain is Fuel","zh_tw":"以痛為薪"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitShrugItOff.Name","en":"Shrug It Off","zh_tw":"不痛不癢"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitWeightOfAges.Name","en":"Weight of the Ages","zh_tw":"歲月之重"}
+{"id":"statusEffects.classes.barbarian.primalKit.barbarianPrimalTraitWrathOfTheAncients.Name","en":"Wrath of the Ancients","zh_tw":"先祖之怒"}
+{"id":"statusEffects.classes.berserker.rallyKit.berserkersBargain.Name","en":"Berserker's Bargain","zh_tw":"狂暴戰士的交易"}
+{"id":"statusEffects.classes.berserker.rallyKit.bloodFurnace.Name","en":"Blood Furnace","zh_tw":"血之熔爐"}
+{"id":"statusEffects.classes.berserker.rallyKit.bloodRage.Name","en":"Blood Rage","zh_tw":"血怒"}
+{"id":"statusEffects.classes.berserker.rallyKit.bloodRite.Name","en":"Blood Rite","zh_tw":"血之儀式"}
+{"id":"statusEffects.classes.berserker.rallyKit.coup.Name","en":"Coup","zh_tw":"神來一擊"}
+{"id":"statusEffects.classes.berserker.rallyKit.grit.Name","en":"Grit","zh_tw":"毅力"}
+{"id":"statusEffects.classes.berserker.rallyKit.monster.Name","en":"Monster","zh_tw":"怪物"}
+{"id":"statusEffects.classes.berserker.rallyKit.woundedBeast.Name","en":"Wounded Beast","zh_tw":"負傷野獸"}
+{"id":"statusEffects.classes.berserker.traits.upgradableTraits.battleHunger.Name","en":"Battle Hunger","zh_tw":"戰意飢渴"}
+{"id":"statusEffects.classes.berserker.traits.upgradableTraits.breakingPoint.Name","en":"Breaking Point","zh_tw":"崩潰臨界"}
+{"id":"statusEffects.classes.berserker.traits.upgradableTraits.doubleEdgedAxeBasePeriodicProxy.Name","en":"Double Edged Axe","zh_tw":"雙刃斧"}
+{"id":"statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitBristleback.Name","en":"Bristleback","zh_tw":"刺背"}
+{"id":"statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitHardenedShell.Name","en":"Hardened Shell","zh_tw":"硬化甲殼"}
+{"id":"statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitSlowGrowth.Name","en":"Slow Growth","zh_tw":"緩慢生長"}
+{"id":"statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitSpite.Name","en":"Spite","zh_tw":"怨恨"}
+{"id":"statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitThornwake.Name","en":"Thornwake","zh_tw":"棘刺之痕"}
+{"id":"statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitTurtleUp.Name","en":"Turtle Up","zh_tw":"龜縮防禦"}
+{"id":"statusEffects.classes.brute.carapaceKit.bruteCarapaceTraitVengefulHide.Name","en":"Vengeful Hide","zh_tw":"復仇之皮"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitAegisChant.Name","en":"Aegis Chant","zh_tw":"神盾頌歌"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitAnathema.Name","en":"Anathema","zh_tw":"絕罰"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitLivingShrine.Name","en":"Living Shrine","zh_tw":"活體聖壇"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitMeasuredBlows.Name","en":"Measured Blows","zh_tw":"穩健打擊"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitOffering.Name","en":"Offering","zh_tw":"供品"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitOpenHand.Name","en":"Open Hand","zh_tw":"敞開之手"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitOverflow.Name","en":"Overflow","zh_tw":"溢流"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitRefrain.Name","en":"Refrain","zh_tw":"副歌"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitStandFast.Name","en":"Stand Fast","zh_tw":"堅守陣地"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitTithe.Name","en":"Tithe","zh_tw":"什一稅"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitToll.Name","en":"Toll","zh_tw":"鐘鳴"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitTrialByFire.Name","en":"Trial by Fire","zh_tw":"烈火試煉"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitWarChant.Name","en":"War Chant","zh_tw":"戰歌"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitWardingVerse.Name","en":"Warding Verse","zh_tw":"守護詩篇"}
+{"id":"statusEffects.classes.cleric.holyKit.clericHolyTraitWellspring.Name","en":"Wellspring","zh_tw":"泉源"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitButterfingers.Name","en":"Parting Gift","zh_tw":"臨別贈禮"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitChainReaction.Name","en":"Unstable Reaction","zh_tw":"不穩定反應"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitDeadMansDrop.Name","en":"Dead Man's Drop","zh_tw":"死者遺落"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitDevilsBrew.Name","en":"Devil's Brew","zh_tw":"惡魔佳釀"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitIronStomach.Name","en":"Iron Stomach","zh_tw":"鋼鐵之胃"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitOnTheHouse.Name","en":"On the House","zh_tw":"本店招待"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitPowderKeg.Name","en":"Powder Keg","zh_tw":"火藥桶"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitRumRunner.Name","en":"Breaking Bread","zh_tw":"分食麵包"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitSleightOfHand.Name","en":"Sleight of Hand","zh_tw":"妙手"}
+{"id":"statusEffects.classes.cutthroat.savorKit.cutthroatSavorTraitWetWhistle.Name","en":"Liquid Courage","zh_tw":"借酒壯膽"}
+{"id":"statusEffects.classes.cutthroat.traits.savor.Name","en":"Savor","zh_tw":"心飛"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitAerialMark.Name","en":"Wind Shear","zh_tw":"風切"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitAimingDiscipline.Name","en":"Aiming Discipline","zh_tw":"瞄準紀律"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitDeathFromAbove.Name","en":"Feint and Counter","zh_tw":"佯攻反擊"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitDistanceDiscipline.Name","en":"Distance Discipline","zh_tw":"距離紀律"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitFailsafeLanding.Name","en":"Failsafe Landing","zh_tw":"安全著陸"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitFocusedTrajectory.Name","en":"Stormborne","zh_tw":"生於風暴"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitKeenTrajectory.Name","en":"Thunder Veil","zh_tw":"雷霆之幕"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitMarkedDescent.Name","en":"Death From Above","zh_tw":"天降死神"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitMeasuredThrust.Name","en":"Measured Thrust","zh_tw":"穩健突刺"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitSkybreaker.Name","en":"Skybreaker","zh_tw":"天穹破擊"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitSlipstreamRecovery.Name","en":"Slipstream Recovery","zh_tw":"氣流回復"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitSlipstreamReversal.Name","en":"Slipstream Reversal","zh_tw":"氣流逆轉"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitSpearsReach.Name","en":"Spear's Reach","zh_tw":"矛之攻距"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitStudiedKill.Name","en":"Studied Kill","zh_tw":"精算擊殺"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitTailwind.Name","en":"Tailwind","zh_tw":"順風"}
+{"id":"statusEffects.classes.dragoon.stormKit.dragoonStormTraitWindstep.Name","en":"Windstep","zh_tw":"風步"}
+{"id":"statusEffects.classes.knight.oathKitV2.knightOathV2TraitColossus.Name","en":"Colossus","zh_tw":"巨像"}
+{"id":"statusEffects.classes.knight.oathKitV2.knightOathV2TraitCompleteHarness.Name","en":"Complete Harness","zh_tw":"全身鎧甲"}
+{"id":"statusEffects.classes.knight.oathKitV2.knightOathV2TraitSecondWind.Name","en":"Second Wind","zh_tw":"重生之風"}
+{"id":"statusEffects.classes.knight.oathKitV2.knightOathV2TraitUnbreakable.Name","en":"Unbreakable","zh_tw":"堅不可摧"}
+{"id":"statusEffects.classes.paladin.traits.afterglow.Name","en":"Afterglow","zh_tw":"餘暉"}
+{"id":"statusEffects.classes.paladin.traits.counterweight.Name","en":"Counterweight","zh_tw":"配重"}
+{"id":"statusEffects.classes.paladin.traits.everglow.Name","en":"Everglow","zh_tw":"永恆輝光"}
+{"id":"statusEffects.classes.paladin.traits.forgingBlows.Name","en":"Forging Blows","zh_tw":"鍛造之擊"}
+{"id":"statusEffects.classes.paladin.traits.hammerfall.Name","en":"Hammerfall","zh_tw":"落鎚"}
+{"id":"statusEffects.classes.paladin.traits.incandescence.Name","en":"Incandescence","zh_tw":"熾熱光輝"}
+{"id":"statusEffects.classes.paladin.traits.mercyOfEmbers.Name","en":"Mercy of Embers","zh_tw":"餘燼之慈"}
+{"id":"statusEffects.classes.paladin.traits.oathOfEmbers.Name","en":"Oath of Embers","zh_tw":"餘燼誓約"}
+{"id":"statusEffects.classes.paladin.traits.riteOfEmbers.Name","en":"Rite of Embers","zh_tw":"餘燼儀式"}
+{"id":"statusEffects.classes.paladin.traits.temperingBlows.Name","en":"Tempering Blows","zh_tw":"淬鍊打擊"}
+{"id":"statusEffects.classes.paladin.traits.wardOfEmbers.Name","en":"Ward of Embers","zh_tw":"餘燼守護"}
+{"id":"statusEffects.classes.paladin.traits.zealousCadence.Name","en":"Zealous Cadence","zh_tw":"狂熱韻律"}
+{"id":"statusEffects.classes.paladin.traits.zealousGrace.Name","en":"Zealous Grace","zh_tw":"狂熱恩典"}
+{"id":"statusEffects.classes.pyromancer.traits.brand.Name","en":"Brand","zh_tw":"烙印"}
+{"id":"statusEffects.classes.rogue.traits.adrenalineSpike.Name","en":"Adrenaline Spike","zh_tw":"腎上腺素飆升"}
+{"id":"statusEffects.classes.rogue.traits.blindside.Name","en":"Blindside","zh_tw":"攻其不備"}
+{"id":"statusEffects.classes.rogue.traits.bloodRush.Name","en":"Blood Rush","zh_tw":"血湧"}
+{"id":"statusEffects.classes.rogue.traits.cruelVerdict.Name","en":"Cruel Verdict","zh_tw":"殘酷裁決"}
+{"id":"statusEffects.classes.rogue.traits.endlessDance.Name","en":"Endless Dance","zh_tw":"無盡之舞"}
+{"id":"statusEffects.classes.rogue.traits.lightfooted.Name","en":"Lightfooted","zh_tw":"身輕如燕"}
+{"id":"statusEffects.classes.rogue.traits.overTheEdge.Name","en":"Over the Edge","zh_tw":"超越極限"}
+{"id":"statusEffects.classes.rogue.traits.relentless.Name","en":"Relentless","zh_tw":"不懈"}
+{"id":"statusEffects.classes.rogue.traits.sharpenedEvasion.Name","en":"Sharpened Evasion","zh_tw":"銳利閃避"}
+{"id":"statusEffects.classes.rogue.traits.treacherousBlade.Name","en":"Treacherous Blade","zh_tw":"奸詐之刃"}
+{"id":"statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitOathspear.Name","en":"Oathspear","zh_tw":"誓約之矛"}
+{"id":"statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitStandfast.Name","en":"Standfast","zh_tw":"堅守陣地"}
+{"id":"statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitTirelessWatch.Name","en":"Tireless Watch","zh_tw":"不倦守望"}
+{"id":"statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitUnfelled.Name","en":"Unfelled","zh_tw":"屹立不倒"}
+{"id":"statusEffects.classes.sentinel.vigilKit.sentinelVigilTraitWardensReach.Name","en":"Warden's Reach","zh_tw":"守衛攻距"}
+{"id":"statusEffects.classes.stormbringer.stormKit.stormKitTraitConductor.Name","en":"Conductor","zh_tw":"導體"}
+{"id":"statusEffects.classes.stormbringer.stormKit.stormKitTraitEyeOfTheStorm.Name","en":"Eye of the Storm","zh_tw":"風暴之眼"}
+{"id":"statusEffects.classes.stormbringer.stormKit.stormKitTraitRazorGale.Name","en":"Razor Gale","zh_tw":"鋒銳狂風"}
+{"id":"statusEffects.classes.stormbringer.stormKit.stormKitTraitStormcaller.Name","en":"Stormcaller","zh_tw":"風暴召喚者"}
+{"id":"statusEffects.classes.stormbringer.stormKit.stormKitTraitTempestConduit.Name","en":"Tempest Conduit","zh_tw":"暴風導體"}
+{"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitEchoingSteps.Name","en":"Echoing Steps","zh_tw":"回響步伐"}
+{"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitEmberWake.Name","en":"Ember Wake","zh_tw":"餘燼尾跡"}
+{"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitGhostTempo.Name","en":"Ghost Tempo","zh_tw":"幽魂節奏"}
+{"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitLightTouch.Name","en":"Light Touch","zh_tw":"輕觸"}
+{"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitPhantomGuard.Name","en":"Phantom Guard","zh_tw":"幻影守衛"}
+{"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitSpectralRhythm.Name","en":"Spectral Rhythm","zh_tw":"幻影律動"}
+{"id":"statusEffects.classes.wraith.mirageKit.wraithMirageTraitSpiritTithe.Name","en":"Spirit Tithe","zh_tw":"靈魂什一稅"}
+{"id":"ui.tutorials.mechanics.perfectCatch.description","en":"Keep the fish inside the [!sHighlight]gold zone[/s] of the reticle while reeling to turn the progress bar gold. Land the fish while the bar is gold for a [!sHighlight]Perfect Catch[/s], which increases your chance for better rewards.","zh_tw":"收線時將魚保持在準星的[!sHighlight]金色區域[/s]內，可使進度條變為金色。在進度條為金色時釣起魚即可達成[!sHighlight]完美釣獲[/s]，提高獲得更好獎勵的機會。"}
+{"id":"ui.tutorials.mechanics.perfectCatch.title","en":"Perfect Catch","zh_tw":"完美釣獲"}
+{"id":"ui.tutorials.mechanics.rareFishing.description","en":"Some bites are [!sHighlight]Rare[/s]. The reticle shrinks to only the [!sHighlight]gold zone[/s]: keep the fish inside it to reel in.\n\nA rare catch guarantees a high rarity item, such as [!sHighlight]Embers[/s].","zh_tw":"有時會遇到[!sHighlight]稀有[/s]咬鉤。此時準星會縮小到只剩[!sHighlight]金色區域[/s]：將魚保持在其中即可收線。\n\n稀有釣獲必定獲得一件高稀有度物品，例如[!sHighlight]餘燼[/s]。"}
+{"id":"ui.tutorials.mechanics.rareFishing.title","en":"Rare Fishing","zh_tw":"稀有釣獲"}
+{"id":"ui.tutorials.systems.CoresProgression.description","en":"Each Core you buy fills the [!sHighlight]progress bar[/s].\n\nReaching a marker unlocks new [!sHighlight]Cores[/s], [!sHighlight]Core Slots[/s] or [!sHighlight]Core Capacity[/s]. The next unlocks are embroidered.","zh_tw":"每購買一個核心，都會填充[!sHighlight]進度條[/s]。\n\n到達標記處即可解鎖新的[!sHighlight]核心[/s]、[!sHighlight]核心欄位[/s]或[!sHighlight]核心容量[/s]。接下來的解鎖項目將以刺繡樣式顯示。"}
+{"id":"ui.tutorials.systems.CoresProgression.title","en":"Core Progression","zh_tw":"核心進度"}
+{"id":"ui.tutorials.systems.fishing.description","en":"Use [interact] to cast a line at a fishing spot and wait for a bite.\n\nKeep the reticle on the fish with the left stick and hold [fishing_reel] to reel in. Start reeling right away and [!sHighlight]keep holding until the reticle turns[/s] <color=#F15E4B>red</color>, then let go for a moment before reeling again.\n\n<color=#F15E4B>Be careful!</color> Reeling while the reticle is red will break the line.\n\nKeeping the fish inside the [!sHighlight]gold zone[/s] of the reticle reels it in faster and can lead to a [!sHighlight]Perfect Catch[/s].","zh_tw":"在釣魚點使用 [interact] 拋出釣線，等待魚上鉤。\n\n使用左搖桿讓準星保持在魚身上，並按住 [fishing_reel] 收線。魚一上鉤就立刻收線，並[!sHighlight]持續按住直到準星變成[/s]<color=#F15E4B>紅色</color>，接著放開片刻，再繼續收線。\n\n<color=#F15E4B>小心！</color>準星呈紅色時收線會扯斷釣線。\n\n將魚保持在準星的[!sHighlight]金色區域[/s]內可加快收線速度，並有機會達成[!sHighlight]完美釣獲[/s]。"}
+{"id":"ui.tutorials.systems.fishing.descriptionPC","en":"Use [interact] to cast a line at a fishing spot and wait for a bite.\n\nKeep the reticle on the fish with the mouse and hold [fishing_reel] to reel in. Start reeling right away and [!sHighlight]keep holding until the reticle turns[/s] <color=#F15E4B>red</color>, then let go for a moment before reeling again.\n\n<color=#F15E4B>Be careful!</color> Reeling while the reticle is red will break the line.\n\nKeeping the fish inside the [!sHighlight]gold zone[/s] of the reticle reels it in faster and can lead to a [!sHighlight]Perfect Catch[/s].","zh_tw":"在釣魚點使用 [interact] 拋出釣線，等待魚上鉤。\n\n使用滑鼠讓準星保持在魚身上，並按住 [fishing_reel] 收線。魚一上鉤就立刻收線，並[!sHighlight]持續按住直到準星變成[/s]<color=#F15E4B>紅色</color>，接著放開片刻，再繼續收線。\n\n<color=#F15E4B>小心！</color>準星呈紅色時收線會扯斷釣線。\n\n將魚保持在準星的[!sHighlight]金色區域[/s]內可加快收線速度，並有機會達成[!sHighlight]完美釣獲[/s]。"}
+{"id":"enchantments.iceInfusionRetaliation.Description","en":"Gain [StatColdDamage] [!sIce]Ice[/s] Infusion for [StatRetaliation] <b>Retaliation Damage</b>","zh_tw":"獲得[StatColdDamage][!sIce]冰凍[/s]灌注，套用於[StatRetaliation]<b>報復傷害</b>"}
+{"id":"enchantments.tools.doubleDamageChance.Description","en":"{0} chance to deal double <b>Tool Damage</b>","zh_tw":"有<style=Positive>{0}</style>機率造成雙倍<b>工具傷害</b>"}
+{"id":"enchantments.tools.durabilityLossReduced.Description","en":"[StatDurability] <b>Durability Loss</b> reduced by {0}","zh_tw":"[StatDurability]<b>耐久度損耗</b>減少<style=Positive>{0}</style>"}
+{"id":"enchantments.tools.fishingGoldZoneIncreased.Description","en":"<b>Gold Zone</b> size increased by {0}","zh_tw":"<b>金色區域</b>擴大<style=Positive>{0}</style>"}
+{"id":"enchantments.tools.fishingLineTensionReduced.Description","en":"<b>Line Tension</b> reduced by {0}","zh_tw":"<b>釣線張力</b>降低<style=Positive>{0}</style>"}
+{"id":"enchantments.tools.fishingRareBiteChanceIncreased.Description","en":"<b>Rare Bite Chance</b> increased by {0}","zh_tw":"<b>稀有魚上鉤機率</b>提升<style=Positive>{0}</style>"}
+{"id":"enchantments.tools.fishingReelSpeedIncreased.Description","en":"<b>Reel Speed</b> increased by {0}","zh_tw":"<b>收線速度</b>提升<style=Positive>{0}</style>"}
+{"id":"enchantments.tools.lootDropChanceIncreased.Description","en":"<b>Loot Drop Chance</b> increased by {0}","zh_tw":"<b>戰利品掉落機率</b>提升<style=Positive>{0}</style>"}
+{"id":"enchantments.tools.perfectHitDurabilitySaved.Description","en":"{0} chance for a <b>Perfect Hit</b> to cost no [StatDurability] <b>Durability</b>","zh_tw":"<b>完美命中</b>時有<style=Positive>{0}</style>機率不消耗[StatDurability]<b>耐久度</b>"}
+{"id":"items.runes.busterRift.Description","en":"Deliver a ground-tearing punch for <style=TraitDamage>{2} damage</style> that launches a tremor wave forward, then slide back and fire a second explosive strike. Each wave deals <style=TraitDamage>700% damage</style>.","zh_tw":"一拳震裂地面，造成<style=TraitDamage>{2}傷害</style>並向前發出一道震波，接著向後滑步，再使出一記爆裂攻擊。每道震波造成<style=TraitDamage>700%傷害</style>。"}
+{"id":"items.runes.cycloneKick.Description","en":"Leap into the air and spin in a wide arc, delivering a sweeping kick that hits all nearby enemies {3} times for <style=TraitDamage>{2} damage</style> each.","zh_tw":"躍上半空，旋身使出大範圍的橫掃踢擊，命中附近所有敵人<style=Positive>{3}</style>次，每次造成<style=TraitDamage>{2}傷害</style>。"}
+{"id":"items.runes.fierceDash.Description","en":"Throw yourself forward with ferocious speed, delivering a single stabbing blow for <style=TraitDamage>{2} damage</style> that throws enemies back.","zh_tw":"高速向前衝刺，刺擊一次，造成<style=TraitDamage>{2}傷害</style>並擊退敵人。"}
+{"id":"items.runes.flipkickBurst.Description","en":"Launch an upward kick for <style=TraitDamage>{3} damage</style> to propel yourself into a tight backflip, loosing 5 rapid arrows mid-rotation that strike your foe for <style=TraitDamage>{2} damage</style> each as you slip out of reach.","zh_tw":"向上踢擊，造成<style=TraitDamage>{3}傷害</style>，借力使出俐落的後空翻。翻身時迅速射出<style=Positive>5</style>支箭矢，每支造成<style=TraitDamage>{2}傷害</style>，同時脫離敵人的攻擊範圍。"}
+{"id":"items.runes.multishot.Description","en":"Unleash a rapid volley of arrows for <style=TraitDamage>{2} damage</style> each, striking several foes in a single, breath-taking display of archery prowess.","zh_tw":"迅速射出一連串箭矢，每支造成<style=TraitDamage>{2}傷害</style>，一舉擊中多名敵人，展現令人嘆為觀止的弓術。"}
+{"id":"items.runes.retreatingTrimshot.Description","en":"Execute a swift backward somersault while loosing 6 arrows in rapid succession for <style=TraitDamage>{2} damage</style> each, maintaining pressure even as you evade danger.","zh_tw":"迅速向後翻騰，接連射出<style=Positive>6</style>支箭矢，每支造成<style=TraitDamage>{2}傷害</style>，即使在迴避危險時也能持續向敵人施壓。"}
+{"id":"items.runes.retreatingTrimshot.Name","en":"Retreating Trimshot","zh_tw":"後撤連射"}
+{"id":"items.runes.skyfallShot.Description","en":"Leap high into the air and drive an arrow straight down, unleashing a violent shockwave on impact that deals <style=TraitDamage>300% damage</style> as it ripples outward from the point of impact.","zh_tw":"高高躍起，將箭矢直射而下。命中時釋放劇烈的衝擊波，從命中點向外擴散，造成<style=TraitDamage>300%傷害</style>。"}
+{"id":"items.runes.spiritBurst.Description","en":"Project a focused blast of inner energy from your fists, striking foes at range with pure force for <style=TraitLightning>{3} Lightning damage</style>.","zh_tw":"將體內的能量凝聚於雙拳，猛然轟出，以純粹的力量打擊遠處的敵人，造成<style=TraitLightning>{3}電屬性傷害</style>。"}
+{"id":"items.runes.tempestKick.Description","en":"Launch into a spinning aerial assault, striking {2} times for <style=TraitDamage>{1} damage</style> each with a whirlwind of kicks.","zh_tw":"躍至空中旋身連踢<style=Positive>{2}</style>次，每次造成<style=TraitDamage>{1}傷害</style>。"}
+{"id":"ui.characterCreation.chooseClass","en":"Starting Class","zh_tw":"起始職業"}
+{"id":"ui.common.removeAll","en":"Remove All","zh_tw":"全部移除"}

@@ -58,8 +58,8 @@
   /* Hero Banners (pre-baked opaque JPEGs, zero CSS gradients/alpha) */
   .hero {
     position: relative;
-    height: 274px;
-    padding: 28px 46px 22px;
+    height: 266px;
+    padding: 24px 46px 18px;
     background-color: #0b0a0d;
     background-image: url('{{LOADING_BG_URI}}');
     background-size: 100% 100%;
@@ -69,8 +69,8 @@
     justify-content: space-between;
   }
   .hero-compact {
-    height: 168px;
-    padding: 24px 46px 18px;
+    height: 142px;
+    padding: 20px 46px 14px;
     background-color: #0b0a0d;
     background-image: url('{{SACRAMENT_BG_URI}}');
     background-size: 100% 100%;
@@ -135,17 +135,21 @@
     font-weight: 700;
   }
   .perma-banner {
-    margin-top: 10px;
-    padding: 9px 16px;
+    margin-top: 8px;
+    padding: 8px 14px;
     border-radius: 10px;
     background: #2b2113;
-    border: 1px solid #9e814b;
+    border: 1px solid #c99c4a;
     color: #f8dfa9;
-    font-size: 15px;
+    font-size: 13.8px;
     font-weight: 700;
+    line-height: 1.42;
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+  .perma-warn {
+    color: #ff9c9c;
   }
 
   .divider-line {
@@ -157,10 +161,10 @@
   /* Main Body */
   .content {
     flex: 1;
-    padding: 18px 46px 14px;
+    padding: 15px 46px 12px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 11px;
   }
 
   /* Cards */
@@ -168,13 +172,13 @@
     background: #141218;
     border: 1px solid #4a3d26;
     border-radius: 14px;
-    padding: 16px 20px;
+    padding: 14px 18px;
   }
   .card-header {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 8px;
   }
   .diamond-badge {
     width: 42px;
@@ -300,14 +304,14 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
   .step-list li {
     display: flex;
-    gap: 10px;
+    gap: 9px;
     align-items: flex-start;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.8px;
+    line-height: 1.46;
     color: #ece6db;
   }
   .num-dot {
@@ -325,26 +329,39 @@
     flex-shrink: 0;
     margin-top: 1px;
   }
+  .warn-callout {
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #2b1315;
+    border: 1.5px solid #c94e4e;
+    font-size: 12.8px;
+    line-height: 1.46;
+    color: #ffdada;
+  }
+  .warn-callout strong {
+    color: #ff8e8e;
+  }
   .guide-note {
-    margin-top: 10px;
-    padding: 9px 12px;
+    margin-top: 7px;
+    padding: 7px 11px;
     border-radius: 8px;
     background: #0c0b0f;
     border: 1px dashed #6b5632;
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 12.6px;
+    line-height: 1.45;
     color: #d6cec2;
   }
   .shot-box {
     background: #070609;
     border: 1px solid #6b5632;
     border-radius: 10px;
-    padding: 7px;
+    padding: 6px;
   }
   .shot-box img {
     width: 100%;
     height: auto;
-    max-height: 265px;
+    max-height: 248px;
     object-fit: contain;
     border-radius: 6px;
     display: block;
@@ -378,50 +395,50 @@
 
   /* Page 2 specifics */
   .cmd-box {
-    margin-top: 8px;
-    padding: 10px 14px;
+    margin-top: 6px;
+    padding: 8px 12px;
     border-radius: 8px;
     background: #070609;
     border: 1px solid #4c7572;
     font-family: 'Consolas', monospace;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     color: #AEDED9;
     letter-spacing: 0.3px;
   }
   .faq-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
   }
   .faq-card {
     background: #1b1821;
     border: 1px solid #4a3d26;
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 9px 12px;
   }
   .faq-q {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: #f8dfa9;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .faq-a {
-    font-size: 13.2px;
-    line-height: 1.55;
+    font-size: 12.6px;
+    line-height: 1.46;
     color: #d6cfc2;
   }
   .hl-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 5px;
   }
   .hl-list li {
     position: relative;
-    padding-left: 18px;
-    font-size: 14px;
-    line-height: 1.5;
+    padding-left: 16px;
+    font-size: 13.4px;
+    line-height: 1.44;
     color: #ece6db;
   }
   .hl-list li::before {
@@ -430,23 +447,23 @@
     left: 0;
     top: 1px;
     color: #e6be78;
-    font-size: 11px;
+    font-size: 10px;
   }
   .sha-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: 12.6px;
   }
   .sha-table th {
     text-align: left;
-    padding: 8px 10px;
+    padding: 6px 10px;
     background: #211e26;
     color: #f8dfa9;
     border-bottom: 1px solid #6b5632;
     font-weight: 700;
   }
   .sha-table td {
-    padding: 8px 10px;
+    padding: 6px 10px;
     border-bottom: 1px solid #26232c;
     color: #eae3d6;
   }
@@ -480,7 +497,7 @@
         <img class="logo-img" src="{{LOGO_URI}}" alt="No Rest for the Wicked" />
         <div class="ver-badge">
           <span class="ver-dot"></span>
-          <span>当前最新 {{VERSION}} · 职业公测版 (BuildID 36789+)</span>
+          <span>当前最新 {{VERSION}} · 职业公测版 (BuildID 37081)</span>
         </div>
       </div>
       <div>
@@ -488,12 +505,12 @@
         <div class="pills-row">
           <span class="pill">免 MelonLoader</span>
           <span class="pill">免联网 · 零运行库依赖</span>
-          <span class="pill">1 秒安装与卸载</span>
+          <span class="pill">主菜单角标直显 · 1 秒装卸</span>
           <span class="pill">支持 Windows &amp; Steam Deck</span>
         </div>
       </div>
       <div class="perma-banner">
-        <span>★ 永久链接说明：本夸克分享链接【永久有效】！以后每次发新版都会直接替换成最新文件，收藏这一个链接即可，永远不用再找新链接。</span>
+        <span>★ 防下旧版必读：本夸克分享链接【永久有效】并直接原地更新最新版！<span class="perma-warn">请每次直接打开本永久链接下载，切勿从自己网盘以前的「旧转存目录」下载旧版！</span></span>
       </div>
     </header>
 
@@ -544,18 +561,23 @@
         <div class="card-header">
           <div class="diamond-badge">03</div>
           <div class="card-title">第三步：10 秒放进游戏根目录（Windows）</div>
-          <div class="card-sub">仅需复制 2 个文件 · 切勿重命名</div>
+          <div class="card-sub">仅需复制 2 个文件 · 切勿放进 _Data 子目录</div>
         </div>
         <div class="step3-grid">
           <div>
             <ul class="step-list">
               <li><span class="num-dot">1</span><span>把下载的 <span class="mono">{{ZIP_FILE_NAME}}</span> 解压出来。</span></li>
-              <li><span class="num-dot">2</span><span>在 Steam 中右键《恶意不息》→ <span class="gold-em">管理</span> → <span class="gold-em">浏览本地文件</span>，打开能看到 <span class="mono">NoRestForTheWicked.exe</span> 的文件夹。</span></li>
-              <li><span class="num-dot">3</span><span>把 <span class="mono">version.dll</span> 和 <span class="mono">runtime_patch_delta.json</span> 复制进去（若提示同名选「替换目标中的文件」）。</span></li>
-              <li><span class="num-dot">4</span><span>从 Steam 启动游戏，在游戏设置内确认语言为「<span class="gold-em">简体中文</span>」或「<span class="gold-em">繁體中文</span>」即自动生效。</span></li>
+              <li><span class="num-dot">2</span><span>在 Steam 中右键《恶意不息》→ <span class="gold-em">管理</span> → <span class="gold-em">浏览本地文件</span>，打开看到 <span class="mono">NoRestForTheWicked.exe</span> 的文件夹。</span></li>
+              <li><span class="num-dot">3</span><span>把 <span class="mono">version.dll</span> 和 <span class="mono">runtime_patch_delta.json</span> 复制进去（同名选「替换」；切勿重命名）。</span></li>
+              <li><span class="num-dot">4</span><span>启动游戏并选「<span class="gold-em">简体中文</span>」或「<span class="gold-em">繁體中文</span>」，主菜单版本号旁见 <span class="mono">汉化优化 {{VERSION}}</span> 角标即生效。</span></li>
             </ul>
+            <div class="warn-callout">
+              <strong>⚠ 极度易错警告：</strong><br />
+              • <strong>切勿放进 <span class="mono">NoRestForTheWicked_Data</span> 子目录！</strong>必须放在与 <span class="mono">NoRestForTheWicked.exe</span> 同级的根目录。<br />
+              • <strong>必须确认装在 Steam「Open Beta 职业公测目录」</strong>（不是旧版 EA 客户端）。
+            </div>
             <div class="guide-note">
-              <strong>不会找游戏目录 / 想看大图？</strong> 进子文件夹 <span class="mono">{{GUIDE_FOLDER_NAME}}</span>，手机/电脑点开即看 <strong>4K 一图流高清教程</strong> 与 <strong>完整图文 PDF</strong>。
+              <strong>不会找目录 / 想看大图？</strong> 进子文件夹 <span class="mono">{{GUIDE_FOLDER_NAME}}</span>，点开看 <strong>4K 一图流</strong> 与 <strong>[极度易错必看]</strong> 纠错截图。
             </div>
           </div>
           <div class="shot-box">
@@ -568,19 +590,19 @@
       <!-- SHORTCUTS & UNINSTALL -->
       <div class="two-col">
         <section class="strip-card">
-          <div class="strip-title">◆ 游戏内快捷键与自动联动</div>
+          <div class="strip-title">◆ 生效确认与游戏内快捷键</div>
           <div class="strip-body">
-            • <span class="mono">F8</span>：随时一键切换「官方原版译文 / 汉化优化补丁」（简/繁均支持）并立即刷新界面对比。<br />
-            • <span class="mono">F9</span>：覆盖或修改 <span class="mono">runtime_patch_delta.json</span> 后直接热重载。<br />
-            • 切换英文等其他语言时，已拦截的硬编码 UI 会自动恢复原文。
+            • 主菜单版本号旁出现 <span class="mono">汉化优化 {{VERSION}}</span>（繁：<span class="mono">漢化優化</span>）角标即已加载。<br />
+            • <span class="mono">F8</span>（部分笔记本需 <span class="mono">Fn+F8</span>）：一键对比「官方原版 / 优化补丁」并即时刷新。<br />
+            • <span class="mono">F9</span>：热重载 <span class="mono">runtime_patch_delta.json</span>；切英文等语言自动还原原文。
           </div>
         </section>
         <section class="strip-card">
-          <div class="strip-title">◆ 1 秒完全卸载 / 恢复官方原版</div>
+          <div class="strip-title">◆ 1 秒卸载 / 多 Mod 共存</div>
           <div class="strip-body">
-            1. 先完全退出游戏。<br />
-            2. 删除游戏根目录下的 <span class="mono">version.dll</span>、<span class="mono">runtime_patch_delta.json</span>（以及生成的 <span class="mono">nrfw_zh_patch.log</span>）即可 100% 恢复原版，零残留。<br />
-            • Steam Deck 用户请同步清空游戏启动选项。
+            • 退出游戏后，删除根目录 <span class="mono">version.dll</span>、<span class="mono">runtime_patch_delta.json</span> 与生成的 <span class="mono">nrfw_zh_patch.log</span> 即可 100% 恢复原版，零残留。<br />
+            • Steam Deck 用户请同步清空启动选项。<br />
+            • 若与其他 <span class="mono">version.dll</span> Mod 共存，把对方文件改名 <span class="mono">version_chain.dll</span> 同放根目录。
           </div>
         </section>
       </div>
@@ -615,15 +637,15 @@
         <div class="card-header">
           <div class="diamond-badge">SD</div>
           <div class="card-title">Steam Deck / Linux (Proton) 专属安装步骤</div>
-          <div class="card-sub">除多填一行启动选项外，其余与 Windows 一致</div>
+          <div class="card-sub">压缩包内附纯文本启动选项，免手打防错</div>
         </div>
-        <div class="sub-text">
+        <div class="sub-text" style="font-size:13.4px; line-height:1.5;">
           1. 切换到桌面模式，打开 Steam → 右键《恶意不息》→ 管理 → 浏览本地文件，将 <span class="mono">version.dll</span> 与 <span class="mono">runtime_patch_delta.json</span> 放进 <span class="mono">NoRestForTheWicked.exe</span> 同级目录。<br />
-          2. 回到 Steam 右键游戏 → <span class="gold-em">属性</span> → <span class="gold-em">通用</span> → <span class="gold-em">启动选项</span>，完整填入下面这行指令（注意大小写与双引号）：
+          2. <strong>直接复制启动选项（免手打）：</strong>点开包内 <span class="mono">SteamDeck启动选项_点开复制.txt</span> 复制第一行，粘贴到 Steam 右键《恶意不息》→ <span class="gold-em">属性</span> → <span class="gold-em">通用</span> → <span class="gold-em">启动选项</span>：
         </div>
         <div class="cmd-box">WINEDLLOVERRIDES="version=n,b" %command%</div>
-        <div class="sub-text" style="margin-top: 8px; color: #b7afa2;">
-          3. 正常启动游戏并确保游戏语言设为「简体中文」或「繁體中文」即生效；卸载时删除两个文件并清空上述启动选项即可。
+        <div class="sub-text" style="margin-top: 6px; font-size:13px; color: #b7afa2;">
+          3. 确认游戏语言为「简体中文」或「繁體中文」，主菜单见 <span class="mono">汉化优化</span> 角标即生效；卸载时删掉两个文件并清空启动选项即可。
         </div>
       </section>
 
@@ -635,24 +657,27 @@
         </div>
         <div class="faq-grid">
           <div class="faq-card">
-            <div class="faq-q">Q1：放进去了怎么没效果？</div>
+            <div class="faq-q">Q1：怎么确认生效？按 F8 没反应？</div>
             <div class="faq-a">
-              90% 是被 <span class="gold-em">Windows Defender</span> 或杀毒软件把未签名的 <span class="mono">version.dll</span> 隔离删掉了。<br />
-              请检查游戏根目录是否还有该文件；如被拦截，到安全中心「隔离区」恢复并加入信任白名单即可。
+              进主菜单看版本号旁出现 <span class="mono">汉化优化 {{VERSION}}</span> 角标即已加载；按 <span class="mono">F8</span>（<span class="gold-em">部分笔记本需按 Fn+F8</span>）实时切换对比，根目录也会生成 <span class="mono">nrfw_zh_patch.log</span> 中文状态日志。
             </div>
           </div>
           <div class="faq-card">
-            <div class="faq-q">Q2：怎么确认已加载成功？</div>
+            <div class="faq-q">Q2：放进去了怎么没效果 / 杀软拦截？</div>
             <div class="faq-a">
-              主菜单按 <span class="mono">F8</span> 看文字是否实时切换，且根目录会生成 <span class="mono">nrfw_zh_patch.log</span>。<br />
-              若无反应，核对：文件是否放在 exe 同级（勿多套一层文件夹）、<span class="mono">version.dll</span> 未改名、游戏语言为简体中文或繁體中文。
+              常见原因：1) 被 <span class="gold-em">Windows Defender</span> 隔离了 <span class="mono">version.dll</span>（隔离区恢复并加信任）；2) 误放进 <span class="mono">NoRestForTheWicked_Data</span> 或装进旧版 EA；3) 文件名多了 <span class="mono">(1)</span>。
             </div>
           </div>
           <div class="faq-card">
-            <div class="faq-q">Q3：联机安全与官方大更新？</div>
+            <div class="faq-q">Q3：装过旧版 MelonLoader 卸载不了怎么办？</div>
             <div class="faq-a">
-              本补丁仅在本地内存替换显示文本与漏绑 UI 字符串，不修改游戏数值、联机协议和存档。<br />
-              若游戏后续大更导致冲突，删掉两个补丁文件即可原版继续游玩，回本永久链接下载适配新版。
+              先退出游戏，手动安全删除游戏根目录下的 <span class="mono">MelonLoader/</span>、<span class="mono">Mods/</span>、<span class="mono">Plugins/</span>、<span class="mono">UserLibs/</span>、<span class="mono">UserData/</span>、<span class="mono">dobby.dll</span> 与旧 <span class="mono">version.dll</span>。<strong style="color:#8cc486;">绝不碰存档</strong>（存档在 AppData）。
+            </div>
+          </div>
+          <div class="faq-card">
+            <div class="faq-q">Q4：联机安全、游戏更新与 Mod 共存？</div>
+            <div class="faq-a">
+              仅在本地内存替换文本，不改数值/联机/存档；大更冲突时删两文件即回原版。如需与其他 <span class="mono">version.dll</span> Mod 共存，把对方 DLL 改名为 <span class="mono">version_chain.dll</span> 同放根目录即可自动链式加载。
             </div>
           </div>
         </div>
@@ -710,7 +735,7 @@
     </main>
 
     <footer class="footer">
-      <span>仅适用于 Steam《恶意不息》职业公测版 (Open Beta BuildID 36789+)</span>
+      <span>仅适用于 Steam《恶意不息》职业公测版 (Open Beta BuildID 37081)</span>
       <span><strong>第 2 / 2 页</strong> · 永久分享链接持续原地更新</span>
     </footer>
   </div>

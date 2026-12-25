@@ -83,13 +83,14 @@ $ornamentTlPath = Join-Path $manualAssetsDir "ornament_tl.png"
 $manualTplPath = Join-Path $manualAssetsDir "manual_template.html"
 $quickTplPath = Join-Path $manualAssetsDir "quick_upgrade_template.html"
 $changelogTplPath = Join-Path $manualAssetsDir "changelog_template.html"
+$warningSrc = Join-Path $manualAssetsDir "[极度易错必看]不要放进这个 NoRestForTheWicked_Data 目录里面.png"
 
 foreach ($req in @(
-    $zipSrc, $img4kSrc, $exampleSrc, $pdfSrc, $dllSrc, $jsonSrc, $ReleaseNotesPath,
+    $zipSrc, $img4kSrc, $exampleSrc, $warningSrc, $pdfSrc, $dllSrc, $jsonSrc, $ReleaseNotesPath,
     $fontReg, $fontBold, $fontArcon, $logoPath, $loadingBgPath, $sacramentBgPath,
     $goldDiamondPath, $dividerPath, $ornamentTlPath, $manualTplPath, $quickTplPath, $changelogTplPath
 )) {
-    if (-not (Test-Path $req)) {
+    if (-not (Test-Path -LiteralPath $req -PathType Leaf)) {
         throw "Missing required release asset/template: $req"
     }
 }
@@ -270,6 +271,8 @@ Copy-Item -Force $zipSrc (Join-Path $mainDir $zipFileName)
 Copy-Item -Force $zipSrc (Join-Path $guideDir $zipFileName)
 Copy-Item -Force $img4kSrc (Join-Path $guideDir "01_一图看懂安装_4K高清.png")
 Copy-Item -Force $exampleSrc (Join-Path $guideDir "02_游戏根目录放完长这样_示例图.png")
+# Keep the brackets in the fixed Quark warning filename literal.
+Copy-Item -LiteralPath $warningSrc -Destination $guideDir -Force
 Copy-Item -Force $pdfSrc (Join-Path $guideDir "03_完整图文安装说明书.pdf")
 Copy-Item -Force $jsonSrc (Join-Path $quickDir "runtime_patch_delta.json")
 Copy-Item -Force $dllSrc (Join-Path $quickDir "version.dll")

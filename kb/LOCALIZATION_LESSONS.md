@@ -128,3 +128,23 @@
    - 不递归扫描大型外部数据目录（只直读精确文件）。
    - Git 跟踪文件内严禁硬编码个人本机绝对路径（统一通过 CLI 参数或 `$env:NRFW_OPEN_BETA_DATA_DIR` 传入）。
    - 严禁将 `mod/dist/` 构建包或本地网盘 FID/Token 提交至 Git。
+
+---
+
+## 七、原生 `version.dll` 与 MelonLoader 0.7.x（`winmm.dll`）共存架构避坑
+
+1. **根因：`UnityPlayer.dll` `GetProcAddress` IAT 覆盖冲突**：
+   - `UnityPlayer.dll` 的 DLL 加载顺序为 `VERSION.dll`（本补丁）先于 `WINMM.dll`（MelonLoader 0.7.x 默认代理）。
+   - 本补丁在 `DllMain` 中改写 `UnityPlayer.dll` 的 `GetProcAddress` IAT 槽位以拦截 `il2cpp_init`/`il2cpp_init_utf16`（无 MelonLoader 时的 Fast Path）；随后 MelonLoader 0.7.x 通过 `plthook_replace("GetProcAddress", ...)` 覆盖同一 IAT 槽位且不向原槽位链式转发，导致本补丁的 `Hook_Il2CppInit` 永不触发、MinHook 挂钩数为 0。
+   - 卸载路径调用 `RestoreLoaderIatHooks()` 恢复 IAT 时，必须校验当前槽位指针仍等于自身钩子函数后再写回，严禁覆盖 MelonLoader 已接管的 `GetProcAddress` 槽位。
+2. **硬红线：严禁使用 MinHook 对 `il2cpp_init` / `il2cpp_init_utf16` 做 Inline Hook**：
+   - MelonLoader 底层使用 Dobby 对 `GameAssembly.dll!il2cpp_init` 植入 inline detour / trampoline；若本补丁再使用 MinHook 对同一导出函数做 inline hook，会与 Dobby trampoline 发生字节级覆盖冲突，引发启动崩溃或死锁。
+3. **共存解法：无条件主线程消息泵 IAT 回退 + 后台看门狗**：
+   - **无条件挂接消息泵 IAT**：在 `UnityPlayer.dll` 已加载或动态加载时，不以 `GameAssembly.dll` 是否存在为前提，直接挂接其 `USER32.dll` 消息泵 IAT（`PeekMessageW` / `PeekMessageA` / `GetMessageW`），并保持严格零静态 `USER32.dll` 导入（仅经 `EnsureUser32Api()` 按需延迟解析）。
+   - **主线程安全回退（`OnMainThreadMessagePumpTick`）**：以 ~50ms 节流探测，先非阻塞校验 `g_patchReadyEvent` 已就绪，再依次确认 `GameAssembly.dll` 已加载、`il2cpp_domain_get()` 与 `il2cpp_thread_current()` 非空、优先确认当前线程持有 `UnityWndClass`（带安全宽限回退），并**先确认 `__forsaken` 程序集已注册**后才原子置位 `g_il2cppInitDone = 1` 并安装全部 MinHook；通过回退路径激活后立即排程 `InvokeRefreshBindings()` 与 `RefreshTrackedTmpTexts(true)` 刷新既有 UI 绑定。
+   - **无短超时共存看门狗**：`JsonLoaderThread` 在完成 JSON 加载与 `version_chain.dll` 链式加载后，若 `g_il2cppInitDone == 0` 则以 250ms 周期持续轮询，负责补挂晚加载的 `UnityPlayer.dll` 消息泵 IAT 并在 15s / 60s / 180s 输出诊断里程碑；**严禁设置短超时提前放弃**（MelonLoader 首次运行 `Il2CppAssemblyGenerator` 常耗时 50–120+ 秒），一旦主线程完成初始化或收到卸载信号即于 250ms 内退出。
+   - **部署门控区分版本**：`mod/deploy_standalone.ps1` 仅在游戏根目录同时存在 `MelonLoader/` 与 `winmm.dll` 时按 MelonLoader 0.7.x 共存模式放行；若仅有 `MelonLoader/` 而缺少 `winmm.dll`（旧版 0.6.x 使用 `version.dll` 会直接覆盖）或存在旧版 `Mods/NRFWChinesePatch.dll`，仍默认阻断并提示升级或清理。
+4. **Windows x64 IL2CPP Hook 返回值 ABI 陷阱（严禁将 8 字节结构体返回值误声明为 `void`）**：
+   - `Moon.Forsaken.LocalizationSystem::NodeToCommands_Translation` 实际返回 8 字节 `ValueType` 结构体 `StringCommandProcessing+CommandRange`（`int32_t Start; int32_t Length;`，Windows x64 ABI 经 `RAX` 返回），而非 `void`。
+   - 若 Hook 误声明为 `void`，在无尾随清理代码的旧版中仅靠编译器偶然的尾调用优化（`jmp orig`）侥幸保住非隐藏分支的 `RAX`；一旦在调用 `orig` 后新增任何 RAII 析构（如 `ActiveHookScope` / `OrigCallScope` 或临界区释放），尾调用消除失效，`RAX` 立即被破坏，导致下游 `CommandRange.AsSpan` 在每条本地化文本上抛出 `ArgumentOutOfRangeException` 并引发主菜单初始化崩溃。
+   - **硬规则**：所有 IL2CPP Hook 声明必须核对真实返回类型；返回 1/2/4/8 字节结构体的 Hook 一律声明为返回 `uint64_t`，在 RAII/临界区析构之前显式接收 `orig` 返回值再 `return`，并在安装 Hook 前通过 `il2cpp_method_get_return_type` + `il2cpp_class_from_type` + `il2cpp_class_value_size` 做运行时 `fits_reg` 校验（未来若结构体膨胀至 >8 字节或 3/5/6/7 字节启用隐藏 `sret` 指针，则安全跳过挂钩而非破坏栈帧）。

@@ -6,26 +6,36 @@
 > - **旧公测 (`kb/old_beta`)**：当前已安装的老测试/抢先体验客户端（`D:\SteamLibrary\steamapps\common\NoRestForTheWicked`），所有读取严格只读。
 > - **Open Beta (`kb/patches/open_beta`)**：18 号上线的新独立测试客户端，两者在 Steam 中并存。
 
-## v0.3.3 简繁双语独立汉化补丁（免 MelonLoader / 零依赖 · 支持 Steam Deck / Proton）
+## v0.3.4 简繁双语独立汉化补丁（免 MelonLoader / 零依赖 · 原生共存 MelonLoader 0.7.x · 支持 Steam Deck / Proton）
 
 | 下载内容 | GitHub Releases | 夸克网盘（永久免提取码） | 百度网盘（永久链接） |
 | --- | --- | --- | --- |
 | **简繁双语汉化补丁** | [最新版本](https://github.com/Venompool888/nrfw-zh/releases/latest) | [夸克网盘](https://pan.quark.cn/s/41f4b68413eb) | [百度网盘](https://pan.baidu.com/s/1saW6_cbAy3s7u5jBrmXj7w?pwd=d2zg)（提取码 `d2zg`） |
 | [外部修改器与安卓伴侣](https://github.com/Venompool888/nrfw-openbeta-trainer)（可选） | [最新版本](https://github.com/Venompool888/nrfw-openbeta-trainer/releases/latest) | [夸克网盘](https://pan.quark.cn/s/f2975fac53da) | [百度网盘](https://pan.baidu.com/s/1Lumh8FP1W9fK_2gofd68bA?pwd=3068)（提取码 `3068`） |
 
-面向普通玩家提供纯原生 `version.dll` 代理方案，**无需安装 MelonLoader、不联网下载任何运行库**，同一套 `version.dll` + `runtime_patch_delta.json` 自动适配游戏内**简体中文**与**繁体中文**（已适配 Steam **Open Beta 职业公测 Hotfix 1 · 游戏内 BuildID `36823` / Steam `experimental` BuildID `27503322`**，并兼容 BuildID `36789+`）：
+本包面向 Steam Open Beta 职业公测 **BuildID `37081` / SvnRevision `185812`**。原生 `version.dll` 根据游戏语言选择简中或繁中词表，无需额外运行库，也可与使用 `winmm.dll` 的 MelonLoader 0.7.x 共存。
 
-- **覆盖范围（一包双语自动适配 · 全库可译英文清零）**：
-  - **简体中文 (`zh_cn`)**：收录针对 Open Beta Hotfix 1 的 **`4,358` 条精选 `LocalizedMessage` 纠错、补全与全量 TMP 视觉高亮优化**（基于 `overrides.jsonl` `4,524` 条精校语料 + **`1,066` 条隐藏/脱敏条目全覆盖**：`949` 条官译精准回填 [`371` 物品名 + `372` 物品描述含 `24` 件高阶隐藏工具 + `206` 条唯一高置信度隐藏剧情/过场/竞技场/宝典/任务条目] + `117` 条纯英文隐藏条目精译，全库 `15,628` 条有英文原文条目缺漏为 `0`，可译隐藏条目 `remTranslatable = 0`；同时补齐开发占位 NPC 简中名并恢复埃莉诺告别台词性别标签）、**`2` 项长文本资源 (`LocalizedTextAsset`)**，以及 **`65` 处官方 UI 预制体漏绑多语言组件的硬编码英文修复**（`50` 条通用文本 + `15` 条控件名精确限定规则）。
-  - **繁体中文 (`zh_tw`)**：收录 **`5,823` 条臺灣繁體中文精校與補全 `LocalizedMessage`**（基於 `overrides_zh_tw.jsonl` `4,942` 條精校語料 + **`1,066` 條隱藏/脫敏條目全覆蓋**：`949` 條官譯精準回填 + `117` 條純英文隱藏條目精譯，涵蓋全庫審校與劇情上下文深校、繁中陳舊職業/特性與簡體字殘留清理、Hotfix 1 同步、原版繁中漏翻補齊及 TMP 語義視覺高亮移植）、**`2` 项 `LocalizedTextAsset`**，以及 **`65` 处對應繁中硬編碼 UI**（`50` 條通用文本 + `15` 條控件名精確限定規則）。
-- **无锁底层架构与隐藏装备放行 (`v0.3.2-standalone` · `v0.3.3` 原样复用)**：采用双语无锁不可变扁平表 (`PatchSnapshot` 含 `zhCn`/`zhTw` 双 `LocaleSnapshot` + 联合 UI 快筛位图) 与 `il2cpp_gchandle_new` 强引用 `Il2CppString*` 槽位缓存，热路径零 `VirtualQuery`、零 `SRWLOCK`、零重复 GC 分配、零主线程 `FlushFileBuffers`；**`FromLocalizedMessage` / `NodeToCommands_Translation` / `ResolveText` 三处条件放行钩子仅在 `msg.Id` 命中 `by_id` 时绕过 `HiddenInThisBuild` 空串早退，确保 `1,066` 条隐藏条目译文在游戏内正常显示**；主线程 `il2cpp_init[_utf16]` 同步初始化消除启动崩溃，保留无锁 `KernelBase` 转发与 `StreamingAssets/build_version.json` 优先探测。
-- **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.3.3_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到游戏根目录（`NoRestForTheWicked.exe` 同级目录），游戏内语言选择**简体中文**或**繁体中文**均可自动生效（✅ **`v0.3.2` 玩家只需覆盖 `runtime_patch_delta.json` 单文件即可热更新**；⚠️ **`v0.3.1` 及更早版本升级必须同时覆盖 `version.dll` 与 `runtime_patch_delta.json` 两个文件**，以启用隐藏装备底层放行钩子）。
-- **Steam Deck / Linux (Proton)**：同样将上述两文件复制到 Open Beta 游戏根目录，并在 Steam **属性 -> 通用 -> 启动选项** 中填入 `WINEDLLOVERRIDES="version=n,b" %command%`（适用于 Open Beta BuildID `36789+` / Hotfix 1 BuildID `36823`）。
+- **本次适配**同步 16 条符文说明、11 条职业与状态效果，更新完美命中、钓鱼教程和瘟疫爆弹的数值与提示。后撤精准射击现为 6 箭，闪现起点的火焰爆发改为 130% 基础火焰伤害。
+- **简繁覆盖**包括简中 4,360 条、繁中 6,123 条差量消息，另有每种语言各 2 份长文本和 65 条界面规则。简繁校对表分别有 4,512 和 5,232 条。保留此前补齐的繁中词条，并补全新增的工具附魔、起始职业与全部移除等文本。
+- **隐藏物品**按新版资源迁移 18 条名称与说明，移除已恢复官译的 12 条余烬旧编号。当前共覆盖 1,072 条隐藏文本，其中 937 条为官译回填，135 条为人工校订。
+- **原生代理升级 (`v0.3.4-standalone`)**：
+  - **主菜单版本号角标直显**：自动读取 `StreamingAssets/build_version.json` 的 `BuildID`，进入主菜单后在版本号旁显示 `|  汉化优化 v0.3.4`（繁体：`漢化優化 v0.3.4`），支持 `F8`、切语言与 `F9` 热重载同步切换或还原。
+  - **更稳健的 `F8`/`F9` 窗口子类化热键**：取消 120 次放弃上限，改为前 10 秒每 250ms、之后每 2000ms 持续探测与 `GWLP_WNDPROC` 存活自愈；继续保留无锁双语不可变扁平表、`il2cpp_gchandle_new` 强引用缓存及 `HiddenMsgFieldGuard` RAII 隐藏条目放行守卫。
+  - **原生共存 MelonLoader 0.7.x（`winmm.dll`）**：无 MelonLoader 时走 `UnityPlayer.dll` `GetProcAddress("il2cpp_init")` IAT 快速通道；检测到 MelonLoader 0.7.x（`winmm.dll`）覆盖 `GetProcAddress` IAT 时，自动通过 `UnityPlayer.dll` 主线程消息泵（`PeekMessageW`/`PeekMessageA`/`GetMessageW` IAT）回退 + 后台共存看门狗在 Unity 主线程安全初始化全部 MinHook 并刷新已有 UI 绑定，全流程单包统一、零切换。
+  - **未捕获崩溃归因与自检诊断**：新增 `UnhandledCrashLogger`（`SetUnhandledExceptionFilter`）与 `ActiveHookScope`，无缓冲输出 `[FATAL]` 故障模块、RVA 与最近命中钩子；部署与启动时自动识别 MelonLoader 0.7.x（`winmm.dll`）共存环境，同时拦截旧版无 `winmm.dll` 的 MelonLoader 与残留 `Mods/NRFWChinesePatch.dll` 冲突并输出中文状态摘要（`【汉化补丁状态：正常生效】`）。
+  - **第三方 DLL 链式共存 (`version_chain.dll`)**：`JsonLoaderThread`（避开 `DllMain` 加载锁）支持自动加载同目录下的 `version_chain.dll`，方便与其他基于 `version.dll` 的 Mod/加载器共存。
+- **与 MelonLoader / 玩法 Mod 共存（同一补丁包，无需卸载或替换）**：
+  - **只用汉化**：照旧把 `version.dll` + `runtime_patch_delta.json` 放进游戏根目录，免 MelonLoader、零依赖。
+  - **汉化 + Mod 同开**：直接安装 **MelonLoader 0.7.x（默认使用 `winmm.dll`）** 并把玩法 Mod 放进 `Mods/`，**无需卸载或替换汉化补丁**，二者自动共存。
+  - **注意**：切勿使用旧版（0.6.x）或手动改名为 `version.dll` 的 MelonLoader（会直接覆盖汉化补丁），也不要在 `Mods/` 中残留旧版 `NRFWChinesePatch.dll`（避免重复打补丁）。
+- **开箱即用防踩坑包内指引（纯 2 文件零脚本流程）**：
+  - **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.3.4_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到 Open Beta 游戏根目录（`NoRestForTheWicked.exe` 同级目录，**切勿放进 `NoRestForTheWicked_Data` 子目录**）。包内同步附带 `[极度易错必看]不要放进这个 NoRestForTheWicked_Data 目录里面.png` 与 `示例图.png` 对照防错。⚠️ **`v0.3.4` 已升级 `version.dll`，从任何旧版本升级均须同时覆盖 `version.dll` 与 `runtime_patch_delta.json` 两个文件**。
+- **Steam Deck / Linux (Proton)**：桌面模式下将上述两文件复制到 Open Beta 游戏根目录，直接打开包内 **`SteamDeck启动选项_点开复制.txt`** 复制第一行填入 Steam **属性 -> 通用 -> 启动选项**：`WINEDLLOVERRIDES="version=n,b" %command%`。
 - **游戏内快捷键与切语言联动**：
-  - **`F8`**：在简体中文或繁体中文模式下均可实时切换「官方原版译文 / 优化汉化补丁」并立即刷新界面（含硬编码 UI 双向同步切换）。
+  - **`F8`**（部分笔记本电脑需按 **`Fn+F8`**）：在简体中文或繁体中文模式下均可实时切换「官方原版译文 / 优化汉化补丁」并立即刷新界面（含硬编码 UI 与主菜单角标双向同步切换）。
   - **`F9`**：热重载修改后的 `runtime_patch_delta.json` 并立即刷新界面。
   - **简 / 繁 / 英切语言实时联动**：在设置中切换「简体中文 ↔ 繁体中文 ↔ 其他语言」时，已拦截的硬编码 UI 与游戏文本即时切换或自动恢复原文。
-- **1 秒卸载**：退出游戏后删除游戏根目录下的 `version.dll`、`runtime_patch_delta.json`（及运行生成的 `nrfw_zh_patch.log`）即可完全恢复原版（Steam Deck 请同步清空启动选项）。
+- **1 秒卸载 / 清理旧版 MelonLoader**：退出游戏后删除游戏根目录下的 `version.dll`、`runtime_patch_delta.json`（及运行生成的 `nrfw_zh_patch.log`）即可完全恢复原版（Steam Deck 请同步清空启动选项）；若不再使用旧版 MelonLoader，请先备份其他 Mod 和配置，再按需清理根目录下的 `MelonLoader/`、`Mods/`、`Plugins/`、`UserLibs/`、`UserData/`、`dobby.dll` 与旧 `version.dll` 即可（绝不触碰 `AppData` 存档）。
 - **开发者本地编译与部署**：需先克隆 [MinHook](https://github.com/TsudaKageyu/minhook) 至 `mod/native_proxy/third_party/minhook`，随后运行：
 
 ```powershell

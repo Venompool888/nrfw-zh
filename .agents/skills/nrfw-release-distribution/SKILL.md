@@ -20,14 +20,14 @@ description: >-
 
 ## 执行检查清单
 
-1. **构建与门禁**：更新 `kProxyVersion` → 运行 `tools/build_tools.ps1`、`tools/run_self_tests.ps1`、`mod/native_proxy/build_proxy.ps1`、`mod/package_standalone.ps1 -Version vX.Y.Z` → 核对 `mod/dist/RELEASE_NOTES_vX.Y.Z.md` 的字节数与 SHA-256。
+1. **构建与门禁**：更新 `kProxyVersion` → 运行 `tools/build_tools.ps1`、`tools/run_self_tests.ps1`、`mod/native_proxy/build_proxy.ps1`、`mod/package_standalone.ps1 -Version vX.Y.Z`（确认 `.zip` 仅含 8 个无脚本发布文件：含防错 PNG 与 `SteamDeck启动选项_点开复制.txt`，不含 `.bat`/`.sh`）→ 核对 `mod/dist/RELEASE_NOTES_vX.Y.Z.md` 的字节数与 SHA-256。
 2. **生成夸克上传目录**：运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\stage_quark_release.ps1 -Version vX.Y.Z`（若 `version.dll` 与上一版完全一致，加 `-PrevDllCompatibleVersion v<上一版>`），确认顶级只有 `【第一步先点我】vX.Y.Z_傻瓜式安装说明书.pdf` 与 `点我下载_当前最新_vX.Y.Z/` 两项。
 3. **更新国内夸克网盘（严禁更换分享链接）**：
    - 严格遵守 `quarkclouddrive` Skill 规则（每次对话首次调用前运行 `bash scripts/install.sh`、携带 `--session-input` 与 `--session-id`、不自动填充 `--parent-fid 0`、展示 `notice.text`、不暴露 FID/脚本路径）。
    - 读取 `mod/dist/quark_release_state.json`（缺失时用 `search --search-type dir --stdout-only` 定位），把共享根目录内的旧 2 项 `move` 进 `_已下架旧文件归档/v<旧版本>/`，再将新版 2 项 `upload` 到 `恶意不息_职业公测_汉化补丁/`。
-   - 使用 `share-detail --url "https://pan.quark.cn/s/41f4b68413eb"` 逐层校验第 0～3 层全部目录与文件，并回写 `mod/dist/quark_release_state.json`。
+   - 使用 `share-detail --url "https://pan.quark.cn/s/41f4b68413eb"` 逐层校验第 0～3 层全部目录与文件。确认 `01_` 图文区的 6 个文件包含固定的 `[极度易错必看]不要放进这个 NoRestForTheWicked_Data 目录里面.png`，并回写 `mod/dist/quark_release_state.json`。
 4. **发布海外 GitHub Release**：更新 `README.md` → `git commit` & `git push origin main` → 推送带注释标签 `vX.Y.Z` → 通过 `gh release create` 或 GitHub Releases 网页上传 `.zip` 与 `RELEASE_NOTES_vX.Y.Z.md`。
-5. **输出发版汇总**：汇报校验/SHA-256/各层核验结果，并提供国内外玩家公告文案。
+5. **输出发版汇总**：汇报校验/SHA-256/各层核验结果，并提供国内外玩家公告与 B 站简介/置顶评论模板（按 [DISTRIBUTION.md](../../../DISTRIBUTION.md) Step 5）。
 
 ## 不可妥协红线
 

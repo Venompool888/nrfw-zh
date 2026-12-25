@@ -50,8 +50,8 @@
   }
   .hero {
     position: relative;
-    height: 224px;
-    padding: 28px 46px 22px;
+    height: 196px;
+    padding: 24px 46px 18px;
     background-color: #0b0a0d;
     background-image: url('{{LOADING_BG_URI}}');
     background-size: 100% 100%;
@@ -66,27 +66,27 @@
     justify-content: space-between;
   }
   .logo-img {
-    height: 50px;
+    height: 46px;
     width: auto;
   }
   .ver-badge {
-    padding: 7px 16px;
+    padding: 6px 15px;
     border-radius: 999px;
     background: #302413;
     border: 1px solid #917440;
     color: #f8dfa9;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
   }
   .hero-title {
     font-family: 'NrfwNotoSerifSC', Georgia, serif;
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 700;
     color: #fff2d6;
     letter-spacing: 1px;
   }
   .hero-sub {
-    font-size: 16px;
+    font-size: 15px;
     color: #d6cec2;
   }
   .divider-line {
@@ -96,26 +96,26 @@
   }
   .content {
     flex: 1;
-    padding: 20px 46px 16px;
+    padding: 14px 46px 12px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 11px;
   }
   .card {
     background: #141218;
     border: 1px solid #4a3d26;
     border-radius: 14px;
-    padding: 18px 22px;
+    padding: 14px 18px;
   }
   .card-header {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 9px;
   }
   .diamond-badge {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     flex-shrink: 0;
     background-color: #141218;
     background-image: url('{{GOLD_DIAMOND_URI}}');
@@ -125,13 +125,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: #fff2d6;
   }
   .card-title {
     font-family: 'NrfwNotoSerifSC', Georgia, serif;
-    font-size: 21px;
+    font-size: 19.5px;
     font-weight: 700;
     color: #e6be78;
   }
@@ -139,7 +139,7 @@
     font-family: 'Consolas', 'Segoe UI', 'NrfwNotoSerifSC', monospace;
     color: #AEDED9;
     background: #1d2b2b;
-    padding: 1px 6px;
+    padding: 1px 5px;
     border-radius: 5px;
     font-weight: 700;
   }
@@ -150,15 +150,15 @@
   .upgrade-grid {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
   .option-box {
-    padding: 14px 16px;
+    padding: 10px 14px;
     border-radius: 10px;
     background: #1b1821;
     border: 1px solid #4a3d26;
-    font-size: 15px;
-    line-height: 1.65;
+    font-size: 14px;
+    line-height: 1.52;
     color: #ece6db;
   }
   .option-box.best {
@@ -167,11 +167,11 @@
   }
   .tag {
     display: inline-block;
-    padding: 2px 10px;
+    padding: 2px 9px;
     border-radius: 999px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .tag-sage {
     background: #1f301e;
@@ -183,56 +183,68 @@
     color: #e6be78;
     border: 1px solid #6b5632;
   }
+  .warn-banner {
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: #291315;
+    border: 1.5px solid #c94e4e;
+    font-size: 13.8px;
+    line-height: 1.52;
+    color: #ffe2e2;
+  }
+  .warn-banner strong {
+    color: #ff8e8e;
+  }
   .pos-grid {
     display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 18px;
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 16px;
     align-items: center;
   }
   .shot-box {
     background: #070609;
     border: 1px solid #6b5632;
     border-radius: 10px;
-    padding: 8px;
+    padding: 6px;
   }
   .shot-box img {
     width: 100%;
     height: auto;
-    max-height: 280px;
+    max-height: 220px;
     object-fit: contain;
     border-radius: 6px;
     display: block;
   }
   .shot-cap {
-    margin-top: 6px;
+    margin-top: 5px;
     text-align: center;
-    font-size: 12.5px;
+    font-size: 12px;
     color: #e6be78;
     font-weight: 700;
   }
   .f9-box {
-    padding: 13px 16px;
+    padding: 10px 14px;
     border-radius: 10px;
     background: #2b2113;
     border: 1px solid #6b5632;
-    font-size: 14.5px;
-    line-height: 1.6;
+    font-size: 13.8px;
+    line-height: 1.5;
     color: #f8dfa9;
   }
   .sha-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13.5px;
+    font-size: 13px;
   }
   .sha-table th {
     text-align: left;
-    padding: 9px 12px;
+    padding: 7px 10px;
     background: #211e26;
     color: #f8dfa9;
     border-bottom: 1px solid #6b5632;
   }
   .sha-table td {
-    padding: 9px 12px;
+    padding: 7px 10px;
     border-bottom: 1px solid #26232c;
     color: #eae3d6;
   }
@@ -281,21 +293,27 @@
         </div>
       </section>
 
+      <div class="warn-banner">
+        <strong>⚠ 老玩家升级防踩坑必读（90% 升级失败原因）：</strong><br />
+        1. <strong>不要从自己网盘以前的「旧转存文件夹」下载：</strong>请每次直接打开永久分享链接下载，转存文件夹不会同步更新成最新版！<br />
+        2. <strong>清理重复下载的 <span class="mono">(1)</span> 后缀：</strong>若浏览器或网盘重复下载产生了 <span class="mono">runtime_patch_delta (1).json</span> 或 <span class="mono">version (1).dll</span>，<strong>务必先删除旧文件或去掉 <span class="mono">(1)</span> 后缀还原文件名</strong>再覆盖，否则游戏根本不会读取！
+      </div>
+
       <section class="card">
         <div class="card-header">
           <div class="diamond-badge">02</div>
           <div class="card-title">覆盖位置与 F9 热重载技巧</div>
         </div>
         <div class="pos-grid">
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div style="font-size:15px; line-height:1.65; color:#ece6db;">
-              1. 在 Steam 中右键《恶意不息》→ <span class="gold-em">管理</span> → <span class="gold-em">浏览本地文件</span>，打开包含 <span class="mono">NoRestForTheWicked.exe</span> 的游戏根目录。<br />
-              2. 把本文件夹下载到的对应文件直接拖进去，弹出提示时选择「<span class="gold-em">替换目标中的文件</span>」。<br />
-              3. 如果是首次安装本补丁，建议退回上一级目录直接下载完整包 <span class="mono">{{ZIP_FILE_NAME}}</span>。
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="font-size:14px; line-height:1.58; color:#ece6db;">
+              1. Steam 右键《恶意不息》→ <span class="gold-em">管理</span> → <span class="gold-em">浏览本地文件</span>，打开包含 <span class="mono">NoRestForTheWicked.exe</span> 的游戏根目录（<strong>切勿放进 _Data 子目录</strong>）。<br />
+              2. 把对应文件拖进去选择「<span class="gold-em">替换目标中的文件</span>」，进主菜单看到 <span class="mono">汉化优化 {{VERSION}}</span> 角标即升级成功。<br />
+              3. 若为首次安装，退回上一级下载完整包 <span class="mono">{{ZIP_FILE_NAME}}</span>（含完整图文说明）。
             </div>
             <div class="f9-box">
               <strong>◆ 懒人小技巧（无需重启游戏）：</strong><br />
-              如果本次只需覆盖 <span class="mono">runtime_patch_delta.json</span>，你甚至可以不用关游戏——覆盖保存后切回游戏按一下键盘 <span class="mono">F9</span>，最新译文就会立刻热重载生效！
+              若本次仅覆盖 <span class="mono">runtime_patch_delta.json</span>，无需关游戏——覆盖后切回游戏按 <span class="mono">F9</span> 即可热重载生效！
             </div>
           </div>
           <div class="shot-box">

@@ -46,8 +46,13 @@ if ($running -and -not $Force) {
 
 $conflicts = @()
 $melonDir = Join-Path $TargetGameDir "MelonLoader"
+$winmmDll = Join-Path $TargetGameDir "winmm.dll"
 if (Test-Path $melonDir) {
-    $conflicts += "MelonLoader directory detected at '$melonDir' (MelonLoader also uses version.dll)."
+    if (Test-Path $winmmDll) {
+        Write-Output "MelonLoader 0.7.x (winmm.dll) detected; standalone version.dll supports automatic coexistence."
+    } else {
+        $conflicts += "MelonLoader directory detected without winmm.dll; older MelonLoader versions use version.dll and would conflict. Upgrade to MelonLoader 0.7.x (winmm.dll) or pass -Force."
+    }
 }
 
 $melonMod = Join-Path $TargetGameDir "Mods\NRFWChinesePatch.dll"

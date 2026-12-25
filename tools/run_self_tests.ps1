@@ -607,6 +607,11 @@ public class NrfwPeInspector {
     if (-not ($proxyPe.Imports | Where-Object { $_ -ieq "KERNEL32.dll" })) {
         throw "TEST 11 FAILED: version.dll missing KERNEL32.dll import"
     }
+    $proxyBytes = [System.IO.File]::ReadAllBytes($proxyDll)
+    $proxyAscii = [System.Text.Encoding]::ASCII.GetString($proxyBytes)
+    if (-not $proxyAscii.Contains("v0.3.4-standalone")) {
+        throw "TEST 11 FAILED: version.dll missing 'v0.3.4-standalone' version string"
+    }
 
     $isaChecked = $false
     if ($zigExe) {
@@ -687,7 +692,7 @@ int main(int argc, char** argv) {
         $isaChecked = $true
         Write-Host "    $isaOut"
     }
-    Write-Host "PASS: Test 11 (17/17 exports + VerLanguageName forwarders, zero USER32 import, UTF-8 BOM readme, ISA baseline checked=$isaChecked)"
+    Write-Host "PASS: Test 11 (v0.3.4-standalone string, 17/17 exports + VerLanguageName forwarders, zero USER32 import, UTF-8 BOM readme, ISA baseline checked=$isaChecked)"
 
     # ============================================================
     # TEST 12: patch_json.hpp C++20 Edge-Case Unit Tests & Bundle JSON Check
@@ -695,6 +700,9 @@ int main(int argc, char** argv) {
     Write-Host "`n=== TEST 12: patch_json.hpp edge cases & bundle JSON validation ==="
     Add-Type -Path (Join-Path $bin "Newtonsoft.Json.dll")
     $rtObj = [Newtonsoft.Json.Linq.JObject]::Parse([System.IO.File]::ReadAllText($bundleJson, $utf8NoBom))
+    if ([string]$rtObj["patch_version"] -ne "v0.3.4") {
+        throw "TEST 12 FAILED: Expected patch_version='v0.3.4' in $bundleJson, got '$($rtObj["patch_version"])'"
+    }
     $rtById = ([Newtonsoft.Json.Linq.JObject]$rtObj["by_id"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
     $rtTa = ([Newtonsoft.Json.Linq.JObject]$rtObj["text_assets"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
     $rtUi = ([Newtonsoft.Json.Linq.JObject]$rtObj["by_ui_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
@@ -712,6 +720,38 @@ int main(int argc, char** argv) {
     $twNamed = ([Newtonsoft.Json.Linq.JObject]$rtTwObj["by_ui_named_text"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
     if ($twById -le 0 -or $twUi -le 0 -or $twNamed -le 0 -or $twTa -le 0) {
         throw "TEST 12 FAILED: Unexpected empty zh_tw section in $bundleJson"
+    }
+
+    # A delta omits official translations. Check the text players actually get
+    # against the current extraction, including those fallbacks after a hotfix.
+    $rawMessages = Join-Path $kb "patches\open_beta\extracted\localized_messages_raw.jsonl"
+    if (Test-Path -LiteralPath $rawMessages) {
+        $byLocale = @{ zh_cn = $rtObj["by_id"]; zh_tw = $rtTwObj["by_id"] }
+        $slotPattern = [regex]'\{\d+[^}]*\}'
+        $checkedIds = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        foreach ($line in [System.IO.File]::ReadLines($rawMessages, $utf8NoBom)) {
+            if ([string]::IsNullOrWhiteSpace($line)) { continue }
+            $msg = [Newtonsoft.Json.Linq.JObject]::Parse($line)
+            $id = [string]$msg["id"]
+            $en = [string]$msg["en"]
+            if (-not $en -or -not $checkedIds.Add($id)) { continue }
+            foreach ($locale in $byLocale.Keys) {
+                $value = $byLocale[$locale][$id]
+                if ($null -eq $value) { $value = $msg[$locale] }
+                if ([string]::IsNullOrWhiteSpace([string]$value)) {
+                    throw "TEST 12 FAILED: Missing $locale translation for $id (including official fallback)"
+                }
+                if ($en.Contains('{') -or ([string]$value).Contains('{')) {
+                    $expected = ($slotPattern.Matches($en).Value | Sort-Object) -join '|'
+                    $actual = ($slotPattern.Matches([string]$value).Value | Sort-Object) -join '|'
+                    if ($expected -cne $actual) {
+                        throw "TEST 12 FAILED: $locale placeholders for $id expected [$expected], got [$actual]"
+                    }
+                }
+            }
+        }
+        if (-not $checkedIds.Count) { throw "TEST 12 FAILED: Empty extraction at $rawMessages" }
+        Write-Host "    Checked both locales for $($checkedIds.Count) IDs with English source (presence + placeholders)"
     }
 
     if ($zigExe) {
@@ -738,6 +778,7 @@ int main(int argc, char** argv) {
     // 2. Empty object + whitespace
     const char* emptyObj = " { } \r\n\t ";
     CHECK(nrfw::ParseRuntimePatchJson(emptyObj, std::strlen(emptyObj), tbl));
+    CHECK(tbl.patchVersion.empty());
 
     // 3. Trailing garbage after root '}'
     const char* trail1 = "{} extra";
@@ -794,9 +835,10 @@ int main(int argc, char** argv) {
     std::u16string u4 = nrfw::detail::Utf8ToUtf16(bad4);
     CHECK(u4 == u"\uFFFDA");
 
-    // 8. Legacy v2 single-locale JSON (empty zhTw)
+    // 8. Legacy v2 single-locale JSON (empty zhTw and empty patchVersion)
     const char* v2Json = "{\"schema_version\":2,\"by_id\":{\"k1\":\"sc1\"},\"text_assets\":{\"ta1\":\"t1\"},\"by_ui_text\":{\"u1\":\"ui1\"},\"by_ui_named_text\":{\"n1\":\"nm1\"}}";
     CHECK(nrfw::ParseRuntimePatchJson(v2Json, std::strlen(v2Json), tbl));
+    CHECK(tbl.patchVersion.empty());
     CHECK(tbl.byId.size() == 1 && tbl.textAssets.size() == 1 && tbl.byUiText.size() == 1 && tbl.byUiNamedText.size() == 1);
     CHECK(tbl.zhTw.byId.empty() && tbl.zhTw.textAssets.empty() && tbl.zhTw.byUiText.empty() && tbl.zhTw.byUiNamedText.empty());
 
@@ -813,9 +855,28 @@ int main(int argc, char** argv) {
         "\"text_assets\":{\"ta1\":\"tw_t1\"},\"by_ui_text\":{\"u1\":\"tw_ui1\"},"
         "\"by_ui_named_text\":{\"n1\":\"tw_nm1\"},\"extra_meta\":[1,2,3]}}";
     CHECK(nrfw::ParseRuntimePatchJson(v3Json, std::strlen(v3Json), tbl));
+    CHECK(tbl.patchVersion.empty());
     CHECK(tbl.byId.size() == 1 && tbl.textAssets.size() == 1 && tbl.byUiText.size() == 1 && tbl.byUiNamedText.size() == 1);
     CHECK(tbl.zhTw.byId.size() == 2 && tbl.zhTw.textAssets.size() == 1 && tbl.zhTw.byUiText.size() == 1 && tbl.zhTw.byUiNamedText.size() == 1);
     CHECK(tbl.zhTw.byId[u"k1"] == u"tc1" && tbl.zhTw.byId[u"k2"] == u"tc2");
+
+    // 9b. patch_version parsing, reset on legacy JSON, and non-string rejection
+    const char* withVerJson = "{\"schema_version\":3,\"patch_version\":\"v0.3.4\",\"by_id\":{\"k1\":\"sc1\"}}";
+    CHECK(nrfw::ParseRuntimePatchJson(withVerJson, std::strlen(withVerJson), tbl));
+    CHECK(tbl.patchVersion == "v0.3.4");
+    CHECK(tbl.byId.size() == 1);
+
+    // Re-parse legacy JSON without patch_version: tbl.patchVersion must clear to empty
+    CHECK(nrfw::ParseRuntimePatchJson(v2Json, std::strlen(v2Json), tbl));
+    CHECK(tbl.patchVersion.empty());
+
+    // Non-string patch_version must be rejected
+    const char* badVerNum = "{\"patch_version\":123,\"by_id\":{\"k1\":\"sc1\"}}";
+    CHECK(!nrfw::ParseRuntimePatchJson(badVerNum, std::strlen(badVerNum), tbl));
+    const char* badVerArr = "{\"patch_version\":[\"v0.3.4\"]}";
+    CHECK(!nrfw::ParseRuntimePatchJson(badVerArr, std::strlen(badVerArr), tbl));
+    const char* badVerObj = "{\"patch_version\":{\"v\":\"0.3.4\"}}";
+    CHECK(!nrfw::ParseRuntimePatchJson(badVerObj, std::strlen(badVerObj), tbl));
 
     // 10. Real runtime_patch_delta.json parse
     if (argc >= 2) {
@@ -823,7 +884,9 @@ int main(int argc, char** argv) {
         CHECK(f.good());
         std::string bytes((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
         CHECK(nrfw::ParseRuntimePatchJson(bytes.data(), bytes.size(), tbl));
-        printf("Parsed real JSON: by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu | zh_tw: by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu\n",
+        CHECK(tbl.patchVersion == "v0.3.4");
+        printf("Parsed real JSON: patch_version=%s by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu | zh_tw: by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu\n",
+               tbl.patchVersion.c_str(),
                tbl.byId.size(), tbl.textAssets.size(), tbl.byUiText.size(), tbl.byUiNamedText.size(),
                tbl.zhTw.byId.size(), tbl.zhTw.textAssets.size(), tbl.zhTw.byUiText.size(), tbl.zhTw.byUiNamedText.size());
     }
@@ -836,8 +899,8 @@ int main(int argc, char** argv) {
         $t12Out = & $jsonTestExe $bundleJson
         if ($LASTEXITCODE -ne 0) { throw "TEST 12 FAILED: patch_json.hpp unit test failed" }
         Write-Host "    $t12Out"
-        if ($t12Out -notmatch "by_id=$rtById text_assets=$rtTa by_ui_text=$rtUi by_ui_named_text=$rtNamed \| zh_tw: by_id=$twById text_assets=$twTa by_ui_text=$twUi by_ui_named_text=$twNamed") {
-            throw "TEST 12 FAILED: C++ parsed counts did not match Newtonsoft.Json (SC=$rtById/$rtTa/$rtUi/$rtNamed, TW=$twById/$twTa/$twUi/$twNamed)"
+        if ($t12Out -notmatch "patch_version=v0\.3\.4 by_id=$rtById text_assets=$rtTa by_ui_text=$rtUi by_ui_named_text=$rtNamed \| zh_tw: by_id=$twById text_assets=$twTa by_ui_text=$twUi by_ui_named_text=$twNamed") {
+            throw "TEST 12 FAILED: C++ parsed counts/version did not match Newtonsoft.Json (SC=$rtById/$rtTa/$rtUi/$rtNamed, TW=$twById/$twTa/$twUi/$twNamed)"
         }
     }
     Write-Host "PASS: Test 12 (patch_json.hpp v2/v3/security/UTF-8 edge cases & real bundle SC+TW JSON counts verified)"
@@ -867,26 +930,40 @@ int main(int argc, char** argv) {
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir -Force | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "TEST 13 FAILED: Deploy with -Force over non-standalone version.dll failed" }
 
-    # MelonLoader\ blocked without -Force, allowed with -Force
+    # Legacy MelonLoader\ WITHOUT winmm.dll (0.6.x) blocked without -Force, allowed with -Force
     New-Item -ItemType Directory -Force -Path (Join-Path $t13Dir "MelonLoader") | Out-Null
     $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir 2>&1 | Out-Null
-    $rcMelon = $LASTEXITCODE
+    $rcMelonLegacy = $LASTEXITCODE
     $ErrorActionPreference = $prevEap
-    if ($rcMelon -eq 0) { throw "TEST 13 FAILED: MelonLoader directory was not blocked" }
-    Remove-Item -Recurse -Force (Join-Path $t13Dir "MelonLoader")
+    if ($rcMelonLegacy -eq 0) { throw "TEST 13 FAILED: Legacy MelonLoader directory (without winmm.dll) was not blocked" }
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir -Force | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 13 FAILED: Deploy with -Force over legacy MelonLoader directory failed" }
 
-    # Mods\NRFWChinesePatch.dll blocked without -Force, allowed with -Force
+    # MelonLoader 0.7.x coexistence: MelonLoader\ WITH winmm.dll PASSES without -Force
+    [System.IO.File]::WriteAllText((Join-Path $t13Dir "winmm.dll"), "stub-melon-07x", $utf8NoBom)
+    $t13CoexistOut = (powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir 2>&1 | Out-String)
+    if ($LASTEXITCODE -ne 0) { throw "TEST 13 FAILED: MelonLoader 0.7.x (MelonLoader\ + winmm.dll) should pass without -Force, got exit=$LASTEXITCODE ($t13CoexistOut)" }
+    if ($t13CoexistOut -notmatch "coexistence") { throw "TEST 13 FAILED: Expected coexistence message when MelonLoader\ + winmm.dll detected" }
+
+    # Mods\NRFWChinesePatch.dll STILL blocked without -Force even in MelonLoader 0.7.x coexistence mode, allowed with -Force
     New-Item -ItemType Directory -Force -Path (Join-Path $t13Dir "Mods") | Out-Null
     [System.IO.File]::WriteAllText((Join-Path $t13Dir "Mods\NRFWChinesePatch.dll"), "stub", $utf8NoBom)
     $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir 2>&1 | Out-Null
-    $rcMod = $LASTEXITCODE
+    $rcModCoexist = $LASTEXITCODE
     $ErrorActionPreference = $prevEap
-    if ($rcMod -eq 0) { throw "TEST 13 FAILED: Mods\NRFWChinesePatch.dll was not blocked" }
+    if ($rcModCoexist -eq 0) { throw "TEST 13 FAILED: Mods\NRFWChinesePatch.dll was not blocked under MelonLoader 0.7.x coexistence" }
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir -Force | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "TEST 13 FAILED: Deploy with -Force over Mods\NRFWChinesePatch.dll failed" }
-    Write-Host "PASS: Test 13 (coexistence gates for MelonLoader, non-standalone version.dll, double-mod, and upgrade)"
+    Remove-Item -Recurse -Force (Join-Path $t13Dir "MelonLoader")
+    Remove-Item -Force (Join-Path $t13Dir "winmm.dll")
+    $prevEap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File $deployScript -TargetGameDir $t13Dir 2>&1 | Out-Null
+    $rcMod = $LASTEXITCODE
+    $ErrorActionPreference = $prevEap
+    if ($rcMod -eq 0) { throw "TEST 13 FAILED: Mods\NRFWChinesePatch.dll (standalone) was not blocked" }
+    Write-Host "PASS: Test 13 (coexistence gates: MelonLoader 0.7.x+winmm.dll allowed, legacy MelonLoader 0.6.x / non-standalone version.dll / Mods\NRFWChinesePatch.dll blocked, upgrade OK)"
 
     # ============================================================
     # TEST 14: Runtime version.dll Proxy Forwarding & Process-Filter Isolation
@@ -1399,7 +1476,532 @@ int main(void) {
     }
     Write-Host "PASS: Test 17 (hidden item backfill generator, multi-file precedence, ref_en propagation/QA, guards)"
 
-    Write-Host "`nALL 17 REGRESSION TESTS PASSED!"
+    # ============================================================
+    # TEST 18: v0.3.4 patch_version, SteamDeck launch option, and 8-file Standalone Zip Manifest
+    # ============================================================
+    Write-Host "`n=== TEST 18: v0.3.4 patch_version, player_tools text & 8-file release zip manifest ==="
+    $t18Dir = Join-Path $testRoot "t18_v034"
+    $t18MpDir = Join-Path $t18Dir "merge_patch"
+    New-Item -ItemType Directory -Force -Path $t18MpDir | Out-Null
+
+    $t18Auto = Join-Path $t18MpDir "auto.jsonl"
+    $t18Raw = Join-Path $t18MpDir "target_raw.jsonl"
+    $t18OvTw = Join-Path $t18MpDir "overrides_tw.jsonl"
+    $t18UiOv = Join-Path $t18MpDir "ui_overrides.json"
+    [System.IO.File]::WriteAllLines($t18Auto, @(
+        '{"id":"ui.t18.k1","en":"Hello","zh_cn":"你好","tier":"auto_matched"}'
+    ), $utf8NoBom)
+    [System.IO.File]::WriteAllLines($t18Raw, @(
+        '{"asset_name":"k1","id":"ui.t18.k1","en":"Hello","zh_cn":"你好","zh_tw":""}'
+    ), $utf8NoBom)
+    [System.IO.File]::WriteAllLines($t18OvTw, @(
+        '{"id":"ui.t18.k1","en":"Hello","zh_tw":"你好"}'
+    ), $utf8NoBom)
+    [System.IO.File]::WriteAllText($t18UiOv, (@{
+        by_ui_text = @{ "Play" = "开始" }
+        by_ui_named_text = @{ "Btn|OK" = "确认" }
+        zh_tw = @{
+            by_ui_text = @{ "Play" = "開始" }
+            by_ui_named_text = @{ "Btn|OK" = "確認" }
+        }
+    } | ConvertTo-Json -Depth 5), $utf8NoBom)
+
+    $t18RtVer = Join-Path $t18MpDir "runtime_ver.json"
+    $t18RtNoVer = Join-Path $t18MpDir "runtime_nover.json"
+    & (Join-Path $bin "MergePatch.exe") `
+        --auto $t18Auto --overrides-tw $t18OvTw --target-raw $t18Raw --delta-only --patch-version v9.9.9 `
+        --out-jsonl (Join-Path $t18MpDir "merged_ver.jsonl") --out-runtime $t18RtVer | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 18 FAILED: MergePatch --patch-version v9.9.9 failed" }
+    & (Join-Path $bin "MergePatch.exe") `
+        --auto $t18Auto --overrides-tw $t18OvTw --target-raw $t18Raw --delta-only `
+        --out-jsonl (Join-Path $t18MpDir "merged_nover.jsonl") --out-runtime $t18RtNoVer | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 18 FAILED: MergePatch without --patch-version failed" }
+
+    $mpVerObj = [Newtonsoft.Json.Linq.JObject]::Parse([System.IO.File]::ReadAllText($t18RtVer, $utf8NoBom))
+    $mpNoVerObj = [Newtonsoft.Json.Linq.JObject]::Parse([System.IO.File]::ReadAllText($t18RtNoVer, $utf8NoBom))
+    if ([string]$mpVerObj["patch_version"] -ne "v9.9.9") {
+        throw "TEST 18 FAILED: Expected MergePatch --patch-version v9.9.9, got '$($mpVerObj["patch_version"])'"
+    }
+    if ($null -ne $mpNoVerObj["patch_version"]) {
+        throw "TEST 18 FAILED: MergePatch without --patch-version should omit patch_version"
+    }
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\inject_ui_hardcoded.ps1" `
+        -UiOverridesPath $t18UiOv -TargetPatchJsonPaths @($t18RtVer) | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "TEST 18 FAILED: inject_ui_hardcoded.ps1 failed on v9.9.9 JSON" }
+    $t18InjectedRaw = [System.IO.File]::ReadAllText($t18RtVer, $utf8NoBom)
+    if (-not $t18InjectedRaw.Contains('"patch_version":"v9.9.9"')) {
+        throw "TEST 18 FAILED: inject_ui_hardcoded.ps1 did not emit/preserve `"patch_version`":`"v9.9.9`""
+    }
+    $t18InjectedObj = [Newtonsoft.Json.Linq.JObject]::Parse($t18InjectedRaw)
+    if ([string]$t18InjectedObj["by_ui_text"]["Play"] -ne "开始" -or [string]$t18InjectedObj["zh_tw"]["by_ui_text"]["Play"] -ne "開始") {
+        throw "TEST 18 FAILED: inject_ui_hardcoded.ps1 failed to inject UI entries while preserving patch_version"
+    }
+
+    # Player tools: plain-text SteamDeck启动选项_点开复制.txt only (0 .bat / .sh scripts)
+    $playerToolsDir = Join-Path $root "mod\assets\player_tools"
+    $txtSrc = Join-Path $playerToolsDir "SteamDeck启动选项_点开复制.txt"
+    if (-not (Test-Path -LiteralPath $txtSrc -PathType Leaf)) {
+        throw "TEST 18 FAILED: Missing $txtSrc"
+    }
+    $strayScripts = @(Get-ChildItem -LiteralPath $playerToolsDir -File | Where-Object { $_.Extension -in @(".bat", ".sh") })
+    if ($strayScripts.Count -gt 0) {
+        $names = ($strayScripts | ForEach-Object { $_.Name }) -join ", "
+        throw "TEST 18 FAILED: Unexpected executable script(s) in ${playerToolsDir}: $names"
+    }
+
+    $txtBytes = [System.IO.File]::ReadAllBytes($txtSrc)
+    if ($txtBytes.Length -ge 3 -and $txtBytes[0] -eq 0xEF -and $txtBytes[1] -eq 0xBB -and $txtBytes[2] -eq 0xBF) {
+        throw "TEST 18 FAILED: SteamDeck启动选项_点开复制.txt must be UTF-8 without BOM"
+    }
+    $txtLines = [System.IO.File]::ReadAllLines($txtSrc, $utf8NoBom)
+    if ($txtLines.Count -lt 1 -or $txtLines[0] -cne 'WINEDLLOVERRIDES="version=n,b" %command%') {
+        throw "TEST 18 FAILED: SteamDeck启动选项_点开复制.txt line 1 mismatch: '$($txtLines[0])'"
+    }
+
+    # Packaged v0.3.4 standalone zip manifest check (exact 8 files, 0 .bat/.sh)
+    $v034ZipPath = Join-Path $root "mod\dist\NRFW_OpenBeta_ZH_v0.3.4_Standalone.zip"
+    if (-not (Test-Path -LiteralPath $v034ZipPath -PathType Leaf)) {
+        throw "TEST 18 FAILED: Packaged zip missing at $v034ZipPath"
+    }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $expectedZipFiles = @(
+        "version.dll",
+        "runtime_patch_delta.json",
+        "使用说明.txt",
+        "示例图.png",
+        "[极度易错必看]不要放进这个 NoRestForTheWicked_Data 目录里面.png",
+        "SteamDeck启动选项_点开复制.txt",
+        "NRFW_OpenBeta_ZH_v0.3.4_Guide.pdf",
+        "NRFW_OpenBeta_ZH_v0.3.4_Guide_4K.png"
+    )
+    $zipArchive = [System.IO.Compression.ZipFile]::OpenRead($v034ZipPath)
+    try {
+        $entryMap = @{}
+        $scriptEntries = @()
+        foreach ($ent in $zipArchive.Entries) {
+            $entryMap[$ent.FullName] = $ent
+            if ($ent.FullName -match '\.(bat|sh)$') {
+                $scriptEntries += $ent.FullName
+            }
+        }
+        if ($scriptEntries.Count -gt 0) {
+            throw "TEST 18 FAILED: Zip $v034ZipPath must NOT contain .bat/.sh files, found: $($scriptEntries -join ', ')"
+        }
+        if ($zipArchive.Entries.Count -ne $expectedZipFiles.Count) {
+            $actualNames = ($zipArchive.Entries | ForEach-Object { $_.FullName } | Sort-Object) -join ", "
+            throw "TEST 18 FAILED: Expected exactly $($expectedZipFiles.Count) zip entries, got $($zipArchive.Entries.Count): [$actualNames]"
+        }
+        foreach ($reqName in $expectedZipFiles) {
+            if (-not $entryMap.ContainsKey($reqName)) {
+                throw "TEST 18 FAILED: Zip $v034ZipPath missing required entry '$reqName'"
+            }
+            if ($entryMap[$reqName].Length -le 0) {
+                throw "TEST 18 FAILED: Zip entry '$reqName' has 0 bytes"
+            }
+        }
+        foreach ($staged in @($proxyDll, $bundleJson)) {
+            $name = [System.IO.Path]::GetFileName($staged)
+            $stream = $entryMap[$name].Open()
+            try { $packedHash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash }
+            finally { $stream.Dispose() }
+            if ($packedHash -ne (Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash) {
+                throw "TEST 18 FAILED: Packaged $name differs from the tested standalone bundle"
+            }
+        }
+    }
+    finally {
+        $zipArchive.Dispose()
+    }
+    Write-Host "PASS: Test 18 (MergePatch --patch-version + inject_ui_hardcoded, SteamDeck启动选项_点开复制.txt line 1, v0.3.4 zip exact 8/8 non-script entries & 0 .bat/.sh)"
+
+    # ============================================================
+    # TEST 19: Live Runtime MelonLoader 0.7.x IAT-Clobber Coexistence Fallback
+    # ============================================================
+    Write-Host "`n=== TEST 19: Live runtime MelonLoader 0.7.x IAT-clobber coexistence fallback ==="
+    if ($zigExe) {
+        $t19Dir = Join-Path $testRoot "t19_melon_coexist"
+        New-Item -ItemType Directory -Force -Path $t19Dir | Out-Null
+        Copy-Item -Force $proxyDll (Join-Path $t19Dir "version.dll")
+        [System.IO.File]::WriteAllText(
+            (Join-Path $t19Dir "runtime_patch_delta.json"),
+            '{"schema_version":3,"patch_version":"v0.3.4","by_id":{"test.key":"测试"},"text_assets":{},"by_ui_text":{},"by_ui_named_text":{},"zh_tw":{"by_id":{},"text_assets":{},"by_ui_text":{},"by_ui_named_text":{}}}',
+            $utf8NoBom
+        )
+
+        $gaSrc = Join-Path $t19Dir "mock_ga.c"
+        $gaDll = Join-Path $t19Dir "GameAssembly.dll"
+        $gaCode = @'
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <stdint.h>
+#include <stddef.h>
+
+static volatile LONG g_mainTid = 0;
+static volatile LONG g_initCalls = 0;
+static volatile LONG g_initTid = 0;
+static volatile LONG g_realIl2CppInitCalled = 0;
+static const void* g_assemblies[1] = { (const void*)(uintptr_t)0x2222 };
+
+__declspec(dllexport) void MockGaSetMainThread(DWORD tid) {
+    InterlockedExchange(&g_mainTid, (LONG)tid);
+}
+__declspec(dllexport) LONG MockGaGetInitCalls(void) {
+    return InterlockedCompareExchange(&g_initCalls, 0, 0);
+}
+__declspec(dllexport) DWORD MockGaGetInitTid(void) {
+    return (DWORD)InterlockedCompareExchange(&g_initTid, 0, 0);
+}
+__declspec(dllexport) LONG MockGaWasRealInitCalled(void) {
+    return InterlockedCompareExchange(&g_realIl2CppInitCalled, 0, 0);
+}
+
+__declspec(dllexport) uintptr_t il2cpp_init(const char* name) {
+    (void)name;
+    InterlockedExchange(&g_realIl2CppInitCalled, 1);
+    return 1;
+}
+__declspec(dllexport) void* il2cpp_domain_get(void) { return (void*)(uintptr_t)0x1111; }
+__declspec(dllexport) const void** il2cpp_domain_get_assemblies(const void* dom, size_t* size) {
+    (void)dom;
+    if (size) *size = 1;
+    return g_assemblies;
+}
+__declspec(dllexport) const void* il2cpp_assembly_get_image(const void* a) {
+    (void)a;
+    return (const void*)(uintptr_t)0x3333;
+}
+__declspec(dllexport) const char* il2cpp_image_get_name(const void* img) {
+    (void)img;
+    return "__forsaken.dll";
+}
+__declspec(dllexport) void* il2cpp_thread_current(void) {
+    DWORD mainTid = (DWORD)InterlockedCompareExchange(&g_mainTid, 0, 0);
+    return (mainTid != 0 && GetCurrentThreadId() == mainTid) ? (void*)(uintptr_t)0x4444 : NULL;
+}
+__declspec(dllexport) void* il2cpp_class_from_name(const void* img, const char* ns, const char* name) {
+    (void)img; (void)ns; (void)name;
+    InterlockedCompareExchange(&g_initTid, (LONG)GetCurrentThreadId(), 0);
+    InterlockedIncrement(&g_initCalls);
+    return NULL;
+}
+__declspec(dllexport) void* il2cpp_class_get_parent(void* c) { (void)c; return NULL; }
+__declspec(dllexport) const void* il2cpp_class_get_methods(void* c, void** it) { (void)c; (void)it; return NULL; }
+__declspec(dllexport) void* il2cpp_class_get_fields(void* c, void** it) { (void)c; (void)it; return NULL; }
+__declspec(dllexport) void* il2cpp_class_get_field_from_name(void* c, const char* n) { (void)c; (void)n; return NULL; }
+__declspec(dllexport) int il2cpp_class_is_valuetype(const void* c) { (void)c; return 0; }
+__declspec(dllexport) int32_t il2cpp_class_value_size(void* c, uint32_t* align) { (void)c; if (align) *align = 0; return 0; }
+__declspec(dllexport) const char* il2cpp_field_get_name(void* f) { (void)f; return ""; }
+__declspec(dllexport) size_t il2cpp_field_get_offset(void* f) { (void)f; return 0; }
+__declspec(dllexport) int32_t il2cpp_field_get_flags(void* f) { (void)f; return 0; }
+__declspec(dllexport) const void* il2cpp_field_get_type(void* f) { (void)f; return NULL; }
+__declspec(dllexport) void il2cpp_field_static_get_value(void* f, void* v) { (void)f; (void)v; }
+__declspec(dllexport) int il2cpp_type_get_type(const void* t) { (void)t; return 0; }
+__declspec(dllexport) const char* il2cpp_method_get_name(const void* m) { (void)m; return ""; }
+__declspec(dllexport) uint32_t il2cpp_method_get_flags(const void* m, uint32_t* ifl) { (void)m; if (ifl) *ifl = 0; return 0; }
+__declspec(dllexport) uint32_t il2cpp_method_get_param_count(const void* m) { (void)m; return 0; }
+__declspec(dllexport) const void* il2cpp_method_get_param(const void* m, uint32_t i) { (void)m; (void)i; return NULL; }
+__declspec(dllexport) const char* il2cpp_method_get_param_name(const void* m, uint32_t i) { (void)m; (void)i; return ""; }
+__declspec(dllexport) const uint16_t* il2cpp_string_chars(void* s) { (void)s; return L""; }
+__declspec(dllexport) int32_t il2cpp_string_length(void* s) { (void)s; return 0; }
+__declspec(dllexport) void* il2cpp_string_new_utf16(const uint16_t* s, int32_t len) { (void)s; (void)len; return (void*)(uintptr_t)0x5555; }
+__declspec(dllexport) void* il2cpp_object_get_class(void* o) { (void)o; return (void*)(uintptr_t)0x6666; }
+__declspec(dllexport) uintptr_t il2cpp_gchandle_new_weakref(void* o, int t) { (void)o; (void)t; return 1; }
+__declspec(dllexport) void* il2cpp_gchandle_get_target(uintptr_t h) { (void)h; return NULL; }
+__declspec(dllexport) void il2cpp_gchandle_free(uintptr_t h) { (void)h; }
+'@
+        [System.IO.File]::WriteAllText($gaSrc, $gaCode, $utf8NoBom)
+        & $zigExe cc -target x86_64-windows-gnu -mcpu=x86_64 -shared -O2 $gaSrc -lkernel32 -o $gaDll
+        if ($LASTEXITCODE -ne 0) { throw "TEST 19 FAILED: Could not compile mock GameAssembly.dll" }
+
+        $upSrc = Join-Path $t19Dir "mock_up.c"
+        $upDll = Join-Path $t19Dir "UnityPlayer.dll"
+        $upCode = @'
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+__declspec(dllexport) FARPROC UpResolveProc(HMODULE mod, LPCSTR name) {
+    return GetProcAddress(mod, name);
+}
+
+__declspec(dllexport) BOOL UpPumpOnce(void) {
+    MSG msg;
+    return PeekMessageW(&msg, NULL, 0, 0, PM_NOREMOVE);
+}
+'@
+        [System.IO.File]::WriteAllText($upSrc, $upCode, $utf8NoBom)
+        & $zigExe cc -target x86_64-windows-gnu -mcpu=x86_64 -shared -O2 $upSrc -lkernel32 -luser32 -o $upDll
+        if ($LASTEXITCODE -ne 0) { throw "TEST 19 FAILED: Could not compile mock UnityPlayer.dll" }
+
+        $hostSrc = Join-Path $t19Dir "mock_host.c"
+        $hostExe = Join-Path $t19Dir "NoRestForTheWicked.exe"
+        $hostCode = @'
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+typedef FARPROC (*FnUpResolveProc)(HMODULE, LPCSTR);
+typedef BOOL (*FnUpPumpOnce)(void);
+typedef void (*FnMockGaSetMainThread)(DWORD);
+typedef LONG (*FnMockGaGetInitCalls)(void);
+typedef DWORD (*FnMockGaGetInitTid)(void);
+typedef LONG (*FnMockGaWasRealInitCalled)(void);
+typedef uintptr_t (*FnIl2CppInit)(const char*);
+
+static volatile LONG g_melonGetProcCalls = 0;
+
+static FARPROC WINAPI MockMelon_GetProcAddress(HMODULE hMod, LPCSTR lpProcName) {
+    InterlockedIncrement(&g_melonGetProcCalls);
+    return GetProcAddress(hMod, lpProcName);
+}
+
+static void** FindIatSlot(HMODULE mod, const char* targetDll, const char* targetFunc) {
+    uint8_t* base = (uint8_t*)mod;
+    IMAGE_DOS_HEADER* dos = (IMAGE_DOS_HEADER*)base;
+    IMAGE_NT_HEADERS64* nt = (IMAGE_NT_HEADERS64*)(base + dos->e_lfanew);
+    IMAGE_DATA_DIRECTORY impDir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+    if (!impDir.VirtualAddress) return NULL;
+    IMAGE_IMPORT_DESCRIPTOR* desc = (IMAGE_IMPORT_DESCRIPTOR*)(base + impDir.VirtualAddress);
+    while (desc->Name) {
+        const char* dllName = (const char*)(base + desc->Name);
+        if (_stricmp(dllName, targetDll) == 0 && desc->OriginalFirstThunk && desc->FirstThunk) {
+            IMAGE_THUNK_DATA64* orig = (IMAGE_THUNK_DATA64*)(base + desc->OriginalFirstThunk);
+            IMAGE_THUNK_DATA64* iat = (IMAGE_THUNK_DATA64*)(base + desc->FirstThunk);
+            while (orig->u1.AddressOfData) {
+                if (!IMAGE_SNAP_BY_ORDINAL64(orig->u1.Ordinal)) {
+                    IMAGE_IMPORT_BY_NAME* ibn = (IMAGE_IMPORT_BY_NAME*)(base + orig->u1.AddressOfData);
+                    if (strcmp((const char*)ibn->Name, targetFunc) == 0) {
+                        return (void**)&iat->u1.Function;
+                    }
+                }
+                ++orig;
+                ++iat;
+            }
+        }
+        ++desc;
+    }
+    return NULL;
+}
+
+static int FileContainsStr(const WCHAR* path, const char* needle) {
+    HANDLE f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (f == INVALID_HANDLE_VALUE) return 0;
+    DWORD sz = GetFileSize(f, NULL);
+    if (sz == INVALID_FILE_SIZE || sz == 0 || sz > 1024 * 1024) {
+        CloseHandle(f);
+        return 0;
+    }
+    char* buf = (char*)HeapAlloc(GetProcessHeap(), 0, sz + 1);
+    if (!buf) {
+        CloseHandle(f);
+        return 0;
+    }
+    DWORD rd = 0;
+    int found = 0;
+    if (ReadFile(f, buf, sz, &rd, NULL) && rd > 0) {
+        buf[rd] = '\0';
+        if (strstr(buf, needle) != NULL) found = 1;
+    }
+    HeapFree(GetProcessHeap(), 0, buf);
+    CloseHandle(f);
+    return found;
+}
+
+static DWORD WINAPI WorkerPumpThread(LPVOID param) {
+    FnUpPumpOnce pump = (FnUpPumpOnce)param;
+    for (int i = 0; i < 6; ++i) {
+        pump();
+        Sleep(25);
+    }
+    return 0;
+}
+
+int main(void) {
+    HMODULE up = LoadLibraryW(L"UnityPlayer.dll");
+    if (!up) { fprintf(stderr, "Failed to load mock UnityPlayer.dll\n"); return 1; }
+    FnUpResolveProc upResolve = (FnUpResolveProc)(void*)GetProcAddress(up, "UpResolveProc");
+    FnUpPumpOnce upPump = (FnUpPumpOnce)(void*)GetProcAddress(up, "UpPumpOnce");
+    if (!upResolve || !upPump) { fprintf(stderr, "Missing mock UnityPlayer exports\n"); return 2; }
+
+    void** pGetProcSlot = FindIatSlot(up, "KERNEL32.dll", "GetProcAddress");
+    void** pPeekWSlot = FindIatSlot(up, "USER32.dll", "PeekMessageW");
+    if (!pGetProcSlot || !pPeekWSlot) {
+        fprintf(stderr, "Failed to locate UnityPlayer IAT slots (getProc=%p peekW=%p)\n", (void*)pGetProcSlot, (void*)pPeekWSlot);
+        return 3;
+    }
+    void* realGetProc = *pGetProcSlot;
+    void* realPeekW = *pPeekWSlot;
+
+    // Load our standalone version.dll while UnityPlayer.dll is already loaded (before GameAssembly.dll)
+    HMODULE ver = LoadLibraryW(L"version.dll");
+    if (!ver) { fprintf(stderr, "Failed to load version.dll: %lu\n", GetLastError()); return 4; }
+    WCHAR verPath[MAX_PATH] = {0};
+    GetModuleFileNameW(ver, verPath, MAX_PATH);
+    if (wcsstr(verPath, L"t19_melon_coexist") == NULL) {
+        fprintf(stderr, "Did not load local version.dll\n");
+        return 5;
+    }
+
+    // Verify unconditional bootstrap IAT hooks on UnityPlayer.dll (both GetProcAddress and PeekMessageW)
+    if (*pGetProcSlot == realGetProc) {
+        fprintf(stderr, "version.dll did not patch UnityPlayer.dll GetProcAddress IAT\n");
+        return 6;
+    }
+    if (*pPeekWSlot == realPeekW) {
+        fprintf(stderr, "version.dll did not unconditionally patch UnityPlayer.dll PeekMessageW IAT\n");
+        return 7;
+    }
+
+    // Wait for JsonLoaderThread to finish loading runtime_patch_delta.json
+    int patchReady = 0;
+    for (int i = 0; i < 300; ++i) {
+        if (FileContainsStr(L"nrfw_zh_patch.log", "[Patch] Loaded")) {
+            patchReady = 1;
+            break;
+        }
+        Sleep(10);
+    }
+    if (!patchReady) {
+        fprintf(stderr, "Timed out waiting for [Patch] Loaded in nrfw_zh_patch.log\n");
+        return 8;
+    }
+
+    // Simulate MelonLoader 0.7.x plthook_replace clobbering UnityPlayer.dll's GetProcAddress IAT slot
+    DWORD oldProt = 0;
+    if (!VirtualProtect(pGetProcSlot, sizeof(void*), PAGE_READWRITE, &oldProt)) {
+        fprintf(stderr, "VirtualProtect failed\n");
+        return 9;
+    }
+    *pGetProcSlot = (void*)&MockMelon_GetProcAddress;
+    DWORD dummyProt = 0;
+    VirtualProtect(pGetProcSlot, sizeof(void*), oldProt, &dummyProt);
+
+    // Load mock GameAssembly.dll and bind main thread ID
+    HMODULE ga = LoadLibraryW(L"GameAssembly.dll");
+    if (!ga) { fprintf(stderr, "Failed to load mock GameAssembly.dll\n"); return 10; }
+    FnMockGaSetMainThread gaSetMain = (FnMockGaSetMainThread)(void*)GetProcAddress(ga, "MockGaSetMainThread");
+    FnMockGaGetInitCalls gaInitCalls = (FnMockGaGetInitCalls)(void*)GetProcAddress(ga, "MockGaGetInitCalls");
+    FnMockGaGetInitTid gaInitTid = (FnMockGaGetInitTid)(void*)GetProcAddress(ga, "MockGaGetInitTid");
+    FnMockGaWasRealInitCalled gaRealInit = (FnMockGaWasRealInitCalled)(void*)GetProcAddress(ga, "MockGaWasRealInitCalled");
+    if (!gaSetMain || !gaInitCalls || !gaInitTid || !gaRealInit) {
+        fprintf(stderr, "Missing mock GameAssembly helpers\n");
+        return 11;
+    }
+    DWORD mainTid = GetCurrentThreadId();
+    gaSetMain(mainTid);
+
+    // Simulate UnityPlayer calling GetProcAddress("il2cpp_init") -> clobbered by MelonLoader, bypassing Fast Path!
+    FnIl2CppInit initFn = (FnIl2CppInit)(void*)upResolve(ga, "il2cpp_init");
+    if (!initFn || InterlockedCompareExchange(&g_melonGetProcCalls, 0, 0) == 0) {
+        fprintf(stderr, "MelonLoader GetProcAddress override did not intercept UpResolveProc\n");
+        return 12;
+    }
+    initFn("IL2CPP Root Domain");
+    if (gaRealInit() != 1 || gaInitCalls() != 0) {
+        fprintf(stderr, "Expected Fast Path to be bypassed when MelonLoader clobbers GetProcAddress\n");
+        return 13;
+    }
+
+    // (a) Unattached worker thread calling UnityPlayer PeekMessageW must NOT trigger premature init
+    HANDLE hWorker = CreateThread(NULL, 0, WorkerPumpThread, (LPVOID)upPump, 0, NULL);
+    if (!hWorker) { fprintf(stderr, "CreateThread failed\n"); return 14; }
+    WaitForSingleObject(hWorker, 5000);
+    CloseHandle(hWorker);
+    if (gaInitCalls() != 0) {
+        fprintf(stderr, "Premature init triggered on unattached worker thread (tid=%lu)\n", (unsigned long)gaInitTid());
+        return 15;
+    }
+    if (FileContainsStr(L"nrfw_zh_patch.log", "[Init] Fallback via main-thread message pump")) {
+        fprintf(stderr, "Fallback init log emitted prematurely during worker thread pump\n");
+        return 16;
+    }
+
+    // (b) Create UnityWndClass on main thread and call UnityPlayer PeekMessageW -> MUST trigger fallback init!
+    HINSTANCE hInst = GetModuleHandleW(NULL);
+    WNDCLASSW wc;
+    memset(&wc, 0, sizeof(wc));
+    wc.lpfnWndProc = DefWindowProcW;
+    wc.hInstance = hInst;
+    wc.lpszClassName = L"UnityWndClass";
+    if (!RegisterClassW(&wc)) {
+        fprintf(stderr, "RegisterClassW failed: %lu\n", GetLastError());
+        return 17;
+    }
+    HWND hwnd = CreateWindowExW(0, L"UnityWndClass", L"MockUnity", WS_OVERLAPPEDWINDOW, 0, 0, 100, 100, NULL, NULL, hInst, NULL);
+    if (!hwnd) {
+        fprintf(stderr, "CreateWindowExW failed: %lu\n", GetLastError());
+        return 18;
+    }
+
+    for (int i = 0; i < 40 && gaInitCalls() == 0; ++i) {
+        upPump();
+        if (gaInitCalls() == 0) Sleep(20);
+    }
+
+    if (gaInitCalls() <= 0) {
+        fprintf(stderr, "Main-thread PeekMessageW fallback did not trigger init\n");
+        return 19;
+    }
+    if (gaInitTid() != mainTid) {
+        fprintf(stderr, "Fallback init ran on wrong thread: got=%lu expected=%lu\n", (unsigned long)gaInitTid(), (unsigned long)mainTid);
+        return 20;
+    }
+    if (*pGetProcSlot != (void*)&MockMelon_GetProcAddress) {
+        fprintf(stderr, "RestoreLoaderIatHooks clobbered MelonLoader's GetProcAddress IAT slot!\n");
+        return 21;
+    }
+
+    DestroyWindow(hwnd);
+    UnregisterClassW(L"UnityWndClass", hInst);
+
+    // Unload version.dll and verify clean watchdog exit + safe IAT restoration
+    FreeLibrary(ver);
+    if (*pGetProcSlot != (void*)&MockMelon_GetProcAddress) {
+        fprintf(stderr, "RestoreAllIatHooks clobbered MelonLoader's GetProcAddress IAT slot on unload!\n");
+        return 22;
+    }
+    if (*pPeekWSlot != realPeekW) {
+        fprintf(stderr, "RestoreAllIatHooks failed to restore UnityPlayer.dll PeekMessageW IAT slot\n");
+        return 23;
+    }
+
+    printf("Coexist OK: mainTid=%lu initCalls=%ld melonGetProcCalls=%ld\n",
+           (unsigned long)mainTid, (long)gaInitCalls(), (long)InterlockedCompareExchange(&g_melonGetProcCalls, 0, 0));
+    FreeLibrary(ga);
+    FreeLibrary(up);
+    return 0;
+}
+'@
+        [System.IO.File]::WriteAllText($hostSrc, $hostCode, $utf8NoBom)
+        & $zigExe cc -target x86_64-windows-gnu -mcpu=x86_64 -O2 $hostSrc -lkernel32 -luser32 -o $hostExe
+        if ($LASTEXITCODE -ne 0) { throw "TEST 19 FAILED: Could not compile mock NoRestForTheWicked.exe" }
+
+        Push-Location $t19Dir
+        try {
+            $t19Out = & $hostExe
+            if ($LASTEXITCODE -ne 0) { throw "TEST 19 FAILED: Coexistence host exited $LASTEXITCODE ($t19Out)" }
+            Write-Host "    $t19Out"
+        } finally {
+            Pop-Location
+        }
+
+        $t19LogPath = Join-Path $t19Dir "nrfw_zh_patch.log"
+        if (-not (Test-Path $t19LogPath)) { throw "TEST 19 FAILED: nrfw_zh_patch.log was not created" }
+        $t19Log = [System.IO.File]::ReadAllText($t19LogPath, [System.Text.Encoding]::UTF8)
+        if ($t19Log -notmatch '\[Window\] Bootstrap message-pump IAT status: patched=1 hooks=1 \(PeekMessageW=1') {
+            throw "TEST 19 FAILED: Startup log missing unconditional PeekMessageW IAT hook status"
+        }
+        if ($t19Log -notmatch '\[Init\] Fallback via main-thread message pump \(MelonLoader/proxy coexistence; tid=\d+, hasUnityWnd=1, asms=1\)') {
+            throw "TEST 19 FAILED: Log missing expected '[Init] Fallback via main-thread message pump (... hasUnityWnd=1, asms=1)' entry"
+        }
+        Write-Host "PASS: Test 19 (live MelonLoader 0.7.x GetProcAddress IAT-clobber fallback, worker-thread guard, main-thread UnityWndClass init, non-clobbering IAT restore)"
+    } else {
+        Write-Warning "SKIP: Test 19 (zig.exe not found)"
+    }
+
+    Write-Host "`nALL 19 REGRESSION TESTS PASSED!"
 }
 finally {
     if (Test-Path $testRoot) {

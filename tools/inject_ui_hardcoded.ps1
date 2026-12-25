@@ -1,6 +1,7 @@
 param(
     [string]$UiOverridesPath = "",
-    [string[]]$TargetPatchJsonPaths = @()
+    [string[]]$TargetPatchJsonPaths = @(),
+    [string]$PatchVersion = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -33,6 +34,9 @@ $uiTwObj = $uiObj["zh_tw"] -as [Newtonsoft.Json.Linq.JObject]
 foreach ($target in $TargetPatchJsonPaths) {
     if (-not (Test-Path $target)) { continue }
     $patchObj = [Newtonsoft.Json.Linq.JObject]::Parse([System.IO.File]::ReadAllText($target, $utf8NoBom))
+    if (-not [string]::IsNullOrWhiteSpace($PatchVersion)) {
+        $patchObj["patch_version"] = New-Object Newtonsoft.Json.Linq.JValue ($PatchVersion.Trim())
+    }
     $patchObj["by_ui_text"] = $byUiText.DeepClone()
     $patchObj["by_ui_named_text"] = $byUiNamed.DeepClone()
 

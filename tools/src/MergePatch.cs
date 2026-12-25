@@ -78,6 +78,34 @@ namespace NrfwTools
         [JsonProperty("zh_tw")] public string ZhTw { get; set; }
     }
 
+    public class RuntimePatchTwSection
+    {
+        [JsonProperty("by_id_count")] public int ByIdCount { get; set; }
+        [JsonProperty("text_asset_count")] public int TextAssetCount { get; set; }
+        [JsonProperty("by_id")] public Dictionary<string, string> ById { get; set; }
+        [JsonProperty("text_assets")] public Dictionary<string, string> TextAssets { get; set; }
+    }
+
+    public class RuntimePatchOutput
+    {
+        [JsonProperty("schema_version")] public int SchemaVersion { get; set; }
+        [JsonProperty("patch_version", NullValueHandling = NullValueHandling.Ignore)] public string PatchVersion { get; set; }
+        [JsonProperty("patch_mode")] public string PatchMode { get; set; }
+        [JsonProperty("generated_at_utc")] public string GeneratedAtUtc { get; set; }
+        [JsonProperty("entry_count")] public int EntryCount { get; set; }
+        [JsonProperty("by_id_count")] public int ByIdCount { get; set; }
+        [JsonProperty("by_en_count")] public int ByEnCount { get; set; }
+        [JsonProperty("untranslated_id_count")] public int UntranslatedIdCount { get; set; }
+        [JsonProperty("skipped_ambiguous_en_count")] public int SkippedAmbiguousEnCount { get; set; }
+        [JsonProperty("stale_rejected_count")] public int StaleRejectedCount { get; set; }
+        [JsonProperty("text_asset_count")] public int TextAssetCount { get; set; }
+        [JsonProperty("by_id")] public Dictionary<string, string> ById { get; set; }
+        [JsonProperty("by_en")] public Dictionary<string, string> ByEn { get; set; }
+        [JsonProperty("untranslated_ids")] public List<string> UntranslatedIds { get; set; }
+        [JsonProperty("text_assets")] public Dictionary<string, string> TextAssets { get; set; }
+        [JsonProperty("zh_tw", NullValueHandling = NullValueHandling.Ignore)] public RuntimePatchTwSection ZhTw { get; set; }
+    }
+
     class Program
     {
         static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(false);
@@ -101,6 +129,7 @@ namespace NrfwTools
             string outJsonlTw = null;
             string outRuntime = null;
             string outStale = null;
+            string patchVersion = null;
             bool deltaOnly = false;
 
             for (int i = 0; i < args.Length; i++)
@@ -119,12 +148,13 @@ namespace NrfwTools
                 else if (args[i] == "--out-jsonl-tw" && i + 1 < args.Length) outJsonlTw = args[++i];
                 else if (args[i] == "--out-runtime" && i + 1 < args.Length) outRuntime = args[++i];
                 else if (args[i] == "--out-stale" && i + 1 < args.Length) outStale = args[++i];
+                else if (args[i] == "--patch-version" && i + 1 < args.Length) patchVersion = args[++i];
                 else if (args[i] == "--delta-only") deltaOnly = true;
             }
 
             if (string.IsNullOrEmpty(autoPath) || string.IsNullOrEmpty(outJsonl) || string.IsNullOrEmpty(outRuntime))
             {
-                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--overrides-tw <overrides_zh_tw.jsonl>] [--hidden-backfill <hidden_items_backfill.jsonl>] [--target-raw <localized_messages_raw.jsonl>] [--tm-en <tm_by_en_exact.json>] [--to-translate <to_translate.jsonl>] [--old-text-assets <json>] [--target-text-assets <json>] [--delta-only] --out-jsonl <merged_patch.jsonl> [--out-jsonl-tw <merged_patch_zh_tw.jsonl>] --out-runtime <runtime_patch.json>");
+                Console.Error.WriteLine("Usage: MergePatch.exe --auto <auto_matched.jsonl> [--translated <file.jsonl>] [--overrides <overrides.jsonl>] [--overrides-tw <overrides_zh_tw.jsonl>] [--hidden-backfill <hidden_items_backfill.jsonl>] [--target-raw <localized_messages_raw.jsonl>] [--tm-en <tm_by_en_exact.json>] [--to-translate <to_translate.jsonl>] [--old-text-assets <json>] [--target-text-assets <json>] [--patch-version <ver>] [--delta-only] --out-jsonl <merged_patch.jsonl> [--out-jsonl-tw <merged_patch_zh_tw.jsonl>] --out-runtime <runtime_patch.json>");
                 return 1;
             }
 
@@ -353,54 +383,33 @@ namespace NrfwTools
                 twTextAssetsMap = BuildSafeTextAssetsMap(oldTextAssetsPath, targetTextAssetsPath, true);
             }
 
-            object runtimeObj;
-            if (hasTwOverrides)
+            var runtimeObj = new RuntimePatchOutput
             {
-                runtimeObj = new
-                {
-                    schema_version = 3,
-                    patch_mode = deltaOnly ? "delta_only" : "full",
-                    generated_at_utc = DateTime.UtcNow.ToString("o"),
-                    entry_count = ordered.Count,
-                    by_id_count = byId.Count,
-                    by_en_count = byEn.Count,
-                    untranslated_id_count = untranslatedIds.Count,
-                    skipped_ambiguous_en_count = skippedAmbiguousEn,
-                    stale_rejected_count = staleRejected.Count,
-                    text_asset_count = textAssetsMap.Count,
-                    by_id = byId,
-                    by_en = byEn,
-                    untranslated_ids = untranslatedIds.OrderBy(s => s, StringComparer.Ordinal).ToList(),
-                    text_assets = textAssetsMap,
-                    zh_tw = new
+                SchemaVersion = hasTwOverrides ? 3 : 2,
+                PatchVersion = string.IsNullOrWhiteSpace(patchVersion) ? null : patchVersion.Trim(),
+                PatchMode = deltaOnly ? "delta_only" : "full",
+                GeneratedAtUtc = DateTime.UtcNow.ToString("o"),
+                EntryCount = ordered.Count,
+                ByIdCount = byId.Count,
+                ByEnCount = byEn.Count,
+                UntranslatedIdCount = untranslatedIds.Count,
+                SkippedAmbiguousEnCount = skippedAmbiguousEn,
+                StaleRejectedCount = staleRejected.Count,
+                TextAssetCount = textAssetsMap.Count,
+                ById = byId,
+                ByEn = byEn,
+                UntranslatedIds = untranslatedIds.OrderBy(s => s, StringComparer.Ordinal).ToList(),
+                TextAssets = textAssetsMap,
+                ZhTw = hasTwOverrides
+                    ? new RuntimePatchTwSection
                     {
-                        by_id_count = twById.Count,
-                        text_asset_count = twTextAssetsMap.Count,
-                        by_id = twById,
-                        text_assets = twTextAssetsMap
+                        ByIdCount = twById.Count,
+                        TextAssetCount = twTextAssetsMap.Count,
+                        ById = twById,
+                        TextAssets = twTextAssetsMap
                     }
-                };
-            }
-            else
-            {
-                runtimeObj = new
-                {
-                    schema_version = 2,
-                    patch_mode = deltaOnly ? "delta_only" : "full",
-                    generated_at_utc = DateTime.UtcNow.ToString("o"),
-                    entry_count = ordered.Count,
-                    by_id_count = byId.Count,
-                    by_en_count = byEn.Count,
-                    untranslated_id_count = untranslatedIds.Count,
-                    skipped_ambiguous_en_count = skippedAmbiguousEn,
-                    stale_rejected_count = staleRejected.Count,
-                    text_asset_count = textAssetsMap.Count,
-                    by_id = byId,
-                    by_en = byEn,
-                    untranslated_ids = untranslatedIds.OrderBy(s => s, StringComparer.Ordinal).ToList(),
-                    text_assets = textAssetsMap
-                };
-            }
+                    : null
+            };
 
             string runtimeDir = Path.GetDirectoryName(outRuntime);
             if (!string.IsNullOrEmpty(runtimeDir)) Directory.CreateDirectory(runtimeDir);

@@ -42,6 +42,7 @@ struct LocalePatchTables {
 };
 
 struct PatchTables {
+    std::string patchVersion;
     U16Map byId;
     U16Map textAssets;
     U16Map byUiText;
@@ -334,6 +335,27 @@ public:
         return false;
     }
 
+    bool ParseUnsignedIntDigits(std::string& outDigits) {
+        SkipWs();
+        outDigits.clear();
+        if (p_ >= end_ || *p_ < '0' || *p_ > '9') {
+            return false;
+        }
+        const char* start = p_;
+        while (p_ < end_ && *p_ >= '0' && *p_ <= '9') {
+            ++p_;
+        }
+        if (p_ < end_ && (*p_ == '.' || *p_ == 'e' || *p_ == 'E')) {
+            return false;
+        }
+        size_t len = static_cast<size_t>(p_ - start);
+        if (len == 0 || len > 16u || *start == '0') {
+            return false;
+        }
+        outDigits.assign(start, len);
+        return true;
+    }
+
     bool SkipValue(int depth = 0) {
         if (depth >= kMaxDepth) {
             return false;
@@ -520,6 +542,7 @@ private:
 }  // namespace detail
 
 inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& out) {
+    out.patchVersion.clear();
     out.byId.clear();
     out.textAssets.clear();
     out.byUiText.clear();
@@ -550,7 +573,14 @@ inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& ou
         if (!cur.Consume(':')) {
             return false;
         }
-        if (key == "by_id") {
+        if (key == "patch_version") {
+            if (cur.Peek() != '"') {
+                return false;
+            }
+            if (!cur.ParseStringUtf8(out.patchVersion)) {
+                return false;
+            }
+        } else if (key == "by_id") {
             if (!cur.ParseStringMap(out.byId, 1)) {
                 return false;
             }
@@ -587,6 +617,64 @@ inline bool ParseRuntimePatchJson(const char* data, size_t size, PatchTables& ou
             cur.SkipWs();
             return cur.AtEnd();
         }
+        return false;
+    }
+}
+
+inline bool ParseBuildVersionBuildId(const char* data, size_t size, std::string& outDigits) {
+    outDigits.clear();
+    if (!data || size == 0) {
+        return false;
+    }
+    detail::JsonCursor cur(data, size);
+    if (!cur.Consume('{')) {
+        return false;
+    }
+    if (cur.Peek() == '}') {
+        cur.Consume('}');
+        cur.SkipWs();
+        return false;
+    }
+
+    std::string key;
+    while (true) {
+        if (!cur.ParseStringUtf8(key)) {
+            outDigits.clear();
+            return false;
+        }
+        if (!cur.Consume(':')) {
+            outDigits.clear();
+            return false;
+        }
+        if (key == "BuildID") {
+            if (!cur.ParseUnsignedIntDigits(outDigits)) {
+                outDigits.clear();
+                return false;
+            }
+        } else {
+            if (!cur.SkipValue(1)) {
+                outDigits.clear();
+                return false;
+            }
+        }
+        char next = cur.Peek();
+        if (next == ',') {
+            cur.Consume(',');
+            continue;
+        }
+        if (next == '}') {
+            if (!cur.Consume('}')) {
+                outDigits.clear();
+                return false;
+            }
+            cur.SkipWs();
+            if (!cur.AtEnd()) {
+                outDigits.clear();
+                return false;
+            }
+            return !outDigits.empty();
+        }
+        outDigits.clear();
         return false;
     }
 }

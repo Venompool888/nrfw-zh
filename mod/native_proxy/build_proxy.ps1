@@ -153,6 +153,11 @@ $readme = @"
 卸载 / 还原原版：
 - 退出游戏后，删除游戏根目录下的 version.dll、runtime_patch_delta.json（以及运行后生成的 nrfw_zh_patch.log）即可 100% 恢复官方原版，不留任何残留。
 
+与 MelonLoader / 玩法 Mod 共存：
+- 只用汉化：照旧把 version.dll + runtime_patch_delta.json 放进游戏根目录，免 MelonLoader、零依赖。
+- 汉化 + Mod 同开：直接安装 MelonLoader 0.7.x（默认使用 winmm.dll）并把 Mod 放进 Mods/，无需卸载或替换汉化补丁，二者自动共存。
+- 提醒：切勿使用旧版或手动改名为 version.dll 的 MelonLoader（会直接覆盖汉化补丁），也不要在 Mods/ 中残留旧版 NRFWChinesePatch.dll。
+
 注意事项：
 - 仅适用于 64 位 Windows + Steam Open Beta 客户端，不要重命名 version.dll。
 - Steam Deck / Linux (Proton) 玩家同样只需复制上述两文件，并在 Steam 启动选项添加 WINEDLLOVERRIDES="version=n,b" %command% 即可。

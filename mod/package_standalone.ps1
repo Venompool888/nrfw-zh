@@ -51,6 +51,11 @@ if (-not $BrowserExe -or -not (Test-Path $BrowserExe)) {
 $dllSrc = Join-Path $stagingDir "version.dll"
 $jsonSrc = if ($PatchJsonPath) { $PatchJsonPath } else { Join-Path $stagingDir "runtime_patch_delta.json" }
 $exampleSrc = Join-Path $assetsDir "示例图.png"
+$warningPngName = "[极度易错必看]不要放进这个 NoRestForTheWicked_Data 目录里面.png"
+$warningSrc = Join-Path $assetsDir "quark_manual\$warningPngName"
+$playerToolsDir = Join-Path $assetsDir "player_tools"
+$sdTxtName = "SteamDeck启动选项_点开复制.txt"
+$sdTxtSrc = Join-Path $playerToolsDir $sdTxtName
 $vertBg = Join-Path $assetsDir "guide_vertical_bg.jpg"
 $bg4k = Join-Path $assetsDir "guide_4k_bg.jpg"
 $vertTpl = Join-Path $assetsDir "guide_vertical_template.html"
@@ -58,8 +63,8 @@ $tpl4k = Join-Path $assetsDir "guide_4k_template.html"
 $fontReg = Join-Path $repoRoot "kb\old_beta\fonts\NotoSerifSC-Regular.otf"
 $fontBold = Join-Path $repoRoot "kb\old_beta\fonts\NotoSerifSC-Bold.otf"
 
-foreach ($req in @($dllSrc, $jsonSrc, $exampleSrc, $vertBg, $bg4k, $vertTpl, $tpl4k, $fontReg, $fontBold)) {
-    if (-not (Test-Path $req)) {
+foreach ($req in @($dllSrc, $jsonSrc, $exampleSrc, $warningSrc, $sdTxtSrc, $vertBg, $bg4k, $vertTpl, $tpl4k, $fontReg, $fontBold)) {
+    if (-not (Test-Path -LiteralPath $req -PathType Leaf)) {
         throw "Missing required asset/artifact: $req"
     }
 }
@@ -71,23 +76,45 @@ $readmeText = @"
 《恶意不息 (No Rest for the Wicked)》Open Beta 简繁双语汉化优化补丁 $Version
 免 MelonLoader / 免联网 / 零运行库依赖，1 秒安装与卸载（同一补丁包同时支持简体中文与繁体中文）
 
-安装步骤：
+【极度易错提醒 · 必看】
+1. 仅适用于 64 位 Steam「Open Beta 职业公测版」（本包对应 BuildID 37081），请勿放进旧版抢先体验（EA）客户端目录！
+2. 切勿把文件放进 NoRestForTheWicked_Data 子目录里面！必须放在能看到 NoRestForTheWicked.exe 的游戏根目录（详见包内「示例图.png」与「[极度易错必看]不要放进这个 NoRestForTheWicked_Data 目录里面.png」）。
+3. 夸克网盘请每次直接打开永久分享链接下载最新版，切勿从自己网盘旧的「转存目录」下载；若浏览器重复下载产生 version (1).dll 或 runtime_patch_delta (1).json，务必去掉 (1) 后缀再覆盖。
+
+安装步骤（仅需复制 2 个文件，10 秒完成）：
 1. 下载并解压 NRFW_OpenBeta_ZH_${Version}_Standalone.zip。
-2. 在 Steam 中右键游戏 《恶意不息》 -> 管理 -> 浏览本地文件，打开游戏根目录（能看到 NoRestForTheWicked.exe 的文件夹）。
-3. 把解压出来的 version.dll 和 runtime_patch_delta.json 两个文件复制进这个根目录即可。
-4. 从 Steam 正常启动游戏：在游戏设置中选择「简体中文」或「繁体中文」，补丁均会自动匹配并加载对应的精校译文；切换语言时界面会实时自动切换（切回英文等其他语言时也会自动还原）。
+2. 在 Steam 中右键游戏 《恶意不息》 -> 管理 -> 浏览本地文件，打开能看到 NoRestForTheWicked.exe 的游戏根目录。
+3. 把解压出来的 version.dll 和 runtime_patch_delta.json 两个文件复制进这个根目录即可（若提示同名选「替换目标中的文件」，切勿重命名，切勿放进 NoRestForTheWicked_Data）。
+4. 从 Steam 正常启动游戏：在游戏设置中选择「简体中文」或「繁體中文」，补丁均会自动匹配并加载对应的精校译文；切回英文等其他语言时也会自动还原。
+
+如何确认补丁已成功生效？
+- 进入游戏主菜单后，留意屏幕版本号旁出现「汉化优化 $Version」（繁体模式为「漢化優化 $Version」）角标，即可确认补丁已加载。若看不到角标，可查看游戏根目录 nrfw_zh_patch.log，搜索「汉化补丁状态」并核对 Data=$Version 和 BuildID=37081。
 
 游戏内快捷键（简体中文 / 繁体中文模式均适用）：
-- F8：随时一键切换「官方原版译文 / 本优化补丁」并实时刷新界面，方便直接对比效果。
-- F9：热重载修改后的 runtime_patch_delta.json 并立即刷新界面。
+- F8（部分笔记本电脑可能需要按 Fn+F8）：随时一键切换「官方原版译文 / 本优化补丁」并实时刷新界面（主菜单角标也会同步切换），方便直接对比。
+- F9：热重载修改或覆盖后的 runtime_patch_delta.json 并立即刷新界面。
 
-卸载 / 还原原版：
-- 退出游戏后，删除游戏根目录下的 version.dll、runtime_patch_delta.json（以及运行后生成的 nrfw_zh_patch.log）即可 100% 恢复官方原版，不留任何残留。
+卸载 / 清理旧版 MelonLoader 残留：
+- 卸载本补丁：退出游戏后，删除游戏根目录下的 version.dll、runtime_patch_delta.json（以及运行后生成的 nrfw_zh_patch.log）即可 100% 恢复官方原版，不留任何残留。
+- 清理以前装过的旧版 MelonLoader 残留：退出游戏后，可安全删除游戏根目录下的 MelonLoader/、Mods/、Plugins/、UserLibs/、UserData/、dobby.dll 与旧版 version.dll（绝不影响游戏存档，存档位于 %USERPROFILE%\AppData\LocalLow\Moon Studios\NoRestForTheWicked）。
+
+Steam Deck / Linux (Proton) 安装方式：
+1. 切换到桌面模式，将 version.dll 与 runtime_patch_delta.json 复制进游戏根目录（NoRestForTheWicked.exe 同级）。
+2. 打开包内的「SteamDeck启动选项_点开复制.txt」，直接复制第一行：
+   WINEDLLOVERRIDES="version=n,b" %command%
+   粘贴到 Steam 游戏 -> 属性 -> 通用 -> 启动选项（注意英文双引号，免手打出错），装完后可切回游戏模式。
+3. 卸载时删掉上述两个文件并清空启动选项即可。
+
+与 MelonLoader / 玩法 Mod 共存：
+- 只用汉化：照旧把 version.dll + runtime_patch_delta.json 放进游戏根目录，免 MelonLoader、零依赖。
+- 汉化 + Mod 同开：直接安装 MelonLoader 0.7.x（默认使用 winmm.dll）并把 Mod 放进 Mods/，无需卸载或替换汉化补丁，二者自动共存。
+- 提醒：切勿使用旧版或手动改名为 version.dll 的 MelonLoader（会直接覆盖汉化补丁），也不要在 Mods/ 中残留旧版 NRFWChinesePatch.dll。
+
+与其他 version.dll Mod / 修改器加载器共存（version_chain.dll）：
+- 如果你同时需要使用另一个依赖 version.dll 的第三方 Mod 或加载器，只需把对方提供的 version.dll 改名为 version_chain.dll 放在游戏根目录（与本补丁的 version.dll 同级），本补丁会在后台线程自动链式加载 version_chain.dll。
 
 注意事项：
-- 仅适用于 64 位 Windows + Steam Open Beta 客户端，不要重命名 version.dll。
-- Steam Deck / Linux (Proton) 玩家同样只需复制上述两文件，并在 Steam 启动选项添加 WINEDLLOVERRIDES="version=n,b" %command% 即可。
-- 部分杀软或 Windows Defender 可能会拦截未签名的 DLL，若进游戏后没有效果，检查杀软是否把 version.dll 隔离并添加到信任区即可。
+- 不要重命名本补丁的 version.dll；部分杀软或 Windows Defender 可能会拦截未签名的 DLL，若进游戏主菜单未出现「汉化优化」角标，请检查游戏根目录是否放对位置以及安全中心隔离区并添加到信任白名单（也可查看根目录生成的 nrfw_zh_patch.log 中文诊断信息）。
 "@
 
 $stagingReadme = Join-Path $stagingDir "使用说明.txt"
@@ -95,14 +122,16 @@ $stagingReadme = Join-Path $stagingDir "使用说明.txt"
 
 $verBundleDir = Join-Path $distDir "NRFW_OpenBeta_ZH_${Version}_Standalone"
 $verZipPath = Join-Path $distDir "NRFW_OpenBeta_ZH_${Version}_Standalone.zip"
-if (Test-Path $verBundleDir) { Remove-Item -Recurse -Force $verBundleDir }
-if (Test-Path $verZipPath) { Remove-Item -Force $verZipPath }
+if (Test-Path -LiteralPath $verBundleDir) { Remove-Item -LiteralPath $verBundleDir -Recurse -Force }
+if (Test-Path -LiteralPath $verZipPath) { Remove-Item -LiteralPath $verZipPath -Force }
 New-Item -ItemType Directory -Force -Path $verBundleDir | Out-Null
 
-Copy-Item -Force $dllSrc (Join-Path $verBundleDir "version.dll")
-Copy-Item -Force $jsonSrc (Join-Path $verBundleDir "runtime_patch_delta.json")
-Copy-Item -Force $stagingReadme (Join-Path $verBundleDir "使用说明.txt")
-Copy-Item -Force $exampleSrc (Join-Path $verBundleDir "示例图.png")
+Copy-Item -LiteralPath $dllSrc -Destination (Join-Path $verBundleDir "version.dll") -Force
+Copy-Item -LiteralPath $jsonSrc -Destination (Join-Path $verBundleDir "runtime_patch_delta.json") -Force
+Copy-Item -LiteralPath $stagingReadme -Destination (Join-Path $verBundleDir "使用说明.txt") -Force
+Copy-Item -LiteralPath $exampleSrc -Destination (Join-Path $verBundleDir "示例图.png") -Force
+Copy-Item -LiteralPath $warningSrc -Destination (Join-Path $verBundleDir $warningPngName) -Force
+Copy-Item -LiteralPath $sdTxtSrc -Destination (Join-Path $verBundleDir $sdTxtName) -Force
 
 $pdfOut = Join-Path $verBundleDir "NRFW_OpenBeta_ZH_${Version}_Guide.pdf"
 $png4kOut = Join-Path $verBundleDir "NRFW_OpenBeta_ZH_${Version}_Guide_4K.png"
@@ -165,11 +194,17 @@ finally {
     }
 }
 
-Compress-Archive -Path (Join-Path $verBundleDir "*") -DestinationPath $verZipPath -CompressionLevel Optimal
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::CreateFromDirectory(
+    $verBundleDir,
+    $verZipPath,
+    [System.IO.Compression.CompressionLevel]::Optimal,
+    $false
+)
 
 Write-Output ("Packaged OK: {0}" -f $verBundleDir)
 $newtonsoftDll = Join-Path $repoRoot "tools\bin\Newtonsoft.Json.dll"
-if (Test-Path $newtonsoftDll) {
+if (Test-Path -LiteralPath $newtonsoftDll) {
     Add-Type -Path $newtonsoftDll
     function Get-PkgJsonObjectPropertyCount {
         param([Newtonsoft.Json.Linq.JObject]$Obj, [string]$PropName)
@@ -191,13 +226,13 @@ if (Test-Path $newtonsoftDll) {
         (Get-PkgJsonObjectPropertyCount $pkgTwObj "by_ui_text"), `
         (Get-PkgJsonObjectPropertyCount $pkgTwObj "by_ui_named_text"))
 }
-foreach ($item in (Get-ChildItem $verBundleDir | Sort-Object Name)) {
+foreach ($item in (Get-ChildItem -LiteralPath $verBundleDir | Sort-Object Name)) {
     Write-Output ("  - {0} ({1} bytes)" -f $item.Name, $item.Length)
 }
-$zipInfo = Get-Item $verZipPath
-$zipHash = (Get-FileHash -Path $verZipPath -Algorithm SHA256).Hash
-$dllHash = (Get-FileHash -Path (Join-Path $verBundleDir "version.dll") -Algorithm SHA256).Hash
-$jsonHash = (Get-FileHash -Path (Join-Path $verBundleDir "runtime_patch_delta.json") -Algorithm SHA256).Hash
+$zipInfo = Get-Item -LiteralPath $verZipPath
+$zipHash = (Get-FileHash -LiteralPath $verZipPath -Algorithm SHA256).Hash
+$dllHash = (Get-FileHash -LiteralPath (Join-Path $verBundleDir "version.dll") -Algorithm SHA256).Hash
+$jsonHash = (Get-FileHash -LiteralPath (Join-Path $verBundleDir "runtime_patch_delta.json") -Algorithm SHA256).Hash
 Write-Output ("ZIP: {0} | {1} bytes | SHA256={2}" -f $zipInfo.FullName, $zipInfo.Length, $zipHash)
-Write-Output ("DLL: {0} bytes | SHA256={1}" -f (Get-Item (Join-Path $verBundleDir "version.dll")).Length, $dllHash)
-Write-Output ("JSON: {0} bytes | SHA256={1}" -f (Get-Item (Join-Path $verBundleDir "runtime_patch_delta.json")).Length, $jsonHash)
+Write-Output ("DLL: {0} bytes | SHA256={1}" -f (Get-Item -LiteralPath (Join-Path $verBundleDir "version.dll")).Length, $dllHash)
+Write-Output ("JSON: {0} bytes | SHA256={1}" -f (Get-Item -LiteralPath (Join-Path $verBundleDir "runtime_patch_delta.json")).Length, $jsonHash)
