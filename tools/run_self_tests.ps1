@@ -700,8 +700,8 @@ int main(int argc, char** argv) {
     Write-Host "`n=== TEST 12: patch_json.hpp edge cases & bundle JSON validation ==="
     Add-Type -Path (Join-Path $bin "Newtonsoft.Json.dll")
     $rtObj = [Newtonsoft.Json.Linq.JObject]::Parse([System.IO.File]::ReadAllText($bundleJson, $utf8NoBom))
-    if ([string]$rtObj["patch_version"] -ne "v0.3.4") {
-        throw "TEST 12 FAILED: Expected patch_version='v0.3.4' in $bundleJson, got '$($rtObj["patch_version"])'"
+    if ([string]$rtObj["patch_version"] -ne "v0.3.5") {
+        throw "TEST 12 FAILED: Expected patch_version='v0.3.5' in $bundleJson, got '$($rtObj["patch_version"])'"
     }
     $rtById = ([Newtonsoft.Json.Linq.JObject]$rtObj["by_id"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
     $rtTa = ([Newtonsoft.Json.Linq.JObject]$rtObj["text_assets"]).Properties() | Measure-Object | Select-Object -ExpandProperty Count
@@ -884,7 +884,7 @@ int main(int argc, char** argv) {
         CHECK(f.good());
         std::string bytes((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
         CHECK(nrfw::ParseRuntimePatchJson(bytes.data(), bytes.size(), tbl));
-        CHECK(tbl.patchVersion == "v0.3.4");
+        CHECK(tbl.patchVersion == "v0.3.5");
         printf("Parsed real JSON: patch_version=%s by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu | zh_tw: by_id=%zu text_assets=%zu by_ui_text=%zu by_ui_named_text=%zu\n",
                tbl.patchVersion.c_str(),
                tbl.byId.size(), tbl.textAssets.size(), tbl.byUiText.size(), tbl.byUiNamedText.size(),
@@ -899,7 +899,7 @@ int main(int argc, char** argv) {
         $t12Out = & $jsonTestExe $bundleJson
         if ($LASTEXITCODE -ne 0) { throw "TEST 12 FAILED: patch_json.hpp unit test failed" }
         Write-Host "    $t12Out"
-        if ($t12Out -notmatch "patch_version=v0\.3\.4 by_id=$rtById text_assets=$rtTa by_ui_text=$rtUi by_ui_named_text=$rtNamed \| zh_tw: by_id=$twById text_assets=$twTa by_ui_text=$twUi by_ui_named_text=$twNamed") {
+        if ($t12Out -notmatch "patch_version=v0\.3\.5 by_id=$rtById text_assets=$rtTa by_ui_text=$rtUi by_ui_named_text=$rtNamed \| zh_tw: by_id=$twById text_assets=$twTa by_ui_text=$twUi by_ui_named_text=$twNamed") {
             throw "TEST 12 FAILED: C++ parsed counts/version did not match Newtonsoft.Json (SC=$rtById/$rtTa/$rtUi/$rtNamed, TW=$twById/$twTa/$twUi/$twNamed)"
         }
     }
@@ -1477,9 +1477,9 @@ int main(void) {
     Write-Host "PASS: Test 17 (hidden item backfill generator, multi-file precedence, ref_en propagation/QA, guards)"
 
     # ============================================================
-    # TEST 18: v0.3.4 patch_version, SteamDeck launch option, and 8-file Standalone Zip Manifest
+    # TEST 18: v0.3.5 patch_version, SteamDeck launch option, and 8-file Standalone Zip Manifest
     # ============================================================
-    Write-Host "`n=== TEST 18: v0.3.4 patch_version, player_tools text & 8-file release zip manifest ==="
+    Write-Host "`n=== TEST 18: v0.3.5 patch_version, player_tools text & 8-file release zip manifest ==="
     $t18Dir = Join-Path $testRoot "t18_v034"
     $t18MpDir = Join-Path $t18Dir "merge_patch"
     New-Item -ItemType Directory -Force -Path $t18MpDir | Out-Null
@@ -1559,10 +1559,10 @@ int main(void) {
         throw "TEST 18 FAILED: SteamDeck启动选项_点开复制.txt line 1 mismatch: '$($txtLines[0])'"
     }
 
-    # Packaged v0.3.4 standalone zip manifest check (exact 8 files, 0 .bat/.sh)
-    $v034ZipPath = Join-Path $root "mod\dist\NRFW_OpenBeta_ZH_v0.3.4_Standalone.zip"
-    if (-not (Test-Path -LiteralPath $v034ZipPath -PathType Leaf)) {
-        throw "TEST 18 FAILED: Packaged zip missing at $v034ZipPath"
+    # Packaged v0.3.5 standalone zip manifest check (exact 8 files, 0 .bat/.sh)
+    $v035ZipPath = Join-Path $root "mod\dist\NRFW_OpenBeta_ZH_v0.3.5_Standalone.zip"
+    if (-not (Test-Path -LiteralPath $v035ZipPath -PathType Leaf)) {
+        throw "TEST 18 FAILED: Packaged zip missing at $v035ZipPath"
     }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $expectedZipFiles = @(
@@ -1572,10 +1572,10 @@ int main(void) {
         "示例图.png",
         "[极度易错必看]不要放进这个 NoRestForTheWicked_Data 目录里面.png",
         "SteamDeck启动选项_点开复制.txt",
-        "NRFW_OpenBeta_ZH_v0.3.4_Guide.pdf",
-        "NRFW_OpenBeta_ZH_v0.3.4_Guide_4K.png"
+        "NRFW_OpenBeta_ZH_v0.3.5_Guide.pdf",
+        "NRFW_OpenBeta_ZH_v0.3.5_Guide_4K.png"
     )
-    $zipArchive = [System.IO.Compression.ZipFile]::OpenRead($v034ZipPath)
+    $zipArchive = [System.IO.Compression.ZipFile]::OpenRead($v035ZipPath)
     try {
         $entryMap = @{}
         $scriptEntries = @()
@@ -1586,7 +1586,7 @@ int main(void) {
             }
         }
         if ($scriptEntries.Count -gt 0) {
-            throw "TEST 18 FAILED: Zip $v034ZipPath must NOT contain .bat/.sh files, found: $($scriptEntries -join ', ')"
+            throw "TEST 18 FAILED: Zip $v035ZipPath must NOT contain .bat/.sh files, found: $($scriptEntries -join ', ')"
         }
         if ($zipArchive.Entries.Count -ne $expectedZipFiles.Count) {
             $actualNames = ($zipArchive.Entries | ForEach-Object { $_.FullName } | Sort-Object) -join ", "
@@ -1594,7 +1594,7 @@ int main(void) {
         }
         foreach ($reqName in $expectedZipFiles) {
             if (-not $entryMap.ContainsKey($reqName)) {
-                throw "TEST 18 FAILED: Zip $v034ZipPath missing required entry '$reqName'"
+                throw "TEST 18 FAILED: Zip $v035ZipPath missing required entry '$reqName'"
             }
             if ($entryMap[$reqName].Length -le 0) {
                 throw "TEST 18 FAILED: Zip entry '$reqName' has 0 bytes"
@@ -1613,7 +1613,7 @@ int main(void) {
     finally {
         $zipArchive.Dispose()
     }
-    Write-Host "PASS: Test 18 (MergePatch --patch-version + inject_ui_hardcoded, SteamDeck启动选项_点开复制.txt line 1, v0.3.4 zip exact 8/8 non-script entries & 0 .bat/.sh)"
+    Write-Host "PASS: Test 18 (MergePatch --patch-version + inject_ui_hardcoded, SteamDeck启动选项_点开复制.txt line 1, v0.3.5 zip exact 8/8 non-script entries & 0 .bat/.sh)"
 
     # ============================================================
     # TEST 19: Live Runtime MelonLoader 0.7.x IAT-Clobber Coexistence Fallback
