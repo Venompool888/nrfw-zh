@@ -590,11 +590,11 @@
       <!-- SHORTCUTS & UNINSTALL -->
       <div class="two-col">
         <section class="strip-card">
-          <div class="strip-title">◆ 生效确认与游戏内快捷键</div>
+          <div class="strip-title">◆ 默认自动启用与生效确认</div>
           <div class="strip-body">
             • 主菜单版本号旁出现 <span class="mono">汉化优化 {{VERSION}}</span>（繁：<span class="mono">漢化優化</span>）角标即已加载。<br />
-            • <span class="mono">F8</span>（部分笔记本需 <span class="mono">Fn+F8</span>）：一键对比「官方原版 / 优化补丁」并即时刷新。<br />
-            • <span class="mono">F9</span>：热重载 <span class="mono">runtime_patch_delta.json</span>；切英文等语言自动还原原文。
+            • <strong>已取消 <span class="mono">F8</span> / <span class="mono">F9</span> 热键占用</strong>：补丁默认自动启用，不与游戏按键冲突。<br />
+            • 游戏内切换「简体中文 ↔ 繁體中文 ↔ 英文」实时生效或自动还原原文。
           </div>
         </section>
         <section class="strip-card">
@@ -657,9 +657,9 @@
         </div>
         <div class="faq-grid">
           <div class="faq-card">
-            <div class="faq-q">Q1：怎么确认生效？按 F8 没反应？</div>
+            <div class="faq-q">Q1：怎么确认生效？F8 / F9 怎么没反应？</div>
             <div class="faq-a">
-              进主菜单看版本号旁出现 <span class="mono">汉化优化 {{VERSION}}</span> 角标即已加载；按 <span class="mono">F8</span>（<span class="gold-em">部分笔记本需按 Fn+F8</span>）实时切换对比，根目录也会生成 <span class="mono">nrfw_zh_patch.log</span> 中文状态日志。
+              进主菜单看版本号旁出现 <span class="mono">汉化优化 {{VERSION}}</span> 角标即已加载（根目录也会生成 <span class="mono">nrfw_zh_patch.log</span> 中文状态日志）。<strong>自 v0.3.6 起已取消 <span class="mono">F8</span> / <span class="mono">F9</span> 热键占用</strong>，补丁默认自动启用，不与游戏按键冲突。
             </div>
           </div>
           <div class="faq-card">

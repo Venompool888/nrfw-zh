@@ -147,18 +147,25 @@
   .s4-title { top: 907px; }
   .s4-l1 { top: 956px; }
 
-  /* F8 Bar */
+  /* Default-enabled Bar */
+  .auto-badge {
+    position: absolute;
+    left: 84px;
+    top: 1046px;
+    width: 58px;
+    height: 58px;
+  }
   .f8-title {
-    left: 184px;
+    left: 168px;
     top: 1063px;
     font-size: 33px;
     font-weight: 700;
     color: #F0D198;
   }
   .f8-desc {
-    left: 414px;
-    top: 1067px;
-    font-size: 24px;
+    left: 344px;
+    top: 1068px;
+    font-size: 22.5px;
     color: #EEE7D7;
   }
 
@@ -200,8 +207,12 @@
     <div class="row step-title s4-title">启用简体 / 繁體中文</div>
     <div class="row step-body s4-l1">从&nbsp;<span class="en-ui">Steam</span>&nbsp;启动游戏，选择「<span class="strong-gold">简体中文</span>」或「<span class="strong-gold">繁體中文</span>」即生效。</div>
 
-    <div class="row f8-title">切换译文</div>
-    <div class="row f8-desc">按&nbsp;<span class="en-ui">F8</span>（笔记本&nbsp;<span class="en-ui">Fn+F8</span>）切换原版与优化译文，即时刷新。</div>
+    <svg class="auto-badge" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="56" height="56" rx="12" fill="#102231" stroke="#F0D198" stroke-width="3"/>
+      <path d="M18 33.5L27.5 43L46 23" stroke="#F6D794" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="row f8-title">默认启用</div>
+    <div class="row f8-desc">已取消&nbsp;<span class="en-ui">F8 / F9</span>&nbsp;热键占用，进游戏自动生效，不冲突按键。</div>
 
     <div class="row sec-header sec-uninstall">卸载与还原</div>
     <div class="row un-l1">退出游戏后，删除根目录中的&nbsp;<span class="code">version.dll</span>&nbsp;和&nbsp;<span class="code">runtime_patch_delta.json</span>。</div>

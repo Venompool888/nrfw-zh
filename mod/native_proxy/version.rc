@@ -1,0 +1,28 @@
+1 VERSIONINFO
+FILEVERSION     0,3,6,0
+PRODUCTVERSION  0,3,6,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          0x40004L
+FILETYPE        0x2L
+FILESUBTYPE     0x0L
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName",      "nrfw-zh (github.com/Venompool888/nrfw-zh)\0"
+      VALUE "FileDescription",  "No Rest for the Wicked Open Beta SC+TC Localization Proxy\0"
+      VALUE "FileVersion",      "0.3.6.0\0"
+      VALUE "InternalName",     "nrfw_zh_proxy\0"
+      VALUE "LegalCopyright",   "Open Source (nrfw-zh)\0"
+      VALUE "OriginalFilename", "version.dll\0"
+      VALUE "ProductName",      "NRFW Open Beta ZH Localization Patch\0"
+      VALUE "ProductVersion",   "v0.3.6-standalone\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

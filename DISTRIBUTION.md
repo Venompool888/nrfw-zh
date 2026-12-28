@@ -152,7 +152,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\stage_quark_release.
      > **【10 秒安装 & 防踩坑必看】**
      > 1. 仅限 **Steam Open Beta 职业公测版**（不是旧版 EA）；
      > 2. 把压缩包里的 `version.dll` 和 `runtime_patch_delta.json` 复制到 `NoRestForTheWicked.exe` 同级目录，**千万别放进 `NoRestForTheWicked_Data` 子目录**！
-     > 3. 进游戏主菜单看到版本号旁出现 `汉化优化 vX.Y.Z` 角标即成功；按 `F8`（笔记本按 `Fn+F8`）实时对比原版/优化译文；
+     > 3. 进游戏主菜单看到版本号旁出现 `汉化优化 vX.Y.Z` 角标即成功；补丁默认自动启用（已取消 `F8` / `F9` 热键占用，不冲突游戏按键）；
      > 4. Steam Deck 玩家可用包内 `SteamDeck启动选项_点开复制.txt`（免手打第一行）；多 `version.dll` Mod 共存可将对方改名为 `version_chain.dll` 同放根目录。
    - **海外发布位置**：
      > https://github.com/Venompool888/nrfw-zh/releases/tag/vX.Y.Z

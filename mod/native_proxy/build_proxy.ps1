@@ -83,7 +83,15 @@ $cppObj = Join-Path $objDir "nrfw_patch.o"
 if ($LASTEXITCODE -ne 0) { throw "Failed compiling $cppSrc" }
 $objs += $cppObj
 
-& $ZigExe c++ -target x86_64-windows-gnu -mcpu=x86_64 -shared -O2 -fno-exceptions -fno-rtti -s $defFile @objs -lkernel32 "-Wl,--out-implib,$implibPath" -o $outDll
+$rcSrc = Join-Path $scriptDir "version.rc"
+if (Test-Path -LiteralPath $rcSrc -PathType Leaf) {
+    $resObj = Join-Path $objDir "version.res"
+    & $ZigExe rc /c 65001 /fo $resObj $rcSrc
+    if ($LASTEXITCODE -ne 0) { throw "Failed compiling $rcSrc" }
+    $objs += $resObj
+}
+
+& $ZigExe c++ -target x86_64-windows-gnu -mcpu=x86_64 -shared -O2 -fno-exceptions -fno-rtti $defFile @objs -lkernel32 "-Wl,--out-implib,$implibPath" -o $outDll
 if ($LASTEXITCODE -ne 0) { throw "Failed linking $outDll" }
 
 if (Test-Path (Join-Path $standaloneDir "buffer.lib")) {
@@ -146,9 +154,9 @@ $readme = @"
 3. 把解压出来的 version.dll 和 runtime_patch_delta.json 两个文件复制进这个根目录即可。
 4. 从 Steam 正常启动游戏：在游戏设置中选择「简体中文」或「繁体中文」，补丁均会自动匹配并加载对应的精校译文；切换语言时界面会实时自动切换（切回英文等其他语言时也会自动还原）。
 
-游戏内快捷键（简体中文 / 繁体中文模式均适用）：
-- F8：随时一键切换「官方原版译文 / 本优化补丁」并实时刷新界面，方便直接对比效果。
-- F9：热重载修改后的 runtime_patch_delta.json 并立即刷新界面。
+默认自动启用（已取消 F8 / F9 热键占用）：
+- 自 v0.3.6 起取消 F8 / F9 快捷键占位，彻底避免与游戏按键或其他 Mod 冲突；装好后选择「简体中文」或「繁體中文」即默认自动生效。
+- 在游戏设置中切换「简体中文 ↔ 繁體中文 ↔ 英文」时，译文与主菜单角标均会实时切换或自动还原；后续更新补丁时退出游戏覆盖文件重启即可。
 
 卸载 / 还原原版：
 - 退出游戏后，删除游戏根目录下的 version.dll、runtime_patch_delta.json（以及运行后生成的 nrfw_zh_patch.log）即可 100% 恢复官方原版，不留任何残留。

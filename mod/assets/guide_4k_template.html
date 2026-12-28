@@ -59,12 +59,59 @@
     letter-spacing: 0.4px;
     white-space: nowrap;
   }
+  .auto-banner {
+    position: absolute;
+    left: 2356px;
+    top: 1024px;
+    width: 1320px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    gap: 34px;
+  }
+  .auto-banner-icon {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+  }
+  .auto-banner-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: 'NotoSerifSC', 'Noto Serif CJK SC', 'Microsoft YaHei UI', serif;
+  }
+  .auto-banner-title {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #F0D198;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .auto-banner-desc {
+    margin-top: 14px;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #EEE7D7;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
   <div class="canvas">
     <div class="top-ver">{{VERSION}}</div>
     <div class="step1-zip">NRFW_OpenBeta_ZH_{{VERSION}}_Standalone.zip</div>
+    <div class="auto-banner">
+      <svg class="auto-banner-icon" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="86" height="86" rx="18" fill="#0F2232" stroke="#F0D198" stroke-width="4.5"/>
+        <path d="M27 50L41 64L69 34" stroke="#F6D794" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="auto-banner-text">
+        <div class="auto-banner-title">默认自动启用 · 零热键占用</div>
+        <div class="auto-banner-desc">已取消 F8 / F9 热键，不冲突游戏按键，主菜单见角标即生效。</div>
+      </div>
+    </div>
   </div>
 </body>
 </html>

@@ -6,7 +6,7 @@
 > - **旧公测 (`kb/old_beta`)**：当前已安装的老测试/抢先体验客户端（`D:\SteamLibrary\steamapps\common\NoRestForTheWicked`），所有读取严格只读。
 > - **Open Beta (`kb/patches/open_beta`)**：18 号上线的新独立测试客户端，两者在 Steam 中并存。
 
-## v0.3.5 简繁双语独立汉化补丁（免 MelonLoader / 零依赖 · 原生共存 MelonLoader 0.7.x · 支持 Steam Deck / Proton）
+## v0.3.6 简繁双语独立汉化补丁（免 MelonLoader / 零依赖 · 默认启用无热键冲突 · 原生共存 MelonLoader 0.7.x · 支持 Steam Deck / Proton）
 
 | 下载内容 | GitHub Releases | 夸克网盘（永久免提取码） | 百度网盘（永久链接） |
 | --- | --- | --- | --- |
@@ -15,13 +15,14 @@
 
 本包面向 Steam Open Beta 职业公测 **BuildID `37081` / SvnRevision `185812`**。原生 `version.dll` 根据游戏语言选择简中或繁中词表，无需额外运行库，也可与使用 `winmm.dll` 的 MelonLoader 0.7.x 共存。
 
-- **`v0.3.5` 全量中英严格对照精修（198 处）**：对 BuildID `37081` 全部 **15,640** 条有效英文条目（含官中直出与覆盖补丁）进行逐条复核，修复 **188** 条审计缺陷并同步 **10** 条跨模块联动条目（9 处 P0 次数/边界/机制修复、62 处 P1 过期旧稿/错译、117 处 P2 术语与格式统一；简中 62 处、繁中 165 处）。
+- **`v0.3.6` 取消 `F8`/`F9` 热键占用 · 默认自动启用**：彻底移除 `F8` 开关、`F9` 热重载与 `UnityWndClass` `GWLP_WNDPROC` 窗口子类化，避免与游戏按键或其他 Mod 冲突；装好进入游戏即默认自动启用，切换「简体中文 ↔ 繁體中文 ↔ 英文」实时生效或自动还原。同步更新 4K 一图流、竖版 PDF、夸克安装/升级说明书、`使用说明.txt` 与 Steam Deck 指引。
+- **`v0.3.5` 全量中英严格对照精修（保留，198 处）**：对 BuildID `37081` 全部 **15,640** 条有效英文条目（含官中直出与覆盖补丁）进行逐条复核，修复 **188** 条审计缺陷并同步 **10** 条跨模块联动条目（9 处 P0 次数/边界/机制修复、62 处 P1 过期旧稿/错译、117 处 P2 术语与格式统一；简中 62 处、繁中 165 处）。
 - **特质 Quantum DB 二进制实效核验**：全部 **820** 条职业特质已与 `quantumDatabase.bin` 完成核对，简繁数字与 `{0}` 占位符 **0 偏差**；384 个当前生效特质中 382 个与原生英文吻合，仅 2 处官方上游极小/上限出入（`bloodRite` 5.75s vs 6s、`graveDebt` 32.04% 且上限 255 层），补丁保持忠实于官方英文。
 - **简繁覆盖**包括简中 **4,404** 条、繁中 **6,213** 条差量消息，另有每种语言各 2 份长文本和 65 条界面规则。简繁校对表分别有 **4,552** 和 **5,318** 条。
 - **隐藏物品**当前共覆盖 **1,072** 条隐藏文本（937 条官译回填 + 135 条人工校订，本版修正 2 处繁中译名）。
-- **原生代理 (`v0.3.4-standalone`，本版字节不变兼容)**：
-  - **主菜单版本号角标直显**：自动读取 `StreamingAssets/build_version.json` 的 `BuildID` 与 `runtime_patch_delta.json` 的 `patch_version`，进入主菜单后在版本号旁显示 `|  汉化优化 v0.3.5`（繁体：`漢化優化 v0.3.5`），支持 `F8`、切语言与 `F9` 热重载同步切换或还原。
-  - **更稳健的 `F8`/`F9` 窗口子类化热键**：取消 120 次放弃上限，改为前 10 秒每 250ms、之后每 2000ms 持续探测与 `GWLP_WNDPROC` 存活自愈；继续保留无锁双语不可变扁平表、`il2cpp_gchandle_new` 强引用缓存及 `HiddenMsgFieldGuard` RAII 隐藏条目放行守卫。
+- **原生代理 (`v0.3.6-standalone`)**：
+  - **主菜单版本号角标直显**：自动读取 `StreamingAssets/build_version.json` 的 `BuildID` 与 `runtime_patch_delta.json` 的 `patch_version`，进入主菜单后在版本号旁显示 `|  汉化优化 v0.3.6`（繁体：`漢化優化 v0.3.6`），切语言时同步切换或还原。
+  - **零热键占用 · 默认自动启用**：已移除 `GWLP_WNDPROC` 窗口子类化与 `F8`/`F9` 热键钩子，不占用任何游戏按键；继续保留无锁双语不可变扁平表、`il2cpp_gchandle_new` 强引用缓存及 `HiddenMsgFieldGuard` RAII 隐藏条目放行守卫。
   - **原生共存 MelonLoader 0.7.x（`winmm.dll`）**：无 MelonLoader 时走 `UnityPlayer.dll` `GetProcAddress("il2cpp_init")` IAT 快速通道；检测到 MelonLoader 0.7.x（`winmm.dll`）覆盖 `GetProcAddress` IAT 时，自动通过 `UnityPlayer.dll` 主线程消息泵（`PeekMessageW`/`PeekMessageA`/`GetMessageW` IAT）回退 + 后台共存看门狗在 Unity 主线程安全初始化全部 MinHook 并刷新已有 UI 绑定，全流程单包统一、零切换。
   - **未捕获崩溃归因与自检诊断**：新增 `UnhandledCrashLogger`（`SetUnhandledExceptionFilter`）与 `ActiveHookScope`，无缓冲输出 `[FATAL]` 故障模块、RVA 与最近命中钩子；部署与启动时自动识别 MelonLoader 0.7.x（`winmm.dll`）共存环境，同时拦截旧版无 `winmm.dll` 的 MelonLoader 与残留 `Mods/NRFWChinesePatch.dll` 冲突并输出中文状态摘要（`【汉化补丁状态：正常生效】`）。
   - **第三方 DLL 链式共存 (`version_chain.dll`)**：`JsonLoaderThread`（避开 `DllMain` 加载锁）支持自动加载同目录下的 `version_chain.dll`，方便与其他基于 `version.dll` 的 Mod/加载器共存。
@@ -30,12 +31,11 @@
   - **汉化 + Mod 同开**：直接安装 **MelonLoader 0.7.x（默认使用 `winmm.dll`）** 并把玩法 Mod 放进 `Mods/`，**无需卸载或替换汉化补丁**，二者自动共存。
   - **注意**：切勿使用旧版（0.6.x）或手动改名为 `version.dll` 的 MelonLoader（会直接覆盖汉化补丁），也不要在 `Mods/` 中残留旧版 `NRFWChinesePatch.dll`（避免重复打补丁）。
 - **开箱即用防踩坑包内指引（纯 2 文件零脚本流程）**：
-  - **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.3.5_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到 Open Beta 游戏根目录（`NoRestForTheWicked.exe` 同级目录，**切勿放进 `NoRestForTheWicked_Data` 子目录**）。包内同步附带 `[极度易错必看]不要放进这个 NoRestForTheWicked_Data 目录里面.png` 与 `示例图.png` 对照防错。**`v0.3.4` 玩家只需单文件覆盖 `runtime_patch_delta.json` 即可热更新**（支持 `F9` 重载）；**`v0.3.3` 及更早版本升级须同时覆盖 `version.dll` 与 `runtime_patch_delta.json` 两个文件**。
+  - **1 秒安装（Windows）**：将 `NRFW_OpenBeta_ZH_v0.3.6_Standalone.zip` 解压出的 **`version.dll`** 与 **`runtime_patch_delta.json`** 复制到 Open Beta 游戏根目录（`NoRestForTheWicked.exe` 同级目录，**切勿放进 `NoRestForTheWicked_Data` 子目录**）。包内同步附带 `[极度易错必看]不要放进这个 NoRestForTheWicked_Data 目录里面.png` 与 `示例图.png` 对照防错。**本版 `v0.3.6` 更新了 `version.dll`，从 `v0.3.5` 及更早版本升级须先退出游戏并同时覆盖 `version.dll` 与 `runtime_patch_delta.json` 两个文件**。
 - **Steam Deck / Linux (Proton)**：桌面模式下将上述两文件复制到 Open Beta 游戏根目录，直接打开包内 **`SteamDeck启动选项_点开复制.txt`** 复制第一行填入 Steam **属性 -> 通用 -> 启动选项**：`WINEDLLOVERRIDES="version=n,b" %command%`。
-- **游戏内快捷键与切语言联动**：
-  - **`F8`**（部分笔记本电脑需按 **`Fn+F8`**）：在简体中文或繁体中文模式下均可实时切换「官方原版译文 / 优化汉化补丁」并立即刷新界面（含硬编码 UI 与主菜单角标双向同步切换）。
-  - **`F9`**：热重载修改后的 `runtime_patch_delta.json` 并立即刷新界面。
-  - **简 / 繁 / 英切语言实时联动**：在设置中切换「简体中文 ↔ 繁体中文 ↔ 其他语言」时，已拦截的硬编码 UI 与游戏文本即时切换或自动恢复原文。
+- **默认自动启用与切语言实时联动**：
+  - **默认自动启用（已取消 `F8` / `F9` 热键占位）**：自 `v0.3.6` 起不再绑定 `F8` / `F9` 快捷键，避免与游戏按键或其他 Mod 冲突；装好后选择简体中文或繁体中文即自动生效，更新补丁时退出游戏覆盖文件重启即可。
+  - **简 / 繁 / 英切语言实时联动**：在设置中切换「简体中文 ↔ 繁体中文 ↔ 其他语言」时，已拦截的硬编码 UI、游戏文本与主菜单角标即时切换或自动恢复原文。
 - **1 秒卸载 / 清理旧版 MelonLoader**：退出游戏后删除游戏根目录下的 `version.dll`、`runtime_patch_delta.json`（及运行生成的 `nrfw_zh_patch.log`）即可完全恢复原版（Steam Deck 请同步清空启动选项）；若不再使用旧版 MelonLoader，请先备份其他 Mod 和配置，再按需清理根目录下的 `MelonLoader/`、`Mods/`、`Plugins/`、`UserLibs/`、`UserData/`、`dobby.dll` 与旧 `version.dll` 即可（绝不触碰 `AppData` 存档）。
 - **开发者本地编译与部署**：需先克隆 [MinHook](https://github.com/TsudaKageyu/minhook) 至 `mod/native_proxy/third_party/minhook`，随后运行：
 

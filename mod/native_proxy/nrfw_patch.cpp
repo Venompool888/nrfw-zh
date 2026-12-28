@@ -19,7 +19,7 @@
 
 namespace {
 
-constexpr const char* kProxyVersion = "v0.3.4-standalone";
+constexpr const char* kProxyVersion = "v0.3.6-standalone";
 
 constexpr uint32_t kMethodAttrStatic = 0x0010u;
 constexpr uint32_t kFieldAttrStatic = 0x0010u;
@@ -122,19 +122,11 @@ struct Il2CppApi {
 using FnEnumThreadWindows = BOOL(WINAPI*)(DWORD, WNDENUMPROC, LPARAM);
 using FnGetClassNameW = int(WINAPI*)(HWND, LPWSTR, int);
 using FnGetWindowThreadProcessId = DWORD(WINAPI*)(HWND, LPDWORD);
-using FnGetWindowLongPtrW = LONG_PTR(WINAPI*)(HWND, int);
-using FnSetWindowLongPtrW = LONG_PTR(WINAPI*)(HWND, int, LONG_PTR);
-using FnCallWindowProcW = LRESULT(WINAPI*)(WNDPROC, HWND, UINT, WPARAM, LPARAM);
-using FnDefWindowProcW = LRESULT(WINAPI*)(HWND, UINT, WPARAM, LPARAM);
 
 struct User32Api {
     FnEnumThreadWindows enum_thread_windows = nullptr;
     FnGetClassNameW get_class_name_w = nullptr;
     FnGetWindowThreadProcessId get_window_thread_process_id = nullptr;
-    FnGetWindowLongPtrW get_window_long_ptr_w = nullptr;
-    FnSetWindowLongPtrW set_window_long_ptr_w = nullptr;
-    FnCallWindowProcW call_window_proc_w = nullptr;
-    FnDefWindowProcW def_window_proc_w = nullptr;
 };
 
 struct FlatSlot {
@@ -370,7 +362,6 @@ uintptr_t g_selfBase = 0;
 uintptr_t g_selfEnd = 0;
 
 HANDLE g_loaderThread = nullptr;
-HANDLE g_reloadThread = nullptr;
 HANDLE g_patchReadyEvent = nullptr;
 PVOID g_vehHandle = nullptr;
 LPTOP_LEVEL_EXCEPTION_FILTER g_prevExceptionFilter = nullptr;
@@ -421,10 +412,7 @@ SRWLOCK g_logLock = SRWLOCK_INIT;
 
 SRWLOCK g_snapshotListLock = SRWLOCK_INIT;
 PatchSnapshot* volatile g_activeSnapshot = nullptr;
-PatchSnapshot* volatile g_stagedSnapshot = nullptr;
 volatile LONG g_patchEntryTotal = 0;
-volatile LONG g_enabled = 1;
-volatile LONG g_reloadInFlight = 0;
 
 Il2CppApi g_il2cpp = {};
 User32Api g_user32 = {};
@@ -497,18 +485,8 @@ volatile LONG g_applyTmpThreadId = 0;
 constexpr LONG kPendingRefreshBindings = 1;
 constexpr LONG kPendingRefreshTmp = 2;
 constexpr LONG kPendingRefreshTmpRelookup = 4;
-constexpr LONG kPendingRefreshSwapSnapshot = 8;
 
-HWND g_gameHwnd = nullptr;
-WNDPROC g_origWndProc = nullptr;
-volatile LONG g_wndProcAttached = 0;
-volatile LONG g_wndProbeAttempts = 0;
-volatile LONG64 g_lastWndProbeTick = 0;
-volatile LONG64 g_lastWndVerifyTick = 0;
-volatile LONG g_wndProbeInChain = 0;
-volatile LONG g_wndOverlayChainLogged = 0;
 volatile LONG g_pendingRefresh = 0;
-volatile LONG g_pendingF8Log = 0;
 volatile LONG g_inMainDrain = 0;
 
 volatile LONG g_hitLogCount = 0;
@@ -1456,7 +1434,7 @@ PatchSnapshot* BuildPatchSnapshot(const nrfw::PatchTables& parsed) {
     return snap;
 }
 
-bool LoadPatchFromDisk(bool publishImmediately) {
+bool LoadPatchFromDisk() {
     if (!g_state || g_state->baseDir.empty()) {
         return false;
     }
@@ -1468,11 +1446,9 @@ bool LoadPatchFromDisk(bool publishImmediately) {
     if (!LoadFileBytes(deltaPath, jsonBytes)) {
         usedLabel = "runtime_patch.json";
         if (!LoadFileBytes(fullPath, jsonBytes)) {
-            if (publishImmediately) {
-                __atomic_store_n(&g_patchLoadStatus, static_cast<LONG>(PatchLoadStatus::MissingJson), __ATOMIC_RELEASE);
-                EmitPatchStatusFailureOnce(
-                    "\u672A\u5728\u6E38\u620F\u6839\u76EE\u5F55\u627E\u5230 runtime_patch_delta.json\uFF08\u8BF7\u786E\u8BA4\u4E0E version.dll \u4E00\u540C\u653E\u5728 NoRestForTheWicked.exe \u540C\u7EA7\u76EE\u5F55\uFF0C\u5207\u52FF\u653E\u8FDB NoRestForTheWicked_Data \u91CC\uFF09\u3002");
-            }
+            __atomic_store_n(&g_patchLoadStatus, static_cast<LONG>(PatchLoadStatus::MissingJson), __ATOMIC_RELEASE);
+            EmitPatchStatusFailureOnce(
+                "\u672A\u5728\u6E38\u620F\u6839\u76EE\u5F55\u627E\u5230 runtime_patch_delta.json\uFF08\u8BF7\u786E\u8BA4\u4E0E version.dll \u4E00\u540C\u653E\u5728 NoRestForTheWicked.exe \u540C\u7EA7\u76EE\u5F55\uFF0C\u5207\u52FF\u653E\u8FDB NoRestForTheWicked_Data \u91CC\uFF09\u3002");
             LogLineFlush("[Patch] WARNING: Failed to read runtime_patch_delta.json or runtime_patch.json beside version.dll");
             return false;
         }
@@ -1480,22 +1456,18 @@ bool LoadPatchFromDisk(bool publishImmediately) {
 
     nrfw::PatchTables parsed;
     if (!nrfw::ParseRuntimePatchJson(jsonBytes.data(), jsonBytes.size(), parsed)) {
-        if (publishImmediately) {
-            __atomic_store_n(&g_patchLoadStatus, static_cast<LONG>(PatchLoadStatus::CorruptJson), __ATOMIC_RELEASE);
-            EmitPatchStatusFailureOnce(
-                "%s \u6587\u4EF6\u635F\u574F\u6216 JSON \u683C\u5F0F\u65E0\u6548\uFF0C\u8BF7\u91CD\u65B0\u4E0B\u8F7D\u8986\u76D6\u3002",
-                usedLabel);
-        }
+        __atomic_store_n(&g_patchLoadStatus, static_cast<LONG>(PatchLoadStatus::CorruptJson), __ATOMIC_RELEASE);
+        EmitPatchStatusFailureOnce(
+            "%s \u6587\u4EF6\u635F\u574F\u6216 JSON \u683C\u5F0F\u65E0\u6548\uFF0C\u8BF7\u91CD\u65B0\u4E0B\u8F7D\u8986\u76D6\u3002",
+            usedLabel);
         LogLineFlush("[Patch] WARNING: Failed to parse JSON from %s (size=%zu)", usedLabel, jsonBytes.size());
         return false;
     }
 
     PatchSnapshot* snap = BuildPatchSnapshot(parsed);
     if (!snap) {
-        if (publishImmediately) {
-            __atomic_store_n(&g_patchLoadStatus, static_cast<LONG>(PatchLoadStatus::Oom), __ATOMIC_RELEASE);
-            EmitPatchStatusFailureOnce("\u6784\u5EFA\u8865\u4E01\u5FEB\u7167\u65F6\u5185\u5B58\u4E0D\u8DB3\u3002");
-        }
+        __atomic_store_n(&g_patchLoadStatus, static_cast<LONG>(PatchLoadStatus::Oom), __ATOMIC_RELEASE);
+        EmitPatchStatusFailureOnce("\u6784\u5EFA\u8865\u4E01\u5FEB\u7167\u65F6\u5185\u5B58\u4E0D\u8DB3\u3002");
         LogLineFlush("[Patch] WARNING: Out of memory building PatchSnapshot");
         return false;
     }
@@ -1504,22 +1476,17 @@ bool LoadPatchFromDisk(bool publishImmediately) {
     g_state->allSnapshots.push_back(snap);
     ReleaseSRWLockExclusive(&g_snapshotListLock);
 
-    if (publishImmediately) {
-        __atomic_store_n(&g_activeSnapshot, snap, __ATOMIC_RELEASE);
-        __atomic_store_n(
-            &g_patchEntryTotal,
-            static_cast<LONG>(snap->totalEntries > 0x7FFFFFFFull ? 0x7FFFFFFFull : snap->totalEntries),
-            __ATOMIC_RELEASE);
-        __atomic_store_n(&g_patchLoadStatus, static_cast<LONG>(PatchLoadStatus::Loaded), __ATOMIC_RELEASE);
-    } else {
-        __atomic_store_n(&g_stagedSnapshot, snap, __ATOMIC_RELEASE);
-    }
+    __atomic_store_n(&g_activeSnapshot, snap, __ATOMIC_RELEASE);
+    __atomic_store_n(
+        &g_patchEntryTotal,
+        static_cast<LONG>(snap->totalEntries > 0x7FFFFFFFull ? 0x7FFFFFFFull : snap->totalEntries),
+        __ATOMIC_RELEASE);
+    __atomic_store_n(&g_patchLoadStatus, static_cast<LONG>(PatchLoadStatus::Loaded), __ATOMIC_RELEASE);
 
     const char* dataTag = parsed.patchVersion.empty() ? "fallback" : "json";
     LogLineFlush(
-        "[Patch] %s %s (Proxy=%s Data=%s [%s]): zh_cn(by_id=%zu, text_assets=%zu, by_ui_text=%zu, by_ui_named_text=%zu) "
+        "[Patch] Loaded %s (Proxy=%s Data=%s [%s]): zh_cn(by_id=%zu, text_assets=%zu, by_ui_text=%zu, by_ui_named_text=%zu) "
         "zh_tw(by_id=%zu, text_assets=%zu, by_ui_text=%zu, by_ui_named_text=%zu)",
-        publishImmediately ? "Loaded" : "Reloaded",
         usedLabel,
         kProxyVersion,
         snap->patchVersionUtf8.c_str(),
@@ -1561,7 +1528,7 @@ DWORD WINAPI JsonLoaderThread(LPVOID) {
     InitPaths(g_selfModule);
     OpenLogFile();
     LogStartupMetadata();
-    LoadPatchFromDisk(true);
+    LoadPatchFromDisk();
     if (g_patchReadyEvent) {
         SetEvent(g_patchReadyEvent);
     }
@@ -1620,20 +1587,6 @@ DWORD WINAPI JsonLoaderThread(LPVOID) {
 
         Sleep(250);
     }
-    return 0;
-}
-
-DWORD WINAPI ReloadJsonWorkerThread(LPVOID) {
-    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
-        if (LoadPatchFromDisk(false)) {
-            __atomic_fetch_or(
-                &g_pendingRefresh,
-                kPendingRefreshSwapSnapshot | kPendingRefreshBindings |
-                    kPendingRefreshTmp | kPendingRefreshTmpRelookup,
-                __ATOMIC_RELEASE);
-        }
-    }
-    __atomic_store_n(&g_reloadInFlight, 0, __ATOMIC_RELEASE);
     return 0;
 }
 
@@ -2364,9 +2317,8 @@ bool IsVersionWatermarkCandidate(
 std::u16string BuildWatermarkText(
     std::u16string_view origText,
     const PatchSnapshot* snap,
-    PatchLocale loc,
-    bool enabled) {
-    if (!enabled || !snap || snap->patchVersionU16.empty() ||
+    PatchLocale loc) {
+    if (!snap || snap->patchVersionU16.empty() ||
         (loc != PatchLocale::ZhCn && loc != PatchLocale::ZhTw)) {
         return std::u16string(origText);
     }
@@ -2480,8 +2432,7 @@ void RefreshTrackedTmpTexts(bool reLookup) {
     ReleaseSRWLockShared(&g_tmpTrackLock);
 
     PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
-    bool patchEnabled = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0);
-    PatchLocale loc = patchEnabled ? GetActivePatchLocaleFast() : PatchLocale::None;
+    PatchLocale loc = GetActivePatchLocaleFast();
     LocaleSnapshot* locSnap = SelectLocaleSnapshot(snap, loc);
     (void)reLookup;
 
@@ -2508,7 +2459,7 @@ void RefreshTrackedTmpTexts(bool reLookup) {
         std::u16string_view desiredView = item.origText;
         Il2CppString* cachedStr = nullptr;
         if (item.isVersionWatermark) {
-            watermarkDesired = BuildWatermarkText(item.origText, snap, loc, patchEnabled);
+            watermarkDesired = BuildWatermarkText(item.origText, snap, loc);
             desiredView = watermarkDesired;
             std::u16string newApplied = (desiredView != item.origText)
                 ? watermarkDesired
@@ -2598,8 +2549,7 @@ void RefreshTrackedTmpTexts(bool reLookup) {
 
 Il2CppString* TryTranslateById(Il2CppString* idStr, PatchLocale loc, const char* sourceTag) {
     if (!g_state || !idStr || loc == PatchLocale::None ||
-        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0) {
+        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0) {
         return nullptr;
     }
     PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
@@ -2648,8 +2598,7 @@ Il2CppString* TryTranslateById(Il2CppString* idStr, PatchLocale loc, const char*
 
 bool HasPatchByIdForLocale(Il2CppString* idStr, PatchLocale loc) {
     if (!g_state || !idStr || loc == PatchLocale::None ||
-        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0) {
+        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0) {
         return false;
     }
     PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
@@ -2669,8 +2618,7 @@ bool HasPatchByIdForLocale(Il2CppString* idStr, PatchLocale loc) {
 
 bool HasPatchByIdAnyLocale(Il2CppString* idStr) {
     if (!g_state || !idStr ||
-        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0) {
+        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0) {
         return false;
     }
     PatchSnapshot* snap = __atomic_load_n(&g_activeSnapshot, __ATOMIC_ACQUIRE);
@@ -2691,7 +2639,6 @@ bool HasPatchByIdAnyLocale(Il2CppString* idStr) {
 Il2CppString* TryTranslateTextAsset(void* asset, PatchLocale loc, const char* sourceTag) {
     if (!g_state || loc == PatchLocale::None ||
         __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0 ||
         !IsUnityObjectAlive(asset)) {
         return nullptr;
     }
@@ -2809,8 +2756,7 @@ struct HiddenMsgFieldGuard {
 
 Il2CppString* Hook_MsgGetRawText0(void* self, const MethodInfo* method) {
     ActiveHookScope hookScope("MsgGetRawText0");
-    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
         PatchLocale loc = GetActivePatchLocaleFast();
         if (loc != PatchLocale::None) {
             Il2CppString* patched = TryTranslateById(
@@ -2826,8 +2772,7 @@ Il2CppString* Hook_MsgGetRawText0(void* self, const MethodInfo* method) {
 
 Il2CppString* Hook_MsgGetRawText1(void* self, int32_t lang, const MethodInfo* method) {
     ActiveHookScope hookScope("MsgGetRawText1");
-    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
         PatchLocale loc = LocaleForLang(lang);
         if (loc != PatchLocale::None) {
             Il2CppString* patched = TryTranslateById(
@@ -2843,8 +2788,7 @@ Il2CppString* Hook_MsgGetRawText1(void* self, int32_t lang, const MethodInfo* me
 
 Il2CppString* Hook_MsgGetRawTextStatic1(void* msg, const MethodInfo* method) {
     ActiveHookScope hookScope("MsgGetRawTextStatic1");
-    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
         PatchLocale loc = GetActivePatchLocaleFast();
         if (loc != PatchLocale::None) {
             Il2CppString* patched = TryTranslateById(
@@ -2860,8 +2804,7 @@ Il2CppString* Hook_MsgGetRawTextStatic1(void* msg, const MethodInfo* method) {
 
 Il2CppString* Hook_SysGetRawForCurrStatic(void* msg, const MethodInfo* method) {
     ActiveHookScope hookScope("SysGetRawForCurrStatic");
-    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
         PatchLocale loc = GetActivePatchLocaleFast();
         if (loc != PatchLocale::None) {
             Il2CppString* patched = TryTranslateById(
@@ -2879,8 +2822,7 @@ Il2CppString* Hook_SysGetRawForCurrStatic(void* msg, const MethodInfo* method) {
 
 Il2CppString* Hook_SysGetRawForCurrStatic2(void* msg, int32_t lang, const MethodInfo* method) {
     ActiveHookScope hookScope("SysGetRawForCurrStatic2");
-    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
         PatchLocale loc = LocaleForLang(lang);
         if (loc != PatchLocale::None) {
             Il2CppString* patched = TryTranslateById(
@@ -2898,8 +2840,7 @@ Il2CppString* Hook_SysGetRawForCurrStatic2(void* msg, int32_t lang, const Method
 
 Il2CppString* Hook_SysGetRawForCurrInst(void* self, void* msg, const MethodInfo* method) {
     ActiveHookScope hookScope("SysGetRawForCurrInst");
-    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
         PatchLocale loc = GetActivePatchLocaleFast();
         if (loc != PatchLocale::None) {
             Il2CppString* patched = TryTranslateById(
@@ -2918,7 +2859,6 @@ Il2CppString* Hook_SysGetRawForCurrInst(void* self, void* msg, const MethodInfo*
 uint64_t Hook_SysFromLocalizedMessage(void* self, void* msg, const MethodInfo* method) {
     ActiveHookScope hookScope("SysFromLocalizedMessage");
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0 ||
         !g_state || !g_state->hiddenMsgPatchCsInit ||
         !IsLikelyUserPtr(msg) || g_msgIsValueType ||
         g_msgHiddenOffsetBoxed < 0 || g_msgEnglishOffsetBoxed < 0) {
@@ -2973,7 +2913,6 @@ uint64_t Hook_SysFromLocalizedMessage(void* self, void* msg, const MethodInfo* m
 uint64_t Hook_SysNodeToCommandsTranslation(void* self, void* msg, void* cmds, void* ctx, const MethodInfo* method) {
     ActiveHookScope hookScope("SysNodeToCommandsTranslation");
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0 ||
         !g_state || !g_state->hiddenMsgPatchCsInit ||
         !IsLikelyUserPtr(msg) || g_msgIsValueType ||
         g_msgHiddenOffsetBoxed < 0) {
@@ -3006,7 +2945,6 @@ uint64_t Hook_SysNodeToCommandsTranslation(void* self, void* msg, void* cmds, vo
 Il2CppString* Hook_MsgResolveText3(void* self, int32_t lang, int32_t gender, Il2CppString* defaultMsg, const MethodInfo* method) {
     ActiveHookScope hookScope("MsgResolveText3");
     if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) != 0 ||
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) == 0 ||
         !g_state || !g_state->hiddenMsgPatchCsInit ||
         !IsLikelyUserPtr(self) || g_msgIsValueType ||
         g_msgHiddenOffsetBoxed < 0) {
@@ -3034,8 +2972,7 @@ Il2CppString* Hook_MsgResolveText3(void* self, int32_t lang, int32_t gender, Il2
 
 Il2CppString* Hook_TextAssetGetText0(void* self, const MethodInfo* method) {
     ActiveHookScope hookScope("TextAssetGetText0");
-    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
         PatchLocale loc = GetActivePatchLocaleFast();
         if (loc != PatchLocale::None) {
             Il2CppString* patched = TryTranslateTextAsset(self, loc, "LocalizedTextAsset::GetText()");
@@ -3050,8 +2987,7 @@ Il2CppString* Hook_TextAssetGetText0(void* self, const MethodInfo* method) {
 
 Il2CppString* Hook_TextAssetGetText2(void* self, int32_t lang, Il2CppString* fallbackText, const MethodInfo* method) {
     ActiveHookScope hookScope("TextAssetGetText2");
-    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0 &&
-        __atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0) {
+    if (__atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
         PatchLocale loc = LocaleForLang(lang);
         if (loc != PatchLocale::None) {
             Il2CppString* patched = TryTranslateTextAsset(self, loc, "LocalizedTextAsset::GetText(lang,str)");
@@ -3105,9 +3041,7 @@ void Hook_TmpOnEnable(void* self, const MethodInfo* method) {
     int32_t len = g_il2cpp.string_length(rawText);
     DualLocaleUiMatch match;
     if (MatchUiCandidateAnyLocale(self, snap, chars, len, match)) {
-        PatchLocale loc = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0)
-            ? GetActivePatchLocaleFast()
-            : PatchLocale::None;
+        PatchLocale loc = GetActivePatchLocaleFast();
         FlatSlot* activeSlot = (loc == PatchLocale::ZhCn) ? match.cnSlot
                              : (loc == PatchLocale::ZhTw) ? match.twSlot
                                                           : nullptr;
@@ -3150,10 +3084,9 @@ void Hook_TmpOnEnable(void* self, const MethodInfo* method) {
 
     std::u16string wmObjName;
     if (IsVersionWatermarkCandidate(self, chars, len, wmObjName)) {
-        bool patchEnabled = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0);
-        PatchLocale loc = patchEnabled ? GetActivePatchLocaleFast() : PatchLocale::None;
+        PatchLocale loc = GetActivePatchLocaleFast();
         std::u16string origCopy(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
-        std::u16string watermarkText = BuildWatermarkText(origCopy, snap, loc, patchEnabled);
+        std::u16string watermarkText = BuildWatermarkText(origCopy, snap, loc);
         bool hasWatermark = (watermarkText != origCopy);
         std::u16string appliedCopy = hasWatermark ? watermarkText : std::u16string();
         TrackTmpObject(self, std::move(origCopy), std::move(wmObjName), appliedCopy, true);
@@ -3187,9 +3120,7 @@ void Hook_TmpSetText(void* self, Il2CppString* value, const MethodInfo* method) 
             curView = std::u16string_view(reinterpret_cast<const char16_t*>(chars), static_cast<size_t>(len));
             DualLocaleUiMatch match;
             if (MatchUiCandidateAnyLocale(self, snap, chars, len, match)) {
-                PatchLocale loc = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0)
-                    ? GetActivePatchLocaleFast()
-                    : PatchLocale::None;
+                PatchLocale loc = GetActivePatchLocaleFast();
                 FlatSlot* activeSlot = (loc == PatchLocale::ZhCn) ? match.cnSlot
                                      : (loc == PatchLocale::ZhTw) ? match.twSlot
                                                                   : nullptr;
@@ -3239,10 +3170,9 @@ void Hook_TmpSetText(void* self, Il2CppString* value, const MethodInfo* method) 
 
             std::u16string wmObjName;
             if (IsVersionWatermarkCandidate(self, chars, len, wmObjName)) {
-                bool patchEnabled = (__atomic_load_n(&g_enabled, __ATOMIC_RELAXED) != 0);
-                PatchLocale loc = patchEnabled ? GetActivePatchLocaleFast() : PatchLocale::None;
+                PatchLocale loc = GetActivePatchLocaleFast();
                 std::u16string origCopy(curView);
-                std::u16string watermarkText = BuildWatermarkText(origCopy, snap, loc, patchEnabled);
+                std::u16string watermarkText = BuildWatermarkText(origCopy, snap, loc);
                 bool hasWatermark = (watermarkText != origCopy);
                 std::u16string appliedCopy = hasWatermark ? watermarkText : std::u16string();
                 TrackTmpObject(self, std::move(origCopy), std::move(wmObjName), appliedCopy, true);
@@ -3457,14 +3387,12 @@ void InvokeRefreshBindings() {
 }
 
 // ----------------------------------------------------------------------------
-// Lazy USER32 Resolution & Main-Thread Window Subclassing
+// Lazy USER32 Resolution (UnityWndClass detection only; no WndProc subclass)
 // ----------------------------------------------------------------------------
 
 bool EnsureUser32Api() {
-    if (g_user32.call_window_proc_w && g_user32.set_window_long_ptr_w &&
-        g_user32.get_window_long_ptr_w && g_user32.enum_thread_windows &&
-        g_user32.get_class_name_w && g_user32.get_window_thread_process_id &&
-        g_user32.def_window_proc_w) {
+    if (g_user32.enum_thread_windows && g_user32.get_class_name_w &&
+        g_user32.get_window_thread_process_id) {
         return true;
     }
     HMODULE u32 = GetModuleHandleW(L"user32.dll");
@@ -3477,59 +3405,9 @@ bool EnsureUser32Api() {
     g_user32.enum_thread_windows = reinterpret_cast<FnEnumThreadWindows>(GetProcAddress(u32, "EnumThreadWindows"));
     g_user32.get_class_name_w = reinterpret_cast<FnGetClassNameW>(GetProcAddress(u32, "GetClassNameW"));
     g_user32.get_window_thread_process_id = reinterpret_cast<FnGetWindowThreadProcessId>(GetProcAddress(u32, "GetWindowThreadProcessId"));
-    g_user32.get_window_long_ptr_w = reinterpret_cast<FnGetWindowLongPtrW>(GetProcAddress(u32, "GetWindowLongPtrW"));
-    g_user32.set_window_long_ptr_w = reinterpret_cast<FnSetWindowLongPtrW>(GetProcAddress(u32, "SetWindowLongPtrW"));
-    g_user32.call_window_proc_w = reinterpret_cast<FnCallWindowProcW>(GetProcAddress(u32, "CallWindowProcW"));
-    g_user32.def_window_proc_w = reinterpret_cast<FnDefWindowProcW>(GetProcAddress(u32, "DefWindowProcW"));
-    return g_user32.call_window_proc_w && g_user32.set_window_long_ptr_w &&
-           g_user32.get_window_long_ptr_w && g_user32.enum_thread_windows &&
-           g_user32.get_class_name_w && g_user32.get_window_thread_process_id &&
-           g_user32.def_window_proc_w;
-}
-
-constexpr UINT_PTR kWndProbeMagicW = 0x4E524657u;
-constexpr LPARAM kWndProbeMagicL = 0x50524F42u;
-
-LRESULT CALLBACK HookedWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
-    if (msg == WM_NULL &&
-        wParam == static_cast<WPARAM>(kWndProbeMagicW) &&
-        lParam == kWndProbeMagicL &&
-        __atomic_load_n(&g_wndProbeInChain, __ATOMIC_ACQUIRE) == 1) {
-        __atomic_store_n(&g_wndProbeInChain, 2, __ATOMIC_RELEASE);
-        return 0;
-    }
-
-    if (msg == WM_KEYDOWN && (lParam & (1LL << 30)) == 0 &&
-        __atomic_load_n(&g_stopRequested, __ATOMIC_RELAXED) == 0) {
-        if (wParam == VK_F8) {
-            LONG next = InterlockedXor(&g_enabled, 1) ^ 1;
-            __atomic_store_n(&g_pendingF8Log, next + 1, __ATOMIC_RELEASE);
-            __atomic_fetch_or(&g_pendingRefresh, kPendingRefreshBindings | kPendingRefreshTmp, __ATOMIC_RELEASE);
-        } else if (wParam == VK_F9) {
-            if (InterlockedCompareExchange(&g_reloadInFlight, 1, 0) == 0) {
-                HANDLE hThread = CreateThread(nullptr, 0, ReloadJsonWorkerThread, nullptr, 0, nullptr);
-                if (hThread) {
-                    HANDLE prev = reinterpret_cast<HANDLE>(
-                        InterlockedExchangePointer(reinterpret_cast<PVOID volatile*>(&g_reloadThread), hThread));
-                    if (prev) {
-                        CloseHandle(prev);
-                    }
-                } else {
-                    __atomic_store_n(&g_reloadInFlight, 0, __ATOMIC_RELEASE);
-                }
-            }
-        }
-    }
-
-    WNDPROC orig = reinterpret_cast<WNDPROC>(
-        InterlockedCompareExchangePointer(reinterpret_cast<PVOID volatile*>(&g_origWndProc), nullptr, nullptr));
-    if (orig && orig != HookedWndProc && g_user32.call_window_proc_w) {
-        return g_user32.call_window_proc_w(orig, hwnd, msg, wParam, lParam);
-    }
-    if (g_user32.def_window_proc_w) {
-        return g_user32.def_window_proc_w(hwnd, msg, wParam, lParam);
-    }
-    return 0;
+    return g_user32.enum_thread_windows &&
+           g_user32.get_class_name_w &&
+           g_user32.get_window_thread_process_id;
 }
 
 struct EnumThreadWinCtx {
@@ -3554,99 +3432,12 @@ BOOL CALLBACK EnumThreadWinProc(HWND hwnd, LPARAM lParam) {
     return TRUE;
 }
 
-void TryAttachWindowHotkeyHookOnMainThread() {
-    if (__atomic_load_n(&g_wndProcAttached, __ATOMIC_RELAXED) != 0) {
-        return;
-    }
-    LONG attempts = __atomic_load_n(&g_wndProbeAttempts, __ATOMIC_RELAXED);
-    ULONGLONG intervalMs = (attempts < 40) ? 250ULL : 2000ULL;
-    ULONGLONG now = GetTickCount64();
-    LONG64 lastTick = __atomic_load_n(&g_lastWndProbeTick, __ATOMIC_RELAXED);
-    if (lastTick != 0 && now >= static_cast<ULONGLONG>(lastTick) &&
-        (now - static_cast<ULONGLONG>(lastTick)) < intervalMs) {
-        return;
-    }
-    __atomic_store_n(&g_lastWndProbeTick, static_cast<LONG64>(now), __ATOMIC_RELAXED);
-    attempts = InterlockedIncrement(&g_wndProbeAttempts);
-
-    if (!EnsureUser32Api()) {
-        return;
-    }
-    DWORD mainTid = static_cast<DWORD>(__atomic_load_n(&g_mainThreadId, __ATOMIC_ACQUIRE));
-    if (mainTid == 0) {
-        return;
-    }
-    EnumThreadWinCtx ctx{mainTid, nullptr};
-    g_user32.enum_thread_windows(mainTid, EnumThreadWinProc, reinterpret_cast<LPARAM>(&ctx));
-    HWND hwnd = ctx.unityWnd;
-    if (!hwnd) {
-        if (attempts == 40) {
-            LogLineFlush("[Window] Still waiting for UnityWndClass on main thread after 10s; backing off probe to 2000ms");
-        }
-        return;
-    }
-
-    LONG_PTR currentProc = g_user32.get_window_long_ptr_w(hwnd, GWLP_WNDPROC);
-    if (currentProc == 0) {
-        return;
-    }
-    if (currentProc == reinterpret_cast<LONG_PTR>(HookedWndProc)) {
-        InterlockedExchangePointer(
-            reinterpret_cast<PVOID volatile*>(&g_gameHwnd),
-            reinterpret_cast<PVOID>(hwnd));
-        __atomic_store_n(&g_lastWndVerifyTick, static_cast<LONG64>(now), __ATOMIC_RELAXED);
-        __atomic_store_n(&g_wndProbeAttempts, 0, __ATOMIC_RELAXED);
-        __atomic_store_n(&g_wndOverlayChainLogged, 0, __ATOMIC_RELEASE);
-        __atomic_store_n(&g_wndProcAttached, 1, __ATOMIC_RELEASE);
-        return;
-    }
-
-    InterlockedExchangePointer(
-        reinterpret_cast<PVOID volatile*>(&g_origWndProc),
-        reinterpret_cast<PVOID>(currentProc));
-    SetLastError(0);
-    LONG_PTR prev = g_user32.set_window_long_ptr_w(
-        hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(HookedWndProc));
-    if (prev != 0 || GetLastError() == 0) {
-        InterlockedExchangePointer(
-            reinterpret_cast<PVOID volatile*>(&g_origWndProc),
-            reinterpret_cast<PVOID>(prev));
-        InterlockedExchangePointer(
-            reinterpret_cast<PVOID volatile*>(&g_gameHwnd),
-            reinterpret_cast<PVOID>(hwnd));
-        __atomic_store_n(&g_lastWndVerifyTick, static_cast<LONG64>(now), __ATOMIC_RELAXED);
-        __atomic_store_n(&g_wndProbeAttempts, 0, __ATOMIC_RELAXED);
-        __atomic_store_n(&g_wndOverlayChainLogged, 0, __ATOMIC_RELEASE);
-        __atomic_store_n(&g_wndProcAttached, 1, __ATOMIC_RELEASE);
-        LogLineFlush("[Window] Subclassed UnityWndClass HWND=%p on main thread for F8/F9 hotkeys", hwnd);
-    } else {
-        InterlockedExchangePointer(
-            reinterpret_cast<PVOID volatile*>(&g_origWndProc),
-            nullptr);
-    }
-}
-
 void DrainPendingMainThreadActions() {
     if (InterlockedCompareExchange(&g_inMainDrain, 1, 0) != 0) {
         return;
     }
 
-    LONG f8Log = __atomic_exchange_n(&g_pendingF8Log, 0, __ATOMIC_ACQ_REL);
-    if (f8Log != 0) {
-        LogLine("[Hotkey F8] Patch enabled = %ld", f8Log - 1);
-    }
-
     LONG refreshFlags = __atomic_exchange_n(&g_pendingRefresh, 0, __ATOMIC_ACQ_REL);
-    if (refreshFlags & kPendingRefreshSwapSnapshot) {
-        PatchSnapshot* staged = __atomic_exchange_n(&g_stagedSnapshot, nullptr, __ATOMIC_ACQ_REL);
-        if (staged) {
-            __atomic_store_n(&g_activeSnapshot, staged, __ATOMIC_RELEASE);
-            __atomic_store_n(
-                &g_patchEntryTotal,
-                static_cast<LONG>(staged->totalEntries > 0x7FFFFFFFull ? 0x7FFFFFFFull : staged->totalEntries),
-                __ATOMIC_RELEASE);
-        }
-    }
     if (refreshFlags & kPendingRefreshBindings) {
         InvokeRefreshBindings();
     }
@@ -3787,55 +3578,7 @@ void OnMainThreadMessagePumpTick() {
     if (mainTid == 0 || GetCurrentThreadId() != mainTid) {
         return;
     }
-    LONG wndAttached = __atomic_load_n(&g_wndProcAttached, __ATOMIC_ACQUIRE);
-    if (wndAttached == 0) {
-        TryAttachWindowHotkeyHookOnMainThread();
-    } else if (wndAttached == 1) {
-        ULONGLONG now = GetTickCount64();
-        LONG64 lastVerify = __atomic_load_n(&g_lastWndVerifyTick, __ATOMIC_RELAXED);
-        if (lastVerify == 0 || now < static_cast<ULONGLONG>(lastVerify) ||
-            (now - static_cast<ULONGLONG>(lastVerify)) >= 2000ULL) {
-            __atomic_store_n(&g_lastWndVerifyTick, static_cast<LONG64>(now), __ATOMIC_RELAXED);
-            HWND trackedHwnd = reinterpret_cast<HWND>(
-                InterlockedCompareExchangePointer(reinterpret_cast<PVOID volatile*>(&g_gameHwnd), nullptr, nullptr));
-            LONG_PTR curProc = (trackedHwnd && g_user32.get_window_long_ptr_w)
-                ? g_user32.get_window_long_ptr_w(trackedHwnd, GWLP_WNDPROC)
-                : 0;
-            if (curProc != reinterpret_cast<LONG_PTR>(HookedWndProc)) {
-                bool stillInChain = false;
-                LONG_PTR savedOrig = reinterpret_cast<LONG_PTR>(
-                    InterlockedCompareExchangePointer(reinterpret_cast<PVOID volatile*>(&g_origWndProc), nullptr, nullptr));
-                if (curProc != 0 && curProc != savedOrig && g_user32.call_window_proc_w) {
-                    __atomic_store_n(&g_wndProbeInChain, 1, __ATOMIC_RELEASE);
-                    g_user32.call_window_proc_w(
-                        reinterpret_cast<WNDPROC>(curProc),
-                        trackedHwnd,
-                        WM_NULL,
-                        static_cast<WPARAM>(kWndProbeMagicW),
-                        kWndProbeMagicL);
-                    stillInChain = (__atomic_exchange_n(&g_wndProbeInChain, 0, __ATOMIC_ACQ_REL) == 2);
-                }
-                if (stillInChain) {
-                    if (InterlockedCompareExchange(&g_wndOverlayChainLogged, 1, 0) == 0) {
-                        LogLine("[Window] UnityWndClass WndProc (%p) wraps HookedWndProc; hotkeys remain active",
-                                reinterpret_cast<void*>(curProc));
-                    }
-                } else {
-                    LogLineFlush("[Window] UnityWndClass WndProc missing/changed (hwnd=%p curProc=%p); re-attaching",
-                                 trackedHwnd, reinterpret_cast<void*>(curProc));
-                    InterlockedExchangePointer(reinterpret_cast<PVOID volatile*>(&g_gameHwnd), nullptr);
-                    InterlockedExchangePointer(reinterpret_cast<PVOID volatile*>(&g_origWndProc), nullptr);
-                    __atomic_store_n(&g_wndOverlayChainLogged, 0, __ATOMIC_RELEASE);
-                    __atomic_store_n(&g_wndProbeAttempts, 0, __ATOMIC_RELAXED);
-                    __atomic_store_n(&g_lastWndProbeTick, 0, __ATOMIC_RELAXED);
-                    __atomic_store_n(&g_wndProcAttached, 0, __ATOMIC_RELEASE);
-                    TryAttachWindowHotkeyHookOnMainThread();
-                }
-            }
-        }
-    }
-    if ((__atomic_load_n(&g_pendingF8Log, __ATOMIC_RELAXED) |
-         __atomic_load_n(&g_pendingRefresh, __ATOMIC_RELAXED)) != 0) {
+    if (__atomic_load_n(&g_pendingRefresh, __ATOMIC_RELAXED) != 0) {
         DrainPendingMainThreadActions();
     }
 }
@@ -4832,8 +4575,8 @@ void OnIl2CppInitializedOnMainThread(bool viaFallback) {
             "Proxy=%s Data=%s BuildID=%s "
             "\u7B80\u4E2D=%zu\u6761 \u7E41\u4E2D=%zu\u6761 "
             "Hooks(msg=%d, sys=%d, asset=%d, tmp=%d)\uFF0C"
-            "\u6309 F8 \u53EF\u5B9E\u65F6\u5207\u6362\u5B98\u65B9\u539F\u7248/\u4F18\u5316\u7248\uFF0C"
-            "F9 \u53EF\u70ED\u91CD\u8F7D\u8865\u4E01\u3002",
+            "\u8865\u4E01\u9ED8\u8BA4\u81EA\u52A8\u542F\u7528\uFF08\u5DF2\u53D6\u6D88 F8/F9 \u70ED\u952E\u5360\u7528\uFF0C\u4E0D\u51B2\u7A81\u6E38\u620F\u6309\u952E\uFF09\uFF0C"
+            "\u5207\u6362\u6E38\u620F\u8BED\u8A00\u53EF\u5B9E\u65F6\u751F\u6548\u6216\u8FD8\u539F\u3002",
             kProxyVersion,
             dataVer,
             bidStr,
@@ -4844,7 +4587,7 @@ void OnIl2CppInitializedOnMainThread(bool viaFallback) {
             assetHooks,
             tmpHooks);
     }
-    LogLineFlush("[Init] Ready on main thread (path=%s). Press F8 to toggle vanilla/patched SC+TC, F9 to hot-reload JSON.",
+    LogLineFlush("[Init] Ready on main thread (path=%s). Patch enabled by default for SC+TC (no F8/F9 hotkeys bound; language switching refreshes live).",
                  viaFallback ? "msg-pump-fallback" : "fast-iat");
 }
 
@@ -4884,21 +4627,6 @@ extern "C" void NrfwPatchStop(BOOL processTerminating) {
         CloseHandle(g_loaderThread);
         g_loaderThread = nullptr;
     }
-    HANDLE rel = reinterpret_cast<HANDLE>(
-        InterlockedExchangePointer(reinterpret_cast<PVOID volatile*>(&g_reloadThread), nullptr));
-    if (rel) {
-        WaitForSingleObject(rel, 2000);
-        CloseHandle(rel);
-    }
-
-    if (g_gameHwnd && g_origWndProc && g_user32.get_window_long_ptr_w && g_user32.set_window_long_ptr_w) {
-        if (g_user32.get_window_long_ptr_w(g_gameHwnd, GWLP_WNDPROC) == reinterpret_cast<LONG_PTR>(HookedWndProc)) {
-            g_user32.set_window_long_ptr_w(
-                g_gameHwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(g_origWndProc));
-        }
-        g_origWndProc = nullptr;
-        g_gameHwnd = nullptr;
-    }
 
     RestoreAllIatHooks();
 
@@ -4917,7 +4645,6 @@ extern "C" void NrfwPatchStop(BOOL processTerminating) {
 
     if (g_state) {
         __atomic_store_n(&g_activeSnapshot, nullptr, __ATOMIC_RELEASE);
-        __atomic_store_n(&g_stagedSnapshot, nullptr, __ATOMIC_RELEASE);
 
         if (g_il2cpp.gchandle_free) {
             AcquireSRWLockExclusive(&g_tmpTrackLock);

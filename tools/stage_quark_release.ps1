@@ -287,7 +287,7 @@ $jsonHash = (Get-FileHash -Path $jsonItem.FullName -Algorithm SHA256).Hash
 if ($PrevDllCompatibleVersion) {
     $upgradeStepHtml = @"
 若你之前已装过 <span class="gold-em">${PrevDllCompatibleVersion}</span>：<br />
-只需要下载里面的 <span class="mono">runtime_patch_delta.json</span> 覆盖原文件即可（不用重下 <span class="mono">version.dll</span>，甚至支持开着游戏覆盖后按 <span class="mono">F9</span> 立刻生效）。<br />
+只需要下载里面的 <span class="mono">runtime_patch_delta.json</span> 覆盖原文件即可（不用重下 <span class="mono">version.dll</span>，退出游戏覆盖后重启即生效）。<br />
 若从更早版本升级，请同时覆盖 <span class="mono">version.dll</span> 与 <span class="mono">runtime_patch_delta.json</span>。
 "@
     $quickUpgradeHtml = @"
